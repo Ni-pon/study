@@ -1,0 +1,2905 @@
+{
+  "schema_version": 1,
+  "id": "cpxa-ing1",
+  "title": "CPXA — Complexité des Algorithmes (ING1)",
+  "subtitle": "Préparation Examen 1 (14 déc.) — Semaines 1 à 7 (hors preuves par récurrence), 4 TDs & TP1",
+  "language": "fr",
+  "updated_at": "2026-12-07",
+  "chapters": [
+    {
+      "id": "ch1",
+      "title": "1. Maths, Boucles & Arbres"
+    },
+    {
+      "id": "ch2",
+      "title": "2. Premiers algorithmes & Complexité"
+    },
+    {
+      "id": "ch3",
+      "title": "3. Notations O, Θ, Ω & Bestiaire"
+    },
+    {
+      "id": "ch4",
+      "title": "4. Diviser pour régner, MergeSort & TP1"
+    },
+    {
+      "id": "ch5",
+      "title": "5. Master Theorem & Récurrences"
+    },
+    {
+      "id": "ch6",
+      "title": "6. Tas binaires & HeapSort"
+    },
+    {
+      "id": "ch7",
+      "title": "7. QuickSort, Optimisations & IntroSort"
+    },
+    {
+      "id": "ch8",
+      "title": "8. Sélection & Borne des tris comparatifs"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "fc-ch1-01",
+      "chapter": "ch1",
+      "type": "cloze",
+      "difficulty": 1,
+      "tags": [
+        "logarithme",
+        "base"
+      ],
+      "text": "Formule de changement de base : $\\log_a(x) = $ {{$\\frac{\\log_b(x)}{\\log_b(a)}$}}. Comme deux logarithmes de bases différentes ne diffèrent que d'une {{constante multiplicative}}, on écrit $\\Theta(\\log n)$ sans préciser la base.",
+      "explanation": "Par exemple $\\log_2(n) = \\frac{\\ln n}{\\ln 2} \\approx 1{,}44 \\ln n$. Plus la base $a$ est petite, plus $\\log_a(n)$ est grand (pour $n > 1$).",
+      "source": "Chap. 1 — Logarithmes"
+    },
+    {
+      "id": "fc-ch1-02",
+      "chapter": "ch1",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "logarithme",
+        "base-b",
+        "piège"
+      ],
+      "text": "Le nombre de chiffres nécessaires pour écrire un entier $N \\ge 0$ en base $b$ vaut {{$\\lfloor \\log_b(\\max(1, N)) \\rfloor + 1$::formule protégeant $N=0$}}. Pour un entier $N \\ge 1$ en binaire, c'est {{$\\lfloor \\log_2(N) \\rfloor + 1$}} bits.",
+      "explanation": "Sans $\\max(1, N)$, la formule échoue pour $N = 0$ car $\\log_b(0)$ n'existe pas alors que $0$ s'écrit quand même sur 1 chiffre !",
+      "source": "Chap. 1 & Exo Sem. 1 Q4–Q5"
+    },
+    {
+      "id": "fc-ch1-03",
+      "chapter": "ch1",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "logarithme",
+        "méthode"
+      ],
+      "front": "Quels sont les **2 gestes répétés** pour calculer $\\log_{10}(x)$ (ou $\\log_2(x)$) à la main sans touche `log` ?",
+      "back": "1. **Retirer la partie entière $k$** ($k = \\log_{10}(10^k)$) $\\iff$ **diviser par $10^k$** (en base 10 : décaler la virgule de $k$ crans vers la gauche ; en base 2 : diviser par $2^k$).\n2. **Isoler la décimale suivante** en multipliant par $10$ $\\iff$ **élever à la puissance $10$** à l'intérieur du $\\log$ (car $10\\log_b(u) = \\log_b(u^{10})$), puis lire la nouvelle partie entière !",
+      "hint": "Pense à $k = \\log_{10}(10^k)$ et $10 \\log(u) = \\log(u^{10})$.",
+      "source": "Chap. 1 — Poly p. 6 & TD1 ex. 1.3"
+    },
+    {
+      "id": "fc-ch1-04",
+      "chapter": "ch1",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "partie-entière",
+        "formule"
+      ],
+      "text": "Pour tout entier $n \\ge 1$, l'identité fondamentale reliant plafond et plancher d'un logarithme est : $\\lceil \\log_2(n + 1) \\rceil = $ {{$\\lfloor \\log_2(n) \\rfloor + 1$}}. Et pour tout $n \\in \\mathbb{N}$ : $\\lfloor n/2 \\rfloor + \\lceil n/2 \\rceil = $ {{$n$}}.",
+      "explanation": "Très utile pour convertir $\\lceil \\log_2(n+1) \\rceil - 1$ en $\\lfloor \\log_2(n) \\rfloor$ (hauteur minimale d'un arbre binaire à $n$ nœuds).",
+      "source": "Chap. 1 — Parties entières (poly p. 7)"
+    },
+    {
+      "id": "fc-ch1-05",
+      "chapter": "ch1",
+      "type": "basic",
+      "difficulty": 3,
+      "tags": [
+        "partie-entière",
+        "piège"
+      ],
+      "front": "Pour $n \\in \\mathbb{Z}$ et $x \\in \\mathbb{R}$, quelles sont les **4 équivalences exactes** avec $\\lfloor x \\rfloor$ et $\\lceil x \\rceil$ ?",
+      "back": "- $\\lfloor x \\rfloor < n \\iff x < n$\n- $\\lceil x \\rceil \\le n \\iff x \\le n$\n- $n < \\lceil x \\rceil \\iff n < x$\n- $n \\le \\lfloor x \\rfloor \\iff n \\le x$\n\n**Astuce** : on pousse $x$ *vers* $n$ sans jamais traverser $n$. Attention : $n \\le \\lceil x \\rceil \\iff n \\le x$ est **FAUX** (ex. $n=2, x=1{,}5$).",
+      "hint": "On arrondit $x$ dans la direction qui le rapproche de $n$ sans le dépasser.",
+      "source": "Chap. 1 — Exam 2026-01 Q10"
+    },
+    {
+      "id": "fc-ch1-06",
+      "chapter": "ch1",
+      "type": "cloze",
+      "difficulty": 1,
+      "tags": [
+        "sommes",
+        "gauss"
+      ],
+      "text": "Somme d'une suite arithmétique de $k = v$ à $k = w$ inclus : $\\frac{(\\text{premier terme} + \\text{dernier terme}) \\times \\text{nb de termes}}{2}$, où le nombre de termes vaut {{$w + 1 - v$::borne sup / borne inf}}. Cas particulier : $\\sum_{k=0}^{n-1} (2k+1) = $ {{$n^2$}}.",
+      "explanation": "On retrouve toujours cette formule en empilant la somme à l'endroit et à l'envers (astuce de Gauss), ce qui donne $2S = (\\text{premier} + \\text{dernier}) \\times (w + 1 - v)$.",
+      "source": "Chap. 1 — Sommes arithmétiques (poly p. 12)"
+    },
+    {
+      "id": "fc-ch1-07",
+      "chapter": "ch1",
+      "type": "cloze",
+      "difficulty": 1,
+      "tags": [
+        "sommes",
+        "géométrique"
+      ],
+      "text": "Pour $r \\neq 1$, la somme géométrique vaut $\\sum_{k=0}^{n} r^k = $ {{$\\frac{r^{n+1} - 1}{r - 1}$::forme avec $r^{n+1}$}}. En particulier, $\\sum_{k=0}^{n} 2^k = $ {{$2^{n+1} - 1$}} et $\\sum_{k=0}^{n} 3^k = $ {{$\\frac{3^{n+1} - 1}{2}$}}.",
+      "explanation": "Preuve éclair : calculer $E_n - r E_n = 1 - r^{n+1}$ puis diviser par $1 - r$.",
+      "source": "Chap. 1 — Poly p. 13 & Exam 2026-01 Q5"
+    },
+    {
+      "id": "fc-ch1-08",
+      "chapter": "ch1",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "intégrales",
+        "asymptotique"
+      ],
+      "text": "Pour une fonction $f$ **croissante**, $\\int_{a-1}^{b} f(x)\\,dx \\le \\sum_{k=a}^{b} f(k) \\le $ {{$\\int_{a}^{b+1} f(x)\\,dx$}}. Deux conséquences clés : $\\log_2(n!) = \\sum_{k=1}^{n} \\log_2 k \\sim $ {{$n \\log_2 n$}} et la série harmonique $\\sum_{i=1}^{n} \\frac{1}{i} = $ {{$\\Theta(\\log n)$}}.",
+      "explanation": "Si $f$ est décroissante (comme $1/x$), on inverse les deux bornes d'intégration. Une primitive de $\\log_a(x)$ est $x\\log_a(x/e)$.",
+      "source": "Chap. 1 — Bornage par intégrales (vidéo 27, poly p. 15)"
+    },
+    {
+      "id": "fc-ch1-09",
+      "chapter": "ch1",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "arbres",
+        "binaire"
+      ],
+      "text": "Dans un arbre binaire **plein** (*full*, chaque nœud interne a 2 fils) de hauteur $h$ avec $n_i$ nœuds internes, $\\ell$ feuilles et $n$ nœuds : $n_i = $ {{$\\ell - 1$}}, $n$ est encadré par {{$2h + 1 \\le n \\le 2^{h+1} - 1$::peigne vs parfait}}, et la hauteur vérifie $h \\ge $ {{$\\lfloor \\log_2 n \\rfloor$}}.",
+      "explanation": "Attention : même un arbre binaire *plein* n'est pas forcément équilibré ! L'arbre « peigne » atteint la borne basse $n = 2h + 1$ et $\\ell = h + 1$.",
+      "source": "Chap. 1 — Poly p. 18 & TD1 ex. 1.4"
+    },
+    {
+      "id": "fc-ch1-10",
+      "chapter": "ch1",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "arbres",
+        "k-aire",
+        "annale"
+      ],
+      "text": "Dans un arbre **$k$-aire** ($k \\ge 2$) de hauteur $h$ (racine à $h=0$) et $n$ nœuds : $n \\le \\sum_{i=0}^{h} k^i = $ {{$\\frac{k^{h+1} - 1}{k - 1}$}}. Pour un arbre **ternaire** ($k=3$), on en déduit $h \\ge $ {{$\\lceil \\log_3(2n + 1) \\rceil - 1$}}.",
+      "explanation": "Tombé à l'identique aux examens 2023 et 2024 ! On part de $n \\le \\frac{3^{h+1}-1}{2}$, donc $3^{h+1} \\ge 2n+1$, puis on passe au $\\log_3$ et on arrondit au plafond car $h$ est entier.",
+      "source": "Chap. 1 — Exam 2026-01 Q11 & 2027-01 Q3"
+    },
+    {
+      "id": "fc-ch2-01",
+      "chapter": "ch2",
+      "type": "basic",
+      "difficulty": 1,
+      "tags": [
+        "complexité",
+        "définition"
+      ],
+      "front": "Quelle différence entre **pire cas** $W(n)$, **meilleur cas** $B(n)$ et **cas moyen** $\\hat{T}(n)$ ?",
+      "back": "- **Pire cas** $W(n)$ : maximum d'opérations sur toutes les entrées de taille $n$ (garantie absolue).\n- **Meilleur cas** $B(n)$ : minimum d'opérations (ex. tableau déjà trié pour `InsertionSort`).\n- **Cas moyen** $\\hat{T}(n)$ : espérance sur une distribution d'entrées (typiquement les $n!$ permutations équiprobables).",
+      "source": "Chap. 2 — Régimes d'analyse"
+    },
+    {
+      "id": "fc-ch2-02",
+      "chapter": "ch2",
+      "type": "cloze",
+      "difficulty": 1,
+      "tags": [
+        "SelectionSort",
+        "comptage"
+      ],
+      "text": "`SelectionSort` sur $n$ éléments effectue exactement {{$\\frac{n(n-1)}{2}$}} comparaisons et exactement {{$n - 1$}} échanges, quel que soit l'ordre initial. Sa complexité est donc {{$\\Theta(n^2)$}} dans tous les cas.",
+      "explanation": "Même sur un tableau déjà trié, `SelectionSort` parcourt tout le reste du tableau pour trouver le minimum : il est totalement insensible aux données.",
+      "source": "Chap. 2 — SelectionSort (poly p. 22)"
+    },
+    {
+      "id": "fc-ch2-03",
+      "chapter": "ch2",
+      "type": "cloze",
+      "difficulty": 1,
+      "tags": [
+        "InsertionSort",
+        "complexité"
+      ],
+      "text": "Pour `InsertionSort` : au **meilleur cas** (tableau déjà trié), la complexité est {{$\\Theta(n)$}} ; au **pire cas** (tableau inversé) et en **moyenne**, elle est {{$\\Theta(n^2)$}}. Sans préciser le cas, on écrit que sa complexité est {{$O(n^2)$}} (et $\\Omega(n)$).",
+      "explanation": "En moyenne, chaque élément `key` s'insère au milieu des $i$ éléments déjà triés ($\\mathbb{E}[t_i] = i/2$), soit $\\approx n^2/4$ comparaisons (2 fois moins que `SelectionSort`).",
+      "source": "Chap. 2 — InsertionSort (poly p. 23 & slides2)"
+    },
+    {
+      "id": "fc-ch2-04",
+      "chapter": "ch2",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "InsertionSort",
+        "TD2"
+      ],
+      "front": "Dans `InsertionSort(A, n)`, quel est le nombre **exact** de comparaisons `A[j] > key` et d'affectations d'objets (lignes 2, 5, 7) au meilleur et au pire cas ?",
+      "back": "- **Comparaisons** `A[j] > key` : **$n - 1$** au meilleur cas ; **$\\frac{n(n-1)}{2}$** au pire cas (quand $j=-1$, le court-circuit du `and` évite la comparaison).\n- **Affectations** : **$2(n-1)$** au meilleur cas ; $2(n-1) + \\frac{n(n-1)}{2} = \\mathbf{\\frac{(n-1)(n+4)}{2}}$ au pire cas.",
+      "hint": "Les lignes `key ← A[i]` et `A[j+1] ← key` s'exécutent toujours $n-1$ fois chacune.",
+      "source": "TD2 ex. 2.2"
+    },
+    {
+      "id": "fc-ch2-05",
+      "chapter": "ch2",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "InsertionSort",
+        "BinarySearch",
+        "TD2"
+      ],
+      "front": "Si on remplace la recherche linéaire de `InsertionSort` par `BinarySearch`, que deviennent le nombre de **comparaisons**, le nombre d'**affectations** et la **complexité totale** ?",
+      "back": "- **Comparaisons** : tombent à **$O(n \\log n)$** ($\\sum_{i=1}^{n-1} O(\\log i)$).\n- **Affectations** (décalages à droite) : restent **$\\Theta(n^2)$** au pire cas !\n- **Complexité globale** : reste **$O(n^2)$** ($\\Theta(n^2)$ au pire cas). Utile seulement si comparer coûte beaucoup plus cher que déplacer.",
+      "source": "TD2 ex. 2.2.4"
+    },
+    {
+      "id": "fc-ch2-06",
+      "chapter": "ch2",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "BinarySearch",
+        "overflow",
+        "C"
+      ],
+      "text": "Dans `BinarySearch(A, b, e, v)` sur l'intervalle semi-ouvert $A[b..e-1]$, la taille vaut {{$e - b$}}. Pour éviter un **overflow** en `unsigned int`, on calcule le milieu par {{`b + (e - b) / 2`}} au lieu de `(b + e) / 2`.",
+      "explanation": "Sur `unsigned int` 32 bits, si $b = 2^{31}$ et $e = 2^{31} + 2$, alors `b + e` déborde à `2`, donnant `(b+e)/2 == 1` au lieu de $2^{31}+1$ !",
+      "source": "Chap. 2 & TD2 ex. 2.1"
+    },
+    {
+      "id": "fc-ch2-07",
+      "chapter": "ch2",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "BinarySearch",
+        "TCO",
+        "espace"
+      ],
+      "text": "Les appels récursifs de `BinarySearch` sont des {{appels terminaux::tail calls}}. Sans optimisation (TCO), la complexité spatiale est {{$O(\\log n)$}} ; après dérécursification en boucle `while`, elle tombe à {{$\\Theta(1)$}}.",
+      "explanation": "Le nombre d'appels au pire cas vérifie $S(0)=1$, $S(n)=1+S(\\lfloor n/2 \\rfloor)$, soit $S(n) = 2 + \\lfloor \\log_2 n \\rfloor$ pour $n \\ge 1$.",
+      "source": "Chap. 2 & TD2 ex. 2.1.5–2.1.7"
+    },
+    {
+      "id": "fc-ch2-08",
+      "chapter": "ch2",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "TernarySearch",
+        "TD2"
+      ],
+      "front": "`TernarySearch` (couper en 3 tiers) a-t-il une meilleure complexité asymptotique ou un plus petit nombre de comparaisons que `BinarySearch` ?",
+      "back": "- **Asymptotique** : identique, **$O(\\log_3 n) = O(\\log n)$**.\n- **Comparaisons au pire cas** : **PIRE** que `BinarySearch` ! Il fait $2$ comparaisons d'ordre par étape sur $\\log_3 n$ étapes, soit $2\\log_3 n = \\frac{2}{\\log_2 3}\\log_2 n \\approx 1{,}26 \\log_2 n > \\log_2 n$.",
+      "source": "TD2 ex. 2.4"
+    },
+    {
+      "id": "fc-ch3-01",
+      "chapter": "ch3",
+      "type": "cloze",
+      "difficulty": 1,
+      "tags": [
+        "Landau",
+        "définition"
+      ],
+      "text": "Pour $f, g > 0$ : $f \\in O(g) \\iff \\exists c > 0, \\exists n_0 \\in \\mathbb{N}, \\forall n \\ge n_0,$ {{$f(n) \\le c\\,g(n)$}}. Et $f \\in \\Theta(g)$ signifie à la fois $f \\in $ {{$O(g)$}} et $f \\in $ {{$\\Omega(g)$}}.",
+      "explanation": "Intuition : $O$ joue le rôle de $\\le$, $\\Omega$ joue le rôle de $\\ge$, et $\\Theta$ joue le rôle de $=$ (à une constante multiplicative près, quand $n \\to \\infty$).",
+      "source": "Chap. 3 — Définitions (poly p. 26)"
+    },
+    {
+      "id": "fc-ch3-02",
+      "chapter": "ch3",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "Landau",
+        "limites"
+      ],
+      "text": "Si $L = \\lim_{n\\to\\infty} \\frac{f(n)}{g(n)}$ existe : $L = 0 \\implies f(n) = $ {{$o(g(n))$}} (donc $f \\in O(g)$ mais $f \\notin \\Theta(g)$) ; $0 < L < +\\infty \\implies f(n) \\in $ {{$\\Theta(g(n))$}} ; $L = +\\infty \\implies f(n) \\in $ {{$\\Omega(g(n))$}}.",
+      "explanation": "Attention : si la limite n'existe pas (fonctions oscillantes), on ne peut pas utiliser le critère des limites et il faut revenir à la définition avec $c_1, c_2, n_0$.",
+      "source": "Chap. 3 — Limites"
+    },
+    {
+      "id": "fc-ch3-03",
+      "chapter": "ch3",
+      "type": "cloze",
+      "difficulty": 1,
+      "tags": [
+        "Landau",
+        "algèbre"
+      ],
+      "text": "Pour $f, g > 0$ et $\\lambda > 0$ constante : $\\Theta(f) + \\Theta(g) = \\Theta($ {{$\\max(f, g)$}} $)$, $\\Theta(\\lambda f) = $ {{$\\Theta(f)$}}, et $\\Theta(n^2) + O(n^2) = $ {{$\\Theta(n^2)$}}.",
+      "explanation": "Additionner un terme au plus quadratique $O(n^2)$ à un terme exact $\\Theta(n^2)$ reste exactement $\\Theta(n^2)$. En revanche $\\Theta(n^2) + \\Omega(n^2) = \\Omega(n^2)$.",
+      "source": "Chap. 3 — Algèbre (poly p. 27)"
+    },
+    {
+      "id": "fc-ch3-04",
+      "chapter": "ch3",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "Landau",
+        "piège",
+        "annale"
+      ],
+      "front": "Si on démontre que $T(n) = \\Theta(n \\log n)$, quelles autres affirmations avec $O$ et $\\Omega$ sont **automatiquement vraies** en QCM ?",
+      "back": "- **Tous les $O(\\dots)$ supérieurs ou égaux** : $O(n \\log n)$, $O(n \\log^2 n)$, $O(n^2)$, $O(2^n)$…\n- **Tous les $\\Omega(\\dots)$ inférieurs ou égaux** : $\\Omega(n \\log n)$, $\\Omega(n)$, $\\Omega(\\log n)$, $\\Omega(1)$…\n- **Aucune autre classe $\\Theta(\\dots)$** n'est vraie !",
+      "hint": "Piège n°1 des annales EPITA : ne jamais oublier de cocher les $O$ plus grands et $\\Omega$ plus petits !",
+      "source": "Chap. 3 — Exam 2026-02 Q1–Q5"
+    },
+    {
+      "id": "fc-ch3-05",
+      "chapter": "ch3",
+      "type": "basic",
+      "difficulty": 3,
+      "tags": [
+        "Landau",
+        "piège",
+        "substitution"
+      ],
+      "front": "Pourquoi est-il **faux** d'écrire $\\Theta(n) + \\Theta(n-1) + \\dots + \\Theta(1) = \\Theta(n)$ alors que $\\Theta(n) + \\Theta(n-1) = \\Theta(n)$ est vrai ?",
+      "back": "La règle $\\Theta(f) + \\Theta(g) = \\Theta(\\max(f, g))$ ne s'applique qu'à un **nombre constant** de termes ! Ici le nombre de termes vaut $n$ (il grandit avec $n$).\n\nPour calculer juste, on remplace $\\Theta(i)$ par un représentant explicite $c \\cdot i$ : $\\sum_{i=1}^{n} c i = c \\frac{n(n+1)}{2} = \\mathbf{\\Theta(n^2)}$.",
+      "source": "Chap. 3 & Poly p. 45"
+    },
+    {
+      "id": "fc-ch3-06",
+      "chapter": "ch3",
+      "type": "cloze",
+      "difficulty": 1,
+      "tags": [
+        "bestiaire",
+        "hiérarchie"
+      ],
+      "text": "Pour tous $\\varepsilon > 0$ et $k > 0$ : $(\\log n)^k = o($ {{$n^\\varepsilon$}} $)$, et $n^k = o($ {{$2^n$}} $)$. Ordre strictement croissant : $\\log n \\prec \\sqrt{n} \\prec n \\prec n\\log n \\prec n^2 \\prec $ {{$n^{\\log_2 7}$::Strassen}} $\\prec n^3 \\prec 2^n \\prec n! \\prec n^n$.",
+      "explanation": "N'importe quelle puissance positive de $n$ (même $n^{0{,}001}$) finit toujours par écraser n'importe quelle puissance de $\\log n$ !",
+      "source": "Chap. 3 — Bestiaire (poly p. 29)"
+    },
+    {
+      "id": "fc-ch3-07",
+      "chapter": "ch3",
+      "type": "basic",
+      "difficulty": 3,
+      "tags": [
+        "Landau",
+        "contre-exemple",
+        "TD2"
+      ],
+      "front": "Est-il vrai que $g(n) = \\Theta(g(n/2))$ pour toute fonction positive $g$ ? Donner un contre-exemple si c'est faux.",
+      "back": "**FAUX !** Contre-exemple : $g(n) = 2^n$.\n\nOn a $g(n/2) = 2^{n/2}$, et $\\frac{g(n)}{g(n/2)} = 2^{n/2} \\to +\\infty$, donc $2^n \\notin O(2^{n/2})$. *(La propriété est vraie pour les polynômes, mais fausse pour les exponentielles.)*",
+      "source": "TD2 ex. 2.3.2(a)"
+    },
+    {
+      "id": "fc-ch3-08",
+      "chapter": "ch3",
+      "type": "basic",
+      "difficulty": 3,
+      "tags": [
+        "Landau",
+        "contre-exemple",
+        "TD2"
+      ],
+      "front": "Est-il vrai que $\\log_2 g_1(n) = \\Theta(\\log_2 g_2(n)) \\implies g_1(n) = \\Theta(g_2(n))$ ?",
+      "back": "**FAUX !** Contre-exemple : $g_1(n) = n^2$ et $g_2(n) = n$.\n\nOn a $\\log_2(n^2) = 2\\log_2(n) = \\Theta(\\log_2 n)$, pourtant $n^2 \\notin \\Theta(n)$ ! (Le facteur multiplicatif $2$ dans le log devient une puissance en sortant du log.)",
+      "source": "TD2 ex. 2.3.2(b)"
+    },
+    {
+      "id": "fc-ch4-01",
+      "chapter": "ch4",
+      "type": "cloze",
+      "difficulty": 1,
+      "tags": [
+        "divide-and-conquer"
+      ],
+      "text": "Un algorithme **Diviser pour régner** comporte 3 phases : 1. {{Diviser}} le problème en sous-problèmes plus petits ; 2. {{Régner}} en les résolvant récursivement ; 3. {{Combiner}} les sous-solutions.",
+      "explanation": "`MergeSort` fait un découpage trivial et combine via `Merge` ; `QuickSort` fait tout le travail au découpage (`Partition`) et n'a rien à combiner.",
+      "source": "Chap. 4 — Diviser pour régner"
+    },
+    {
+      "id": "fc-ch4-02",
+      "chapter": "ch4",
+      "type": "cloze",
+      "difficulty": 1,
+      "tags": [
+        "MergeSort",
+        "complexité",
+        "espace"
+      ],
+      "text": "`Merge` fusionne deux sous-tableaux triés en temps {{$\\Theta(n)$}}. `MergeSort` a une complexité temporelle de {{$\\Theta(n \\log n)$}} dans **tous les cas** (meilleur, moyen, pire) et une complexité spatiale de {{$\\Theta(n)$}}.",
+      "explanation": "La mémoire supplémentaire $\\Theta(n)$ provient du tableau temporaire $B$ de taille $n$ (la pile d'appels $\\Theta(\\log n)$ est négligeable devant $\\Theta(n)$).",
+      "source": "Chap. 4 — Poly pp. 30–31 & Exo Sem. 3 Q3"
+    },
+    {
+      "id": "fc-ch4-03",
+      "chapter": "ch4",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "MergeSort",
+        "arbre-récursion"
+      ],
+      "front": "Comment l'**arbre de récursion** montre-t-il graphiquement que $T(n) = 2T(n/2) + cn$ vaut $\\Theta(n \\log n)$ ?",
+      "back": "- Niveau $0$ : $1 \\times cn = cn$\n- Niveau $1$ : $2 \\times c\\frac{n}{2} = cn$\n- Niveau $i$ : $2^i \\times c\\frac{n}{2^i} = cn$\n\nIl y a $\\log_2 n$ niveaux internes coûtant chacun $cn$, plus $n$ feuilles en $T(1) = \\Theta(1)$ $\\implies T(n) = cn\\log_2 n + \\Theta(n) = \\mathbf{\\Theta(n \\log n)}$.",
+      "source": "Chap. 4 — Vidéo 16"
+    },
+    {
+      "id": "fc-ch4-04",
+      "chapter": "ch4",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "substitutions",
+        "piège"
+      ],
+      "front": "Quelle précaution **indispensable** faut-il prendre avant de résoudre une récurrence comme $T(n) = 2T(n/2) + \\Theta(n)$ par substitutions successives ?",
+      "back": "Il faut **remplacer $\\Theta(n)$ par un représentant explicite $c \\cdot n$** (avec une constante $c > 0$) avant de dérouler la récurrence !\n\nGarder $\\Theta(n)$ lors d'un nombre *non constant* de substitutions risque de conduire à l'erreur $\\Theta(n) + \\dots + \\Theta(n) = \\Theta(n)$.",
+      "source": "Chap. 4 — Vidéo 18"
+    },
+    {
+      "id": "fc-ch4-05",
+      "chapter": "ch4",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "TP1",
+        "horloges",
+        "C"
+      ],
+      "text": "Sous Linux (`clock_gettime`), on utilise {{`CLOCK_MONOTONIC`}} pour mesurer des durées courtes : basée sur le compteur matériel {{TSC}}, elle est lue en *user-space* (vDSO) sans appel système et ne fait jamais de bond en arrière (contrairement à {{`CLOCK_REALTIME`}}).",
+      "explanation": "`CLOCK_PROCESS_CPUTIME_ID` mesure le temps CPU du processus mais nécessite un appel système lent, qui fausse les mesures sur les petits tableaux.",
+      "source": "Chap. 4 — TP1 Étape 1"
+    },
+    {
+      "id": "fc-ch4-06",
+      "chapter": "ch4",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "TP1",
+        "médiane",
+        "benchmark"
+      ],
+      "front": "En benchmark empirique (TP1), pourquoi préfère-t-on la **médiane** de plusieurs exécutions à la **moyenne** (et quel est le bémol du **minimum**) ?",
+      "back": "- **Médiane vs Moyenne** : une seule interruption OS ou baisse de fréquence CPU (DVFS) crée un pic aberrant qui fausse fortement la moyenne, alors que la médiane l'ignore.\n- **Bémol du minimum** : il approche le temps pur sans interruption, mais peut refléter un cache exceptionnellement chaud et masque la variabilité réelle.",
+      "source": "Chap. 4 — TP1 Étape 2 & Section 5"
+    },
+    {
+      "id": "fc-ch4-07",
+      "chapter": "ch4",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "TP1",
+        "log-log"
+      ],
+      "text": "Sur un graphique en échelle **log–log**, une fonction $f(n) = a \\cdot n^k$ devient une droite d'équation $\\log f(n) = \\log a + k \\log n$, dont la **pente** vaut {{$k$}} et l'ordonnée à l'origine vaut {{$\\log a$}}. Ainsi, une droite de pente 2 indique une complexité {{$\\Theta(n^2)$}}.",
+      "explanation": "`SelectionSort` et `InsertionSort` (tous deux $\\Theta(n^2)$ en moyenne) forment deux droites parallèles de pente 2, `InsertionSort` étant décalée vers le bas car sa constante $a$ est plus petite.",
+      "source": "Chap. 4 — TP1 Étape 3"
+    },
+    {
+      "id": "fc-ch4-08",
+      "chapter": "ch4",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "TP1",
+        "hybride"
+      ],
+      "text": "Dans un `MergeSort` hybride basculant sur `InsertionSort` sous un seuil $S$ : si $S$ est **constant** (ex. $S = 32$), la complexité théorique reste {{$\\Theta(n \\log n)$}} ; mais si on choisit un seuil proportionnel $S = n / 100$, elle devient {{$\\Theta(n^2)$}}.",
+      "explanation": "Avec $S$ constant, trier $n/S$ blocs de taille $S$ coûte $\\frac{n}{S} O(S^2) = O(n)$. Avec $S = n/100$, trier $100$ blocs de taille $n/100$ coûte $100 \\cdot \\Theta((n/100)^2) = \\Theta(n^2)$ !",
+      "source": "Chap. 4 — TP1 Étape 4 & Section 5"
+    },
+    {
+      "id": "fc-ch5-01",
+      "chapter": "ch5",
+      "type": "cloze",
+      "difficulty": 1,
+      "tags": [
+        "Master-Theorem"
+      ],
+      "text": "Dans le Master Theorem $T(n) = a\\,T(n/b + O(1)) + f(n)$ ($a \\ge 1, b > 1$), on compare $f(n)$ à la fonction critique {{$n^{\\log_b a}$}}. Le terme $+O(1)$ signifie que l'on peut ignorer les {{parties entières ($\\lfloor \\cdot \\rfloor, \\lceil \\cdot \\rceil$)}}.",
+      "explanation": "Par exemple, $W(n) = W(\\lfloor n/2 \\rfloor) + W(\\lceil n/2 \\rceil) + f(n)$ s'écrit directement $2 W(n/2 + O(1)) + f(n)$.",
+      "source": "Chap. 5 — Master Theorem (poly p. 34)"
+    },
+    {
+      "id": "fc-ch5-02",
+      "chapter": "ch5",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "Master-Theorem",
+        "intuition"
+      ],
+      "front": "Quelle est l'**intuition graphique** derrière les 3 cas du Master Theorem ?",
+      "back": "On compare le coût à la **racine** $f(n)$ au coût total des **feuilles** $n^{\\log_b a}$ :\n- **Cas 1** ($f$ polynomialement plus petit) : les **feuilles** dominent $\\implies \\Theta(n^{\\log_b a})$.\n- **Cas 2** ($f = \\Theta(n^{\\log_b a})$) : travail **identique à chaque niveau** ($\\log n$ niveaux) $\\implies \\Theta(n^{\\log_b a}\\log n)$.\n- **Cas 3** ($f$ polynomialement plus grand + régularité) : la **racine** domine $\\implies \\Theta(f(n))$.",
+      "source": "Chap. 5 — Vidéo 22"
+    },
+    {
+      "id": "fc-ch5-03",
+      "chapter": "ch5",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "Master-Theorem",
+        "cas-3"
+      ],
+      "text": "Pour appliquer le **Cas 3** du Master Theorem, il faut $f(n) = \\Omega(n^{\\log_b a + \\varepsilon})$ ($\\varepsilon > 0$) **ET** la condition de régularité : $\\exists c < 1$, pour $n$ assez grand, {{$a\\,f(n/b) \\le c\\,f(n)$}}.",
+      "explanation": "Cette condition garantit que le travail décroît géométriquement à chaque niveau de l'arbre, donc la racine $f(n)$ domine toute la somme.",
+      "source": "Chap. 5 — Master Theorem"
+    },
+    {
+      "id": "fc-ch5-04",
+      "chapter": "ch5",
+      "type": "basic",
+      "difficulty": 3,
+      "tags": [
+        "Master-Theorem",
+        "piège",
+        "annale"
+      ],
+      "front": "Pourquoi le Master Theorem **ne s'applique-t-il PAS** à $X(n) = 2X(n/2) + \\Theta(n \\log n)$, et quelle est sa vraie solution ?",
+      "back": "Ici $n^{\\log_2 2} = n$. Bien que $n \\log n$ dépasse $n$, l'écart est **logarithmique et non polynomial** : pour tout $\\varepsilon > 0$, $\\lim \\frac{n \\log n}{n^{1+\\varepsilon}} = 0$, donc $n\\log n \\notin \\Omega(n^{1+\\varepsilon})$.\n\n**Vraie solution** (par substitution / arbre) : **$\\Theta\\bigl(n (\\log n)^2\\bigr)$** !",
+      "source": "Chap. 5 — Vidéo 21 & Exam 2026-02 Q4"
+    },
+    {
+      "id": "fc-ch5-05",
+      "chapter": "ch5",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "matrices",
+        "TD3"
+      ],
+      "text": "La multiplication par blocs naïve (`BMul`) fait {{$8$}} appels récursifs sur des blocs $n/2 \\times n/2$ : $T(n) = 8T(n/2) + \\Theta(n^2) \\implies $ {{$\\Theta(n^3)$}} (aucun gain par rapport à la triple boucle !).",
+      "explanation": "$a = 8, b = 2 \\implies n^{\\log_2 8} = n^3$, qui domine $\\Theta(n^2)$ polynomialement (Cas 1).",
+      "source": "TD3 ex. 3.3"
+    },
+    {
+      "id": "fc-ch5-06",
+      "chapter": "ch5",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "Strassen",
+        "TD3",
+        "annale"
+      ],
+      "text": "L'algorithme de **Strassen** (`SMul`) ramène le produit de matrices à {{$7$}} appels récursifs de taille $n/2$ + $\\Theta(n^2)$ d'additions/soustractions : $T(n) = 7T(n/2) + \\Theta(n^2) \\implies $ {{$\\Theta(n^{\\log_2 7})$}} (soit $\\approx \\Theta(n^{2{,}81})$).",
+      "explanation": "Cas 1 du Master Theorem avec $n^{\\log_2 7} \\approx n^{2{,}807} \\gg n^2$. Strictement plus rapide que $\\Theta(n^3)$ asymptotiquement.",
+      "source": "TD3 ex. 3.4 & Exam 2026-02 Q6–Q8"
+    },
+    {
+      "id": "fc-ch5-07",
+      "chapter": "ch5",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "FastPower",
+        "TD3"
+      ],
+      "text": "`FastPower(x, p)` avec multiplication en $\\Theta(1)$ tourne en {{$\\Theta(\\log p)$}} dans tous les cas. Appliqué à la puissance $p$-ième d'une matrice $n \\times n$ via Strassen, la complexité devient {{$\\Theta(n^{\\log_2 7} \\log p)$}} (pour $p \\ge 1$).",
+      "explanation": "La taille $n$ de la matrice ne diminue pas : seul l'exposant $p$ est divisé par 2 à chaque appel, faisant $\\Theta(\\log p)$ produits matriciels de coût $\\Theta(n^{\\log_2 7})$.",
+      "source": "TD3 ex. 3.5"
+    },
+    {
+      "id": "fc-ch5-08",
+      "chapter": "ch5",
+      "type": "basic",
+      "difficulty": 3,
+      "tags": [
+        "changement-variable",
+        "récurrence"
+      ],
+      "front": "Comment résoudre une récurrence avec racine comme $T(n) = 3T(\\sqrt[3]{n}) + \\log_2 n$ ?",
+      "back": "Par **changement de variable** : poser $n = 3^m$ et $S(m) = T(3^m)$.\n\nAlors $\\sqrt[3]{n} = 3^{m/3}$, donc $S(m) = 3S(m/3) + m\\log_2 3$. Par le Master Theorem (Cas 2) : $S(m) = \\Theta(m\\log m)$. En revenant à $m = \\log_3 n$, on obtient **$T(n) = \\Theta(\\log n \\cdot \\log\\log n)$**.",
+      "hint": "Poser $S(m) = T(3^m)$ transforme la racine cubique en division par 3 !",
+      "source": "Chap. 5 & Exo Sem. 4 Q3"
+    },
+    {
+      "id": "fc-ch6-01",
+      "chapter": "ch6",
+      "type": "cloze",
+      "difficulty": 1,
+      "tags": [
+        "tas",
+        "indexation"
+      ],
+      "text": "Dans un tas binaire représenté en tableau **0-indexé** de taille $n$ : $\\text{LeftChild}(i) = $ {{$2i + 1$}}, $\\text{RightChild}(i) = $ {{$2i + 2$}}, et $\\text{Parent}(i) = $ {{$\\lfloor (i - 1) / 2 \\rfloor$}} (pour $i > 0$).",
+      "explanation": "Ces formules supposent un arbre binaire **presque complet** (aucun trou dans le tableau) et des indices démarrant à 0.",
+      "source": "Chap. 6 — Poly p. 38"
+    },
+    {
+      "id": "fc-ch6-02",
+      "chapter": "ch6",
+      "type": "cloze",
+      "difficulty": 1,
+      "tags": [
+        "tas",
+        "feuilles"
+      ],
+      "text": "Un tas de $n$ éléments (indices $0..n-1$) possède {{$\\lfloor n/2 \\rfloor$}} nœuds internes (indices $0..\\lfloor n/2 \\rfloor - 1$) et {{$\\lceil n/2 \\rceil$}} feuilles, rangées aux indices {{$\\lfloor n/2 \\rfloor..n-1$}} (seconde moitié du tableau).",
+      "explanation": "C'est pourquoi `BuildHeap` démarre sa boucle descendante à $i = \\lfloor n/2 \\rfloor - 1$, et pourquoi le minimum d'un tas-max se trouve forcément dans la seconde moitié !",
+      "source": "Chap. 6 — Poly p. 38 & Exo Sem. 5 Q2"
+    },
+    {
+      "id": "fc-ch6-03",
+      "chapter": "ch6",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "tas",
+        "extrêmes",
+        "piège"
+      ],
+      "front": "Dans un **tas-max** de $n \\ge 8$ valeurs distinctes, où peuvent se trouver : (1) le **maximum**, (2) le **3e plus grand**, (3) le **minimum** ?",
+      "back": "1. **Maximum** : obligatoirement en `A[0]`.\n2. **3e plus grand** : à profondeur 1 ou 2 (au plus 2 ancêtres plus grands) $\\implies$ parmi **`A[1]` à `A[6]`** (jamais en `A[0]` ni en `A[7]`).\n3. **Minimum** : obligatoirement une **feuille** $\\implies$ n'importe où dans `A[⌊n/2⌋..n-1]`.",
+      "source": "Chap. 6 & Exo Sem. 5 Q1–Q2"
+    },
+    {
+      "id": "fc-ch6-04",
+      "chapter": "ch6",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "Heapify",
+        "complexité"
+      ],
+      "text": "Dans `Heapify(A, i, m)`, la précondition est que les deux sous-arbres fils de $i$ sont déjà des {{tas-max}}. En fonction de la taille $s$ du sous-arbre, le pire déséquilibre laisse au plus {{$2s/3 + O(1)$}} nœuds à gauche, donnant $T_H(s) = $ {{$O(\\log s)$}}.",
+      "explanation": "En fonction de la hauteur $h$ du sous-arbre, on a simplement $T_H(h) \\le T_H(h-1) + \\Theta(1) \\implies O(h)$.",
+      "source": "Chap. 6 — Poly pp. 39–40"
+    },
+    {
+      "id": "fc-ch6-05",
+      "chapter": "ch6",
+      "type": "cloze",
+      "difficulty": 3,
+      "tags": [
+        "Heapify",
+        "espace",
+        "piège"
+      ],
+      "text": "La complexité **spatiale** de `Heapify` récursive (sans TCO) sur un sous-arbre de $m$ nœuds est {{$O(\\log m)$}} et **pas** $\\Theta(\\log m)$, car si `A[i]` est déjà supérieur à ses fils, l'espace utilisé est {{$\\Theta(1)$}}.",
+      "explanation": "Dès qu'un algorithme possède un arrêt anticipé en $\\Theta(1)$ (comme `Heapify` ou `InsertionSort`), sa complexité globale sans préciser « pire cas » s'écrit avec $O(\\cdot)$, pas $\\Theta(\\cdot)$.",
+      "source": "Chap. 6 — Poly p. 52 & Exo Sem. 6 Q1"
+    },
+    {
+      "id": "fc-ch6-06",
+      "chapter": "ch6",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "BuildHeap",
+        "complexité"
+      ],
+      "front": "Pourquoi `BuildHeap(A, n)` s'exécute-t-il en **$\\Theta(n)$** et non en $\\Theta(n \\log n)$ ?",
+      "back": "Parce que la grande majorité des nœuds sont **proches des feuilles** (petite hauteur $h$)! Il y a au plus $n/2^h$ nœuds de hauteur $h$, chacun coûtant $O(h)$ :\n$$T_{BH}(n) \\le \\Theta(n) + cn \\sum_{h=1}^{\\lfloor \\log_2 n \\rfloor} \\frac{h}{2^h} \\le \\Theta(n) + 2cn = \\mathbf{\\Theta(n)}$$\ncar la série $\\sum_{h=1}^{\\infty} \\frac{h}{2^h} = 2$ converge vers une constante !",
+      "source": "Chap. 6 — Poly p. 41"
+    },
+    {
+      "id": "fc-ch6-07",
+      "chapter": "ch6",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "HeapSort",
+        "comparaison"
+      ],
+      "front": "Quelle est la différence fondamentale entre la boucle de `BuildHeap` ($\\Theta(n)$) et la boucle finale de `HeapSort` ($O(n \\log n)$) ?",
+      "back": "- Dans `BuildHeap`, `Heapify` est appelé **de bas en haut** sur des sous-arbres presque tous très petits (hauteur $h = 1, 2, \\dots$).\n- Dans `HeapSort`, on appelle `Heapify(A, 0, i)` $n - 1$ fois **toujours à la racine** (indice $0$), donc à hauteur $\\approx \\log_2 i$ : $\\sum_{i=1}^{n-1} O(\\log i) = O(\\log((n-1)!)) = \\mathbf{O(n \\log n)}$.",
+      "source": "Chap. 6 — Poly p. 42"
+    },
+    {
+      "id": "fc-ch6-08",
+      "chapter": "ch6",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "tas",
+        "médiane",
+        "annale"
+      ],
+      "text": "Pour maintenir la médiane d'un flux de $n$ nombres en temps réel, on utilise un {{tas-max}} pour la moitié inférieure et un {{tas-min}} pour la moitié supérieure (différence de taille $\\le 1$). Traiter $n$ nombres prend au total {{$\\Theta(n \\log n)$}} opérations.",
+      "explanation": "Chaque insertion/rééquilibrage coûte au plus $O(\\log m)$ sur $m$ valeurs déjà lues, et $\\sum_{m=1}^{n} \\Theta(\\log m) = \\Theta(n \\log n)$.",
+      "source": "Exam 2026-02 Q9"
+    },
+    {
+      "id": "fc-ch7-01",
+      "chapter": "ch7",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "Partition",
+        "Hoare"
+      ],
+      "text": "Dans `Partition(A, l, r)` de Hoare, la complexité est {{$\\Theta(n)$}} (car $i$ et $j$ avancent jusqu'à se croiser). On renvoie `i + (i == l)` afin de garantir {{$\\ell < p < r$::deux parties non vides}} et éviter une récursion infinie.",
+      "explanation": "Si le pivot $x = A[\\ell]$ est le minimum strict du sous-tableau, $i$ s'arrête en $\\ell$ et $j$ descend jusqu'en $\\ell$ : sans `+(i == l)`, on renverrait $p = \\ell$ et la partie droite garderait toute la taille $n$ !",
+      "source": "Chap. 7 — Poly p. 43"
+    },
+    {
+      "id": "fc-ch7-02",
+      "chapter": "ch7",
+      "type": "basic",
+      "difficulty": 3,
+      "tags": [
+        "Partition",
+        "piège",
+        "Exo-Sem7"
+      ],
+      "front": "Après `p = Partition(A, l, r)` (schéma de Hoare du cours, même avec valeurs distinctes), où peut se trouver la valeur du pivot $x$ ?",
+      "back": "**N'importe où dans `A[l..r-1]` !** Elle n'est garantie ni en `A[p]`, ni forcément à gauche, ni forcément à droite.\n\nElle peut finir en `A[l..p-1]` (ex. `[4, 2, 1, 3]` avec pivot $x=3$, qui finit en `A[0]`) ou en `A[p..r-1]` (ex. `[4, 2, 8, 7, 3, 0]` avec $x=4$, qui finit en `A[5]`).",
+      "source": "Chap. 7 & Exo Sem. 7 Q1"
+    },
+    {
+      "id": "fc-ch7-03",
+      "chapter": "ch7",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "QuickSort",
+        "complexité"
+      ],
+      "text": "Dans `QuickSort`, le **pire cas** vaut {{$\\Theta(n^2)$}} et survient quand la taille $L$ est {{constante}} (ex. $L = 1$ sur un tableau déjà trié). Dès que $L$ est une **proportion constante** de $n$ (ex. $10\\%\\text{–}90\\%$), la complexité reste {{$\\Theta(n \\log n)$}}.",
+      "explanation": "Pour $10\\%\\text{–}90\\%$, l'arbre de récursion a sa plus courte branche de hauteur $\\log_{10} n$ et sa plus longue de hauteur $\\log_{10/9} n$, donc $\\Omega(n\\log_{10} n) \\le T(n) \\le O(n\\log_{10/9} n) = \\Theta(n\\log n)$.",
+      "source": "Chap. 7 — Poly p. 45"
+    },
+    {
+      "id": "fc-ch7-04",
+      "chapter": "ch7",
+      "type": "basic",
+      "difficulty": 3,
+      "tags": [
+        "QuickSort",
+        "cas-moyen"
+      ],
+      "front": "Quelles sont les **4 étapes algébriques** pour résoudre $F(n) = cn + \\frac{2}{n-1}\\sum_{L=1}^{n-1} F(L)$ (complexité moyenne de `QuickSort`) ?",
+      "back": "1. **Multiplier par $n - 1$** pour supprimer le dénominateur.\n2. **Soustraire l'équation au rang $n - 1$** pour éliminer la somme $\\sum$ $\\implies (n-1)F(n) = 2c(n-1) + nF(n-1)$.\n3. **Diviser par $n(n-1)$** et poser $Y(n) = F(n)/n$ $\\implies Y(n) = Y(n-1) + \\frac{2c}{n}$.\n4. Reconnaître la **série harmonique** $\\sum \\frac{1}{i} = \\Theta(\\log n) \\implies F(n) = n Y(n) = \\mathbf{\\Theta(n \\log n)}$.",
+      "source": "Chap. 7 — Poly p. 46"
+    },
+    {
+      "id": "fc-ch7-05",
+      "chapter": "ch7",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "QuickSort",
+        "optimisation"
+      ],
+      "text": "Choisir le pivot par ***median-of-3*** (médiane de `A[l]`, `A[r-1]` et `A[⌊(l+r)/2⌋]`) évite le pire cas sur les tableaux {{déjà ou presque triés}}, mais le pire cas théorique reste {{$\\Theta(n^2)$}}.",
+      "explanation": "On peut toujours construire un tableau adversaire qui force une coupe $(2, n-2)$ à chaque étape (poly p. 48, Fig. 68).",
+      "source": "Chap. 7 — Poly pp. 47–48"
+    },
+    {
+      "id": "fc-ch7-06",
+      "chapter": "ch7",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "QuickSort",
+        "TCO",
+        "espace"
+      ],
+      "text": "Pour garantir une complexité **spatiale** en {{$O(\\log n)$}} dans `QuickSort` (même dans le pire cas temporel $\\Theta(n^2)$), on applique la TCO (boucle `while`) sur la {{plus grande}} moitié et on appelle récursivement sur la {{plus petite}} moitié.",
+      "explanation": "Comme la plus petite moitié a une taille $\\le n/2$, la profondeur de pile ne peut jamais dépasser $\\lfloor \\log_2 n \\rfloor$ ! Sans cette astuce, l'espace est $O(n)$.",
+      "source": "Chap. 7 — Poly pp. 47 & 52"
+    },
+    {
+      "id": "fc-ch7-07",
+      "chapter": "ch7",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "qsort",
+        "glibc",
+        "Exo-Sem6"
+      ],
+      "front": "Pourquoi `qsort()` de la bibliothèque standard C n'est-il **pas déterministe** sur les éléments de clés égales ?",
+      "back": "Pour **deux raisons** :\n1. La **norme C** laisse explicitement l'ordre des éléments égaux non spécifié.\n2. Dans la **GNU libc** (`msort.c`, vidéo 34), `qsort()` choisit entre `MergeSort` (stable) et `_quicksort` (instable) selon la **RAM disponible** au lancement !",
+      "source": "Chap. 7 — Vidéo 34 & Exo Sem. 6 Q2"
+    },
+    {
+      "id": "fc-ch7-08",
+      "chapter": "ch7",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "IntroSort",
+        "std::sort"
+      ],
+      "text": "`IntroSort` (utilisé par {{`std::sort`}} en C++) exécute `QuickSort` en surveillant la profondeur de récursion : si elle dépasse {{$c\\lfloor \\log_2 n \\rfloor$::en pratique $c=2$}}, il bascule sur {{`HeapSort`}}, garantissant $\\Theta(n\\log n)$ au pire cas.",
+      "explanation": "On combine ainsi la vitesse moyenne de `QuickSort`, la garantie pire cas $\\Theta(n\\log n)$ de `HeapSort` et un espace $O(\\log n)$.",
+      "source": "Chap. 7 — Poly p. 48"
+    },
+    {
+      "id": "fc-ch8-01",
+      "chapter": "ch8",
+      "type": "cloze",
+      "difficulty": 1,
+      "tags": [
+        "QuickSelect",
+        "principe"
+      ],
+      "text": "Dans `QuickSelectRec(A, l, r, k)`, après `p = Partition(A, l, r)` et $L = p - \\ell$ : si $k < L$, on cherche le rang {{$k$}} dans `A[l..p-1]` ; sinon, on cherche le rang {{$k - L$}} dans `A[p..r-1]`.",
+      "explanation": "Si on part à droite, on a déjà éliminé $L$ éléments plus petits à gauche, donc le rang relatif dans la partie droite est $k - L$.",
+      "source": "Chap. 8 — Poly p. 49 & TD5 ex. 5.2"
+    },
+    {
+      "id": "fc-ch8-02",
+      "chapter": "ch8",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "QuickSelect",
+        "complexité"
+      ],
+      "text": "`QuickSelect` a une complexité de {{$\\Theta(n)$}} en moyenne (et sur coupe équilibrée) contre {{$\\Theta(n^2)$}} au pire cas. Contrairement à `QuickSort`, il est linéaire en moyenne car il ne fait qu'{{un seul appel récursif}} par niveau.",
+      "explanation": "L'équation équilibrée est $T(n) = T(n/2) + \\Theta(n) = \\Theta(n)$ (Cas 3 du Master Theorem) au lieu de $2T(n/2) + \\Theta(n) = \\Theta(n\\log n)$.",
+      "source": "Chap. 8 — Poly pp. 49–50"
+    },
+    {
+      "id": "fc-ch8-03",
+      "chapter": "ch8",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "QuickSelect",
+        "annale"
+      ],
+      "front": "Que sait-on de l'état du tableau $A[1..n]$ juste après l'exécution de `QuickSelect` pour le rang $k$ ?",
+      "back": "- $A$ n'est **pas nécessairement trié** (ni aucune de ses deux moitiés).\n- La valeur de rang $k$ se trouve **exactement en $A[k]$** (avec $A[1..k-1] \\le A[k] \\le A[k+1..n]$).\n- Pour chercher un autre rang $k'$, on peut **tirer parti** de cette partition (chercher seulement à gauche ou à droite), mais pas en $\\Theta(1)$.",
+      "source": "Chap. 8 — Exam 2027-02 Q6"
+    },
+    {
+      "id": "fc-ch8-04",
+      "chapter": "ch8",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "LinearSelect",
+        "algorithme"
+      ],
+      "front": "Quelles sont les **4 étapes** de `LinearSelect(A, n, k)` (« Médiane des médianes ») ?",
+      "back": "1. Découper $A$ en $\\lceil n/5 \\rceil$ groupes de 5 et calculer la médiane de chaque groupe ($\\Theta(n)$).\n2. Trouver la médiane $x$ de ces $\\lceil n/5 \\rceil$ médianes par appel récursif à `LinearSelect` ($T(\\lceil n/5 \\rceil)$).\n3. Partitionner $A$ autour du pivot $x$ ($\\Theta(n)$) : au moins $n/4$ éléments sont éliminés de chaque côté !\n4. Appeler récursivement `LinearSelect` sur la bonne partie ($\\le T(3n/4)$).",
+      "source": "Chap. 8 — Poly p. 51"
+    },
+    {
+      "id": "fc-ch8-05",
+      "chapter": "ch8",
+      "type": "cloze",
+      "difficulty": 3,
+      "tags": [
+        "LinearSelect",
+        "groupes",
+        "Exo-Sem7"
+      ],
+      "text": "L'équation de `LinearSelect` avec groupes de 5 est $T(n) \\le \\Theta(n) + T(\\lceil n/5 \\rceil) + T(3n/4)$, qui donne {{$\\Theta(n)$}} car $\\frac{1}{5} + \\frac{3}{4} = \\frac{19}{20} < 1$. Avec des groupes de 7, il reste {{linéaire ($\\Theta(n)$)}} ; avec des groupes de 3, il reste correct mais devient {{non linéaire ($\\Theta(n\\log n)$)}}.",
+      "explanation": "Pour des groupes de taille impaire $g$, la somme des fractions vaut $\\frac{1}{g} + \\frac{3g-1}{4g} = \\frac{3g+3}{4g}$, qui est $< 1 \\iff g > 3$. Pour $g=3$, la somme vaut $1$ !",
+      "source": "Chap. 8 & Exo Sem. 7 Q2"
+    },
+    {
+      "id": "fc-ch8-06",
+      "chapter": "ch8",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "arbre-décision",
+        "tri-comparatif"
+      ],
+      "text": "Dans l'**arbre binaire de décision** d'un tri comparatif sur $n$ éléments : chaque nœud interne est une {{comparaison}}, chaque feuille est une {{permutation finale}}, et la hauteur $h$ représente le nombre de comparaisons dans le {{pire cas}}.",
+      "explanation": "Il faut au moins $n!$ feuilles distinctes pour couvrir tous les ordres initiaux possibles de $n$ valeurs distinctes.",
+      "source": "Chap. 8 — Poly p. 54"
+    },
+    {
+      "id": "fc-ch8-07",
+      "chapter": "ch8",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "borne-inférieure",
+        "tri-comparatif"
+      ],
+      "text": "Tout tri comparatif a au moins $n!$ feuilles dans son arbre de décision, donc sa hauteur vérifie $h \\ge $ {{$\\lceil \\log_2(n!) \\rceil$}}. Ainsi, le **pire cas** de tout tri comparatif est en {{$\\Omega(n \\log n)$}}, et son **meilleur cas** est en {{$\\Omega(n)$}}.",
+      "explanation": "Attention : c'est une borne inférieure sur le *pire cas* (`InsertionSort` fait $\\Theta(n)$ au meilleur cas, car il faut au moins $n-1$ comparaisons pour vérifier qu'un tableau est trié).",
+      "source": "Chap. 8 — Poly p. 54 & Handout slide 164"
+    }
+  ],
+  "qcm": [
+    {
+      "id": "qcm-ch1-01",
+      "chapter": "ch1",
+      "difficulty": 2,
+      "tags": [
+        "boucles",
+        "sommes",
+        "annale"
+      ],
+      "question": "Lorsque $N \\ge 2$, combien de fois `puts(\"x\")` est-il exécuté par le code C suivant ?",
+      "code": {
+        "language": "c",
+        "content": "for (int i = 2; i <= N; ++i)\n    for (int j = 2; j < i + 2; ++j)\n        puts(\"x\");"
+      },
+      "choices": [
+        {
+          "text": "$\\dfrac{(N + 2)(N - 1)}{2}$",
+          "correct": true,
+          "feedback": "Exact ! Pour un $i$ fixé, $j$ va de $2$ à $i+1$ inclus, soit $(i+1)+1-2 = i$ tours. Ensuite $\\sum_{i=2}^{N} i = \\frac{(2+N)(N-1)}{2}$."
+        },
+        {
+          "text": "$\\dfrac{(N + 1)(N - 2)}{2}$",
+          "correct": false,
+          "feedback": "Faux : tu as probablement oublié que $i$ va jusqu'à $N$ inclus (`i <= N`) ou que le nombre de termes vaut $N + 1 - 2 = N - 1$ (test $N=3$ : donne $2$ au lieu de $5$)."
+        },
+        {
+          "text": "$\\dfrac{N(N + 1)}{2}$",
+          "correct": false,
+          "feedback": "Faux : c'est $\\sum_{i=1}^{N} i$, mais ici la boucle externe commence à $i = 2$, il faut donc retirer $1$ (test $N=2$ : donne $3$ au lieu de $2$)."
+        },
+        {
+          "text": "$\\dfrac{(N + 3)(N - 2)}{2}$",
+          "correct": false,
+          "feedback": "Faux : testons pour $N = 2$ : le code fait $i=2, j\\in\\{2,3\\}$ soit $2$ affichages, alors que cette formule donne $0$."
+        }
+      ],
+      "explanation": "Traduire en $\\sum_{i=2}^{N} \\sum_{j=2}^{i+1} 1 = \\sum_{i=2}^{N} i = \\frac{(2+N)(N+1-2)}{2} = \\frac{(N+2)(N-1)}{2}$. Réflexe examen : toujours vérifier sur $N = 2$ et $N = 3$ !",
+      "source": "Chap. 1 & Exo Sem. 1 Q1"
+    },
+    {
+      "id": "qcm-ch1-02",
+      "chapter": "ch1",
+      "difficulty": 2,
+      "tags": [
+        "boucles",
+        "décroissante",
+        "annale"
+      ],
+      "question": "Lorsque $N > 5$, combien de fois `puts(\"x\")` est-il exécuté ?",
+      "code": {
+        "language": "c",
+        "content": "for (int i = 4; i < N; ++i)\n    for (int j = i + 2; j - 1 > 0; --j)\n        puts(\"x\");"
+      },
+      "choices": [
+        {
+          "text": "$\\dfrac{(N + 5)(N - 4)}{2}$",
+          "correct": true,
+          "feedback": "Exact ! $j - 1 > 0 \\iff j \\ge 2$, donc $j$ parcourt $2..i+2$ soit $i+1$ tours. Puis $\\sum_{i=4}^{N-1} (i+1) = \\frac{(5 + N)(N - 4)}{2}$."
+        },
+        {
+          "text": "$\\dfrac{(N + 4)(N - 5)}{2}$",
+          "correct": false,
+          "feedback": "Faux : tu as perdu un terme sur $i$ ou sur $j$. Pour $N = 6$, $i=4$ donne $5$ tours et $i=5$ donne $6$ tours (total $11$), alors que cette formule donne $5$."
+        },
+        {
+          "text": "$\\dfrac{(N + 6)(N - 4)}{2}$",
+          "correct": false,
+          "feedback": "Faux : tu as inclus $j = 1$ dans la boucle interne, mais $1 - 1 > 0$ est faux ! Pour $N = 6$, cette formule donne $12$ au lieu de $11$."
+        },
+        {
+          "text": "$\\dfrac{(N + 5)(N - 3)}{2}$",
+          "correct": false,
+          "feedback": "Faux : `i < N` s'arrête à $N - 1$, donc il y a $(N-1) + 1 - 4 = N - 4$ valeurs de $i$, pas $N - 3$."
+        }
+      ],
+      "explanation": "Réécrire `j - 1 > 0` en `j >= 2` évite toute erreur d'indice. Puis Gauss avec premier terme $5$, dernier terme $N$ et $N - 4$ termes.",
+      "source": "Chap. 1 & Exo Sem. 1 Q2"
+    },
+    {
+      "id": "qcm-ch1-03",
+      "chapter": "ch1",
+      "difficulty": 2,
+      "tags": [
+        "boucles",
+        "changement-variable",
+        "TD1"
+      ],
+      "question": "Pour tout entier $N \\ge 1$, combien de lignes affiche la double boucle suivante ?",
+      "code": {
+        "language": "c",
+        "content": "for (int i = 0; i < N; ++i)\n    for (int j = 1; j < N; j *= 2)\n        puts(\"Loop\");"
+      },
+      "choices": [
+        {
+          "text": "$N \\cdot \\lceil \\log_2 N \\rceil$",
+          "correct": true,
+          "feedback": "Exact ! Avec $j = 2^k$, on a $2^k < N \\iff k < \\log_2 N \\iff 0 \\le k \\le \\lceil \\log_2 N \\rceil - 1$, soit exactement $\\lceil \\log_2 N \\rceil$ tours (test $N=4 \\to 4\\times 2 = 8$, $N=5 \\to 5\\times 3 = 15$)."
+        },
+        {
+          "text": "$N \\cdot \\lfloor \\log_2 N \\rfloor$",
+          "correct": false,
+          "feedback": "Faux : teste $N = 5$ ! $j$ prend les valeurs $1, 2, 4$ (3 tours), alors que $\\lfloor \\log_2 5 \\rfloor = 2$."
+        },
+        {
+          "text": "$N \\cdot (\\lfloor \\log_2 N \\rfloor + 1)$",
+          "correct": false,
+          "feedback": "Faux : teste $N = 4$ ! Comme la condition est stricte (`j < N`), $j$ prend seulement $1, 2$ (2 tours), alors que $\\lfloor \\log_2 4 \\rfloor + 1 = 3$."
+        },
+        {
+          "text": "$N \\cdot (\\lceil \\log_2 N \\rceil + 1)$",
+          "correct": false,
+          "feedback": "Faux : pour $N = 1$, la boucle interne fait $0$ tour (`1 < 1` est faux), alors que cette formule donne $1$."
+        }
+      ],
+      "explanation": "Règle clé : `j < N` (strict) donne $\\lceil \\log_2 N \\rceil$ tours, tandis que `j <= N` (large) donnerait $\\lfloor \\log_2 N \\rfloor + 1$ tours !",
+      "source": "TD1 ex. 1.1.4"
+    },
+    {
+      "id": "qcm-ch1-04",
+      "chapter": "ch1",
+      "difficulty": 3,
+      "tags": [
+        "boucles",
+        "parité",
+        "TD1"
+      ],
+      "question": "Combien de lignes affiche cette boucle lorsque $N = 2m + 1$ est **impair** ($m \\ge 0$) ?",
+      "code": {
+        "language": "c",
+        "content": "for (int i = 0; i < N; ++i)\n    for (int j = i; j >= 0; j -= 2)\n        puts(\"Loop\");"
+      },
+      "choices": [
+        {
+          "text": "$\\dfrac{(N + 1)^2}{4}$",
+          "correct": true,
+          "feedback": "Exact ! La boucle interne fait $\\lfloor i/2 \\rfloor + 1$ tours : pour $N=5$, $1+1+2+2+3 = 9 = (5+1)^2/4$."
+        },
+        {
+          "text": "$\\dfrac{N(N + 2)}{4}$",
+          "correct": false,
+          "feedback": "Piège de parité : cette formule correspond au cas $N$ **pair** ! Pour $N = 3$ impair, elle donne $3{,}75$ au lieu de $4$."
+        },
+        {
+          "text": "$\\dfrac{N(N + 1)}{4}$",
+          "correct": false,
+          "feedback": "Faux : pour $N = 3$, les tours sont $1 + 1 + 2 = 4$, alors que $3 \\times 4 / 4 = 3$."
+        },
+        {
+          "text": "$\\dfrac{(N - 1)^2}{4}$",
+          "correct": false,
+          "feedback": "Faux : pour $N = 1$ ($i=0, j=0$), la boucle affiche 1 ligne, mais cette formule donne $0$."
+        }
+      ],
+      "explanation": "Pour $j = i - 2k \\ge 0$, il y a $\\lfloor i/2 \\rfloor + 1$ tours. En regroupant par paires $(1+1)+(2+2)+\\dots$, on obtient $\\frac{N(N+2)}{4}$ si $N$ est pair et $\\frac{(N+1)^2}{4}$ si $N$ est impair (formule unifiée : $\\lfloor (N+1)^2/4 \\rfloor$).",
+      "source": "TD1 ex. 1.1.6"
+    },
+    {
+      "id": "qcm-ch1-05",
+      "chapter": "ch1",
+      "difficulty": 2,
+      "tags": [
+        "partie-entière",
+        "logarithme",
+        "annale"
+      ],
+      "question": "**(Choix multiples)** Parmi les assertions suivantes, lesquelles sont vraies pour **tout entier $n \\ge 1$** ?",
+      "choices": [
+        {
+          "text": "$\\log_2(n) + 1 = \\log_2(2n)$",
+          "correct": true,
+          "feedback": "Exact ! Car $\\log_2(2n) = \\log_2(2) + \\log_2(n) = 1 + \\log_2(n)$."
+        },
+        {
+          "text": "$\\lfloor \\log_2(5n) \\rfloor \\ge \\lfloor \\log_2(2n) \\rfloor + 1$",
+          "correct": true,
+          "feedback": "Exact ! Comme $5n > 4n = 2 \\cdot (2n)$, on a $\\log_2(5n) > \\log_2(2n) + 1$, donc sa partie entière est au moins $\\lfloor \\log_2(2n) \\rfloor + 1$."
+        },
+        {
+          "text": "$\\lceil \\log_2(n) \\rceil = \\lfloor \\log_2(n + 1) \\rfloor$",
+          "correct": false,
+          "feedback": "Faux ! Teste $n = 1$ : $\\lceil \\log_2 1 \\rceil = 0 \\neq \\lfloor \\log_2 2 \\rfloor = 1$ (la vraie identité est $\\lceil \\log_2(n+1) \\rceil = \\lfloor \\log_2 n \\rfloor + 1$)."
+        },
+        {
+          "text": "$\\log_2(n) \\le \\log_{10}(n)$",
+          "correct": false,
+          "feedback": "Faux pour tout $n \\ge 2$ : plus la base est petite, plus le logarithme est **grand** ($\\log_2 10 \\approx 3{,}32 > \\log_{10} 10 = 1$)."
+        },
+        {
+          "text": "$\\lfloor \\log_2(3n) \\rfloor \\ge \\lfloor \\log_2(2n) \\rfloor + 1$",
+          "correct": false,
+          "feedback": "Faux ! Teste $n = 1$ : $\\lfloor \\log_2 3 \\rfloor = 1$, mais $\\lfloor \\log_2 2 \\rfloor + 1 = 2$."
+        }
+      ],
+      "explanation": "Réflexe vital au QCM : tester immédiatement $n = 1, 2, 3$ élimine en 5 secondes les propositions fausses !",
+      "source": "Exam 2027-01 Q4"
+    },
+    {
+      "id": "qcm-ch1-06",
+      "chapter": "ch1",
+      "difficulty": 2,
+      "tags": [
+        "logarithme",
+        "base-16",
+        "Exo-Sem1"
+      ],
+      "question": "**(Choix multiples)** Pour un entier $N \\ge 0$, combien de caractères faut-il pour afficher $N$ en hexadécimal en incluant le préfixe `0x` (ex. `0x0` $= 3$, `0x89` $= 4$) ?",
+      "choices": [
+        {
+          "text": "$3 + \\lfloor \\log_{16} \\max(1, N) \\rfloor$",
+          "correct": true,
+          "feedback": "Exact ! 2 caractères pour `0x` + $1 + \\lfloor \\log_{16} \\max(1, N) \\rfloor$ chiffres hexadécimaux (donne bien $3$ pour $N=0$ et $4$ pour $N=137$)."
+        },
+        {
+          "text": "$2 + \\max\\bigl(1,\\, \\lceil \\log_{16}(N + 1) \\rceil\\bigr)$",
+          "correct": true,
+          "feedback": "Exact ! Pour $N \\ge 1$, $\\lceil \\log_{16}(N+1) \\rceil = \\lfloor \\log_{16} N \\rfloor + 1$, et pour $N = 0$, $\\max(1, 0) = 1$, d'où $2 + 1 = 3$."
+        },
+        {
+          "text": "$2 + \\max\\bigl(1,\\, \\lceil \\log_{16}(N) \\rceil\\bigr)$",
+          "correct": false,
+          "feedback": "Faux sur deux points : $\\log_{16}(0)$ n'existe pas, et pour $N = 16$ (`0x10`, 4 caractères), $\\lceil \\log_{16} 16 \\rceil = 1 \\implies 2 + 1 = 3$ !"
+        },
+        {
+          "text": "$\\max\\bigl(3,\\, \\lceil \\log_{16}(N + 1) \\rceil\\bigr)$",
+          "correct": false,
+          "feedback": "Faux : tu as oublié d'ajouter les $2$ caractères du préfixe `0x` lorsque $N$ est grand (pour $N = 137$, donne $3$ au lieu de $4$)."
+        }
+      ],
+      "explanation": "Toujours vérifier les cas limites : $N = 0$ (`0x0` $\\to 3$), $N = 15$ (`0xf` $\\to 3$) et $N = 16$ (`0x10` $\\to 4$) !",
+      "source": "Exo Sem. 1 Q4"
+    },
+    {
+      "id": "qcm-ch1-07",
+      "chapter": "ch1",
+      "difficulty": 2,
+      "tags": [
+        "arbres",
+        "ternaire",
+        "annale"
+      ],
+      "question": "**(Choix multiples)** Soit un arbre **ternaire** (au plus 3 fils par nœud interne) de hauteur $h$ (racine à hauteur $0$) et de $n \\ge 1$ nœuds au total. Quelles équations sont toujours correctes ?",
+      "choices": [
+        {
+          "text": "$n \\le \\dfrac{3^{h+1} - 1}{2}$",
+          "correct": true,
+          "feedback": "Exact ! Au maximum, l'arbre est complet : $n \\le 3^0 + 3^1 + \\dots + 3^h = \\frac{3^{h+1} - 1}{3 - 1} = \\frac{3^{h+1} - 1}{2}$."
+        },
+        {
+          "text": "$n < \\dfrac{3^{h+1}}{2}$",
+          "correct": true,
+          "feedback": "Exact ! Puisque $n \\le \\frac{3^{h+1} - 1}{2}$, on a strictement $n < \\frac{3^{h+1}}{2}$."
+        },
+        {
+          "text": "$\\lceil \\log_3(2n + 1) \\rceil - 1 \\le h$",
+          "correct": true,
+          "feedback": "Exact ! En isolant $h$ dans $2n + 1 \\le 3^{h+1}$, on obtient $\\log_3(2n+1) - 1 \\le h$, et comme $h$ est entier on passe au plafond."
+        },
+        {
+          "text": "$n = \\dfrac{3^{h+1} - 1}{2}$",
+          "correct": false,
+          "feedback": "Faux : l'égalité ne vaut que si l'arbre ternaire est *parfait* (tous les niveaux pleins). Un arbre ternaire quelconque peut avoir des nœuds manquants."
+        },
+        {
+          "text": "$\\lfloor \\log_3(2n + 1) \\rfloor + 1 \\le h$",
+          "correct": false,
+          "feedback": "Faux : teste $n = 1$ (on sait $h = 0$) : $\\lfloor \\log_3 3 \\rfloor + 1 = 2 \\le 0$ est absurde !"
+        }
+      ],
+      "explanation": "Question tombée deux années de suite aux examens ! Astuce rapide : tester $n = 1, h = 0$ élimine immédiatement la moitié des distracteurs.",
+      "source": "Exam 2026-01 Q11 & 2027-01 Q3"
+    },
+    {
+      "id": "qcm-ch1-08",
+      "chapter": "ch1",
+      "difficulty": 1,
+      "tags": [
+        "dénombrement",
+        "annale"
+      ],
+      "question": "Parmi tous les entiers représentables sur **8 bits**, combien ont **au plus 2 bits valant 1** ?",
+      "choices": [
+        {
+          "text": "$37$",
+          "correct": true,
+          "feedback": "Exact ! On additionne les cas $0$, $1$ et $2$ bits à $1$ : $\\binom{8}{0} + \\binom{8}{1} + \\binom{8}{2} = 1 + 8 + 28 = 37$."
+        },
+        {
+          "text": "$28$",
+          "correct": false,
+          "feedback": "Faux : $28 = \\binom{8}{2}$ compte uniquement les nombres avec *exactement* 2 bits à 1, en oubliant $0$ et $1$ bit à 1."
+        },
+        {
+          "text": "$36$",
+          "correct": false,
+          "feedback": "Faux : tu as oublié le nombre $(00000000)_2$ qui possède $0$ bit à 1 ($\\binom{8}{0} = 1$) !"
+        },
+        {
+          "text": "$64$",
+          "correct": false,
+          "feedback": "Faux : $64 = 8^2$ compte des paires ordonnées avec répétition, ce qui ne correspond pas à choisir des positions distinctes parmi 8 bits."
+        }
+      ],
+      "explanation": "« Au plus 2 » inclut $k = 0$, $k = 1$ et $k = 2$ : $\\binom{8}{0} + \\binom{8}{1} + \\binom{8}{2} = 1 + 8 + \\frac{8 \\times 7}{2} = 37$.",
+      "source": "Exam 2026-01 Q6"
+    },
+    {
+      "id": "qcm-ch1-09",
+      "chapter": "ch1",
+      "difficulty": 1,
+      "tags": [
+        "sommes",
+        "polynôme",
+        "annale"
+      ],
+      "question": "Quel est le degré du polynôme $P(n) = \\sum_{k=0}^{n+3} k^2$ vu comme polynôme de la variable $n$ ?",
+      "choices": [
+        {
+          "text": "$3$",
+          "correct": true,
+          "feedback": "Exact ! Sommer un terme de degré $d$ (ici $k^2$, degré 2) environ $n$ fois revient à intégrer $x^d$, ce qui donne un polynôme de degré $d + 1 = 3$."
+        },
+        {
+          "text": "$2$",
+          "correct": false,
+          "feedback": "Faux : $k^2$ est de degré 2, mais on additionne $n + 4$ termes de taille jusqu'à $(n+3)^2$, ce qui monte le degré à 3."
+        },
+        {
+          "text": "$4$",
+          "correct": false,
+          "feedback": "Faux : le $+3$ dans la borne supérieure ne change pas le degré du polynôme, seulement ses coefficients de plus bas degré."
+        },
+        {
+          "text": "$5$",
+          "correct": false,
+          "feedback": "Faux : $\\sum_{k=1}^{m} k^2 = \\frac{m(m+1)(2m+1)}{6}$ est toujours de degré 3 en $m = n + 3$."
+        }
+      ],
+      "explanation": "Règle générale très utile en complexité : $\\sum_{k=1}^{n} k^d = \\Theta(n^{d+1})$ (degré $d + 1$).",
+      "source": "Exam 2026-01 Q9"
+    },
+    {
+      "id": "qcm-ch2-01",
+      "chapter": "ch2",
+      "difficulty": 1,
+      "tags": [
+        "SelectionSort",
+        "prédiction"
+      ],
+      "question": "Sur votre machine, `SelectionSort` met **1,2 seconde** pour trier un tableau de $n = 20\\,000$ entiers. Quel temps approximatif mettra-t-il pour trier $n = 60\\,000$ entiers (même si le tableau est déjà trié) ?",
+      "choices": [
+        {
+          "text": "Environ $10{,}8$ secondes",
+          "correct": true,
+          "feedback": "Exact ! `SelectionSort` est en $\\Theta(n^2)$ dans tous les cas : multiplier $n$ par $3$ multiplie le temps par $3^2 = 9$, soit $1{,}2 \\times 9 = 10{,}8\\text{ s}$."
+        },
+        {
+          "text": "Environ $3{,}6$ secondes",
+          "correct": false,
+          "feedback": "Faux : multiplier le temps par $3$ correspondrait à un algorithme linéaire $\\Theta(n)$, pas quadratique."
+        },
+        {
+          "text": "Moins de $0{,}1$ seconde si le tableau est déjà trié",
+          "correct": false,
+          "feedback": "Piège classique : c'est `InsertionSort` qui passe en $\\Theta(n)$ sur un tableau déjà trié, pas `SelectionSort` !"
+        },
+        {
+          "text": "Environ $7{,}2$ secondes",
+          "correct": false,
+          "feedback": "Faux : pour une complexité quadratique, tripler $n$ multiplie le temps par $3^2 = 9$, pas par $6$."
+        }
+      ],
+      "explanation": "`SelectionSort` fait toujours $\\frac{n(n-1)}{2}$ comparaisons : pour $n$ grand, $t(\\alpha n) \\approx \\alpha^2 t(n)$, indépendamment du contenu du tableau.",
+      "source": "Chap. 2 — Vidéo 6"
+    },
+    {
+      "id": "qcm-ch2-02",
+      "chapter": "ch2",
+      "difficulty": 2,
+      "tags": [
+        "BubbleSort",
+        "meilleur-pire",
+        "annale"
+      ],
+      "question": "**(Choix multiples)** Pour ce `bubble_sort`, soient $B(n)$ et $W(n)$ le nombre minimum et maximum d'exécutions de la **dernière ligne** (l'échange). Quelles égalités sont vraies ?",
+      "code": {
+        "language": "python",
+        "content": "def bubble_sort(arr):\n    n = len(arr)\n    for m in range(n - 1, 0, -1):\n        for i in range(m):\n            if arr[i] > arr[i + 1]:\n                arr[i], arr[i + 1] = arr[i + 1], arr[i]"
+      },
+      "choices": [
+        {
+          "text": "$B(n) = 0$",
+          "correct": true,
+          "feedback": "Exact ! Si le tableau est déjà trié, `arr[i] > arr[i+1]` est toujours faux, donc $0$ échange."
+        },
+        {
+          "text": "$W(n) = \\dfrac{(n - 1)n}{2}$",
+          "correct": true,
+          "feedback": "Exact ! Si le tableau est inversé, chaque comparaison déclenche un échange : $\\sum_{m=1}^{n-1} m = \\frac{(n-1)n}{2}$."
+        },
+        {
+          "text": "$B(n) = n - 1$",
+          "correct": false,
+          "feedback": "Faux : on compte les exécutions de la ligne d'échange (ligne 6), pas les comparaisons ! Sur un tableau trié, il y a $0$ échange."
+        },
+        {
+          "text": "$W(n) = \\dfrac{n(n + 1)}{2}$",
+          "correct": false,
+          "feedback": "Faux : `m` va de $n - 1$ à $1$, pas de $n$ à $1$ (pour $n = 2$, il y a au plus $1$ échange, pas $3$)."
+        }
+      ],
+      "explanation": "Bien lire quelle ligne on compte ! Ici la dernière ligne est l'échange (exécuté entre $0$ et $\\frac{n(n-1)}{2}$ fois).",
+      "source": "Exam 2027-01 Q5"
+    },
+    {
+      "id": "qcm-ch2-03",
+      "chapter": "ch2",
+      "difficulty": 2,
+      "tags": [
+        "InsertionSort",
+        "sentinelle",
+        "Exo-Sem2"
+      ],
+      "question": "Dans la variante sentinelle d'`InsertionSort` (on place d'abord le minimum en `a[0]` en $n - 1$ comparaisons, puis on trie `i = 2..n-1` avec `while key < a[j]`), quel est le nombre **maximal** total de comparaisons pour $n \\ge 2$ ?",
+      "choices": [
+        {
+          "text": "$\\dfrac{n^2 + n - 4}{2}$",
+          "correct": true,
+          "feedback": "Exact ! $(n - 1) + \\sum_{i=2}^{n-1} i = (n - 1) + \\frac{(n+1)(n-2)}{2} = \\frac{n^2 + n - 4}{2}$ (test $n=2 \\to 1$, $n=3 \\to 4$)."
+        },
+        {
+          "text": "$\\dfrac{n(n - 1)}{2}$",
+          "correct": false,
+          "feedback": "Faux : tu as oublié la passe initiale de $n - 1$ comparaisons pour placer la sentinelle en `a[0]` (ou le fait que `key` est comparé jusqu'à `a[0]`)."
+        },
+        {
+          "text": "$\\dfrac{n^2 + n - 2}{2}$",
+          "correct": false,
+          "feedback": "Faux : la seconde boucle démarre à $i = 2$ (pas $i = 1$), car `a[0]` est déjà le minimum donc `a[0..1]` est trié ! Pour $n = 2$, le total est $1$, pas $2$."
+        },
+        {
+          "text": "$\\dfrac{n(n + 1)}{2}$",
+          "correct": false,
+          "feedback": "Faux : pour $n = 2$, il y a seulement $1$ comparaison (trouver le min), alors que cette formule donne $3$."
+        }
+      ],
+      "explanation": "Pour chaque $i \\in \\{2,\\dots,n-1\\}$, `key` peut être comparé à `a[i-1], ..., a[0]`, soit $i$ comparaisons (celle avec `a[0]` échoue forcément). Somme $= (n-1) + \\sum_{i=2}^{n-1} i$.",
+      "source": "Exo Sem. 2 Q3"
+    },
+    {
+      "id": "qcm-ch2-04",
+      "chapter": "ch2",
+      "difficulty": 2,
+      "tags": [
+        "BinarySearch",
+        "overflow",
+        "C"
+      ],
+      "question": "En C avec des `unsigned int` (32 bits) vérifiant `a < b`, pourquoi `(a + b) / 2` peut-il donner un résultat différent de `a + (b - a) / 2` ?",
+      "choices": [
+        {
+          "text": "L'addition `a + b` peut provoquer un débordement entier (*overflow*) modulo $2^{32}$",
+          "correct": true,
+          "feedback": "Exact ! Par exemple $a = 2^{31}$ et $b = 2^{31}+2$ donnent `a + b == 2`, d'où `(a+b)/2 == 1`, alors que `a + (b-a)/2` ne déborde jamais."
+        },
+        {
+          "text": "La division entière `/` en C arrondit vers le haut sur les `unsigned int`",
+          "correct": false,
+          "feedback": "Faux : sur des entiers non signés, la division `/` en C tronque toujours vers le bas ($\\lfloor \\cdot \\rfloor$)."
+        },
+        {
+          "text": "La soustraction `b - a` peut provoquer un *underflow* lorsque `a` et `b` sont grands",
+          "correct": false,
+          "feedback": "Faux : comme on suppose `a < b`, on a `0 < b - a <= UINT_MAX`, donc `b - a` ne peut jamais déborder."
+        },
+        {
+          "text": "Les deux expressions ne sont pas mathématiquement égales lorsque $a$ et $b$ sont impairs",
+          "correct": false,
+          "feedback": "Faux : mathématiquement $\\lfloor (a+b)/2 \\rfloor = a + \\lfloor (b-a)/2 \\rfloor$ est toujours vrai pour tous entiers $a, b$ (TD2 ex. 2.1.1)."
+        }
+      ],
+      "explanation": "Ce bug célèbre a existé pendant des années dans les bibliothèques standards ! Toujours écrire `b + (e - b) / 2`.",
+      "source": "Chap. 2 & TD2 ex. 2.1.2"
+    },
+    {
+      "id": "qcm-ch2-05",
+      "chapter": "ch2",
+      "difficulty": 2,
+      "tags": [
+        "InsertionSort",
+        "BinarySearch"
+      ],
+      "question": "Dans un `InsertionSort` modifié qui utilise `BinarySearch` pour localiser la position d'insertion `p`, quelle est la complexité temporelle globale dans le **pire cas** ?",
+      "choices": [
+        {
+          "text": "$\\Theta(n^2)$ à cause des décalages d'éléments vers la droite",
+          "correct": true,
+          "feedback": "Exact ! Les comparaisons tombent à $O(n\\log n)$, mais décaler $A[p..i-1]$ vers la droite prend toujours $\\Theta(n^2)$ affectations au pire cas."
+        },
+        {
+          "text": "$\\Theta(n \\log n)$ car la boucle interne est remplacée par une dichotomie",
+          "correct": false,
+          "feedback": "Piège classique ! Trouver la place prend $O(\\log i)$, mais faire de la place dans un tableau contigu prend encore $O(i)$ décalages."
+        },
+        {
+          "text": "$\\Theta(n \\log^2 n)$ car on fait $n$ recherches dichotomiques imbriquées",
+          "correct": false,
+          "feedback": "Faux : les recherches dichotomiques ne sont pas imbriquées ($\\sum \\log i = \\Theta(n\\log n)$), et surtout elles sont dominées par les $\\Theta(n^2)$ décalages."
+        },
+        {
+          "text": "$\\Theta(n)$ car le tableau préfixe est maintenu trié à chaque étape",
+          "correct": false,
+          "feedback": "Faux : même les comparaisons seules coûtent déjà $\\Omega(n\\log n)$ au pire cas, et les décalages coûtent $\\Theta(n^2)$."
+        }
+      ],
+      "explanation": "L'optimisation `BinaryInsertionSort` réduit les **comparaisons** à $O(n\\log n)$, mais ne change pas la classe quadratique due aux mouvements mémoire.",
+      "source": "TD2 ex. 2.2.4"
+    },
+    {
+      "id": "qcm-ch2-06",
+      "chapter": "ch2",
+      "difficulty": 2,
+      "tags": [
+        "BinarySearch",
+        "récurrence"
+      ],
+      "question": "Dans le pire cas (valeur absente), combien d'**appels** (appel initial inclus) effectue `BinarySearch(A, 0, n, v)` pour $n \\ge 1$ (avec $S(0) = 1$, $S(n) = 1 + S(\\lfloor n/2 \\rfloor)$) ?",
+      "choices": [
+        {
+          "text": "$2 + \\lfloor \\log_2 n \\rfloor$",
+          "correct": true,
+          "feedback": "Exact ! Pour $n = 1$ : appel sur $[0,1[$ puis appel de base sur $[0,0[$ (ou $[1,1[$) $\\implies 2 = 2 + \\lfloor \\log_2 1 \\rfloor$ appels."
+        },
+        {
+          "text": "$1 + \\lfloor \\log_2 n \\rfloor$",
+          "correct": false,
+          "feedback": "Faux : c'est le nombre de divisions par 2 pour atteindre $0$, il faut encore compter l'appel terminal $S(0) = 1$ (test $n = 1$ : $S(1) = 1 + S(0) = 2$)."
+        },
+        {
+          "text": "$\\lceil \\log_2 n \\rceil$",
+          "correct": false,
+          "feedback": "Faux : pour $n = 1$, $\\lceil \\log_2 1 \\rceil = 0$, alors que la fonction est appelée $2$ fois."
+        },
+        {
+          "text": "$2 \\lfloor \\log_2 n \\rfloor$",
+          "correct": false,
+          "feedback": "Faux : pour $n = 1$, donne $0$ ; et pour $n = 8$, $S(8) = 1 + S(4) = 2 + S(2) = 3 + S(1) = 4 + S(0) = 5 \\neq 6$."
+        }
+      ],
+      "explanation": "À chaque appel on divise $n$ par 2 (décalage d'un bit à droite) jusqu'à $0$ : il y a $1 + \\lfloor \\log_2 n \\rfloor$ bits, plus $1$ appel final avec $n = 0$.",
+      "source": "Chap. 2 — Poly p. 25"
+    },
+    {
+      "id": "qcm-ch3-01",
+      "chapter": "ch3",
+      "difficulty": 1,
+      "tags": [
+        "Landau",
+        "inclusions",
+        "Exo-Sem2"
+      ],
+      "question": "**(Choix multiples)** À quelles classes de complexité la fonction $f(n) = n^2 + n\\log_2(n) - \\sqrt{n}$ appartient-elle ?",
+      "choices": [
+        {
+          "text": "$\\Theta(n^2)$",
+          "correct": true,
+          "feedback": "Exact ! $n^2$ domine à la fois $n\\log_2 n$ et $\\sqrt{n}$, donc $\\lim_{n\\to\\infty} f(n)/n^2 = 1 \\implies f \\in \\Theta(n^2)$."
+        },
+        {
+          "text": "$\\Omega(n)$",
+          "correct": true,
+          "feedback": "Exact ! Toute fonction en $\\Theta(n^2)$ croît au moins aussi vite que $n$, donc $\\Theta(n^2) \\subset \\Omega(n)$."
+        },
+        {
+          "text": "$O(n^3)$",
+          "correct": true,
+          "feedback": "Exact ! $\\lim_{n\\to\\infty} f(n)/n^3 = 0$, donc $f$ est dominée par $n^3$ : $\\Theta(n^2) \\subset O(n^3)$."
+        },
+        {
+          "text": "$\\Theta(n)$",
+          "correct": false,
+          "feedback": "Faux : $f(n)/n \\to +\\infty$, donc $f$ n'est pas majorée par $c \\cdot n$."
+        },
+        {
+          "text": "$O(n \\log n)$",
+          "correct": false,
+          "feedback": "Faux : $n^2$ domine $n \\log n$, donc $f(n)$ ne peut pas être majorée par $c \\cdot n\\log n$."
+        }
+      ],
+      "explanation": "Isoler d'abord la classe exacte ($\\Theta(n^2)$), puis cocher tous les $O$ supérieurs ou égaux et tous les $\\Omega$ inférieurs ou égaux !",
+      "source": "Exo Sem. 2 Q1"
+    },
+    {
+      "id": "qcm-ch3-02",
+      "chapter": "ch3",
+      "difficulty": 3,
+      "tags": [
+        "Landau",
+        "incomparables",
+        "Exo-Sem2"
+      ],
+      "question": "Laquelle de ces paires de fonctions $(f, g)$ est **incomparable** (c'est-à-dire $f \\notin O(g)$ **et** $g \\notin O(f)$) ?",
+      "choices": [
+        {
+          "text": "$f(n) = \\lceil n(\\sin n + 1) \\rceil$ et $g(n) = \\lfloor n(\\cos n + 1) \\rfloor$",
+          "correct": true,
+          "feedback": "Exact ! Les deux oscillent entre $0$ et $2n$ en opposition de phase : leur rapport approche $0$ et $+\\infty$ une infinité de fois."
+        },
+        {
+          "text": "$f(n) = 2^n$ et $g(n) = \\lfloor n! / 19 \\rfloor$",
+          "correct": false,
+          "feedback": "Faux : elles sont comparables car $2^n = o(n!)$, donc $f \\in O(g)$."
+        },
+        {
+          "text": "$f(n) = n^{9/5}$ et $g(n) = n \\log_2(n)$",
+          "correct": false,
+          "feedback": "Faux : $n^{9/5} = n^{1{,}8}$ domine $n \\log_2 n$, donc $g \\in O(f)$."
+        },
+        {
+          "text": "$f(n) = \\log_2(n)$ et $g(n) = \\log_{10}(n)$",
+          "correct": false,
+          "feedback": "Faux : elles sont proportionnelles, donc $f \\in O(g)$ et $g \\in O(f)$ (en fait $f \\in \\Theta(g)$)."
+        }
+      ],
+      "explanation": "La relation $O$ est un préordre partiel : deux fonctions qui oscillent en opposition de phase ne sont dominées ni l'une par l'autre.",
+      "source": "Exo Sem. 2 Q2"
+    },
+    {
+      "id": "qcm-ch3-03",
+      "chapter": "ch3",
+      "difficulty": 2,
+      "tags": [
+        "Landau",
+        "code",
+        "annale"
+      ],
+      "question": "**(Choix multiples)** Dans le problème des $N$-Reines, quelle est la complexité de `is_safe(board, row, col, n)` (en fonction de $n$, sans préciser le cas) ?",
+      "code": {
+        "language": "python",
+        "content": "def is_safe(board, row, col, n):\n    for i in range(row):\n        if board[i][col] == 1: return False\n    for i, j in zip(range(row, -1, -1), range(col, -1, -1)):\n        if board[i][j] == 1: return False\n    for i, j in zip(range(row, -1, -1), range(col, n)):\n        if board[i][j] == 1: return False\n    return True"
+      },
+      "choices": [
+        {
+          "text": "$O(n)$",
+          "correct": true,
+          "feedback": "Exact ! Chacune des 3 boucles fait au plus $n$ itérations, donc le pire cas est en $\\Theta(n)$ et la complexité est $O(n)$."
+        },
+        {
+          "text": "$O(n^2)$",
+          "correct": true,
+          "feedback": "Exact ! Puisque $O(n) \\subset O(n^2)$, $O(n^2)$ est aussi une borne supérieure valide."
+        },
+        {
+          "text": "$\\Theta(n)$ (au pire cas, comme retenu dans le corrigé de l'annale)",
+          "correct": true,
+          "feedback": "Exact ! Dans l'annale `exam-2027-02` Q4, le prof attendait $\\Theta(n)$, $O(n)$ et $O(n^2)$ (les 3 boucles parcourent au pire $\\Theta(n)$ cases)."
+        },
+        {
+          "text": "$\\Theta(n^2)$",
+          "correct": false,
+          "feedback": "Faux : les 3 boucles sont *séquentielles* (non imbriquées !), donc $O(n) + O(n) + O(n) = O(n)$, jamais quadratique."
+        },
+        {
+          "text": "$O(\\log n)$",
+          "correct": false,
+          "feedback": "Faux : on parcourt linéairement une colonne et deux diagonales de longueur jusqu'à $n$."
+        }
+      ],
+      "explanation": "Attention à ne pas confondre `zip(...)` (qui parcourt deux ranges *en parallèle*, donc une seule boucle en $O(n)$) avec deux boucles imbriquées !",
+      "source": "Exam 2027-02 Q4"
+    },
+    {
+      "id": "qcm-ch3-04",
+      "chapter": "ch3",
+      "difficulty": 2,
+      "tags": [
+        "Landau",
+        "backtracking",
+        "annale"
+      ],
+      "question": "**(Choix multiples)** Dans `solve_n_queens(n)` (backtracking qui s'arrête dès la **1re** solution trouvée, en plaçant au plus 1 reine par ligne et colonne), combien d'appels à `solve_n_queens_util` fait-on en fonction de $n$ ?",
+      "choices": [
+        {
+          "text": "$O(n!)$",
+          "correct": true,
+          "feedback": "Exact ! Comme deux reines ne partagent jamais une colonne, on teste au plus $n$ choix en ligne 0, $n-1$ en ligne 1, etc. $\\implies O(n!)$."
+        },
+        {
+          "text": "$O(n^n)$",
+          "correct": true,
+          "feedback": "Exact ! Comme $n! \\le n^n$, on a $O(n!) \\subset O(n^n)$."
+        },
+        {
+          "text": "$\\Theta(n!)$",
+          "correct": false,
+          "feedback": "Piège subtil ! L'algorithme s'arrête dès la première solution trouvée et élague les diagonales invalides, donc on n'a pas de borne inférieure $\\Omega(n!)$."
+        },
+        {
+          "text": "$O(n^2)$",
+          "correct": false,
+          "feedback": "Faux : le nombre d'appels récursifs dans le backtracking explose exponentiellement / factoriellement avec $n$."
+        }
+      ],
+      "explanation": "Sur un backtracking avec élagage et arrêt anticipé, on obtient une borne supérieure $O(n!)$ (et donc $O(n^n)$), pas une borne exacte $\\Theta(n!)$.",
+      "source": "Exam 2027-02 Q5"
+    },
+    {
+      "id": "qcm-ch3-05",
+      "chapter": "ch3",
+      "difficulty": 2,
+      "tags": [
+        "Landau",
+        "algèbre",
+        "piège"
+      ],
+      "question": "Quelle simplification est **FAUSSE** pour des fonctions strictement positives $f, g$ ?",
+      "choices": [
+        {
+          "text": "$\\sum_{i=1}^{n} \\Theta(i) = \\Theta(n)$",
+          "correct": true,
+          "feedback": "Bien vu, c'est **FAUX** ! Le nombre de termes $n$ n'est pas constant : $\\sum_{i=1}^{n} c i = \\Theta(n^2) \\neq \\Theta(n)$."
+        },
+        {
+          "text": "$\\Theta(f(n)) + \\Theta(g(n)) = \\Theta(\\max(f(n), g(n)))$",
+          "correct": false,
+          "feedback": "Cette égalité est **VRAIE** (prouvée en TD2 ex. 2.3.1), car il n'y a que 2 termes (nombre constant)."
+        },
+        {
+          "text": "$\\Theta(n^2) + O(n^2) = \\Theta(n^2)$",
+          "correct": false,
+          "feedback": "Cette égalité est **VRAIE** : ajouter une fonction positive $\\le c n^2$ à une fonction $\\Theta(n^2)$ reste encadré par $c_1 n^2$ et $(c_2 + c) n^2$."
+        },
+        {
+          "text": "$\\Theta(f(n)) \\cdot \\Theta(g(n)) = \\Theta(f(n) \\cdot g(n))$",
+          "correct": false,
+          "feedback": "Cette égalité est **VRAIE** (prouvée en TD2 ex. 2.3.1(c)) en multipliant les encadrements positifs."
+        }
+      ],
+      "explanation": "Ne jamais réduire une somme de $\\Theta$ lorsque le nombre de termes dépend de $n$ !",
+      "source": "Chap. 3 & Poly p. 45"
+    },
+    {
+      "id": "qcm-ch3-06",
+      "chapter": "ch3",
+      "difficulty": 2,
+      "tags": [
+        "bestiaire",
+        "comparaison"
+      ],
+      "question": "Quelle fonction croît le **plus vite** quand $n \\to +\\infty$ ?",
+      "choices": [
+        {
+          "text": "$n^{0{,}1}$",
+          "correct": true,
+          "feedback": "Exact ! Toute puissance positive $n^\\varepsilon$ ($\\varepsilon > 0$) écrase n'importe quelle puissance de $\\log n$ quand $n \\to +\\infty$."
+        },
+        {
+          "text": "$(\\log_2 n)^{100}$",
+          "correct": false,
+          "feedback": "Piège classique : même à la puissance $100$, $\\lim_{n\\to\\infty} \\frac{(\\log_2 n)^{100}}{n^{0{,}1}} = 0$ !"
+        },
+        {
+          "text": "$10^9 \\cdot \\log_2(n)$",
+          "correct": false,
+          "feedback": "Faux : la constante $10^9$ est absorbée dans $\\Theta(\\log n)$, qui est négligeable devant $n^{0{,}1}$."
+        },
+        {
+          "text": "$\\log_2(n^{1000})$",
+          "correct": false,
+          "feedback": "Faux : $\\log_2(n^{1000}) = 1000 \\log_2(n) = \\Theta(\\log n)$ !"
+        }
+      ],
+      "explanation": "Toujours retenir la hiérarchie absolue : $(\\log n)^k = o(n^\\varepsilon)$ pour tous $k > 0$ et $\\varepsilon > 0$.",
+      "source": "Chap. 3 — Bestiaire"
+    },
+    {
+      "id": "qcm-ch3-07",
+      "chapter": "ch3",
+      "difficulty": 2,
+      "tags": [
+        "Landau",
+        "annotation"
+      ],
+      "question": "En annotant `SelectionSort` et `InsertionSort` ligne par ligne (sans fixer de cas particulier), quelles classes obtient-on respectivement ?",
+      "choices": [
+        {
+          "text": "`SelectionSort` en $\\Theta(n^2)$ et `InsertionSort` en $O(n^2)$",
+          "correct": true,
+          "feedback": "Exact ! Dans `SelectionSort`, la boucle interne fait toujours $\\Theta(n^2)$ tours ; dans `InsertionSort`, la boucle `while` fait $O(n^2)$ tours (pouvant tomber à $0$)."
+        },
+        {
+          "text": "`SelectionSort` en $\\Theta(n^2)$ et `InsertionSort` en $\\Theta(n^2)$",
+          "correct": false,
+          "feedback": "Faux : `InsertionSort` tourne en $\\Theta(n)$ sur un tableau déjà trié, donc on ne peut pas écrire $\\Theta(n^2)$ sans préciser « au pire cas »."
+        },
+        {
+          "text": "`SelectionSort` en $O(n^2)$ et `InsertionSort` en $\\Theta(n \\log n)$",
+          "correct": false,
+          "feedback": "Faux : `InsertionSort` est quadratique au pire cas et en moyenne, jamais en $\\Theta(n \\log n)$."
+        },
+        {
+          "text": "`SelectionSort` en $\\Theta(n)$ et `InsertionSort` en $O(n^2)$",
+          "correct": false,
+          "feedback": "Faux : `SelectionSort` fait $n - 1$ échanges ($\\Theta(n)$), mais $\\frac{n(n-1)}{2}$ comparaisons ($\\Theta(n^2)$)."
+        }
+      ],
+      "explanation": "Distinction clé du poly p. 28 : $\\Theta(n^2)$ quand le coût est toujours quadratique, $O(n^2)$ quand le meilleur cas est plus petit.",
+      "source": "Chap. 3 — Poly p. 28"
+    },
+    {
+      "id": "qcm-ch4-01",
+      "chapter": "ch4",
+      "difficulty": 1,
+      "tags": [
+        "MergeSort",
+        "espace",
+        "Exo-Sem3"
+      ],
+      "question": "Quelle est la complexité **spatiale** la plus précise de `MergeSort` (tableau auxiliaire $B$ alloué une fois avant la récursion) ?",
+      "choices": [
+        {
+          "text": "$\\Theta(n)$",
+          "correct": true,
+          "feedback": "Exact ! Le tableau temporaire $B$ occupe $\\Theta(n)$ ; la pile de récursion ajoute $\\Theta(\\log n)$, qui est négligeable devant $\\Theta(n)$."
+        },
+        {
+          "text": "$\\Theta(\\log n)$",
+          "correct": false,
+          "feedback": "Faux : $\\Theta(\\log n)$ ne compte que la pile d'appels récursifs et oublie le tableau auxiliaire $B$ de taille $n$ nécessaire à `Merge`."
+        },
+        {
+          "text": "$\\Theta(1)$",
+          "correct": false,
+          "feedback": "Faux : `MergeSort` standard n'est pas en place ; il a besoin du tampon $B$ de taille $n$."
+        },
+        {
+          "text": "$\\Theta(n \\log n)$",
+          "correct": false,
+          "feedback": "Faux : on alloue le tampon $B$ **une seule fois** (ou on le libère après chaque niveau), donc on n'accumule jamais $n \\log n$ mémoire."
+        }
+      ],
+      "explanation": "Mémoire totale supplémentaire de `MergeSort` $= \\Theta(n) + \\Theta(\\log n) = \\Theta(n)$.",
+      "source": "Chap. 4 & Exo Sem. 3 Q3"
+    },
+    {
+      "id": "qcm-ch4-02",
+      "chapter": "ch4",
+      "difficulty": 1,
+      "tags": [
+        "MergeSort",
+        "variante",
+        "Exo-Sem3"
+      ],
+      "question": "Dans une variante de `MergeSort` qui coupe le tableau en **3 tiers**, trie chaque tiers récursivement, puis fusionne les 3 tiers en un seul passage, quelle équation récursive décrit sa complexité ?",
+      "choices": [
+        {
+          "text": "$T(n) = 3T(n/3) + O(n)$",
+          "correct": true,
+          "feedback": "Exact ! 3 appels récursifs de taille $n/3$ + fusion de 3 tableaux triés en temps linéaire $O(n)$ (ce qui donne toujours $\\Theta(n \\log n)$)."
+        },
+        {
+          "text": "$T(n) = 3T(n/3) + O(n^3)$",
+          "correct": false,
+          "feedback": "Faux : fusionner 3 tableaux triés se fait en comparant les 3 éléments de tête à chaque pas ($O(1)$ par élément), donc $O(n)$ au total."
+        },
+        {
+          "text": "$T(n) = T(n/3) + O(n)$",
+          "correct": false,
+          "feedback": "Faux : on doit trier **les 3** tiers, pas un seul ! Une seule récursion donnerait $O(n)$."
+        },
+        {
+          "text": "$T(n) = 3T(n - 1) + O(n)$",
+          "correct": false,
+          "feedback": "Faux : la taille des sous-problèmes est divisée par 3 ($n/3$), pas diminuée de 1."
+        }
+      ],
+      "explanation": "Par le Master Theorem (Cas 2, $n^{\\log_3 3} = n$), $3T(n/3) + \\Theta(n) = \\Theta(n\\log n)$ : couper en 3 ne change pas la classe asymptotique !",
+      "source": "Exo Sem. 3 Q2"
+    },
+    {
+      "id": "qcm-ch4-03",
+      "chapter": "ch4",
+      "difficulty": 2,
+      "tags": [
+        "FrogSort",
+        "complexité",
+        "Exo-Sem3"
+      ],
+      "question": "Dans `FrogSort`, pour trier $n$ entiers positifs $a_1, \\dots, a_n$, on crée $n$ boîtes et on place $a_i$ mouches dans la boîte $i$ (1 op./mouche), puis on attend que chaque grenouille finisse ses mouches (en parallèle) pour écrire $a_i$. Quelle est sa complexité ?",
+      "choices": [
+        {
+          "text": "$\\Theta\\!\\left(n + \\sum_{i=1}^{n} a_i\\right)$",
+          "correct": true,
+          "feedback": "Exact ! Créer les $n$ boîtes et y placer toutes les mouches prend déjà $\\Theta(n + \\sum a_i)$, ce qui domine l'attente $\\max a_i$."
+        },
+        {
+          "text": "$\\Theta\\!\\left(n + \\max\\{a_1, \\dots, a_n\\}\\right)$",
+          "correct": false,
+          "feedback": "Piège classique ! C'est le temps d'attente des grenouilles en parallèle, mais tu as oublié la phase d'initialisation qui doit placer toutes les $\\sum a_i$ mouches une par une !"
+        },
+        {
+          "text": "$\\Theta(n \\log n)$",
+          "correct": false,
+          "feedback": "Faux : `FrogSort` ne fait aucune comparaison entre les $a_i$ ; son coût dépend directement de la *valeur* des entiers $a_i$."
+        },
+        {
+          "text": "$\\Theta(n^2)$",
+          "correct": false,
+          "feedback": "Faux : si $a_1 = 10^{18}$ et $n = 2$, le coût dépend de $10^{18}$, pas de $n^2 = 4$."
+        }
+      ],
+      "explanation": "Toujours compter **toutes** les étapes d'un algorithme, y compris l'initialisation ! Ici $\\sum a_i \\ge \\max a_i$.",
+      "source": "Exo Sem. 3 Q1"
+    },
+    {
+      "id": "qcm-ch4-04",
+      "chapter": "ch4",
+      "difficulty": 1,
+      "tags": [
+        "TP1",
+        "horloges"
+      ],
+      "question": "Dans le TP1 en C sous Linux, quelle horloge de `clock_gettime()` faut-il privilégier pour benchmarker des algorithmes de tri sur de petits et grands tableaux ?",
+      "choices": [
+        {
+          "text": "`CLOCK_MONOTONIC`",
+          "correct": true,
+          "feedback": "Exact ! Monotone (insensible aux sauts NTP), standard POSIX, et lue en user-space (vDSO) via le TSC sans appel système lent."
+        },
+        {
+          "text": "`CLOCK_REALTIME`",
+          "correct": false,
+          "feedback": "Faux : c'est l'heure murale, non monotone — NTP ou un changement d'heure peut la faire sauter en arrière ou en avant."
+        },
+        {
+          "text": "`CLOCK_PROCESS_CPUTIME_ID`",
+          "correct": false,
+          "feedback": "Faux pour les petits tableaux : elle nécessite un vrai appel système noyau, beaucoup plus lent que `CLOCK_MONOTONIC` (vDSO)."
+        },
+        {
+          "text": "L'horloge matérielle `RTC` (Real Time Clock)",
+          "correct": false,
+          "feedback": "Faux : le RTC n'offre qu'une résolution de 1 seconde, totalement insuffisante pour des tris en microsecondes/millisecondes."
+        }
+      ],
+      "explanation": "`CLOCK_MONOTONIC` combine précision nanoseconde (TSC), monotonicité garantie et lecture ultra-rapide en user-space.",
+      "source": "Chap. 4 — TP1 Étape 1"
+    },
+    {
+      "id": "qcm-ch4-05",
+      "chapter": "ch4",
+      "difficulty": 2,
+      "tags": [
+        "TP1",
+        "log-log"
+      ],
+      "question": "On benchmarke 3 algorithmes inconnus et on trace leurs temps en échelle **log–log**. On observe trois droites de pentes respectives **1**, **2** et **3**. Quelles classes de complexité estime-t-on ?",
+      "choices": [
+        {
+          "text": "Respectivement $\\Theta(n)$, $\\Theta(n^2)$ et $\\Theta(n^3)$",
+          "correct": true,
+          "feedback": "Exact ! Pour $f(n) = a n^k$, on a $\\log f(n) = \\log a + k \\log n$, donc la pente est directement l'exposant $k$."
+        },
+        {
+          "text": "Respectivement $\\Theta(\\log n)$, $\\Theta(n)$ et $\\Theta(n^2)$",
+          "correct": false,
+          "feedback": "Faux : $\\Theta(\\log n)$ a une pente qui tend vers $0$ en log–log ($\\log(\\log n)$ croît beaucoup moins vite que $\\log n$)."
+        },
+        {
+          "text": "Respectivement $\\Theta(n)$, $\\Theta(2n)$ et $\\Theta(3n)$",
+          "correct": false,
+          "feedback": "Piège classique ! Les constantes multiplicatives ($1, 2, 3$) ne changent que l'**ordonnée à l'origine** ($\\log a$), pas la pente !"
+        },
+        {
+          "text": "Respectivement $\\Theta(n)$, $\\Theta(2^n)$ et $\\Theta(3^n)$",
+          "correct": false,
+          "feedback": "Faux : une exponentielle $2^n$ n'est pas une droite en log–log (elle donne $n \\log 2$, qui courbe brutalement vers le haut)."
+        }
+      ],
+      "explanation": "En log–log ($X = \\log n, Y = \\log t$), la pente lit directement le degré polynomial $k$, et la hauteur lit la constante multiplicative $\\log a$.",
+      "source": "Chap. 4 — TP1 Étape 3"
+    },
+    {
+      "id": "qcm-ch4-06",
+      "chapter": "ch4",
+      "difficulty": 2,
+      "tags": [
+        "TP1",
+        "hybride"
+      ],
+      "question": "Dans un `MergeSort` hybride qui bascule sur `InsertionSort` dès que la taille du sous-tableau est $\\le S$, que devient la complexité théorique si on fixe **$S = n / 100$** au lieu d'une constante ?",
+      "choices": [
+        {
+          "text": "Elle se dégrade en $\\Theta(n^2)$ (quadratique)",
+          "correct": true,
+          "feedback": "Exact ! On trie $\\approx 100$ blocs de taille $n/100$ avec `InsertionSort`, ce qui coûte $100 \\cdot \\Theta((n/100)^2) = \\frac{1}{100}\\Theta(n^2) = \\Theta(n^2)$."
+        },
+        {
+          "text": "Elle reste $\\Theta(n \\log n)$ mais divisée par un facteur $100$",
+          "correct": false,
+          "feedback": "Faux : diviser par $100$ une taille $n$ laisse une taille proportionnelle à $n$, donc `InsertionSort` reste quadratique sur chaque bloc !"
+        },
+        {
+          "text": "Elle s'améliore en $\\Theta(n)$ car la profondeur de récursion devient constante",
+          "correct": false,
+          "feedback": "Faux : la profondeur de récursion devient effectivement constante ($\\approx \\log_2 100$), mais les feuilles font maintenant un travail quadratique !"
+        },
+        {
+          "text": "Elle devient $\\Theta(n \\sqrt{n})$ par compromis entre les deux tris",
+          "correct": false,
+          "feedback": "Faux : le terme dominant des feuilles est $100 \\cdot (n/100)^2 = \\Theta(n^2)$, pas $\\Theta(n\\sqrt{n})$."
+        }
+      ],
+      "explanation": "Pour garder $\\Theta(n\\log n)$, le seuil de bascule $S$ doit être une **constante** indépendante de $n$ (ex. $S = 32$) !",
+      "source": "Chap. 4 — TP1 Section 5"
+    },
+    {
+      "id": "qcm-ch4-07",
+      "chapter": "ch4",
+      "difficulty": 3,
+      "tags": [
+        "TP1",
+        "conception"
+      ],
+      "question": "Algo 1 est $\\Theta(n)$ sur les entrées de type A et $\\Theta(n^2)$ sur type B. Algo 2 fait exactement l'inverse. On ne sait pas détecter le type à l'avance. Comment obtenir **$\\Theta(n)$ sur TOUTES les entrées** ?",
+      "choices": [
+        {
+          "text": "Exécuter Algo 1 et Algo 2 en parallèle (ou en entrelacement pas-à-pas) et s'arrêter dès que le premier termine",
+          "correct": true,
+          "feedback": "Exact ! Quel que soit le type (A ou B), l'un des deux finit en $c n$ étapes, donc le coût total entrelacé est au plus $2 c n = \\Theta(n)$ !"
+        },
+        {
+          "text": "Exécuter Algo 1 en entier, puis Algo 2 si Algo 1 a semblé trop lent",
+          "correct": false,
+          "feedback": "Faux : si tu attends la fin d'Algo 1 sur une entrée de type B, tu as déjà payé $\\Theta(n^2)$ !"
+        },
+        {
+          "text": "Choisir aléatoirement entre Algo 1 et Algo 2 avec probabilité $1/2$",
+          "correct": false,
+          "feedback": "Faux : la complexité moyenne serait $\\frac{1}{2}\\Theta(n) + \\frac{1}{2}\\Theta(n^2) = \\Theta(n^2)$ !"
+        },
+        {
+          "text": "Lancer Algo 1 sur la première moitié du tableau et Algo 2 sur la seconde moitié",
+          "correct": false,
+          "feedback": "Faux : l'une des deux moitiés coûtera $\\Theta((n/2)^2) = \\Theta(n^2)$, et on ne peut pas forcément fusionner leurs résultats."
+        }
+      ],
+      "explanation": "Cette technique classique s'appelle l'**entrelacement** (*dovetailing*) : elle garantit au plus $2 \\min(T_1(n), T_2(n))$ étapes !",
+      "source": "TP1 Section 5"
+    },
+    {
+      "id": "qcm-ch5-01",
+      "chapter": "ch5",
+      "difficulty": 1,
+      "tags": [
+        "Master-Theorem",
+        "inclusions",
+        "annale"
+      ],
+      "question": "**(Choix multiples)** Quelles classes de complexité sont compatibles avec $T(n) = 3T(n/3) + \\Theta(1)$ ?",
+      "choices": [
+        {
+          "text": "$T(n) = \\Theta(n)$",
+          "correct": true,
+          "feedback": "Exact ! $a = 3, b = 3 \\implies n^{\\log_3 3} = n$. Comme $f(n) = \\Theta(1) = O(n^{1-1})$, Cas 1 $\\implies \\Theta(n)$."
+        },
+        {
+          "text": "$T(n) = O(n)$",
+          "correct": true,
+          "feedback": "Exact ! $\\Theta(n) \\subset O(n)$."
+        },
+        {
+          "text": "$T(n) = O(n \\log n)$",
+          "correct": true,
+          "feedback": "Exact ! $\\Theta(n) \\subset O(n \\log n)$."
+        },
+        {
+          "text": "$T(n) = \\Theta(n \\log n)$",
+          "correct": false,
+          "feedback": "Faux : ce serait le Cas 2 si $f(n)$ était $\\Theta(n)$, mais ici $f(n) = \\Theta(1)$ (Cas 1)."
+        },
+        {
+          "text": "$T(n) = O(\\log n)$",
+          "correct": false,
+          "feedback": "Faux : $\\Theta(n)$ croît strictement plus vite que $\\log n$."
+        }
+      ],
+      "explanation": "Master Theorem Cas 1 ($n^{\\log_3 3} = n \\gg 1$) donne $\\Theta(n)$, donc aussi $O(n)$, $O(n\\log n)$, $O(n^2)$…",
+      "source": "TD3 ex. 3.1.1 & Exam 2026-02 Q1"
+    },
+    {
+      "id": "qcm-ch5-02",
+      "chapter": "ch5",
+      "difficulty": 2,
+      "tags": [
+        "Master-Theorem",
+        "cas-3",
+        "annale"
+      ],
+      "question": "**(Choix multiples)** Quelles classes de complexité sont compatibles avec $V(n) = V(n/2) + n + 2$ ?",
+      "choices": [
+        {
+          "text": "$V(n) = \\Theta(n)$",
+          "correct": true,
+          "feedback": "Exact ! $a=1, b=2 \\implies n^{\\log_2 1} = 1$. $f(n)=n+2 = \\Omega(n^{0+1})$ et $\\frac{n}{2}+2 \\le \\frac{3}{4}(n+2)$ $\\implies$ Cas 3 : $\\Theta(n)$."
+        },
+        {
+          "text": "$V(n) = O(n)$",
+          "correct": true,
+          "feedback": "Exact ! $\\Theta(n) \\subset O(n)$."
+        },
+        {
+          "text": "$V(n) = O(n^2)$",
+          "correct": true,
+          "feedback": "Exact ! $\\Theta(n) \\subset O(n^2)$."
+        },
+        {
+          "text": "$V(n) = \\Theta(n \\log n)$",
+          "correct": false,
+          "feedback": "Faux : il n'y a qu'**un seul** appel récursif ($a = 1$, pas $a = 2$ !). La somme est $n + n/2 + n/4 + \\dots = 2n = \\Theta(n)$."
+        },
+        {
+          "text": "$V(n) = \\Theta(\\log n)$",
+          "correct": false,
+          "feedback": "Faux : ce serait $\\Theta(\\log n)$ si $f(n) = \\Theta(1)$, mais ici la racine coûte déjà $n + 2$."
+        }
+      ],
+      "explanation": "Réflexe : dès que $a = 1$ et $f(n) = \\Theta(n)$, on est dans le Cas 3 et le résultat est $\\Theta(n)$ (comme `QuickSelect` équilibré) !",
+      "source": "TD3 ex. 3.1.3 & Exam 2026-02 Q2"
+    },
+    {
+      "id": "qcm-ch5-03",
+      "chapter": "ch5",
+      "difficulty": 2,
+      "tags": [
+        "Master-Theorem",
+        "arrondis",
+        "annale"
+      ],
+      "question": "Quelle est la classe exacte ($\\Theta$) de $W(n) = W(\\lfloor n/2 \\rfloor) + W(\\lceil n/2 \\rceil) + \\Theta(\\log n)$ ?",
+      "choices": [
+        {
+          "text": "$W(n) = \\Theta(n)$",
+          "correct": true,
+          "feedback": "Exact ! $a = 2, b = 2 \\implies n^{\\log_2 2} = n$. Comme $\\log n = O(n^{1 - 0{,}5})$, on est en **Cas 1** : $\\Theta(n)$ !"
+        },
+        {
+          "text": "$W(n) = \\Theta(n \\log n)$",
+          "correct": false,
+          "feedback": "Piège classique : on aurait $\\Theta(n \\log n)$ si $f(n)$ valait $\\Theta(n)$, mais ici $f(n) = \\Theta(\\log n)$ est polynomialement plus petit que $n$ !"
+        },
+        {
+          "text": "$W(n) = \\Theta(n \\log^2 n)$",
+          "correct": false,
+          "feedback": "Faux : $\\Theta(n \\log^2 n)$ correspond à $2X(n/2) + \\Theta(n \\log n)$, pas $+\\Theta(\\log n)$."
+        },
+        {
+          "text": "$W(n) = \\Theta(\\log n)$",
+          "correct": false,
+          "feedback": "Faux : les $n$ feuilles de l'arbre de récursion coûtent déjà $\\Theta(n)$, ce qui écrase $\\log n$."
+        }
+      ],
+      "explanation": "Les parties entières sont absorbées par $+O(1)$, et $\\log n$ est toujours polynomialement plus petit que $n^1$ (Cas 1).",
+      "source": "TD3 ex. 3.1.4 & Exam 2026-02 Q5"
+    },
+    {
+      "id": "qcm-ch5-04",
+      "chapter": "ch5",
+      "difficulty": 3,
+      "tags": [
+        "Master-Theorem",
+        "hors-théorème",
+        "annale"
+      ],
+      "question": "**(Choix multiples)** Quelles équations de récurrence ont pour solution exacte **$T(n) = \\Theta(n \\log n)$** ?",
+      "choices": [
+        {
+          "text": "$T(n) = 2T(n/2) + \\Theta(n)$",
+          "correct": true,
+          "feedback": "Exact ! $n^{\\log_2 2} = n$, $f(n) = \\Theta(n) \\implies$ Cas 2 : $\\Theta(n \\log n)$."
+        },
+        {
+          "text": "$T(n) = 3T(n/3) + \\Theta(n)$",
+          "correct": true,
+          "feedback": "Exact ! $n^{\\log_3 3} = n$, $f(n) = \\Theta(n) \\implies$ Cas 2 : $\\Theta(n \\log n)$."
+        },
+        {
+          "text": "$T(n) = 2T(n/3) + \\Theta(n \\log n)$",
+          "correct": true,
+          "feedback": "Exact ! $n^{\\log_3 2} \\approx n^{0{,}63}$ : ici $n\\log n$ est **polynomialement** plus grand que $n^{0{,}63}$ (Cas 3 avec $c \\approx 2/3 < 1$) $\\implies \\Theta(n \\log n)$ !"
+        },
+        {
+          "text": "$T(n) = 2T(n/2) + \\Theta(n \\log n)$",
+          "correct": false,
+          "feedback": "Piège majeur ! Ici $n^{\\log_2 2} = n$, l'écart avec $n\\log n$ n'est pas polynomial $\\implies$ solution $\\Theta(n \\log^2 n)$, pas $\\Theta(n\\log n)$ !"
+        },
+        {
+          "text": "$T(n) = 3T(n/2) + \\Theta(n \\log n)$",
+          "correct": false,
+          "feedback": "Faux : $n^{\\log_2 3} \\approx n^{1{,}58}$ domine $n\\log n$ (Cas 1) $\\implies \\Theta(n^{\\log_2 3})$."
+        }
+      ],
+      "explanation": "Superbe question de l'annale 2024 qui teste la maîtrise fine des 3 cas : bien distinguer $2T(n/3)+\\Theta(n\\log n)$ (Cas 3 $\\to \\Theta(n\\log n)$) de $2T(n/2)+\\Theta(n\\log n)$ (hors théorème $\\to \\Theta(n\\log^2 n)$) !",
+      "source": "Exam 2027-02 Q1"
+    },
+    {
+      "id": "qcm-ch5-05",
+      "chapter": "ch5",
+      "difficulty": 2,
+      "tags": [
+        "Master-Theorem",
+        "Strassen",
+        "annale"
+      ],
+      "question": "**(Choix multiples)** L'algorithme de Strassen vérifie $T(n) = 7T(n/2) + \\Theta(n^2)$ (avec $\\log_2 7 \\approx 2{,}81$). Quelles égalités sont vraies ?",
+      "choices": [
+        {
+          "text": "$T(n) = \\Theta(n^{\\log_2 7})$",
+          "correct": true,
+          "feedback": "Exact ! Cas 1 du Master Theorem : $n^{\\log_2 7}$ domine $n^2$ polynomialement."
+        },
+        {
+          "text": "$T(n) = O(n^{\\log_2 7})$",
+          "correct": true,
+          "feedback": "Exact ! $\\Theta(n^{\\log_2 7}) \\subset O(n^{\\log_2 7})$."
+        },
+        {
+          "text": "$T(n) = O(n^3)$",
+          "correct": true,
+          "feedback": "Exact ! Puisque $\\log_2 7 \\approx 2{,}81 < 3$, on a bien $n^{\\log_2 7} = O(n^3)$."
+        },
+        {
+          "text": "$T(n) = \\Theta(n^{\\log_7 2})$",
+          "correct": false,
+          "feedback": "Piège d'inversion ! La formule est $n^{\\log_b a} = n^{\\log_2 7}$, pas $n^{\\log_7 2}$ ($\\log_7 2 \\approx 0{,}36$)."
+        },
+        {
+          "text": "$T(n) = O(n^2)$",
+          "correct": false,
+          "feedback": "Faux : $n^{2{,}81}$ croît strictement plus vite que $n^2$."
+        }
+      ],
+      "explanation": "Attention à l'ordre des paramètres dans $\\log_b a$ : $b$ (facteur de division) est en **base** du logarithme, $a$ (nb d'appels) est dedans !",
+      "source": "Exam 2026-02 Q8"
+    },
+    {
+      "id": "qcm-ch5-06",
+      "chapter": "ch5",
+      "difficulty": 2,
+      "tags": [
+        "Master-Theorem",
+        "Exo-Sem4"
+      ],
+      "question": "Quelle est la solution exacte de $T(n) = k \\cdot T(n / k^2) + n^{1/3}$ pour une constante $k > 1$ ?",
+      "choices": [
+        {
+          "text": "$T(n) = \\Theta(\\sqrt{n})$",
+          "correct": true,
+          "feedback": "Exact ! $a = k, b = k^2 \\implies \\log_{k^2}(k) = \\frac{1}{2}$, donc $n^{\\log_b a} = n^{1/2} = \\sqrt{n}$, qui domine $n^{1/3}$ (Cas 1)."
+        },
+        {
+          "text": "$T(n) = \\Theta(n^{1/3})$",
+          "correct": false,
+          "feedback": "Faux : $1/3 < 1/2$, donc $f(n) = n^{1/3}$ est dominé par les feuilles $n^{1/2}$."
+        },
+        {
+          "text": "$T(n) = \\Theta(n)$",
+          "correct": false,
+          "feedback": "Faux : tu as probablement calculé $\\log_k(k) = 1$, mais ici la base est $b = k^2$, donc $\\log_{k^2}(k) = 1/2$ !"
+        },
+        {
+          "text": "$T(n) = \\Theta(\\sqrt{n} \\log n)$",
+          "correct": false,
+          "feedback": "Faux : ce serait le Cas 2 si $f(n)$ était $\\Theta(\\sqrt{n})$, mais ici $f(n) = n^{1/3}$ est polynomialement plus petit."
+        }
+      ],
+      "explanation": "Rappel : $\\log_{k^2}(k) = \\frac{\\log k}{\\log(k^2)} = \\frac{\\log k}{2 \\log k} = \\frac{1}{2}$ indépendamment de $k > 1$ !",
+      "source": "Exo Sem. 4 Q2"
+    },
+    {
+      "id": "qcm-ch5-07",
+      "chapter": "ch5",
+      "difficulty": 2,
+      "tags": [
+        "récurrence",
+        "Hanoï",
+        "annale"
+      ],
+      "question": "Combien d'appels à `print` effectue `hanoi(n, 'A', 'B', 'C')` pour $n > 0$ ?",
+      "code": {
+        "language": "python",
+        "content": "def hanoi(n, src, dst, aux):\n    if n == 1:\n        print(\"Move 1\")\n        return\n    hanoi(n - 1, src, aux, dst)\n    print(\"Move\", n)\n    hanoi(n - 1, aux, dst, src)"
+      },
+      "choices": [
+        {
+          "text": "$2^n - 1$",
+          "correct": true,
+          "feedback": "Exact ! $P(1) = 1$ et $P(n) = 2P(n-1) + 1 \\implies P(n) = 1 + 2 + 4 + \\dots + 2^{n-1} = 2^n - 1$."
+        },
+        {
+          "text": "$2^n$",
+          "correct": false,
+          "feedback": "Faux : teste $n = 1$ ! Il y a $1$ `print`, pas $2$ (et pour $n = 2$, $3$ `print`, pas $4$)."
+        },
+        {
+          "text": "$2^{n-1}$",
+          "correct": false,
+          "feedback": "Faux : cela ne compte que les appels aux feuilles (`n == 1`) et oublie les `print` effectués dans les nœuds internes."
+        },
+        {
+          "text": "$2n - 1$",
+          "correct": false,
+          "feedback": "Faux : la fonction fait **deux** appels récursifs sur $n - 1$, donc le nombre d'appels double à chaque étage (exponentiel, pas linéaire)."
+        }
+      ],
+      "explanation": "Récurrence $P(n) = 2P(n-1) + 1$ (hors Master Theorem car argument $n-1$) : on résout par substitutions $\\implies \\sum_{k=0}^{n-1} 2^k = 2^n - 1$.",
+      "source": "Exam 2027-02 Q3"
+    },
+    {
+      "id": "qcm-ch5-08",
+      "chapter": "ch5",
+      "difficulty": 2,
+      "tags": [
+        "Master-Theorem",
+        "StoogeSort",
+        "Exo-Sem4"
+      ],
+      "question": "`StoogeSort` échange le 1er et le dernier élément si besoin, puis trie récursivement les **2/3 de gauche**, les **2/3 de droite**, puis à nouveau les **2/3 de gauche**. Quelle est sa complexité ?",
+      "choices": [
+        {
+          "text": "$\\Theta(n^{\\log_{3/2} 3}) \\approx \\Theta(n^{2{,}71})$",
+          "correct": true,
+          "feedback": "Exact ! $T(n) = 3T(2n/3) + \\Theta(1) = 3T(n/(3/2)) + \\Theta(1) \\implies$ Cas 1 avec $a = 3, b = 3/2$."
+        },
+        {
+          "text": "$\\Theta(n^{\\log_3 2}) \\approx \\Theta(n^{0{,}63})$",
+          "correct": false,
+          "feedback": "Faux : impossible de trier en temps sous-linéaire ! $b$ vaut $3/2$ (car $2n/3 = n / (3/2)$), pas $3$."
+        },
+        {
+          "text": "$\\Theta(n^{\\log_2 3}) \\approx \\Theta(n^{1{,}58})$",
+          "correct": false,
+          "feedback": "Faux : ce serait pour $3T(n/2) + \\Theta(1)$, mais ici chaque appel récursif travaille sur $2/3$ du tableau (pas $1/2$)."
+        },
+        {
+          "text": "$\\Theta(n^2)$",
+          "correct": false,
+          "feedback": "Faux : `StoogeSort` est en réalité encore pire que `SelectionSort` et `InsertionSort` ($n^{2{,}71} \\gg n^2$) !"
+        }
+      ],
+      "explanation": "Attention à réécrire $T(\\alpha n)$ sous la forme $T(n / (1/\\alpha))$ pour lire $b = 1/\\alpha$ : ici $\\alpha = 2/3 \\implies b = 3/2$.",
+      "source": "Exo Sem. 4 Q4"
+    },
+    {
+      "id": "qcm-ch6-01",
+      "chapter": "ch6",
+      "difficulty": 2,
+      "tags": [
+        "tas",
+        "indices",
+        "Exo-Sem5"
+      ],
+      "question": "Dans un **tas-max** `A` (0-indexé) de $n \\ge 8$ valeurs **distinctes**, quels indices peuvent contenir la **3e plus grande** valeur ?",
+      "choices": [
+        {
+          "text": "Les indices `A[1]` à `A[6]` inclus",
+          "correct": true,
+          "feedback": "Exact ! La 3e plus grande valeur a au plus 2 ancêtres strictement supérieurs $\\implies$ profondeur 1 (`A[1]`, `A[2]`) ou profondeur 2 (`A[3]` à `A[6]`)."
+        },
+        {
+          "text": "Uniquement les indices `A[1]` et `A[2]`",
+          "correct": false,
+          "feedback": "Incomplet ! Si la 2e plus grande valeur est en `A[1]`, la 3e peut être un fils de `A[1]` (`A[3]` ou `A[4]`) tout en étant plus grande que `A[2]`."
+        },
+        {
+          "text": "Les indices `A[1]` à `A[7]` inclus",
+          "correct": false,
+          "feedback": "Faux : `A[7]` est à profondeur 3 (ses ancêtres sont `A[3]`, `A[1]`, `A[0]`), il y a donc déjà au moins 3 valeurs strictement plus grandes que lui."
+        },
+        {
+          "text": "Uniquement les indices `A[3]` à `A[6]`",
+          "correct": false,
+          "feedback": "Incomplet ! La 3e plus grande valeur peut aussi être directement un fils de la racine (`A[1]` ou `A[2]`)."
+        }
+      ],
+      "explanation": "Un nœud à profondeur $d$ dans un tas-max (valeurs distinctes) a $d$ ancêtres strictement supérieurs, donc son rang (depuis le max) est au moins $d + 1$.",
+      "source": "Exo Sem. 5 Q1"
+    },
+    {
+      "id": "qcm-ch6-02",
+      "chapter": "ch6",
+      "difficulty": 1,
+      "tags": [
+        "tas",
+        "minimum",
+        "Exo-Sem5"
+      ],
+      "question": "Dans un **tas-max** de $1000$ valeurs distinctes (tableau `A[0..999]`), où peut se trouver la valeur **minimale** ?",
+      "choices": [
+        {
+          "text": "N'importe où dans la seconde moitié du tableau (`A[500..999]`)",
+          "correct": true,
+          "feedback": "Exact ! Le minimum ne peut avoir aucun fils : c'est forcément une feuille, et les feuilles sont exactement les indices $\\lfloor 1000/2 \\rfloor..999 = 500..999$."
+        },
+        {
+          "text": "Obligatoirement à la dernière case `A[999]`",
+          "correct": false,
+          "feedback": "Piège classique : un tas n'est pas trié ! N'importe quelle feuille peut contenir le minimum."
+        },
+        {
+          "text": "N'importe où dans le tableau sauf `A[0]`",
+          "correct": false,
+          "feedback": "Faux : un nœud interne (indices `0..499`) a au moins un fils strictement plus petit que lui, il ne peut donc jamais être le minimum."
+        },
+        {
+          "text": "N'importe où dans la première moitié du tableau (`A[0..499]`)",
+          "correct": false,
+          "feedback": "Faux : la première moitié contient précisément tous les nœuds internes, qui ont tous au moins un descendant plus petit."
+        }
+      ],
+      "explanation": "Dans tout tas-max à valeurs distinctes, le minimum est toujours une **feuille** (indices $\\lfloor n/2 \\rfloor..n-1$).",
+      "source": "Exo Sem. 5 Q2"
+    },
+    {
+      "id": "qcm-ch6-03",
+      "chapter": "ch6",
+      "difficulty": 2,
+      "tags": [
+        "Heapify",
+        "espace",
+        "Exo-Sem6"
+      ],
+      "question": "Quelle est la complexité **spatiale** la plus précise de `Heapify` récursive (sans TCO) en fonction du nombre $m$ de nœuds du sous-arbre ?",
+      "choices": [
+        {
+          "text": "$O(\\log m)$",
+          "correct": true,
+          "feedback": "Exact ! Pire cas $\\Theta(\\log m)$ (descente jusqu'à une feuille), mais meilleur cas $\\Theta(1)$ (aucun appel récursif si `g == i`) $\\implies O(\\log m)$."
+        },
+        {
+          "text": "$\\Theta(\\log m)$",
+          "correct": false,
+          "feedback": "Piège classique ! Si `A[i]` est déjà plus grand que ses deux fils, `Heapify` s'arrête aussitôt en espace $\\Theta(1)$, donc ce n'est pas $\\Omega(\\log m)$."
+        },
+        {
+          "text": "$\\Theta(1)$",
+          "correct": false,
+          "feedback": "Faux : sans élimination de la récursion terminale (TCO), chaque appel récursif empile une nouvelle frame sur la pile."
+        },
+        {
+          "text": "$O(m)$",
+          "correct": false,
+          "feedback": "Trop imprécis ! L'arbre d'un tas est presque complet (hauteur $\\lfloor \\log_2 m \\rfloor$), il n'est jamais filiforme."
+        }
+      ],
+      "explanation": "Confirmé explicitement dans le poly p. 52 : $S(m) \\le S(2m/3 + O(1)) + \\Theta(1) \\implies S(m) = O(\\log m)$.",
+      "source": "Chap. 6 & Exo Sem. 6 Q1"
+    },
+    {
+      "id": "qcm-ch6-04",
+      "chapter": "ch6",
+      "difficulty": 2,
+      "tags": [
+        "tas",
+        "trace",
+        "annale"
+      ],
+      "question": "On considère le tas-max `9 8 6 5 7 4 3 1 2`. Quel est l'état du tableau après la suppression successive de ses **3 plus grandes valeurs** (remplacement par le dernier + `Heapify`) ?",
+      "choices": [
+        {
+          "text": "`6 5 4 1 2 3`",
+          "correct": true,
+          "feedback": "Exact ! Après pop 9 : `8 7 6 5 2 4 3 1` ; après pop 8 : `7 5 6 1 2 4 3` ; après pop 7 : `3 5 6 1 2 4` $\\to$ `6 5 4 1 2 3`."
+        },
+        {
+          "text": "`6 4 5 3 1 2`",
+          "correct": false,
+          "feedback": "Faux : lors du 3e pop (`3` mis en racine de `3 5 6 1 2 4`), `3` s'échange avec son plus grand fils `6` (idx 2), puis avec `4` (idx 5), laissant `5` en idx 1 !"
+        },
+        {
+          "text": "`6 5 3 1 2 4`",
+          "correct": false,
+          "feedback": "Faux : ce tableau n'est même pas un tas-max ! En idx 2 on a `3`, mais son fils gauche (idx $2\\times 2+1 = 5$) vaut `4 > 3` !"
+        },
+        {
+          "text": "`6 5 4 3 2 1`",
+          "correct": false,
+          "feedback": "Faux : `3` est descendu dans le sous-arbre droit (idx 5) lors de la 3e extraction ; les feuilles ne sont pas triées en ordre décroissant."
+        }
+      ],
+      "explanation": "Réflexe de vérification : toujours vérifier que le résultat respecte bien `A[Parent(i)] >= A[i]` pour tous les indices restants !",
+      "source": "Exam 2026-02 Q10"
+    },
+    {
+      "id": "qcm-ch6-05",
+      "chapter": "ch6",
+      "difficulty": 2,
+      "tags": [
+        "tas",
+        "médiane",
+        "annale"
+      ],
+      "question": "**(Choix multiples)** L'algorithme de maintenance de la médiane d'un flux de $n$ nombres maintient un tas-max et un tas-min équilibrés (taille diff. $\\le 1$). Soit $T(n)$ le coût total au pire cas. Quelles égalités sont vraies ?",
+      "choices": [
+        {
+          "text": "$T(n) = \\Theta(n \\log n)$",
+          "correct": true,
+          "feedback": "Exact ! Chaque valeur demande une insertion + éventuellement un transfert entre tas en $\\Theta(\\log m)$, soit $\\sum_{m=1}^{n} \\Theta(\\log m) = \\Theta(n \\log n)$."
+        },
+        {
+          "text": "$T(n) = O(n^2)$",
+          "correct": true,
+          "feedback": "Exact ! $\\Theta(n \\log n) \\subset O(n^2)$."
+        },
+        {
+          "text": "$T(n) = \\Omega(n)$",
+          "correct": true,
+          "feedback": "Exact ! $\\Theta(n \\log n) \\subset \\Omega(n)$ (et il faut au moins lire les $n$ valeurs)."
+        },
+        {
+          "text": "$T(n) = O(n)$",
+          "correct": false,
+          "feedback": "Faux : contrairement à `BuildHeap` sur un tableau statique, ici on maintient la médiane **au fil de l'eau** à chaque arrivée, ce qui coûte $\\Theta(n\\log n)$."
+        },
+        {
+          "text": "$T(n) = \\Theta(n^2)$",
+          "correct": false,
+          "feedback": "Faux : les opérations sur tas sont logarithmiques ($\\log m$), pas linéaires ($m$)."
+        }
+      ],
+      "explanation": "Ne pas confondre `BuildHeap` en $\\Theta(n)$ (construction en une fois) avec $n$ insertions successives dans un tas (en $\\Theta(n\\log n)$) !",
+      "source": "Exam 2026-02 Q9"
+    },
+    {
+      "id": "qcm-ch6-06",
+      "chapter": "ch6",
+      "difficulty": 2,
+      "tags": [
+        "HeapSort",
+        "code",
+        "Exo-Sem5"
+      ],
+      "question": "Une fonction C compacte possède une boucle `for (;;)` : tant que `parent > 0`, elle décrémente `parent` depuis `N/2` et fait descendre `arr[parent]` via `child = index*2 + 1` ; sinon elle échange `arr[0]` avec `arr[--n]` et retasse. Quelle est sa complexité ?",
+      "choices": [
+        {
+          "text": "$\\Theta(N \\log N)$ (c'est `HeapSort` itératif !)",
+          "correct": true,
+          "feedback": "Exact ! Les $N/2$ premiers tours exécutent `BuildHeap` ($\\Theta(N)$), puis les $N$ suivants extraient et retassent ($\\Theta(N \\log N)$)."
+        },
+        {
+          "text": "$\\Theta(N)$ (car il n'y a qu'une seule boucle `for`)",
+          "correct": false,
+          "feedback": "Faux : à l'intérieur du `for`, il y a un `while (child < n)` qui effectue jusqu'à $\\log_2 N$ itérations à chaque extraction !"
+        },
+        {
+          "text": "$\\Theta(N^2)$ (boucle `while` imbriquée dans le `for`)",
+          "correct": false,
+          "feedback": "Faux : `child` est **doublé** à chaque tour (`index = child; child = index*2 + 1`), donc le `while` est logarithmique, pas linéaire !"
+        },
+        {
+          "text": "$\\Theta(N^3)$",
+          "correct": false,
+          "feedback": "Faux : il n'y a que deux niveaux de boucle, dont l'interne est logarithmique."
+        }
+      ],
+      "explanation": "Même sans reconnaître `HeapSort`, le doublement `child = index*2 + 1` trahit immédiatement un coût logarithmique par itération.",
+      "source": "Exo Sem. 5 Q3"
+    },
+    {
+      "id": "qcm-ch7-01",
+      "chapter": "ch7",
+      "difficulty": 3,
+      "tags": [
+        "Partition",
+        "Hoare",
+        "Exo-Sem7"
+      ],
+      "question": "Avec la fonction `Partition(A, l, r, get_pivot_idx)` de Hoare (qui renvoie `p = i + (i == l)` dès que `j <= i`) sur un tableau de valeurs **distinctes**, où peut finir la valeur du pivot `x` ?",
+      "choices": [
+        {
+          "text": "`x` peut se trouver n'importe où dans `A[l..r-1]` après l'exécution",
+          "correct": true,
+          "feedback": "Exact ! Selon le choix du pivot et les échanges, `x` peut finir dans `A[l..p-1]` (ex. `[4,2,1,3]`, $x=3$) ou dans `A[p..r-1]` (ex. `[4,2,8,7,3,0]`, $x=4$)."
+        },
+        {
+          "text": "On aura toujours `A[p] == x`",
+          "correct": false,
+          "feedback": "Piège classique (confusion avec la partition de Lomuto) ! Dans Hoare, le pivot `x` n'est pas isolé en position `p`."
+        },
+        {
+          "text": "`x` se trouve toujours dans `A[p..r-1]`",
+          "correct": false,
+          "feedback": "Faux : teste `A = [1, 2, 3]` avec $x = 1$ (`i=j=0` $\\implies p = 1$, donc $x$ est en `A[0]`, dans `A[l..p-1]`)."
+        },
+        {
+          "text": "`x` se trouve toujours dans `A[l..p-1]`",
+          "correct": false,
+          "feedback": "Faux : teste `A = [1, 2, 3]` avec $x = 2$ (`i=j=1` $\\implies p = 1$, donc $x$ est en `A[1]`, dans `A[p..r-1]`)."
+        }
+      ],
+      "explanation": "La seule garantie de `Partition` de Hoare est : $\\forall u \\in [\\ell, p[, \\forall v \\in [p, r[, A[u] \\le A[v]$ et $\\ell < p < r$.",
+      "source": "Chap. 7 & Exo Sem. 7 Q1"
+    },
+    {
+      "id": "qcm-ch7-02",
+      "chapter": "ch7",
+      "difficulty": 2,
+      "tags": [
+        "QuickSort",
+        "coupes"
+      ],
+      "question": "Supposons qu'à chaque appel de `QuickSort`, `Partition` découpe toujours le tableau de façon très déséquilibrée : **$1\\,\\%$ à gauche et $99\\,\\%$ à droite** ($L = \\lfloor n/100 \\rfloor$). Quelle est la complexité ?",
+      "choices": [
+        {
+          "text": "$\\Theta(n \\log n)$",
+          "correct": true,
+          "feedback": "Exact ! Tant que la coupe est en **proportion constante** (même $1\\,\\%\\text{–}99\\,\\%$), les profondeurs valent $\\log_{100} n$ et $\\log_{100/99} n$, d'où $\\Theta(n\\log n)$ !"
+        },
+        {
+          "text": "$\\Theta(n^2)$",
+          "correct": false,
+          "feedback": "Piège classique ! `QuickSort` ne devient quadratique que lorsque $L$ est une **constante** ($L = 1, 2, \\dots$), pas une fraction de $n$."
+        },
+        {
+          "text": "$\\Theta(n \\log^2 n)$",
+          "correct": false,
+          "feedback": "Faux : chaque niveau de l'arbre de récursion coûte au plus $cn$ sur $O(\\log n)$ niveaux, jamais $O(\\log^2 n)$ niveaux."
+        },
+        {
+          "text": "$\\Theta(n)$",
+          "correct": false,
+          "feedback": "Faux : `QuickSort` trie les deux côtés (et aucun tri comparatif ne peut faire mieux que $\\Omega(n\\log n)$ en général)."
+        }
+      ],
+      "explanation": "Différence fondamentale (poly p. 45) : coupe constante ($L = c$) $\\implies \\Theta(n^2)$ ; coupe proportionnelle ($L = \\alpha n$, $0 < \\alpha < 1$) $\\implies \\Theta(n\\log n)$.",
+      "source": "Chap. 7 — Poly p. 45"
+    },
+    {
+      "id": "qcm-ch7-03",
+      "chapter": "ch7",
+      "difficulty": 2,
+      "tags": [
+        "QuickSort",
+        "TCO",
+        "espace"
+      ],
+      "question": "Dans `QuickSort` optimisé (TCO : on appelle récursivement sur la **plus petite** moitié et on boucle sur la plus grande), que valent la complexité **temporelle** et **spatiale** dans le **pire cas** ?",
+      "choices": [
+        {
+          "text": "Temps $\\Theta(n^2)$ et espace $O(\\log n)$",
+          "correct": true,
+          "feedback": "Exact ! La TCO sélective borne la profondeur de pile à $\\lfloor \\log_2 n \\rfloor$ (espace $O(\\log n)$), mais n'empêche pas des partitions $(1, n-1)$ répétées en temps $\\Theta(n^2)$."
+        },
+        {
+          "text": "Temps $\\Theta(n \\log n)$ et espace $O(\\log n)$",
+          "correct": false,
+          "feedback": "Faux : la TCO optimise la *mémoire* de pile, mais ne change pas le nombre d'opérations de `Partition` (seul `IntroSort` garantit $\\Theta(n\\log n)$ au pire cas)."
+        },
+        {
+          "text": "Temps $\\Theta(n^2)$ et espace $O(n)$",
+          "correct": false,
+          "feedback": "Faux : c'est le pire cas de `QuickSort` *naïf* (ou d'une TCO aveugle qui ne choisit pas la plus petite moitié) !"
+        },
+        {
+          "text": "Temps $\\Theta(n^2)$ et espace $\\Theta(1)$",
+          "correct": false,
+          "feedback": "Faux : on ne peut éliminer qu'un seul des deux appels récursifs en boucle ; l'autre reste sur la pile jusqu'à profondeur $\\log_2 n$."
+        }
+      ],
+      "explanation": "La TCO sélective est une optimisation **spatiale** qui élimine tout risque de *stack overflow* en garantissant $S(n) = O(\\log n)$.",
+      "source": "Chap. 7 — Poly pp. 47 & 52"
+    },
+    {
+      "id": "qcm-ch7-04",
+      "chapter": "ch7",
+      "difficulty": 2,
+      "tags": [
+        "qsort",
+        "glibc",
+        "Exo-Sem6"
+      ],
+      "question": "**(Choix multiples)** On trie des milliards d'enregistrements par date de naissance (avec beaucoup d'ex-aequo) en appelant `qsort()` du C standard. Le programme produit-il une sortie **déterministe** ?",
+      "choices": [
+        {
+          "text": "Non, la documentation de `qsort()` ne spécifie pas l'ordre des éléments égaux",
+          "correct": true,
+          "feedback": "Exact ! Le standard C laisse explicitement cet ordre non spécifié : on ne peut rien supposer dessus."
+        },
+        {
+          "text": "Non, la sortie peut dépendre de la quantité de mémoire disponible au lancement",
+          "correct": true,
+          "feedback": "Exact ! Dans la GNU libc (`msort.c`), `qsort()` utilise `MergeSort` (stable) si assez de RAM est libre, et bascule sur `_quicksort` (instable) sinon."
+        },
+        {
+          "text": "Oui, si le programme tourne sur la même machine, la sortie est toujours identique",
+          "correct": false,
+          "feedback": "Faux : même sur une même machine, la mémoire disponible (ou un pivot aléatoire selon la libc) peut changer d'une exécution à l'autre."
+        },
+        {
+          "text": "Oui, car `qsort()` implémente toujours exactement le même `QuickSort` déterministe",
+          "correct": false,
+          "feedback": "Faux : malgré son nom, la norme C n'impose même pas que `qsort()` utilise QuickSort (glibc utilise MergeSort par défaut !)."
+        }
+      ],
+      "explanation": "Retenir les deux niveaux : le **contrat** (norme C = ordre des égaux non spécifié) et la **réalité glibc** (`msort.c` bascule selon la RAM).",
+      "source": "Chap. 7 — Vidéo 34 & Exo Sem. 6 Q2"
+    },
+    {
+      "id": "qcm-ch7-05",
+      "chapter": "ch7",
+      "difficulty": 2,
+      "tags": [
+        "FrankenSort",
+        "TD5"
+      ],
+      "question": "Dans `FrankenSort` (TD5), on choisit la médiane exacte comme pivot via un `Median` basé sur un demi-`SelectionSort` (coût $\\Theta(n^2)$). Quelle est la complexité de `FrankenSort` ?",
+      "choices": [
+        {
+          "text": "$\\Theta(n^2)$ dans tous les cas (pire que `QuickSort` !)",
+          "correct": true,
+          "feedback": "Exact ! $T(n) = 2T(n/2) + \\Theta(n^2) \\implies$ Master Theorem Cas 3 : $\\Theta(n^2)$ même au meilleur et au cas moyen !"
+        },
+        {
+          "text": "$\\Theta(n \\log n)$ car la partition est toujours parfaitement équilibrée",
+          "correct": false,
+          "feedback": "Piège classique ! La partition est bien équilibrée ($n/2$), mais trouver la médiane coûte déjà $\\Theta(n^2)$ à chaque appel."
+        },
+        {
+          "text": "$\\Theta(n^2 \\log n)$ car il y a $\\log n$ niveaux de coût $n^2$",
+          "correct": false,
+          "feedback": "Faux : au niveau 1 on fait $2 \\times (n/2)^2 = n^2/2$, puis $n^2/4$, etc. (Cas 3 : la racine domine, pas le Cas 2 !)."
+        },
+        {
+          "text": "$\\Theta(n^3)$ car on imbrique un tri quadratique dans un autre",
+          "correct": false,
+          "feedback": "Faux : comme la taille est divisée par 2, la somme géométrique $n^2(1 + 1/2 + 1/4 + \\dots) = 2n^2 = \\Theta(n^2)$."
+        }
+      ],
+      "explanation": "Et le rebondissement du TD5 ex. 5.1.10 : en supprimant l'appel inutile à gauche (`FrankenSort2`) et en dérécursifiant, on retombe exactement sur `SelectionSort` !",
+      "source": "TD5 ex. 5.1"
+    },
+    {
+      "id": "qcm-ch7-06",
+      "chapter": "ch7",
+      "difficulty": 2,
+      "tags": [
+        "IntroSort",
+        "std::sort"
+      ],
+      "question": "Comment `IntroSort` (utilisé par `std::sort` en C++) garantit-il une complexité de **$\\Theta(n \\log n)$ dans le pire cas** ?",
+      "choices": [
+        {
+          "text": "Il suit la profondeur de récursion de `QuickSort` et bascule sur `HeapSort` dès qu'elle dépasse $c \\lfloor \\log_2 n \\rfloor$",
+          "correct": true,
+          "feedback": "Exact ! Au plus $c \\log_2 n$ niveaux de `Partition` ($\\Theta(n\\log n)$) + `HeapSort` sur les sous-tableaux restants ($O(n\\log n)$)."
+        },
+        {
+          "text": "Il calcule la médiane exacte à chaque partition via `LinearSelect`",
+          "correct": false,
+          "feedback": "Faux : `LinearSelect` a une constante multiplicative trop lourde en pratique ; `IntroSort` préfère surveiller la profondeur et basculer sur `HeapSort`."
+        },
+        {
+          "text": "Il bascule sur `InsertionSort` dès que la profondeur dépasse $2 \\lfloor \\log_2 n \\rfloor$",
+          "correct": false,
+          "feedback": "Faux : basculer sur `InsertionSort` pour un gros sous-tableau garderait un pire cas en $\\Theta(n^2)$ ! On n'utilise `InsertionSort` que pour les tout petits blocs."
+        },
+        {
+          "text": "Il vérifie au début si le tableau est trié et lance `MergeSort` sinon",
+          "correct": false,
+          "feedback": "Faux : il existe des entrées non triées qui déclenchent le pire cas de `QuickSort`, et `IntroSort` évite le coût spatial $\\Theta(n)$ de `MergeSort`."
+        }
+      ],
+      "explanation": "`IntroSort` = `QuickSort` (vitesse moyenne) + filet de sécurité `HeapSort` à profondeur $2\\lfloor \\log_2 n \\rfloor$ (pire cas $\\Theta(n\\log n)$, espace $O(\\log n)$).",
+      "source": "Chap. 7 — Poly p. 48"
+    },
+    {
+      "id": "qcm-ch8-01",
+      "chapter": "ch8",
+      "difficulty": 2,
+      "tags": [
+        "QuickSelect",
+        "annale"
+      ],
+      "question": "**(Choix multiples)** On vient d'exécuter `QuickSelect` sur un tableau non trié `A[1..n]` (indices à partir de 1) pour trouver le rang $k$. Quelles affirmations sur l'état final de `A` sont vraies ?",
+      "choices": [
+        {
+          "text": "`A` n'est pas nécessairement trié",
+          "correct": true,
+          "feedback": "Exact ! `QuickSelect` ne partitionne que les zones nécessaires pour isoler le rang $k$, sans trier le reste."
+        },
+        {
+          "text": "La valeur de rang $k$ se trouve exactement en `A[k]`",
+          "correct": true,
+          "feedback": "Exact ! Tous les $k - 1$ plus petits éléments sont dans `A[1..k-1]` et les $n - k$ plus grands dans `A[k+1..n]`."
+        },
+        {
+          "text": "Pour chercher un autre rang ensuite, on peut tirer parti de cette organisation pour faire moins de travail",
+          "correct": true,
+          "feedback": "Exact ! Si on cherche $k' < k$, on peut restreindre la recherche à `A[1..k-1]` (et symétriquement pour $k' > k$)."
+        },
+        {
+          "text": "Pour chercher un autre rang, on peut désormais le trouver en temps constant $\\Theta(1)$",
+          "correct": false,
+          "feedback": "Faux : comme `A[1..k-1]` et `A[k+1..n]` ne sont pas triés, on ne peut pas lire directement `A[k']`."
+        },
+        {
+          "text": "Une moitié du tableau `A` est forcément triée",
+          "correct": false,
+          "feedback": "Faux : aucune des deux moitiés n'est triée, elles sont seulement séparées par rapport à `A[k]`."
+        }
+      ],
+      "explanation": "Question exacte de l'annale `exam-2027-02` Q6 : `QuickSelect` réalise une partition partielle autour de `A[k]`.",
+      "source": "Chap. 8 — Exam 2027-02 Q6"
+    },
+    {
+      "id": "qcm-ch8-02",
+      "chapter": "ch8",
+      "difficulty": 2,
+      "tags": [
+        "QuickSelect",
+        "complexité"
+      ],
+      "question": "Pourquoi `QuickSelect` a-t-il une complexité moyenne de **$\\Theta(n)$** alors que `QuickSort` (qui utilise exactement le même `Partition`) est en **$\\Theta(n \\log n)$** ?",
+      "choices": [
+        {
+          "text": "`QuickSelect` ne fait qu'un seul appel récursif par niveau ($n + n/2 + n/4 + \\dots = \\Theta(n)$)",
+          "correct": true,
+          "feedback": "Exact ! En jetant l'une des deux moitiés à chaque étape, la taille décroît géométriquement et la racine $\\Theta(n)$ domine (Master Theorem Cas 3)."
+        },
+        {
+          "text": "`QuickSelect` utilise une version plus rapide de `Partition` en $O(\\log n)$",
+          "correct": false,
+          "feedback": "Faux : `Partition` parcourt tout le sous-tableau en $\\Theta(n)$ dans les deux algorithmes."
+        },
+        {
+          "text": "`QuickSelect` évite le pire cas quadratique en choisissant toujours la médiane",
+          "correct": false,
+          "feedback": "Faux : `QuickSelect` garde un pire cas en $\\Theta(n^2)$ ! C'est `LinearSelect` qui garantit $\\Theta(n)$ au pire cas."
+        },
+        {
+          "text": "`QuickSelect` s'arrête toujours après un nombre constant d'appels récursifs",
+          "correct": false,
+          "feedback": "Faux : en moyenne il fait $\\Theta(\\log n)$ appels récursifs, mais sur des sous-tableaux de tailles géométriquement décroissantes."
+        }
+      ],
+      "explanation": "Comparer $2T(n/2) + \\Theta(n) = \\Theta(n\\log n)$ (Cas 2) contre $1T(n/2) + \\Theta(n) = \\Theta(n)$ (Cas 3) !",
+      "source": "Chap. 8 — Poly pp. 49–50"
+    },
+    {
+      "id": "qcm-ch8-03",
+      "chapter": "ch8",
+      "difficulty": 3,
+      "tags": [
+        "LinearSelect",
+        "groupes",
+        "Exo-Sem7"
+      ],
+      "question": "**(Choix multiples)** Dans `LinearSelect` (normalement basé sur des groupes de **5**), que se passe-t-il si on utilise des groupes de **7** ou des groupes de **3** ?",
+      "choices": [
+        {
+          "text": "Avec des groupes de 7, l'algorithme marche toujours et garde une complexité linéaire $\\Theta(n)$",
+          "correct": true,
+          "feedback": "Exact ! Somme des fractions : $\\frac{1}{7} + \\frac{20}{28} = \\frac{6}{7} < 1 \\implies$ toujours $\\Theta(n)$ !"
+        },
+        {
+          "text": "Avec des groupes de 3, l'algorithme marche toujours, mais ne tourne plus en temps linéaire",
+          "correct": true,
+          "feedback": "Exact ! Il renvoie toujours la bonne valeur, mais $\\frac{1}{3} + \\frac{2}{3} = 1$, donc la complexité passe en $\\Theta(n \\log n)$ !"
+        },
+        {
+          "text": "Avec des groupes de 3, l'algorithme reste linéaire car la médiane de 3 valeurs est en $\\Theta(1)$",
+          "correct": false,
+          "feedback": "Piège classique ! Le calcul par groupe reste bien $\\Theta(1)$, mais la somme des deux appels récursifs vaut $n/3 + 2n/3 = n$ (plus $< n$)."
+        },
+        {
+          "text": "Avec des groupes de 7, l'algorithme n'est plus linéaire car trouver la médiane de 7 valeurs est trop long",
+          "correct": false,
+          "feedback": "Faux : 7 est une constante, donc trouver la médiane de 7 éléments reste en $\\Theta(1)$, et la fraction conservée ($6/7$) est encore meilleure qu'avec 5 ($9/10$) !"
+        },
+        {
+          "text": "Avec des groupes de 3, l'algorithme ne retourne plus la bonne valeur",
+          "correct": false,
+          "feedback": "Faux : quelle que soit la taille de groupe, le pivot est un élément du tableau et la logique de partition reste 100 % correcte."
+        }
+      ],
+      "explanation": "Pour des groupes impairs de taille $g$, $\\frac{1}{g} + \\frac{3g-1}{4g} = \\frac{3g+3}{4g} < 1 \\iff g > 3$. Donc $g = 5$ est la plus petite taille impaire qui rend `LinearSelect` linéaire !",
+      "source": "Chap. 8 & Exo Sem. 7 Q2"
+    },
+    {
+      "id": "qcm-ch8-04",
+      "chapter": "ch8",
+      "difficulty": 2,
+      "tags": [
+        "borne-inférieure",
+        "tri-comparatif",
+        "piège"
+      ],
+      "question": "Que démontre exactement le théorème de l'arbre de décision sur les **algorithmes de tri comparatifs** ?",
+      "choices": [
+        {
+          "text": "Leur complexité dans le **pire cas** est au moins $\\Omega(n \\log n)$ comparaisons",
+          "correct": true,
+          "feedback": "Exact ! L'arbre a $\\ge n!$ feuilles $\\implies$ hauteur (pire cas) $h \\ge \\lceil \\log_2(n!) \\rceil = \\Omega(n \\log n)$."
+        },
+        {
+          "text": "Tout tri comparatif effectue au moins $\\Omega(n \\log n)$ comparaisons sur **toute** entrée",
+          "correct": false,
+          "feedback": "Piège de formulation (poly p. 54) ! `InsertionSort` est un tri comparatif et ne fait que $n - 1 = \\Theta(n)$ comparaisons sur un tableau déjà trié."
+        },
+        {
+          "text": "Aucun algorithme de tri (même non comparatif) ne peut battre $\\Omega(n \\log n)$ au pire cas",
+          "correct": false,
+          "feedback": "Faux : la preuve ne s'applique qu'aux tris par **comparaisons** (les tris non comparatifs comme CountingSort/RadixSort peuvent faire mieux)."
+        },
+        {
+          "text": "Leur complexité dans le **meilleur cas** est au moins $\\Omega(\\log n)$ comparaisons",
+          "correct": false,
+          "feedback": "Faux : le meilleur cas d'un tri comparatif est $\\Omega(n)$ (il faut au moins $n - 1$ comparaisons pour vérifier que tout le tableau est trié)."
+        }
+      ],
+      "explanation": "Bien distinguer les deux bornes des tris comparatifs : **pire cas $\\Omega(n \\log n)$** et **meilleur cas $\\Omega(n)$**.",
+      "source": "Chap. 8 — Poly p. 54"
+    },
+    {
+      "id": "qcm-ch8-05",
+      "chapter": "ch8",
+      "difficulty": 2,
+      "tags": [
+        "comparaison-tris",
+        "synthèse"
+      ],
+      "question": "**(Choix multiples)** Parmi les algorithmes vus pour l'examen du 14 décembre, lesquels garantissent **à la fois** un temps **$\\Theta(n \\log n)$ au pire cas** ET un espace **$O(\\log n)$** (ou $\\Theta(1)$) ?",
+      "choices": [
+        {
+          "text": "`HeapSort`",
+          "correct": true,
+          "feedback": "Exact ! Temps $O(n\\log n)$ ($\\Theta(n\\log n)$ au pire cas) et espace $O(\\log n)$ (ou $\\Theta(1)$ itératif)."
+        },
+        {
+          "text": "`IntroSort` (`std::sort`)",
+          "correct": true,
+          "feedback": "Exact ! Bascule vers `HeapSort` si la profondeur dépasse $2\\lfloor \\log_2 n \\rfloor$ : temps $\\Theta(n\\log n)$ au pire cas et espace $O(\\log n)$."
+        },
+        {
+          "text": "`MergeSort`",
+          "correct": false,
+          "feedback": "Faux sur l'espace ! `MergeSort` est bien $\\Theta(n \\log n)$ au pire cas, mais nécessite un tableau auxiliaire en $\\Theta(n)$."
+        },
+        {
+          "text": "`QuickSort` (avec *median-of-3* et TCO sélective)",
+          "correct": false,
+          "feedback": "Faux sur le pire cas temporel ! L'espace est bien $O(\\log n)$, mais le pire cas temporel reste $\\Theta(n^2)$."
+        }
+      ],
+      "explanation": "Tableau de synthèse clé : `MergeSort` paie $\\Theta(n)$ en mémoire ; `QuickSort` risque $\\Theta(n^2)$ en temps ; seuls `HeapSort` et `IntroSort` combinent les deux garanties !",
+      "source": "Synthèse finale — Tableau des tris"
+    },
+    {
+      "id": "qcm-ch8-06",
+      "chapter": "ch8",
+      "difficulty": 2,
+      "tags": [
+        "arbre-décision",
+        "TD1"
+      ],
+      "question": "Quel est le nombre **minimal** de comparaisons dans le pire cas pour trier un tableau de **4 éléments** distincts par comparaisons ?",
+      "choices": [
+        {
+          "text": "$5$ comparaisons",
+          "correct": true,
+          "feedback": "Exact ! Il y a $4! = 24$ permutations, donc $h \\ge \\lceil \\log_2(24) \\rceil = 5$ (car $2^4 = 16 < 24 \\le 32 = 2^5$)."
+        },
+        {
+          "text": "$4$ comparaisons",
+          "correct": false,
+          "feedback": "Faux : avec $4$ comparaisons, un arbre binaire a au plus $2^4 = 16$ feuilles, insuffisant pour distinguer les $4! = 24$ permutations !"
+        },
+        {
+          "text": "$6$ comparaisons",
+          "correct": false,
+          "feedback": "Faux : $6 = \\frac{4 \\times 3}{2}$ est le pire cas de `SelectionSort`/`InsertionSort`, mais on peut faire mieux (5 comparaisons suffisent, ex. tri fusion)."
+        },
+        {
+          "text": "$8$ comparaisons",
+          "correct": false,
+          "feedback": "Faux : $n \\log_2 n = 4 \\times 2 = 8$ est une approximation asymptotique, pas la borne exacte $\\lceil \\log_2(4!) \\rceil = 5$."
+        }
+      ],
+      "explanation": "La borne exacte pour $n$ éléments est $\\lceil \\log_2(n!) \\rceil$ : pour $n=3 \\to \\lceil \\log_2 6 \\rceil = 3$, pour $n=4 \\to \\lceil \\log_2 24 \\rceil = 5$, pour $n=5 \\to \\lceil \\log_2 120 \\rceil = 7$.",
+      "source": "Chap. 8 & TD1 ex. 1.5"
+    }
+  ]
+}
