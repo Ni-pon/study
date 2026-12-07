@@ -1,0 +1,2604 @@
+{
+  "schema_version": 1,
+  "id": "mana-ing1",
+  "title": "MANA — Algèbre Matricielle & Analyse Numérique (ING1)",
+  "subtitle": "Révision ES2 : CM1 à CM4, TD1–TD2, TP1–TP4, EF1/EF2 & Annales ES1/ES2 (Ex 1–2)",
+  "language": "fr",
+  "updated_at": "2026-12-07",
+  "chapters": [
+    {
+      "id": "cm1",
+      "title": "1. Algèbre linéaire, Déterminant & Isométries (CM1, TD1–2, TP1)"
+    },
+    {
+      "id": "cm2",
+      "title": "2. Normes, Produit scalaire, Angles & Projection (CM2, TP2)"
+    },
+    {
+      "id": "cm3",
+      "title": "3. Changement de base, Passage & Valeurs propres (CM3, TP3)"
+    },
+    {
+      "id": "cm4",
+      "title": "4. Diagonalisation, ACP, SVD & Fourier (CM4, TP4)"
+    },
+    {
+      "id": "es2",
+      "title": "5. Spécial ES2 : Pièges NumPy, EF1/EF2 & Annales (ES1/ES2)"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "fc-cm1-01",
+      "chapter": "cm1",
+      "type": "basic",
+      "difficulty": 1,
+      "tags": [
+        "définition",
+        "espace-vectoriel"
+      ],
+      "front": "Qu'est-ce qu'un **vecteur** au sens large de l'algèbre linéaire (CM1) ? Donne 3 exemples d'objets vectoriels.",
+      "back": "Un vecteur est un objet dont l'**addition** avec un objet du même type et la **multiplication par un scalaire** produisent un objet du même type.\n\nExemples du cours :\n- Une position 3D $\\mathbf{x} \\in \\mathbb{R}^3$\n- Une image RGB $\\mathbf{y} \\in [0,255]^{M\\times N\\times 3}$\n- Une fonction $f \\in \\mathcal{C}^2(\\mathbb{R})$",
+      "source": "CM1 slide 3"
+    },
+    {
+      "id": "fc-cm1-02",
+      "chapter": "cm1",
+      "type": "cloze",
+      "difficulty": 1,
+      "tags": [
+        "base",
+        "définition"
+      ],
+      "text": "Une famille $\\{\\mathbf{e}_i\\}_{i=1:n}$ de $V$ est dite {{libre}} si $\\sum_{i=1}^n \\lambda_i \\mathbf{e}_i = \\mathbf{0}_V \\implies \\lambda_i = 0$ pour tout $i$. Elle forme une {{base}} de $V$ si elle est à la fois libre et {{génératrice}}.",
+      "explanation": "En dimension $n$ (ex. $\\mathbb{R}^3$), toute famille libre contenant exactement $n$ vecteurs est automatiquement génératrice, donc une base.",
+      "source": "CM1 slide 5"
+    },
+    {
+      "id": "fc-cm1-03",
+      "chapter": "cm1",
+      "type": "cloze",
+      "difficulty": 1,
+      "tags": [
+        "produit",
+        "dimensions"
+      ],
+      "text": "Pour effectuer le produit matriciel $\\mathbf{C} = \\mathbf{A}\\mathbf{B}$ avec $\\mathbf{A} \\in \\mathcal{M}_{\\ell,m}$ et $\\mathbf{B} \\in \\mathcal{M}_{m,n}$, le nombre de {{colonnes de $\\mathbf{A}$}} doit égaler le nombre de {{lignes de $\\mathbf{B}$}}, et le résultat $\\mathbf{C}$ est de taille {{$\\ell \\times n$}}.",
+      "explanation": "Chaque coefficient vaut $C_{i,k} = \\sum_{j=1}^{m} a_{i,j} b_{j,k}$ (produit scalaire de la ligne $i$ de $\\mathbf{A}$ par la colonne $k$ de $\\mathbf{B}$).",
+      "source": "CM1 slide 8 — TD1 Ex 2"
+    },
+    {
+      "id": "fc-cm1-04",
+      "chapter": "cm1",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "propriété",
+        "transposée"
+      ],
+      "front": "Quelle est la relation qui relie la transposée (ou l'adjointe) et l'inverse d'un produit matriciel $\\mathbf{A}\\mathbf{B}$ ?",
+      "back": "$$(\\mathbf{A}\\mathbf{B})^* = \\mathbf{B}^* \\mathbf{A}^* \\qquad \\text{et} \\qquad (\\mathbf{A}\\mathbf{B})^{-1} = \\mathbf{B}^{-1}\\mathbf{A}^{-1}$$\n\nL'ordre des facteurs s'**inverse** toujours lors de la transposition, de l'adjonction ou de l'inversion.",
+      "hint": "Pense à la règle des chaussettes et des chaussures : on enlève dans l'ordre inverse.",
+      "source": "CM1 slide 9"
+    },
+    {
+      "id": "fc-cm1-05",
+      "chapter": "cm1",
+      "type": "cloze",
+      "difficulty": 1,
+      "tags": [
+        "matrice",
+        "définition"
+      ],
+      "text": "Sur $\\mathbb{R}$, une matrice $\\mathbf{A}$ est dite {{symétrique}} si $\\mathbf{A} = \\mathbf{A}^t$, et {{orthogonale}} si $\\mathbf{A}\\mathbf{A}^t = \\mathrm{Id}$ (ce qui implique $\\mathbf{A}^{-1} = $ {{$\\mathbf{A}^t$}}).",
+      "explanation": "Sur $\\mathbb{C}$, on parle respectivement de matrice hermitienne ($\\mathbf{A}=\\mathbf{A}^*$) et unitaire ($\\mathbf{A}\\mathbf{A}^*=\\mathrm{Id}$).",
+      "source": "CM1 slide 9"
+    },
+    {
+      "id": "fc-cm1-06",
+      "chapter": "cm1",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "formule",
+        "inverse"
+      ],
+      "text": "La comatrice d'une matrice $\\mathbf{A}$ a pour coefficients $\\mathrm{com}(\\mathbf{A})_{i,j} = $ {{$(-1)^{i+j}\\det(\\mathbf{A}_{i,j})$}}, et lorsque $\\det(\\mathbf{A}) \\neq 0$, son inverse vaut $\\mathbf{A}^{-1} = $ {{$\\frac{1}{\\det(\\mathbf{A})}\\,\\mathrm{com}(\\mathbf{A})^t$}}.",
+      "explanation": "Ne jamais oublier de **transposer** la comatrice ! En $2\\times 2$, $\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}^{-1} = \\frac{1}{ad-bc}\\begin{pmatrix}d&-b\\\\-c&a\\end{pmatrix}$.",
+      "source": "CM1 slides 10–12"
+    },
+    {
+      "id": "fc-cm1-07",
+      "chapter": "cm1",
+      "type": "basic",
+      "difficulty": 1,
+      "tags": [
+        "formule",
+        "déterminant"
+      ],
+      "front": "Quelle est la formule de Sarrus pour le déterminant d'une matrice $3\\times 3$ $\\mathbf{A} = \\begin{pmatrix} a & b & c \\\\ d & e & f \\\\ g & h & i \\end{pmatrix}$ ?",
+      "back": "$$\\det(\\mathbf{A}) = (aei + bfg + cdh) - (gec + hfa + idb)$$\n\nAstuce : recopier les 2 premières colonnes à droite, additionner les 3 diagonales descendantes et soustraire les 3 diagonales montantes. Valable **uniquement en $3\\times 3$** !",
+      "source": "CM1 slide 12 — TD1 Ex 5"
+    },
+    {
+      "id": "fc-cm1-08",
+      "chapter": "cm1",
+      "type": "cloze",
+      "difficulty": 1,
+      "tags": [
+        "isométrie",
+        "formule"
+      ],
+      "text": "Une {{isométrie}} conserve les longueurs et les angles. En 2D, la rotation d'angle $\\theta$ (sens trigonométrique) est $\\mathbf{R}_\\theta = $ {{$\\begin{pmatrix}\\cos\\theta & -\\sin\\theta \\\\ \\sin\\theta & \\cos\\theta\\end{pmatrix}$}}, et son inverse vaut {{$\\mathbf{R}_{-\\theta} = \\mathbf{R}_\\theta^t$}}.",
+      "explanation": "Les rotations vérifient $\\mathbf{R}_\\theta^t \\mathbf{R}_\\theta = \\mathrm{Id}$ et $\\det(\\mathbf{R}_\\theta) = +1$.",
+      "source": "CM1 slide 13"
+    },
+    {
+      "id": "fc-cm1-09",
+      "chapter": "cm1",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "symétrie",
+        "formule"
+      ],
+      "front": "Comment construit-on la matrice de symétrie axiale $\\mathbf{S}_\\theta$ par rapport à une droite passant par l'origine et inclinée d'un angle $\\theta$ ?",
+      "back": "En 3 étapes (aligner $\\to$ refléter sur $Ox$ $\\to$ remettre en place) :\n$$\\mathbf{S}_\\theta = \\mathbf{R}_\\theta \\mathbf{S}_x \\mathbf{R}_{-\\theta} = \\begin{pmatrix}\\cos(2\\theta) & \\sin(2\\theta) \\\\ \\sin(2\\theta) & -\\cos(2\\theta)\\end{pmatrix}$$\n\nPropriétés : $\\mathbf{S}_\\theta$ est orthogonale, symétrique ($\\mathbf{S}_\\theta^t = \\mathbf{S}_\\theta$), involutive ($\\mathbf{S}_\\theta^2 = \\mathrm{Id}$) et $\\det(\\mathbf{S}_\\theta) = -1$.",
+      "hint": "On ramène l'axe sur Ox par R_{-theta}, on applique S_x, puis on revient par R_theta.",
+      "source": "CM1 slide 13 — Notebook CM1"
+    },
+    {
+      "id": "fc-cm1-10",
+      "chapter": "cm1",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "affine",
+        "tp1"
+      ],
+      "text": "Pour effectuer une symétrie d'angle $\\theta$ autour d'un axe **non centré** passant par un point $\\mathbf{p}$, on applique la méthode « recentrer $\\to$ transformer $\\to$ décentrer » : $\\mathbf{v} = $ {{$\\mathbf{S}_\\theta(\\mathbf{u} - \\mathbf{p}) + \\mathbf{p}$}}.",
+      "explanation": "On peut aussi développer : $\\mathbf{v} = \\mathbf{S}_\\theta \\mathbf{u} + (\\mathrm{Id} - \\mathbf{S}_\\theta)\\mathbf{p}$. Vérification : si $\\mathbf{u} = \\mathbf{p}$, alors $\\mathbf{v} = \\mathbf{p}$.",
+      "source": "TD2 Ex 1 — TP1 Partie 1"
+    },
+    {
+      "id": "fc-cm1-11",
+      "chapter": "cm1",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "translation",
+        "homogène"
+      ],
+      "front": "Pourquoi une translation $\\mathbf{y} = \\mathbf{x} + \\mathbf{v}$ ne peut-elle pas s'écrire comme une matrice $2\\times 2$ en 2D, et comment la linéarise-t-on ?",
+      "back": "Une application linéaire vérifie toujours $f(\\mathbf{0}) = \\mathbf{0}$, ce qu'une translation non nulle viole.\n\nOn passe en **coordonnées homogènes** en ajoutant une coordonnée égale à $1$ :\n$$\\begin{pmatrix}y_1 \\\\ y_2 \\\\ 1\\end{pmatrix} = \\begin{pmatrix}1 & 0 & v_1 \\\\ 0 & 1 & v_2 \\\\ 0 & 0 & 1\\end{pmatrix} \\begin{pmatrix}x_1 \\\\ x_2 \\\\ 1\\end{pmatrix}$$",
+      "source": "CM1 slide 13 — Notebook CM1"
+    },
+    {
+      "id": "fc-cm1-12",
+      "chapter": "cm1",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "rotation-3d",
+        "tp1"
+      ],
+      "front": "Comment écrire rapidement une matrice de rotation 3D autour d'un axe ($Ox$, $Oy$ ou $Oz$), et comment passer au sens **horaire** ?",
+      "back": "- On place un **$1$ sur la diagonale** pour l'axe fixe (et des $0$ sur sa ligne/colonne), et le bloc rotation 2D dans le plan perpendiculaire.\n- Pour passer au sens **horaire** (TD2/TP1), on remplace $\\alpha$ par $-\\alpha$, ce qui **inverse uniquement le signe des $\\sin(\\alpha)$**.\n\nEx. rotation horaire dans le plan $(x,y)$ autour de $Oz$ :\n$$\\mathbf{R}_z^{\\text{horaire}}(\\alpha) = \\begin{pmatrix}\\cos\\alpha & \\sin\\alpha & 0 \\\\ -\\sin\\alpha & \\cos\\alpha & 0 \\\\ 0 & 0 & 1\\end{pmatrix}$$",
+      "source": "TD2 Ex 2 — TP1 Partie 2"
+    },
+    {
+      "id": "fc-cm1-13",
+      "chapter": "cm1",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "composition",
+        "piège"
+      ],
+      "front": "Dans le spectacle de drones (TD2/TP1) ou le système Terre–Lune (ES1), dans quel ordre faut-il appliquer la rotation locale (sur soi-même) et le déplacement sur l'orbite ?",
+      "back": "La rotation **locale** (ex. cabriole `roll` autour de $Oy$, ou rotation de la Lune autour de la Terre) s'applique **en premier** (le plus à droite, au plus près de $\\mathbf{x}_0$), **avant** la translation vers l'orbite et la rotation globale :\n$$\\mathbf{p}(t) = \\mathbf{R}_{\\text{orbite}}(t)\\big(\\mathbf{R}_{\\text{local}}(t)\\mathbf{x}_0 + \\mathbf{v}\\big)$$",
+      "source": "TD2 Ex 2 — TP1 — Annale ES1 Ex 2"
+    },
+    {
+      "id": "fc-cm2-01",
+      "chapter": "cm2",
+      "type": "cloze",
+      "difficulty": 1,
+      "tags": [
+        "norme",
+        "définition"
+      ],
+      "text": "Les 3 axiomes d'une **norme** $\\|\\cdot\\|$ sur $V$ sont : l'{{homogénéité}} ($\\|\\lambda\\mathbf{x}\\| = |\\lambda|\\|\\mathbf{x}\\|$), l'{{inégalité triangulaire}} ($\\|\\mathbf{x}+\\mathbf{y}\\| \\le \\|\\mathbf{x}\\|+\\|\\mathbf{y}\\|$) et la {{positivité définie}} ($\\|\\mathbf{x}\\| \\ge 0$ et $\\|\\mathbf{x}\\| = 0 \\iff \\mathbf{x} = \\mathbf{0}_V$).",
+      "explanation": "La condition d'homogénéité utilise la valeur absolue $|\\lambda|$ (une longueur est toujours positive).",
+      "source": "CM2 slide 4"
+    },
+    {
+      "id": "fc-cm2-02",
+      "chapter": "cm2",
+      "type": "basic",
+      "difficulty": 1,
+      "tags": [
+        "norme",
+        "formule"
+      ],
+      "front": "Donne les expressions et les noms usuels des 3 normes classiques $\\ell_1$, $\\ell_2$ et $\\ell_\\infty$ sur $\\mathbb{R}^N$.",
+      "back": "- **Manhattan** ($\\ell_1$) : $\\|\\mathbf{x}\\|_1 = \\sum_{i=1}^N |x_i|$ (boule unité = losange)\n- **Euclidienne** ($\\ell_2$) : $\\|\\mathbf{x}\\|_2 = \\sqrt{\\sum_{i=1}^N x_i^2} = \\sqrt{\\mathbf{x}^t\\mathbf{x}}$ (boule unité = cercle)\n- **Tchebytchev** ($\\ell_\\infty$) : $\\|\\mathbf{x}\\|_\\infty = \\max_{1\\le i\\le N} |x_i|$ (boule unité = carré)\n\nOrdre : $\\|\\mathbf{x}\\|_\\infty \\le \\|\\mathbf{x}\\|_2 \\le \\|\\mathbf{x}\\|_1$.",
+      "source": "CM2 Notebook — Cours Ch. 2"
+    },
+    {
+      "id": "fc-cm2-03",
+      "chapter": "cm2",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "norme",
+        "piège"
+      ],
+      "text": "La norme $\\ell_p$ définie par $\\|\\mathbf{x}\\|_p = \\left(\\sum_{i=1}^N |x_i|^p\\right)^{1/p}$ est une vraie norme uniquement pour {{$p \\ge 1$}}. Pour $0 < p < 1$, elle viole l'{{inégalité triangulaire}} et s'appelle une {{quasi-norme}}.",
+      "explanation": "Visuellement, pour $0 < p < 1$, la boule unité est creusée vers l'intérieur (non convexe).",
+      "source": "CM2 Notebook"
+    },
+    {
+      "id": "fc-cm2-04",
+      "chapter": "cm2",
+      "type": "cloze",
+      "difficulty": 1,
+      "tags": [
+        "distance",
+        "définition"
+      ],
+      "text": "À partir d'une norme $\\|\\cdot\\|$, la distance induite vaut $d(\\mathbf{x},\\mathbf{y}) = $ {{$\\|\\mathbf{x}-\\mathbf{y}\\|$}}. Un espace métrique $(V,d)$ vérifie la positivité définie, la {{symétrie}} ($d(\\mathbf{x},\\mathbf{y}) = d(\\mathbf{y},\\mathbf{x})$) et l'{{inégalité triangulaire}}.",
+      "explanation": "Avec $\\ell_1, \\ell_2, \\ell_\\infty$, on obtient les distances de Manhattan, Euclidienne et de Tchebytchev.",
+      "source": "CM2 slide 5"
+    },
+    {
+      "id": "fc-cm2-05",
+      "chapter": "cm2",
+      "type": "cloze",
+      "difficulty": 1,
+      "tags": [
+        "produit-scalaire",
+        "définition"
+      ],
+      "text": "Sur un espace vectoriel réel, un **produit scalaire** $\\langle\\cdot,\\cdot\\rangle$ est une application qui vérifie trois propriétés : la {{bilinéarité}}, la {{symétrie}} ($\\langle\\mathbf{x},\\mathbf{y}\\rangle = \\langle\\mathbf{y},\\mathbf{x}\\rangle$) et la {{positivité définie}} ($\\langle\\mathbf{x},\\mathbf{x}\\rangle \\ge 0$ et $=0 \\iff \\mathbf{x}=\\mathbf{0}_V$).",
+      "explanation": "Tout produit scalaire induit une norme par $\\|\\mathbf{x}\\| := \\sqrt{\\langle\\mathbf{x},\\mathbf{x}\\rangle}$ (mais l'inverse est faux : $\\ell_1$ et $\\ell_\\infty$ ne viennent d'aucun produit scalaire).",
+      "source": "CM2 slides 6 & 8"
+    },
+    {
+      "id": "fc-cm2-06",
+      "chapter": "cm2",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "sdp",
+        "produit-scalaire"
+      ],
+      "front": "Quelle condition exacte doit vérifier une matrice $\\mathbf{B}$ pour définir un produit scalaire $\\langle\\mathbf{u},\\mathbf{v}\\rangle = \\mathbf{u}^t \\mathbf{B} \\mathbf{v}$ ?",
+      "back": "$\\mathbf{B}$ doit être **symétrique définie positive (SDP)** :\n1. **Symétrique** : $\\mathbf{B} = \\mathbf{B}^t$\n2. **Définie positive** : $\\forall \\mathbf{u} \\neq \\mathbf{0},\\; \\mathbf{u}^t \\mathbf{B} \\mathbf{u} > 0$ (équivalent à : toutes ses valeurs propres sont strictement positives).\n\nDans une base $B = \\{\\mathbf{b}_i\\}$, la matrice du produit scalaire a pour coefficients $B_{i,j} = \\langle\\mathbf{b}_i, \\mathbf{b}_j\\rangle$.",
+      "source": "CM2 slide 7"
+    },
+    {
+      "id": "fc-cm2-07",
+      "chapter": "cm2",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "adjonction",
+        "formule"
+      ],
+      "text": "Pour le produit scalaire euclidien et toute matrice réelle $\\mathbf{M} \\in \\mathcal{M}_{M,N}(\\mathbb{R})$, la propriété d'adjonction s'écrit $\\langle \\mathbf{x}, \\mathbf{M}\\mathbf{y} \\rangle = $ {{$\\langle \\mathbf{M}^t \\mathbf{x}, \\mathbf{y} \\rangle$}}.",
+      "explanation": "Preuve directe : $\\mathbf{x}^t(\\mathbf{M}\\mathbf{y}) = (\\mathbf{M}^t\\mathbf{x})^t\\mathbf{y}$.",
+      "source": "CM2 slide 8"
+    },
+    {
+      "id": "fc-cm2-08",
+      "chapter": "cm2",
+      "type": "cloze",
+      "difficulty": 1,
+      "tags": [
+        "angle",
+        "formule"
+      ],
+      "text": "L'angle $\\phi$ entre deux vecteurs non nuls $\\mathbf{x}$ et $\\mathbf{y}$ vérifie $\\cos(\\phi) = $ {{$\\frac{\\langle\\mathbf{x},\\mathbf{y}\\rangle}{\\|\\mathbf{x}\\|\\,\\|\\mathbf{y}\\|}$}}. En particulier, $\\mathbf{x}$ et $\\mathbf{y}$ sont orthogonaux si et seulement si {{$\\langle\\mathbf{x},\\mathbf{y}\\rangle = 0$}}.",
+      "explanation": "Le signe du produit scalaire donne le type d'angle : $>0$ aigu ($<90^\\circ$), $=0$ droit ($90^\\circ$), $<0$ obtus ($>90^\\circ$).",
+      "source": "CM2 slide 9"
+    },
+    {
+      "id": "fc-cm2-09",
+      "chapter": "cm2",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "raytracing",
+        "tp2"
+      ],
+      "front": "Dans le raytracing simplifié du TP2, quelle condition vectorielle détermine si un point $P_i$ du lapin (de centre $O$) est éclairé par la source $S$ ?",
+      "back": "Le point $P_i$ est éclairé si l'angle entre $\\overrightarrow{OS}$ et $\\overrightarrow{OP_i}$ est **aigu** ($|\\alpha| < 90^\\circ$), c'est-à-dire :\n$$\\cos(\\alpha) = \\frac{\\overrightarrow{OS}^t \\overrightarrow{OP_i}}{\\|\\overrightarrow{OS}\\|_2\\,\\|\\overrightarrow{OP_i}\\|_2} > 0$$\n\nLa teinte de gris dépend de $\\cos(\\alpha)$ (plus il fait face, plus c'est clair) et diminue avec la distance $r$ (`shade_map(10 * cosphi / r)`).",
+      "source": "TP2 Partie 1"
+    },
+    {
+      "id": "fc-cm2-10",
+      "chapter": "cm2",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "projection",
+        "formule"
+      ],
+      "text": "Soit $U = \\mathrm{Vect}(\\mathbf{m}_1,\\dots,\\mathbf{m}_N)$ et $\\mathbf{M} = (\\mathbf{m}_1 \\; \\dots \\; \\mathbf{m}_N)$ (vecteurs en {{colonnes}}). La projection orthogonale de $\\mathbf{x}$ sur $U$ est $\\Pi_U(\\mathbf{x}) = $ {{$\\mathbf{M}(\\mathbf{M}^t\\mathbf{M})^{-1}\\mathbf{M}^t\\mathbf{x}$}}.",
+      "explanation": "La matrice $\\mathbf{P}_U = \\mathbf{M}(\\mathbf{M}^t\\mathbf{M})^{-1}\\mathbf{M}^t$ vérifie $\\mathbf{P}_U^2 = \\mathbf{P}_U$ et $\\mathbf{P}_U^t = \\mathbf{P}_U$. Si les colonnes sont orthonormées, $\\mathbf{P}_U = \\mathbf{M}\\mathbf{M}^t$.",
+      "source": "CM2 slides 10–11 — TP2 mirror()"
+    },
+    {
+      "id": "fc-cm2-11",
+      "chapter": "cm2",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "projection",
+        "démonstration"
+      ],
+      "front": "Comment retrouve-t-on en 4 lignes la formule $\\Pi_U(\\mathbf{x}) = \\mathbf{M}(\\mathbf{M}^t\\mathbf{M})^{-1}\\mathbf{M}^t\\mathbf{x}$ ?",
+      "back": "1. $\\Pi_U(\\mathbf{x}) \\in U \\implies \\exists \\boldsymbol{\\lambda}$ tel que $\\Pi_U(\\mathbf{x}) = \\mathbf{M}\\boldsymbol{\\lambda}$.\n2. Point le plus proche $\\implies$ le résidu $\\mathbf{x} - \\mathbf{M}\\boldsymbol{\\lambda}$ est orthogonal à chaque colonne $\\mathbf{m}_i$ de $\\mathbf{M}$.\n3. Donc $\\mathbf{M}^t(\\mathbf{x} - \\mathbf{M}\\boldsymbol{\\lambda}) = \\mathbf{0} \\iff \\mathbf{M}^t\\mathbf{M}\\boldsymbol{\\lambda} = \\mathbf{M}^t\\mathbf{x}$.\n4. On résout $\\boldsymbol{\\lambda} = (\\mathbf{M}^t\\mathbf{M})^{-1}\\mathbf{M}^t\\mathbf{x}$, d'où $\\Pi_U(\\mathbf{x}) = \\mathbf{M}(\\mathbf{M}^t\\mathbf{M})^{-1}\\mathbf{M}^t\\mathbf{x}$.",
+      "hint": "Écris l'appartenance à U puis l'orthogonalité du résidu aux colonnes de M.",
+      "source": "CM2 slide 11"
+    },
+    {
+      "id": "fc-cm2-12",
+      "chapter": "cm2",
+      "type": "cloze",
+      "difficulty": 1,
+      "tags": [
+        "déterminant",
+        "volume"
+      ],
+      "text": "Géométriquement, $|\\det(\\mathbf{M})|$ donne le {{volume}} (l'aire du parallélogramme en 2D) engendré par les vecteurs colonnes de $\\mathbf{M}$. Lorsqu'on transforme un objet par $\\mathbf{M}$, son volume est multiplié par {{$|\\det(\\mathbf{M})|$}}. Si $\\det(\\mathbf{M}) = 0$, les vecteurs sont {{linéairement dépendants}}.",
+      "explanation": "Pour une isométrie, $|\\det(\\mathbf{M})| = 1$, ce qui confirme que les aires et volumes sont conservés.",
+      "source": "CM2 slide 12"
+    },
+    {
+      "id": "fc-cm2-13",
+      "chapter": "cm2",
+      "type": "cloze",
+      "difficulty": 1,
+      "tags": [
+        "dimension-infinie",
+        "formule"
+      ],
+      "text": "En dimension infinie (fonctions réelles $u, v$), la somme discrète $\\sum_i u_i v_i$ devient l'intégrale : $\\langle u, v \\rangle := $ {{$\\int_{\\mathbb{R}} u(x) v(x)\\,\\mathrm{d}x$}}.",
+      "explanation": "De ce produit scalaire découlent la norme $L^2$, les angles entre fonctions et la projection orthogonale (base de Fourier).",
+      "source": "CM2 slides 13–14"
+    },
+    {
+      "id": "fc-cm3-01",
+      "chapter": "cm3",
+      "type": "cloze",
+      "difficulty": 1,
+      "tags": [
+        "changement-base",
+        "définition"
+      ],
+      "text": "La matrice de passage $\\mathbf{P}$ permettant de passer de la base $B$ à la base $B'$ a pour {{colonnes}} les vecteurs de la {{nouvelle base $B'$}} exprimés dans {{l'ancienne base $B$}}.",
+      "explanation": "La matrice de passage inverse $\\mathbf{P}'$ de $B'$ vers $B$ vérifie toujours $\\mathbf{P}' = \\mathbf{P}^{-1}$.",
+      "source": "CM3 slides 3–4"
+    },
+    {
+      "id": "fc-cm3-02",
+      "chapter": "cm3",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "changement-base",
+        "formule"
+      ],
+      "text": "Si $\\mathbf{P}$ est la matrice de passage de $B$ vers $B'$, les coordonnées d'un même vecteur $\\mathbf{x}$ dans les deux bases vérifient $\\mathbf{x}_B = $ {{$\\mathbf{P}\\,\\mathbf{x}_{B'}$}}, et donc $\\mathbf{x}_{B'} = $ {{$\\mathbf{P}^{-1}\\,\\mathbf{x}_B$}}.",
+      "explanation": "Moyen mnémotechnique : pour obtenir les coordonnées dans la nouvelle base $B'$, on multiplie par $\\mathbf{P}^{-1}$ (sens inverse de la flèche $B \\to B'$).",
+      "source": "CM3 slides 3–4 — Notebook CM3"
+    },
+    {
+      "id": "fc-cm3-03",
+      "chapter": "cm3",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "changement-base",
+        "formule"
+      ],
+      "text": "Si une application linéaire a pour matrice $\\mathbf{A}_B$ dans la base $B$ et $\\mathbf{A}_{B'}$ dans la base $B'$ (avec $\\mathbf{P}$ passage de $B$ vers $B'$), alors $\\mathbf{A}_{B'} = $ {{$\\mathbf{P}^{-1}\\mathbf{A}_B\\mathbf{P}$}} et $\\mathbf{A}_B = $ {{$\\mathbf{P}\\mathbf{A}_{B'}\\mathbf{P}^{-1}$}}.",
+      "explanation": "Lire $\\mathbf{P}\\mathbf{A}_{B'}\\mathbf{P}^{-1}$ de droite à gauche : passer dans $B'$ ($\\mathbf{P}^{-1}$), appliquer la transformation simple ($\\mathbf{A}_{B'}$), revenir dans $B$ ($\\mathbf{P}$).",
+      "source": "CM3 — EF2 Q1"
+    },
+    {
+      "id": "fc-cm3-04",
+      "chapter": "cm3",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "homogène",
+        "tp3"
+      ],
+      "front": "Dans le TP3 (visions de A, B et C en 4D homogène), pourquoi la 4e ligne d'une matrice de passage 4D doit-elle être $(0,\\; 0,\\; 0,\\; 1)$ ?",
+      "back": "Deux raisons essentielles :\n1. Pour que la 4e coordonnée du vecteur transformé $\\mathbf{p}'$ reste égale à **$1$** (sinon on ne peut plus composer avec une autre translation 4D).\n2. Pour que la matrice $4\\times 4$ soit **carrée et inversible**, permettant de calculer $\\mathbf{M}_{\\mathcal{B}\\to\\mathcal{A}} = \\mathbf{M}_{\\mathcal{A}\\to\\mathcal{B}}^{-1}$.",
+      "source": "TP3 Correction officielle"
+    },
+    {
+      "id": "fc-cm3-05",
+      "chapter": "cm3",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "tp3",
+        "symétrie"
+      ],
+      "front": "Dans le TP3, C voit le lapin à l'envers sous la surface ($z_{\\min} = m = -9{,}5$) et étiré 3 fois verticalement. Comment obtient-on la translation verticale $4m = -38$ ?",
+      "back": "Par recentrage autour du sol $z = m$ :\n1. Ramener le sol en $0$ : $z \\mapsto z - m$\n2. Retourner et étirer $\\times 3$ : $z \\mapsto -3(z - m)$\n3. Redescendre le sol en $m$ : $z' = -3(z - m) + m = -3z + 4m$\n\nAvec $m = -9{,}5$, on obtient $z' = -3z - 38$ : les pattes du reflet touchent exactement les pattes originales en $z = -9{,}5$.",
+      "hint": "Recentrer (-m), multiplier par -3, décentrer (+m).",
+      "source": "TP3 — Corrigé officiel"
+    },
+    {
+      "id": "fc-cm3-06",
+      "chapter": "cm3",
+      "type": "cloze",
+      "difficulty": 1,
+      "tags": [
+        "valeurs-propres",
+        "définition"
+      ],
+      "text": "Un vecteur {{$\\mathbf{p} \\neq \\mathbf{0}_E$}} est un **vecteur propre** de $\\mathbf{A}$ associé à la **valeur propre** $\\lambda$ si et seulement si {{$\\mathbf{A}\\mathbf{p} = \\lambda\\mathbf{p}$}}. L'**espace propre** associé à $\\lambda$ réunit tous ces vecteurs propres plus {{le vecteur nul $\\mathbf{0}_E$}}.",
+      "explanation": "Attention : le vecteur nul $\\mathbf{0}_E$ n'est JAMAIS un vecteur propre, mais il appartient bien à tout espace propre (pour que celui-ci soit un sous-espace vectoriel).",
+      "source": "CM3 slide 5"
+    },
+    {
+      "id": "fc-cm3-07",
+      "chapter": "cm3",
+      "type": "basic",
+      "difficulty": 1,
+      "tags": [
+        "valeurs-propres",
+        "intuition"
+      ],
+      "front": "Quelle est l'interprétation géométrique simple des vecteurs propres et des valeurs propres d'une matrice de transformation $\\mathbf{A}$ ?",
+      "back": "- Les **vecteurs propres** sont les directions (axes) selon lesquelles $\\mathbf{A}$ n'applique qu'une **homothétie** (pas de rotation hors de l'axe : juste un changement de taille et éventuellement de sens).\n- La **valeur propre** $\\lambda$ associée est le **rapport** de cette homothétie ($|\\lambda|>1$ étirement, $|\\lambda|<1$ contraction, $\\lambda<0$ retournement).",
+      "source": "CM3 slide 5"
+    },
+    {
+      "id": "fc-cm3-08",
+      "chapter": "cm3",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "puissances",
+        "dynamique"
+      ],
+      "front": "Comment se comporte la suite $\\mathbf{v}[n] = \\mathbf{A}^n \\mathbf{v}$ si toutes les valeurs propres de $\\mathbf{A}$ vérifient $|\\lambda_i| = 1$ (cas d'une isométrie) ?",
+      "back": "Il n'y a ni grossissement ni rétrécissement :\n- Pour une **rotation**, $\\mathbf{v}[n]$ tourne indéfiniment sur un cercle autour de l'origine.\n- Pour une **symétrie axiale**, $\\mathbf{v}[n]$ alterne de part et d'autre de l'axe ($\\lambda = 1$ sur l'axe, $\\lambda = -1$ orthogonalement).",
+      "source": "CM3 slide 7"
+    },
+    {
+      "id": "fc-cm3-09",
+      "chapter": "cm3",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "puissances",
+        "convergence"
+      ],
+      "text": "Si $\\mathbf{A} \\in \\mathbb{R}^{N\\times N}$ est diagonalisable avec une plus grande valeur propre dominante unique, alors pour un vecteur générique $\\mathbf{x}$, la suite normalisée $\\frac{\\mathbf{A}^n\\mathbf{x}}{\\|\\mathbf{A}^n\\mathbf{x}\\|_2}$ converge vers {{$\\pm \\mathbf{v}_{\\max}$}}, sauf si $\\mathbf{x}$ est déjà {{aligné avec un autre vecteur propre}}.",
+      "explanation": "C'est le principe exact de la méthode des puissances itérées utilisée dans l'exercice Google PageRank (TP4).",
+      "source": "CM3 slide 7 — CM4 slide 3"
+    },
+    {
+      "id": "fc-cm3-10",
+      "chapter": "cm3",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "valeurs-propres",
+        "exemple"
+      ],
+      "front": "Pour $\\mathbf{A} = \\mathbf{R}_\\theta \\begin{pmatrix}2 & 0 \\\\ 0 & -1\\end{pmatrix} \\mathbf{R}_{-\\theta}$ (CM3 slide 6), comment évolue un vecteur $\\mathbf{v}$ qui n'est aligné ni avec $\\mathbf{p}_1$ ($\\lambda_1=2$) ni avec $\\mathbf{p}_2$ ($\\lambda_2=-1$) ?",
+      "back": "En décomposant $\\mathbf{v} = \\alpha \\mathbf{p}_1 + \\beta \\mathbf{p}_2$, on obtient :\n$$\\mathbf{A}^n \\mathbf{v} = \\alpha\\, 2^n \\mathbf{p}_1 + \\beta\\,(-1)^n \\mathbf{p}_2$$\n\n- Le vecteur s'allonge vers l'infini dans la direction $\\pm\\mathbf{p}_1$ (dominée par $\\lambda_1 = 2$).\n- Il rebondit de part et d'autre de l'axe $\\mathbf{p}_1$ en gardant sa **distance à l'axe constante** (égale à $|\\beta| = \\|\\Pi_{\\mathbf{p}_2}(\\mathbf{v})\\|_2$).",
+      "source": "CM3 slide 6"
+    },
+    {
+      "id": "fc-cm3-11",
+      "chapter": "cm3",
+      "type": "basic",
+      "difficulty": 1,
+      "tags": [
+        "python",
+        "eig"
+      ],
+      "front": "Que retourne `val, vec = np.linalg.eig(A)` en NumPy ? Cite les 2 pièges classiques sur ses valeurs de retour.",
+      "back": "`val` est un vecteur 1D des valeurs propres ; `vec` est une matrice dont les **colonnes** (`vec[:, k]`) sont les vecteurs propres unitaires associés à `val[k]`.\n\n**2 pièges :**\n1. Les vecteurs propres sont les **colonnes**, jamais les lignes !\n2. `val` n'est **pas garanti trié** : toujours utiliser `np.argmax(np.real(val))` ou `np.argsort(-np.abs(val))`.",
+      "source": "CM4 Notebook — TP4"
+    },
+    {
+      "id": "fc-cm3-12",
+      "chapter": "cm3",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "rotation",
+        "valeurs-propres"
+      ],
+      "front": "Une matrice de rotation 2D d'angle $\\theta \\notin \\{0, \\pi\\}$ possède-t-elle des vecteurs propres réels ?",
+      "back": "**Non** : géométriquement, aucune droite réelle du plan ne reste invariante par une rotation d'angle $\\theta \\notin \\{0, \\pi\\}$.\n\nSes valeurs propres sont **complexes conjuguées** : $\\lambda = e^{\\pm i\\theta} = \\cos\\theta \\pm i\\sin\\theta$ (de module $|\\lambda| = 1$).",
+      "source": "CM3 — Propriétés des isométries"
+    },
+    {
+      "id": "fc-cm3-13",
+      "chapter": "cm3",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "non-commutativité",
+        "tp3"
+      ],
+      "front": "Dans le corrigé officiel du TP3, quelle différence géométrique observe-t-on entre $\\mathbf{H}\\mathbf{R}\\mathbf{p}$ et $\\mathbf{R}\\mathbf{H}\\mathbf{p}$ (avec $\\mathbf{H}$ homothétie horizontale et $\\mathbf{R}$ rotation de $45^\\circ$) ?",
+      "back": "- $\\mathbf{H}\\mathbf{R}\\mathbf{p}$ : on tourne le lapin de $45^\\circ$ d'abord, puis on l'élargit horizontalement **dans le repère de l'observateur**.\n- $\\mathbf{R}\\mathbf{H}\\mathbf{p}$ : on élargit le lapin dans son propre repère d'abord, puis on tourne l'ensemble de $45^\\circ$.\n\nComme $\\mathbf{H}\\mathbf{R} \\neq \\mathbf{R}\\mathbf{H}$, le résultat géométrique est différent !",
+      "source": "TP3 Corrigé officiel"
+    },
+    {
+      "id": "fc-cm4-01",
+      "chapter": "cm4",
+      "type": "cloze",
+      "difficulty": 1,
+      "tags": [
+        "diagonalisation",
+        "formule"
+      ],
+      "text": "Une matrice carrée $\\mathbf{A}$ est **diagonalisable** s'il existe une matrice inversible $\\mathbf{P}$ et une matrice diagonale $\\mathbf{D}$ telles que $\\mathbf{A} = $ {{$\\mathbf{P}\\mathbf{D}\\mathbf{P}^{-1}$}}. Sa puissance $n$-ième vaut alors $\\mathbf{A}^n = $ {{$\\mathbf{P}\\mathbf{D}^n\\mathbf{P}^{-1}$}}.",
+      "explanation": "La preuve est immédiate par télescopage : $\\mathbf{P}^{-1}\\mathbf{P} = \\mathrm{Id}$ à chaque produit intermédiaire. Calculer $\\mathbf{D}^n$ coûte $\\mathcal{O}(1)$ car on élève uniquement chaque valeur propre diagonale à la puissance $n$.",
+      "source": "CM4 slides 3 & 8"
+    },
+    {
+      "id": "fc-cm4-02",
+      "chapter": "cm4",
+      "type": "basic",
+      "difficulty": 3,
+      "tags": [
+        "piège",
+        "diagonalisable"
+      ],
+      "front": "Une matrice inversible est-elle toujours diagonalisable ? Donne le contre-exemple du cours et prouve qu'une matrice triangulaire non diagonale à $1$ sur la diagonale n'est jamais diagonalisable.",
+      "back": "**NON ! Inversible $\\neq$ Diagonalisable.**\n\n- **Contre-exemple :** $\\mathbf{A} = \\begin{pmatrix}1 & 0 & 0 \\\\ 1 & 1 & 0 \\\\ 1 & 1 & 1\\end{pmatrix}$ a $\\det(\\mathbf{A})=1\\neq 0$ (inversible), une unique valeur propre $\\lambda = 1$, mais un seul vecteur propre $(0,0,1)^t$.\n- **Preuve générale :** si elle était diagonalisable, son unique valeur propre étant $1$, on aurait $\\mathbf{D} = \\mathrm{Id}$, donc $\\mathbf{A} = \\mathbf{P}\\mathrm{Id}\\mathbf{P}^{-1} = \\mathrm{Id}$, contradiction dès qu'un terme hors diagonale est non nul !",
+      "hint": "Suppose A = P D P^-1 avec D = Id...",
+      "source": "CM4 slide 8 — Annale ES2 Q2-1"
+    },
+    {
+      "id": "fc-cm4-03",
+      "chapter": "cm4",
+      "type": "cloze",
+      "difficulty": 1,
+      "tags": [
+        "covariance",
+        "formule"
+      ],
+      "text": "La covariance empirique entre deux vecteurs $\\mathbf{u}, \\mathbf{v} \\in \\mathbb{R}^N$ de versions centrées $\\overline{\\mathbf{u}}, \\overline{\\mathbf{v}}$ vaut $\\mathrm{cov}(\\mathbf{u},\\mathbf{v}) = $ {{$\\frac{1}{N}\\,\\overline{\\mathbf{u}}^t\\overline{\\mathbf{v}}$}}. La matrice de covariance $\\mathbf{\\Sigma}$ est toujours {{symétrique}} et {{semi-définie positive}}.",
+      "explanation": "Parce qu'elle est symétrique réelle, $\\mathbf{\\Sigma}$ est **toujours diagonalisable** dans une **base orthonormée** ($\\mathbf{P}^{-1} = \\mathbf{P}^t$) à valeurs propres réelles $\\ge 0$.",
+      "source": "CM4 Notebook"
+    },
+    {
+      "id": "fc-cm4-04",
+      "chapter": "cm4",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "acp",
+        "interprétation"
+      ],
+      "front": "En ACP (Analyse en Composantes Principales), que représentent géométriquement les vecteurs propres $\\mathbf{p}_k$ et les valeurs propres $\\lambda_k$ de la matrice de covariance $\\mathbf{\\Sigma}$ ?",
+      "back": "- Les **vecteurs propres** $\\mathbf{p}_k$ sont les **axes principaux** (orthogonaux) du nuage de points.\n- Chaque **valeur propre** $\\lambda_k \\ge 0$ est la **variance** (étalement au carré) du nuage le long de $\\mathbf{p}_k$ ($\\sqrt{\\lambda_k}$ = écart-type).\n- La **direction privilégiée** du nuage est le vecteur propre associé à la **plus grande valeur propre** $\\lambda_{\\max}$.",
+      "source": "CM4 slides 4–7 — Annale ES1 Ex 1"
+    },
+    {
+      "id": "fc-cm4-05",
+      "chapter": "cm4",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "covariance",
+        "transformation"
+      ],
+      "front": "Si un nuage isotrope de covariance $\\mathbf{\\Sigma}_0 = \\mathrm{Id}$ est transformé par une matrice $\\mathbf{A}$, quelle est la covariance $\\mathbf{\\Sigma}'$ du nuage transformé, et pourquoi la pente ACP peut-elle légèrement différer des colonnes de $\\mathbf{A}$ ?",
+      "back": "$$\\mathbf{\\Sigma}' = \\mathbf{A}\\mathbf{\\Sigma}_0\\mathbf{A}^t = \\mathbf{A}\\mathbf{A}^t$$\n\nLa diagonalisation de $\\mathbf{\\Sigma}' = \\mathbf{P}\\mathbf{D}\\mathbf{P}^t$ impose une base de vecteurs propres **orthogonaux** ($\\mathbf{P}$ orthogonale). Si les colonnes de $\\mathbf{A}$ ne sont pas orthogonales (ex. $\\mathbf{A} = \\begin{pmatrix}5&0\\\\1&1\\end{pmatrix}$ en CM4), l'ACP « approche » $\\mathbf{A}$ par $\\mathbf{P}\\mathbf{D}^{1/2}\\mathbf{P}^t$, d'où un léger écart de pente ($0{,}205$ vs $0{,}2$).",
+      "source": "CM4 slide 6"
+    },
+    {
+      "id": "fc-cm4-06",
+      "chapter": "cm4",
+      "type": "basic",
+      "difficulty": 1,
+      "tags": [
+        "svd",
+        "motivation"
+      ],
+      "front": "Pourquoi a-t-on besoin de la **SVD** (Décomposition en Valeurs Singulières) par rapport à la diagonalisation en valeurs propres (EVD) ?",
+      "back": "Parce que l'EVD ($\\mathbf{A} = \\mathbf{P}\\mathbf{D}\\mathbf{P}^{-1}$) ne fonctionne que pour les matrices **carrées et diagonalisables**.\n\nLa **SVD** existe pour **absolument toutes les matrices** $\\mathbf{M} \\in \\mathcal{M}_{m,n}(\\mathbb{K})$ : rectangulaires, non inversibles, de rang incomplet ou non diagonalisables !",
+      "source": "CM4 slide 10 — Annale ES2 Q2-2"
+    },
+    {
+      "id": "fc-cm4-07",
+      "chapter": "cm4",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "svd",
+        "formule"
+      ],
+      "text": "La SVD factorise toute matrice $\\mathbf{M} \\in \\mathcal{M}_{m,n}(\\mathbb{K})$ sous la forme $\\mathbf{M} = $ {{$\\mathbf{U}\\mathbf{S}\\mathbf{V}^*$}}, où $\\mathbf{U}$ est de taille {{$m \\times m$}} unitaire, $\\mathbf{V}$ de taille {{$n \\times n$}} unitaire, et $\\mathbf{S}$ ($m\\times n$) porte sur sa diagonale les valeurs singulières $s_1 \\ge \\dots \\ge s_\\ell \\ge 0$.",
+      "explanation": "Sur $\\mathbb{R}$, $\\mathbf{U}$ et $\\mathbf{V}$ sont orthogonales ($\\mathbf{U}\\mathbf{U}^t = \\mathrm{Id}_m$, $\\mathbf{V}\\mathbf{V}^t = \\mathrm{Id}_n$) et $\\mathbf{M} = \\mathbf{U}\\mathbf{S}\\mathbf{V}^t$.",
+      "source": "CM4 slide 11"
+    },
+    {
+      "id": "fc-cm4-08",
+      "chapter": "cm4",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "svd",
+        "géométrie"
+      ],
+      "front": "Décris dans l'ordre les **3 étapes géométriques** appliquées à un vecteur $\\mathbf{x} \\in \\mathbb{R}^n$ lorsqu'on le multiplie par $\\mathbf{M} = \\mathbf{U}\\mathbf{S}\\mathbf{V}^t$.",
+      "back": "On lit **de droite à gauche** :\n1. **$\\mathbf{V}^t$** : applique une première **isométrie** (rotation/réflexion) dans $\\mathbb{R}^n$ pour aligner les axes.\n2. **$\\mathbf{S}$** : **étire ou aplatit** chaque axe d'un facteur $s_k$ (étire si $s_k > 1$, comprime si $s_k < 1$) et passe de $\\mathbb{R}^n$ à $\\mathbb{R}^m$.\n3. **$\\mathbf{U}$** : applique une seconde **isométrie** (rotation/réflexion) dans $\\mathbb{R}^m$.",
+      "source": "CM4 slide 12 — Annale ES2 Q2-2"
+    },
+    {
+      "id": "fc-cm4-09",
+      "chapter": "cm4",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "svd",
+        "acp"
+      ],
+      "text": "Si $\\mathbf{A} = \\mathbf{U}\\mathbf{S}\\mathbf{V}^t$, alors la matrice de covariance vérifie $\\mathbf{A}\\mathbf{A}^t = $ {{$\\mathbf{U}(\\mathbf{S}\\mathbf{S}^t)\\mathbf{U}^t$}}. Donc les colonnes de $\\mathbf{U}$ sont les {{vecteurs propres}} de $\\mathbf{A}\\mathbf{A}^t$, et ses valeurs propres sont {{$s_k^2$}}.",
+      "explanation": "Preuve en 1 ligne : $(\\mathbf{U}\\mathbf{S}\\mathbf{V}^t)(\\mathbf{V}\\mathbf{S}^t\\mathbf{U}^t) = \\mathbf{U}\\mathbf{S}\\mathrm{Id}\\mathbf{S}^t\\mathbf{U}^t = \\mathbf{U}(\\mathbf{S}\\mathbf{S}^t)\\mathbf{U}^t$.",
+      "source": "TP4 Partie 4"
+    },
+    {
+      "id": "fc-cm4-10",
+      "chapter": "cm4",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "tp4",
+        "fibonacci"
+      ],
+      "front": "Comment réécrit-on la suite de Fibonacci $x_{n+1} = x_n + x_{n-1}$ sous forme matricielle, et quel est le gain de complexité en la diagonalisant (TP4) ?",
+      "back": "Avec $\\mathbf{y}_n = \\begin{pmatrix}x_{n+1} \\\\ x_n\\end{pmatrix}$ (ou $\\begin{pmatrix}x_n \\\\ x_{n+1}\\end{pmatrix}$), on a $\\mathbf{y}_n = \\mathbf{A}^n \\mathbf{y}_0$ où $\\mathbf{A} = \\begin{pmatrix}1 & 1 \\\\ 1 & 0\\end{pmatrix}$.\n\n- Boucle de $n$ produits : **$\\mathcal{O}(n)$**.\n- Diagonalisation $\\mathbf{P}\\mathbf{D}^n\\mathbf{P}^{-1}$ : **$\\mathcal{O}(1)$** (puissance sur les 2 scalaires $\\lambda_1 = \\varphi \\approx 1{,}618$ et $\\lambda_2 \\approx -0{,}618$), au prix d'un risque d'*overflow* flottant pour $n > 1474$.",
+      "source": "TP4 Exercice 1"
+    },
+    {
+      "id": "fc-cm4-11",
+      "chapter": "cm4",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "tp4",
+        "pagerank"
+      ],
+      "front": "Dans Google PageRank (TP4), pourquoi une page avec **4 citations reçues** (Page 5) peut-elle obtenir un score plus élevé qu'une page avec **5 citations** (Page 2) ?",
+      "back": "Parce que le produit $(\\mathbf{A}\\mathbf{v})_i = \\sum_j A_{i,j} v_j$ est une **somme pondérée par l'importance $v_j$ des pages citantes** !\n\nÀ l'équilibre ($\\mathbf{A}\\mathbf{v} = \\lambda_{\\max}\\mathbf{v}$, vecteur propre dominant), être cité par peu de pages très importantes rapporte plus qu'être cité par beaucoup de pages peu influentes.",
+      "source": "TP4 Exercice 2"
+    },
+    {
+      "id": "fc-cm4-12",
+      "chapter": "cm4",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "tp4",
+        "acp"
+      ],
+      "front": "Dans le TP4 Exercice 3, pourquoi ne peut-on pas appliquer l'ACP directement sur le nuage 2D $(x, z)$ pour retrouver $z = \\alpha x^2 + \\beta x + \\gamma$, et quelle est l'astuce utilisée ?",
+      "back": "L'ACP (via la matrice de covariance) ne capture que les **relations linéaires** (droites/plans), pas une parabole !\n\n**Astuce :** on pose $y = x^2$ pour plonger les points dans un espace 3D $(x, y, z)$ où l'équation devient un **plan linéaire** $z = \\alpha y + \\beta x + \\gamma$. Le 1er vecteur propre 3D donne $\\hat\\alpha = v_{1,z}/v_{1,y}$, puis on retire $\\hat\\alpha x^2$ pour retrouver $\\hat\\beta$ et $\\hat\\gamma$ par ACP 2D.",
+      "source": "TP4 Exercice 3"
+    },
+    {
+      "id": "fc-cm4-13",
+      "chapter": "cm4",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "fourier",
+        "complexité"
+      ],
+      "text": "Une convolution 1D s'écrit $\\mathbf{y} = \\mathbf{A}\\mathbf{x}$ où $\\mathbf{A}$ se factorise dans la base de Fourier par $\\mathbf{A} = $ {{$\\mathbf{F}^{-1}\\,\\mathrm{Diag}(\\widehat{\\mathbf{k}})\\,\\mathbf{F}$}}. Utiliser la FFT réduit la complexité de {{$\\mathcal{O}(n^2)$}} à {{$\\mathcal{O}(n\\log n)$}}.",
+      "explanation": "On retrouve la structure $\\mathbf{P}\\mathbf{D}\\mathbf{P}^{-1}$ : la matrice de convolution devient diagonale dans l'espace fréquentiel.",
+      "source": "CM4 slides 13–15"
+    },
+    {
+      "id": "fc-cm4-14",
+      "chapter": "cm4",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "python",
+        "svd"
+      ],
+      "front": "Cite les **2 pièges NumPy** sur les sorties de `U, S, Vh = np.linalg.svd(A)`.",
+      "back": "1. **`S` est un vecteur 1D** (pas une matrice 2D !) contenant les valeurs singulières triées décroissantes : pour multiplier, il faut utiliser `np.diag(S)`.\n2. **`Vh` est déjà transposée** ($\\mathbf{V}^t$ ou $\\mathbf{V}^*$) : ne pas la transposer une deuxième fois avant de l'appliquer à un vecteur !",
+      "source": "CM4 Notebook — Annale ES2 Q2-2"
+    },
+    {
+      "id": "fc-es2-01",
+      "chapter": "es2",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "numpy",
+        "piège"
+      ],
+      "text": "Si un nuage de points `XYZ` est stocké **en lignes** de forme `(N, 3)`, pour lui appliquer une matrice `M` `(3, 3)` on écrit impérativement {{`(M @ XYZ.T).T`}} et jamais `XYZ @ M`, qui calculerait l'application de {{$\\mathbf{M}^t$}}.",
+      "explanation": "En algèbre linéaire, une matrice s'applique à gauche d'un vecteur colonne. `XYZ @ M` donne $(M^t XYZ^t)^t$, ce qui inverse par exemple le sens d'une rotation !",
+      "source": "CM1 — TD2 — ES2 Notebook"
+    },
+    {
+      "id": "fc-es2-02",
+      "chapter": "es2",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "numpy",
+        "piège"
+      ],
+      "text": "En NumPy, l'opérateur `*` effectue le produit {{terme à terme}} et `A ** k` élève chaque coefficient séparément à la puissance $k$. Pour le produit matriciel et la puissance matricielle, on utilise {{`@`}} et {{`np.linalg.matrix_power(A, k)`}}.",
+      "explanation": "Piège fatal dans l'ES2 Q2-2 où il faut calculer $\\mathbf{A}^5$ et $\\mathbf{A}^{20}$ !",
+      "source": "CM1 Notebook — ES2 Q2-2"
+    },
+    {
+      "id": "fc-es2-03",
+      "chapter": "es2",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "ef1",
+        "quadratique"
+      ],
+      "front": "Comment développe-t-on une forme quadratique $\\mathbf{x}^t \\mathbf{M} \\mathbf{x}$ en polynôme ? Application : $\\mathbf{x}^t \\begin{pmatrix}4 & 2 \\\\ 2 & 4\\end{pmatrix} \\mathbf{x}$.",
+      "back": "$$\\mathbf{x}^t \\mathbf{M} \\mathbf{x} = \\sum_i m_{i,i} x_i^2 + \\sum_{i < j} (m_{i,j} + m_{j,i}) x_i x_j$$\n\nLes termes hors diagonale s'**additionnent** !\nIci : $4x_1^2 + (2+2)x_1x_2 + 4x_2^2 = 4x_1^2 + 4x_1x_2 + 4x_2^2$ (et NON $4(x_1+x_2)^2 = 4x_1^2 + 8x_1x_2 + 4x_2^2$).",
+      "source": "EF1 Q21"
+    },
+    {
+      "id": "fc-es2-04",
+      "chapter": "es2",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "ef2",
+        "diagonalisable"
+      ],
+      "front": "Comment écrire en Python la fonction `is_diagonalizable(A)` (EF2 Q6) qui renvoie `True` ou `False` de manière fiable face aux erreurs d'arrondi $10^{-16}$ ?",
+      "code": {
+        "language": "python",
+        "content": "def is_diagonalizable(A):\n    # Compléter en 2 lignes (np.linalg importé comme lin)"
+      },
+      "back": "```python\ndef is_diagonalizable(A):\n    _, P = lin.eig(A)\n    return bool(lin.matrix_rank(P) == A.shape[0])\n```\n`A` est diagonalisable ssi la matrice `P` des vecteurs propres est inversible (rang plein $= n$). `matrix_rank` gère automatiquement la tolérance numérique face aux colonnes quasi-colinéaires à $10^{-16}$ près.",
+      "source": "EF2 Q6 — ES2 Q2-1"
+    },
+    {
+      "id": "fc-es2-05",
+      "chapter": "es2",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "ef2",
+        "changement-base"
+      ],
+      "front": "Comment écrire la fonction `base_eig(A)` (EF2 Q1) qui retourne la matrice `A` exprimée dans la base de ses vecteurs propres ?",
+      "back": "```python\ndef base_eig(A):\n    _, P = lin.eig(A)\n    return lin.inv(P) @ A @ P\n```\nAttention au sens du changement de base : $\\mathbf{A}_{B'} = \\mathbf{P}^{-1}\\mathbf{A}_B\\mathbf{P}$ (qui donne la matrice diagonale $\\mathbf{D}$), et NON $\\mathbf{P}\\mathbf{A}\\mathbf{P}^{-1}$ !",
+      "source": "EF2 Q1 — CM3"
+    },
+    {
+      "id": "fc-es2-06",
+      "chapter": "es2",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "ef2",
+        "récurrence"
+      ],
+      "front": "Quelle matrice compagnon $3\\times 3$ permet de vectoriser la suite récurrente d'ordre 3 (EF2 Q2) : $u^{[n+1]} = 2u^{[n]} - u^{[n-1]} + 0{,}5 u^{[n-2]}$ ?",
+      "back": "En posant $\\mathbf{y}_k = \\begin{pmatrix}u^{[k]} \\\\ u^{[k-1]} \\\\ u^{[k-2]}\\end{pmatrix}$, on a $\\mathbf{y}_{n+1} = \\mathbf{M}\\mathbf{y}_n$ avec :\n$$\\mathbf{M} = \\begin{pmatrix} 2 & -1 & 0{,}5 \\\\ 1 & 0 & 0 \\\\ 0 & 1 & 0 \\end{pmatrix}$$\n\nPour $n \\ge 2$ : `u_n = (lin.matrix_power(M, n - 2) @ y2)[0]` avec `y2 = np.array([1., 1., 1.])`.",
+      "source": "EF2 Q2"
+    },
+    {
+      "id": "fc-es2-07",
+      "chapter": "es2",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "ef2",
+        "corrélation"
+      ],
+      "text": "La corrélation de Pearson vaut $\\mathrm{corr}(\\mathbf{u},\\mathbf{v}) = \\frac{\\mathrm{cov}(\\mathbf{u},\\mathbf{v})}{\\sigma_u \\sigma_v}$, qui est géométriquement le {{cosinus de l'angle}} entre les vecteurs centrés. En NumPy, `np.cov` divise par {{$N-1$}} par défaut alors que `.std()` divise par {{$N$}}.",
+      "explanation": "Pour éviter l'incohérence $N/(N-1)$, calculer `np.mean((x - x.mean()) * (y - y.mean())) / (x.std() * y.std())`.",
+      "source": "EF2 Q3"
+    },
+    {
+      "id": "fc-es2-08",
+      "chapter": "es2",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "ef2",
+        "acp"
+      ],
+      "front": "Comment écrire `direction_principale(nuage)` (EF2 Q4) prenant un nuage 3D de forme `(3, N)` et retournant sa direction principale normalisée ?",
+      "back": "```python\ndef direction_principale(nuage):\n    val, vec = lin.eig(np.cov(nuage))\n    return vec[:, np.argmax(np.real(val))]\n```\n`np.cov(nuage)` attend exactement des variables en **lignes** `(d, N)`, et `lin.eig` renvoie déjà des colonnes unitaires (norme $\\ell_2 = 1$).",
+      "source": "EF2 Q4"
+    },
+    {
+      "id": "fc-es2-09",
+      "chapter": "es2",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "es1",
+        "piège"
+      ],
+      "front": "Dans l'annale ES1 Ex 1, trois vecteurs non nuls de $\\mathbb{R}^3$ ont leurs produits scalaires 2 à 2 nuls et des normes $\\sqrt{11}, \\sqrt{6}, \\sqrt{66}$. Quelle est la formulation exacte attendue ?",
+      "back": "Ils sont **orthogonaux 2 à 2** (produits scalaires nuls) dans $\\mathbb{R}^3$, donc ils forment une famille **libre et génératrice** : c'est une **base orthogonale**, mais **pas orthonormée** de $\\mathbb{R}^3$ (car leurs normes sont différentes de $1$).",
+      "source": "Annale ES1 Ex 1"
+    },
+    {
+      "id": "fc-es2-10",
+      "chapter": "es2",
+      "type": "basic",
+      "difficulty": 3,
+      "tags": [
+        "es2",
+        "vectorisation"
+      ],
+      "front": "Dans l'annale ES2 Q2-1 c) (Bonus « Dépasse les attentes »), que vaut $\\mathbf{A}^n$ pour $\\mathbf{A} = \\begin{pmatrix}1&0&0\\\\1&1&0\\\\1&1&1\\end{pmatrix}$, et quelle **limite de la vectorisation** cela illustre-t-il ?",
+      "back": "$$\\mathbf{A}^n = \\begin{pmatrix} 1 & 0 & 0 \\\\ n & 1 & 0 \\\\ \\frac{n(n+1)}{2} & n & 1 \\end{pmatrix}$$\n\n**Limite :** $\\mathbf{A}$ n'étant pas diagonalisable, on ne peut pas accélérer $\\mathbf{A}^n$ par $\\mathbf{P}\\mathbf{D}^n\\mathbf{P}^{-1}$. Construire directement les coefficients par leur formule analytique en $n$ est plus efficace en $\\mathcal{O}(1)$ que des produits matriciels itérés.",
+      "source": "Annale ES2 Q2-1 c)"
+    },
+    {
+      "id": "fc-es2-11",
+      "chapter": "es2",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "ef2",
+        "lecture-spectre"
+      ],
+      "front": "Quels sont les **3 réflexes visuels** pour associer rapidement un nuage de points 2D/3D à son spectre $(\\lambda_i, \\mathbf{p}_i)$ (EF2 Q5 & CM4 slide 7) ?",
+      "back": "1. **Dimension :** 2 valeurs propres $\\to$ 2D ; 3 valeurs propres $\\to$ 3D.\n2. **Ratio des $\\lambda_i$ (forme) :** une $\\lambda_i = 0$ $\\to$ nuage plat/droite ; $\\lambda_{\\max} \\gg \\lambda_{\\min}$ $\\to$ cigare fin ; $\\lambda_1 \\approx \\lambda_2$ $\\to$ disque/sphère large.\n3. **Direction de $\\mathbf{p}_{\\max}$ (pente) :** même signe sur $x,y$ $\\to$ diagonale montante ; signes opposés $\\to$ descendante ; $|p_y|\\gg|p_x|$ $\\to$ vertical.",
+      "source": "EF2 Q5 — CM4 slide 7"
+    },
+    {
+      "id": "fc-es2-12",
+      "chapter": "es2",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "numpy",
+        "ef1"
+      ],
+      "text": "Pour construire en NumPy une matrice $\\mathbf{B}$ dont les **colonnes** sont les vecteurs `u` et `v`, on écrit {{`np.array([u, v]).T`}}. Pour calculer la norme euclidienne d'un vecteur `v` sans `norm`, on écrit {{`np.sqrt(v @ v)`}}.",
+      "explanation": "Oublier `.T` dans `np.array([dh, dv]).T` (TP2 `mirror`) rend `B.T @ B` de taille $3\\times 3$ et rang 2, donc singulière (`LinAlgError`) !",
+      "source": "CM1 — TP2 — EF1 Q17"
+    }
+  ],
+  "qcm": [
+    {
+      "id": "qcm-cm1-01",
+      "chapter": "cm1",
+      "difficulty": 1,
+      "tags": [
+        "base",
+        "td1"
+      ],
+      "question": "On considère les deux vecteurs $\\mathbf{u}_1 = (1, 1, 0)^t$ et $\\mathbf{u}_2 = (1, 3, 0)^t$ dans $\\mathbb{R}^3$. Quelle affirmation est exacte ?",
+      "choices": [
+        {
+          "text": "La famille est libre, mais elle n'est pas génératrice de $\\mathbb{R}^3$",
+          "correct": true,
+          "feedback": "Exact ! Les deux vecteurs ne sont pas colinéaires (donc libres), mais avec 2 vecteurs (et une 3e coordonnée nulle) ils ne peuvent pas engendrer tout $\\mathbb{R}^3$."
+        },
+        {
+          "text": "La famille est génératrice de $\\mathbb{R}^3$, mais elle n'est pas libre",
+          "correct": false,
+          "feedback": "Faux : il faut au moins 3 vecteurs pour engendrer $\\mathbb{R}^3$, et ici les deux vecteurs sont bien indépendants."
+        },
+        {
+          "text": "La famille est libre et génératrice, donc une base de $\\mathbb{R}^3$",
+          "correct": false,
+          "feedback": "Faux : une base de $\\mathbb{R}^3$ doit contenir exactement 3 vecteurs (impossible d'atteindre $(0,0,1)^t$)."
+        },
+        {
+          "text": "La famille n'est ni libre ni génératrice dans l'espace $\\mathbb{R}^3$",
+          "correct": false,
+          "feedback": "Faux : $\\lambda_1 \\mathbf{u}_1 + \\lambda_2 \\mathbf{u}_2 = \\mathbf{0}$ donne $\\lambda_1 + \\lambda_2 = 0$ et $\\lambda_1 + 3\\lambda_2 = 0$, soit $\\lambda_1 = \\lambda_2 = 0$ (libre)."
+        }
+      ],
+      "explanation": "Une famille libre de $k$ vecteurs dans $\\mathbb{R}^n$ n'est une base que si $k = n$. Ici $k=2 < 3$, elle engendre seulement le plan $z=0$.",
+      "source": "CM1 slide 5 — TD1 Ex 3"
+    },
+    {
+      "id": "qcm-cm1-02",
+      "chapter": "cm1",
+      "difficulty": 1,
+      "tags": [
+        "dimensions",
+        "td1"
+      ],
+      "question": "Soient $\\mathbf{A} \\in \\mathbb{R}^{2\\times 3}$, $\\mathbf{B} \\in \\mathbb{R}^{5\\times 2}$ et $\\mathbf{C} \\in \\mathbb{R}^{3\\times 5}$. Quel produit est bien défini et de taille $5 \\times 5$ ?",
+      "choices": [
+        {
+          "text": "Le produit matriciel $\\mathbf{B}\\mathbf{A}\\mathbf{C}$",
+          "correct": true,
+          "feedback": "Exact ! $(5\\times 2)(2\\times 3)(3\\times 5)$ a des dimensions internes compatibles et donne une matrice $5\\times 5$."
+        },
+        {
+          "text": "Le produit matriciel $\\mathbf{A}\\mathbf{C}\\mathbf{B}$",
+          "correct": false,
+          "feedback": "Faux : $\\mathbf{A}\\mathbf{C}\\mathbf{B}$ est bien défini mais donne une matrice de taille $2\\times 2$, pas $5\\times 5$."
+        },
+        {
+          "text": "Le produit matriciel $\\mathbf{C}\\mathbf{B}\\mathbf{A}$",
+          "correct": false,
+          "feedback": "Faux : $\\mathbf{C}\\mathbf{B}\\mathbf{A}$ est bien défini mais donne une matrice de taille $3\\times 3$, pas $5\\times 5$."
+        },
+        {
+          "text": "Le produit matriciel $\\mathbf{A}\\mathbf{B}\\mathbf{C}$",
+          "correct": false,
+          "feedback": "Faux : $\\mathbf{A}\\mathbf{B}$ est impossible car $\\mathbf{A}$ a 3 colonnes alors que $\\mathbf{B}$ a 5 lignes ($3 \\neq 5$)."
+        }
+      ],
+      "explanation": "On vérifie toujours l'enchaînement des dimensions internes : $(m\\times p)(p\\times q) \\to (m\\times q)$.",
+      "source": "TD1 Ex 2"
+    },
+    {
+      "id": "qcm-cm1-03",
+      "chapter": "cm1",
+      "difficulty": 2,
+      "tags": [
+        "transposée",
+        "piège"
+      ],
+      "question": "Soit $\\mathbf{y} = \\mathbf{A}\\mathbf{x}$ avec $\\mathbf{x}$ un vecteur colonne. Si l'on souhaite obtenir le vecteur ligne $\\mathbf{y}^t$ à partir du vecteur ligne $\\mathbf{x}^t$, quelle expression est correcte ?",
+      "choices": [
+        {
+          "text": "$\\mathbf{y}^t = \\mathbf{x}^t \\mathbf{A}^t$",
+          "correct": true,
+          "feedback": "Exact ! Par la règle $(\\mathbf{A}\\mathbf{B})^t = \\mathbf{B}^t\\mathbf{A}^t$, on a $(\\mathbf{A}\\mathbf{x})^t = \\mathbf{x}^t\\mathbf{A}^t$."
+        },
+        {
+          "text": "$\\mathbf{y}^t = \\mathbf{x}^t \\mathbf{A}$",
+          "correct": false,
+          "feedback": "Piège classique du CM1 slide 7 ! Ne pas transposer $\\mathbf{A}$ applique en réalité $\\mathbf{A}^t$ au vecteur $\\mathbf{x}$."
+        },
+        {
+          "text": "$\\mathbf{y}^t = \\mathbf{A}^t \\mathbf{x}^t$",
+          "correct": false,
+          "feedback": "Faux : les dimensions sont incompatibles (et l'ordre n'a pas été inversé lors de la transposition)."
+        },
+        {
+          "text": "$\\mathbf{y}^t = \\mathbf{x}^t \\mathbf{A}^{-1}$",
+          "correct": false,
+          "feedback": "Faux : cela n'est vrai que si $\\mathbf{A}$ est orthogonale ($\\mathbf{A}^t = \\mathbf{A}^{-1}$), pas pour une matrice générale."
+        }
+      ],
+      "explanation": "Transposer un produit inverse toujours l'ordre des facteurs : $(\\mathbf{A}\\mathbf{x})^t = \\mathbf{x}^t \\mathbf{A}^t$.",
+      "source": "CM1 slide 7"
+    },
+    {
+      "id": "qcm-cm1-04",
+      "chapter": "cm1",
+      "difficulty": 2,
+      "tags": [
+        "déterminant",
+        "td1"
+      ],
+      "question": "Que vaut le déterminant de la matrice $\\mathbf{A} = \\begin{pmatrix} 0 & 3 & 1 \\\\ -1 & 0 & 1 \\\\ 2 & -1 & 1 \\end{pmatrix}$ ?",
+      "choices": [
+        {
+          "text": "$\\det(\\mathbf{A}) = 10$",
+          "correct": true,
+          "feedback": "Exact ! Par Sarrus : $(0 + 6 + 1) - (0 + 0 - 3) = 7 - (-3) = 10$."
+        },
+        {
+          "text": "$\\det(\\mathbf{A}) = 4$",
+          "correct": false,
+          "feedback": "Erreur de signe classique : tu as fait $7 - 3 = 4$ au lieu de $7 - (-3) = 10$ sur la diagonale montante $1\\cdot(-1)\\cdot 3 = -3$."
+        },
+        {
+          "text": "$\\det(\\mathbf{A}) = -10$",
+          "correct": false,
+          "feedback": "Erreur d'ordre dans Sarrus : on soustrait les diagonales montantes aux diagonales descendantes, pas l'inverse."
+        },
+        {
+          "text": "$\\det(\\mathbf{A}) = 6$",
+          "correct": false,
+          "feedback": "Faux : tu as oublié les produits $1\\cdot(-1)\\cdot(-1) = +1$ et $-(-3) = +3$."
+        }
+      ],
+      "explanation": "Règle de Sarrus : $(0\\cdot 0\\cdot 1 + 3\\cdot 1\\cdot 2 + 1\\cdot(-1)\\cdot(-1)) - (2\\cdot 0\\cdot 1 + (-1)\\cdot 1\\cdot 0 + 1\\cdot(-1)\\cdot 3) = 7 - (-3) = 10$.",
+      "source": "TD1 Ex 5"
+    },
+    {
+      "id": "qcm-cm1-05",
+      "chapter": "cm1",
+      "difficulty": 2,
+      "tags": [
+        "inverse",
+        "comatrice"
+      ],
+      "question": "Quelle est la matrice inverse de $\\mathbf{A} = \\begin{pmatrix} 2 & 3 \\\\ 1 & 2 \\end{pmatrix}$ ?",
+      "choices": [
+        {
+          "text": "$\\begin{pmatrix} 2 & -3 \\\\ -1 & 2 \\end{pmatrix}$",
+          "correct": true,
+          "feedback": "Exact ! $\\det(\\mathbf{A}) = 4 - 3 = 1$, on échange la diagonale et on change le signe des hors-diagonaux."
+        },
+        {
+          "text": "$\\begin{pmatrix} 2 & -1 \\\\ -3 & 2 \\end{pmatrix}$",
+          "correct": false,
+          "feedback": "Faux : c'est la comatrice non transposée ! En $2\\times 2$, les termes hors diagonale ne changent pas de place, seulement de signe."
+        },
+        {
+          "text": "$\\begin{pmatrix} -2 & 3 \\\\ 1 & -2 \\end{pmatrix}$",
+          "correct": false,
+          "feedback": "Faux : les signes sont inversés ; le produit avec $\\mathbf{A}$ donnerait $-\\mathrm{Id}$ au lieu de $+\\mathrm{Id}$."
+        },
+        {
+          "text": "$\\begin{pmatrix} 2 & 1 \\\\ 3 & 2 \\end{pmatrix}$",
+          "correct": false,
+          "feedback": "Faux : c'est simplement la transposée $\\mathbf{A}^t$, qui ne vaut $\\mathbf{A}^{-1}$ que pour une matrice orthogonale."
+        }
+      ],
+      "explanation": "Pour $\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}$, l'inverse vaut $\\frac{1}{ad-bc}\\begin{pmatrix}d&-b\\\\-c&a\\end{pmatrix}$. Toujours vérifier mentalement la 1re ligne du produit $\\mathbf{A}\\mathbf{A}^{-1}$.",
+      "source": "CM1 slide 12 — TD1 Ex 6"
+    },
+    {
+      "id": "qcm-cm1-06",
+      "chapter": "cm1",
+      "difficulty": 2,
+      "tags": [
+        "isométrie",
+        "symétrie"
+      ],
+      "question": "Parmi les propriétés suivantes, lesquelles caractérisent une matrice de symétrie axiale $\\mathbf{S}_\\theta$ (passant par l'origine) ?",
+      "choices": [
+        {
+          "text": "Elle est orthogonale ($\\mathbf{S}_\\theta^t \\mathbf{S}_\\theta = \\mathrm{Id}$)",
+          "correct": true,
+          "feedback": "Exact ! Toute symétrie centrée appartient au groupe orthogonal (conserve longueurs et angles)."
+        },
+        {
+          "text": "Elle est involutive ($\\mathbf{S}_\\theta^2 = \\mathrm{Id}$) et symétrique ($\\mathbf{S}_\\theta^t = \\mathbf{S}_\\theta$)",
+          "correct": true,
+          "feedback": "Exact ! Refléter deux fois ramène à l'identité, et $\\begin{pmatrix}\\cos 2\\theta & \\sin 2\\theta \\\\ \\sin 2\\theta & -\\cos 2\\theta\\end{pmatrix}$ est symétrique."
+        },
+        {
+          "text": "Son déterminant vaut $+1$ (isométrie directe)",
+          "correct": false,
+          "feedback": "Faux : une symétrie inverse l'orientation, donc $\\det(\\mathbf{S}_\\theta) = -\\cos^2(2\\theta) - \\sin^2(2\\theta) = -1$."
+        },
+        {
+          "text": "Elle commute avec toutes les rotations $\\mathbf{R}_\\alpha$",
+          "correct": false,
+          "feedback": "Faux : en général $\\mathbf{R}_\\alpha \\mathbf{S}_\\theta \\neq \\mathbf{S}_\\theta \\mathbf{R}_\\alpha$ (d'ailleurs $\\mathbf{R}_\\theta \\mathbf{S}_x \\mathbf{R}_{-\\theta} = \\mathbf{S}_\\theta \\neq \\mathbf{S}_x$)."
+        }
+      ],
+      "explanation": "Une symétrie axiale est orthogonale, symétrique, involutive et de déterminant $-1$ (contrairement aux rotations qui ont $\\det = +1$).",
+      "source": "CM1 slide 13 — Notebook CM1"
+    },
+    {
+      "id": "qcm-cm1-07",
+      "chapter": "cm1",
+      "difficulty": 2,
+      "tags": [
+        "affine",
+        "tp1",
+        "piège"
+      ],
+      "question": "Pour refléter un point $\\mathbf{u}$ par rapport à un axe incliné de $\\theta$ passant par $\\mathbf{p} = (2, -1)^t$ (TD2 Ex 1 / TP1), quelle formule est correcte ?",
+      "choices": [
+        {
+          "text": "$\\mathbf{v} = \\mathbf{S}_\\theta(\\mathbf{u} - \\mathbf{p}) + \\mathbf{p}$",
+          "correct": true,
+          "feedback": "Exact ! On recentre en soustrayant $\\mathbf{p}$, on applique la symétrie centrée $\\mathbf{S}_\\theta$, puis on revient avec $+\\mathbf{p}$."
+        },
+        {
+          "text": "$\\mathbf{v} = \\mathbf{S}_\\theta \\mathbf{u} + \\mathbf{p}$",
+          "correct": false,
+          "feedback": "Faux : si $\\mathbf{u} = \\mathbf{p}$, tu obtiendrais $\\mathbf{S}_\\theta\\mathbf{p} + \\mathbf{p} \\neq \\mathbf{p}$, alors qu'un point sur l'axe doit rester fixe !"
+        },
+        {
+          "text": "$\\mathbf{v} = \\mathbf{S}_\\theta(\\mathbf{u} + \\mathbf{p}) - \\mathbf{p}$",
+          "correct": false,
+          "feedback": "Erreur de signe : pour ramener $\\mathbf{p}$ à l'origine $(0,0)$, il faut soustraire $\\mathbf{p}$, pas l'ajouter."
+        },
+        {
+          "text": "$\\mathbf{v} = \\mathbf{S}_\\theta(\\mathbf{u} - 2\\mathbf{p})$",
+          "correct": false,
+          "feedback": "Piège explicitement signalé dans le TD2 ! $\\mathbf{S}_\\theta$ est linéaire et ne commute pas avec la translation : $+\\mathbf{p}$ reste en dehors de $\\mathbf{S}_\\theta$."
+        }
+      ],
+      "explanation": "Réflexe de vérification immédiate sur toute transformation centrée en $\\mathbf{p}$ : remplacer $\\mathbf{u}$ par $\\mathbf{p}$ doit redonner $\\mathbf{p}$ !",
+      "source": "TD2 Ex 1 — TP1 Partie 1"
+    },
+    {
+      "id": "qcm-cm1-08",
+      "chapter": "cm1",
+      "difficulty": 2,
+      "tags": [
+        "drones",
+        "tp1"
+      ],
+      "question": "Dans le spectacle de drones 3D (TD2/TP1), le lapin centré en $(0,0,0)$ regarde vers $+x$. Pour qu'il vole **de profil face au mouvement** sur un cercle horizontal de rayon $30\\,$m à altitude $50\\,$m, quel vecteur de translation initial $\\mathbf{v}$ choisit-on ?",
+      "choices": [
+        {
+          "text": "$\\mathbf{v} = (0, 30, 50)^t$ avec une rotation horaire autour de $Oz$",
+          "correct": true,
+          "feedback": "Exact ! Placé sur $+y$ en regardant vers $+x$, son nez est tangent au cercle et pointe dans le sens horaire."
+        },
+        {
+          "text": "$\\mathbf{v} = (30, 0, 50)^t$ avec une rotation horaire autour de $Oz$",
+          "correct": false,
+          "feedback": "Piège du TD2 ! Placé en $(30, 0, 50)$ en regardant vers $+x$, le lapin tourne le dos au centre et vole en crabe !"
+        },
+        {
+          "text": "$\\mathbf{v} = (0, 30, 50)^t$ avec une rotation trigonométrique autour de $Oz$",
+          "correct": false,
+          "feedback": "Faux : depuis $(0, 30, 50)$, le sens trigonométrique part vers $-x$, donc le lapin volerait à reculons !"
+        },
+        {
+          "text": "$\\mathbf{v} = (0, 0, 50)^t$ suivi d'une rotation autour de $Oy$",
+          "correct": false,
+          "feedback": "Faux : le lapin resterait sur l'axe vertical à rayon $0$ et ferait des saltos sur place."
+        }
+      ],
+      "explanation": "Toujours faire un croquis vu de dessus (plan $x,y$) pour aligner l'orientation initiale de l'objet avec la tangente à la trajectoire.",
+      "source": "TD2 Ex 2 — TP1 Partie 2"
+    },
+    {
+      "id": "qcm-cm1-09",
+      "chapter": "cm1",
+      "difficulty": 2,
+      "tags": [
+        "drones",
+        "tp1"
+      ],
+      "question": "Dans `roll(t, X)` (TP1), on veut que le lapin fasse un salto avant sur lui-même pendant $5\\,$s tous les 2 tours ($40\\,$s) tout en glissant sur son cercle. Comment appeler `gliding` ?",
+      "code": {
+        "language": "python",
+        "content": "# R est la rotation locale autour de Oy d'angle ar\n# X est de forme (N, 3) ; gliding(t, X) attend (N, 3) et renvoie (3, N)"
+      },
+      "choices": [
+        {
+          "text": "`return gliding(t, (R @ X.T).T)`",
+          "correct": true,
+          "feedback": "Exact ! La cabriole `R` s'applique d'abord au lapin centré en $(0,0,0)$, et on retranspose en `(N, 3)` avant d'appeler `gliding`."
+        },
+        {
+          "text": "`return R @ gliding(t, X)`",
+          "correct": false,
+          "feedback": "Faux : appliquer `R` APRÈS `gliding` ferait tourner tout le cercle autour de l'origine $(0,0,0)$ au lieu de faire tourner le lapin sur lui-même !"
+        },
+        {
+          "text": "`return gliding(t, X @ R)`",
+          "correct": false,
+          "feedback": "Piège classique : `X @ R` applique $\\mathbf{R}^t$ (rotation dans le mauvais sens), jamais $\\mathbf{R}$ !"
+        },
+        {
+          "text": "`return gliding(t, R @ X.T)`",
+          "correct": false,
+          "feedback": "Erreur de forme : `R @ X.T` est de forme `(3, N)`, alors que `gliding` attend des points en lignes `(N, 3)` pour faire `(X + v).T`."
+        }
+      ],
+      "explanation": "Les transformations locales (sur l'objet centré) précèdent toujours le placement sur la trajectoire globale, en respectant les shapes attendues.",
+      "source": "TP1 Correction officielle"
+    },
+    {
+      "id": "qcm-cm1-10",
+      "chapter": "cm1",
+      "difficulty": 2,
+      "tags": [
+        "homogène",
+        "composition"
+      ],
+      "question": "En coordonnées homogènes 2D ($3\\times 3$), quelle matrice représente la transformation affine $\\mathbf{y} = \\mathbf{R}_\\theta \\mathbf{x} + \\mathbf{t}$ (rotation puis translation de $\\mathbf{t} = (t_1, t_2)^t$) ?",
+      "choices": [
+        {
+          "text": "$\\begin{pmatrix} \\cos\\theta & -\\sin\\theta & t_1 \\\\ \\sin\\theta & \\cos\\theta & t_2 \\\\ 0 & 0 & 1 \\end{pmatrix}$",
+          "correct": true,
+          "feedback": "Exact ! En multipliant par $(x_1, x_2, 1)^t$, on obtient bien $(\\mathbf{R}_\\theta\\mathbf{x} + \\mathbf{t},\\; 1)^t$."
+        },
+        {
+          "text": "$\\begin{pmatrix} \\cos\\theta & -\\sin\\theta & 0 \\\\ \\sin\\theta & \\cos\\theta & 0 \\\\ t_1 & t_2 & 1 \\end{pmatrix}$",
+          "correct": false,
+          "feedback": "Faux : c'est la transposée (convention vecteur ligne). Avec des vecteurs colonnes, la translation est dans la dernière COLONNE."
+        },
+        {
+          "text": "$\\begin{pmatrix} \\cos\\theta & -\\sin\\theta & t_1 \\\\ \\sin\\theta & \\cos\\theta & t_2 \\\\ 0 & 0 & 0 \\end{pmatrix}$",
+          "correct": false,
+          "feedback": "Faux : mettre un $0$ en bas à droite rend la matrice non inversible et détruit le $1$ homogène du vecteur résultat."
+        },
+        {
+          "text": "$\\begin{pmatrix} \\cos\\theta & \\sin\\theta & -t_1 \\\\ -\\sin\\theta & \\cos\\theta & -t_2 \\\\ 0 & 0 & 1 \\end{pmatrix}$",
+          "correct": false,
+          "feedback": "Faux : cela applique $\\mathbf{R}_{-\\theta}\\mathbf{x} - \\mathbf{t}$, qui est la transformation opposée (et même pas l'inverse exacte $\\mathbf{R}_{-\\theta}(\\mathbf{x}-\\mathbf{t})$)."
+        }
+      ],
+      "explanation": "La forme par blocs d'une transformation affine $\\mathbf{y} = \\mathbf{A}\\mathbf{x}+\\mathbf{t}$ en coordonnées homogènes est toujours $\\begin{pmatrix}\\mathbf{A} & \\mathbf{t} \\\\ \\mathbf{0}^t & 1\\end{pmatrix}$.",
+      "source": "CM1 slide 13 — TD2 — Annale ES1 Ex 2"
+    },
+    {
+      "id": "qcm-cm2-01",
+      "chapter": "cm2",
+      "difficulty": 1,
+      "tags": [
+        "norme",
+        "calcul"
+      ],
+      "question": "Pour le vecteur $\\mathbf{x} = (2, -3, 6)^t \\in \\mathbb{R}^3$, quelles sont ses normes $\\|\\mathbf{x}\\|_1$, $\\|\\mathbf{x}\\|_2$ et $\\|\\mathbf{x}\\|_\\infty$ ?",
+      "choices": [
+        {
+          "text": "$\\|\\mathbf{x}\\|_1 = 11$, $\\|\\mathbf{x}\\|_2 = 7$, $\\|\\mathbf{x}\\|_\\infty = 6$",
+          "correct": true,
+          "feedback": "Exact ! $|2|+|-3|+|6| = 11$ ; $\\sqrt{4+9+36} = \\sqrt{49} = 7$ ; $\\max(2,3,6) = 6$."
+        },
+        {
+          "text": "$\\|\\mathbf{x}\\|_1 = 5$, $\\|\\mathbf{x}\\|_2 = 7$, $\\|\\mathbf{x}\\|_\\infty = 6$",
+          "correct": false,
+          "feedback": "Piège de signe : tu as additionné $2 - 3 + 6 = 5$ en oubliant la valeur absolue $|-3| = 3$ dans $\\ell_1$ !"
+        },
+        {
+          "text": "$\\|\\mathbf{x}\\|_1 = 11$, $\\|\\mathbf{x}\\|_2 = 49$, $\\|\\mathbf{x}\\|_\\infty = 6$",
+          "correct": false,
+          "feedback": "Faux : $49$ est le carré de la norme euclidienne $\\|\\mathbf{x}\\|_2^2$ ; il manque la racine carrée."
+        },
+        {
+          "text": "$\\|\\mathbf{x}\\|_1 = 11$, $\\|\\mathbf{x}\\|_2 = 7$, $\\|\\mathbf{x}\\|_\\infty = 11$",
+          "correct": false,
+          "feedback": "Faux : la norme infinie $\\ell_\\infty$ prend le maximum des valeurs absolues ($6$), pas leur somme."
+        }
+      ],
+      "explanation": "Vérification rapide : on a toujours $\\|\\mathbf{x}\\|_\\infty \\le \\|\\mathbf{x}\\|_2 \\le \\|\\mathbf{x}\\|_1$ (ici $6 \\le 7 \\le 11$).",
+      "source": "CM2 Notebook"
+    },
+    {
+      "id": "qcm-cm2-02",
+      "chapter": "cm2",
+      "difficulty": 2,
+      "tags": [
+        "norme",
+        "quasi-norme"
+      ],
+      "question": "Pourquoi l'application $f(\\mathbf{x}) = \\left(\\sum_{i=1}^N |x_i|^{1/2}\\right)^2$ (cas $p = 0{,}5$) n'est-elle **pas** une norme sur $\\mathbb{R}^N$ ?",
+      "choices": [
+        {
+          "text": "Parce qu'elle ne vérifie pas l'inégalité triangulaire",
+          "correct": true,
+          "feedback": "Exact ! Pour $\\mathbf{x}=(1,0)$ et $\\mathbf{y}=(0,1)$, $f(\\mathbf{x})=f(\\mathbf{y})=1$ mais $f(\\mathbf{x}+\\mathbf{y}) = (1+1)^2 = 4 > 1+1$ ! C'est une quasi-norme."
+        },
+        {
+          "text": "Parce qu'elle ne vérifie pas la propriété d'homogénéité",
+          "correct": false,
+          "feedback": "Faux : $f(\\lambda\\mathbf{x}) = (|\\lambda|^{1/2}\\sum |x_i|^{1/2})^2 = |\\lambda| f(\\mathbf{x})$, l'homogénéité est bien vérifiée."
+        },
+        {
+          "text": "Parce qu'elle peut prendre des valeurs strictement négatives",
+          "correct": false,
+          "feedback": "Faux : c'est un carré d'une somme de racines de valeurs absolues, donc toujours $\\ge 0$."
+        },
+        {
+          "text": "Parce qu'elle s'annule pour certains vecteurs non nuls",
+          "correct": false,
+          "feedback": "Faux : une somme de termes $\\ge 0$ n'est nulle que si chaque $|x_i| = 0$, donc $\\mathbf{x} = \\mathbf{0}$."
+        }
+      ],
+      "explanation": "Pour $0 < p < 1$, les $\\ell_p$ vérifient positivité et homogénéité mais échouent sur l'inégalité triangulaire (ce sont des quasi-normes).",
+      "source": "CM2 Notebook"
+    },
+    {
+      "id": "qcm-cm2-03",
+      "chapter": "cm2",
+      "difficulty": 2,
+      "tags": [
+        "sdp",
+        "produit-scalaire"
+      ],
+      "question": "Parmi ces matrices $2\\times 2$, laquelle peut définir un **produit scalaire** $\\langle \\mathbf{x}, \\mathbf{y} \\rangle = \\mathbf{x}^t \\mathbf{M} \\mathbf{y}$ sur $\\mathbb{R}^2$ ?",
+      "choices": [
+        {
+          "text": "$\\mathbf{M} = \\begin{pmatrix} 2 & 1 \\\\ 1 & 1 \\end{pmatrix}$",
+          "correct": true,
+          "feedback": "Exact ! Elle est symétrique, et $\\mathbf{x}^t\\mathbf{M}\\mathbf{x} = x_1^2 + (x_1+x_2)^2 > 0$ pour tout $\\mathbf{x}\\neq\\mathbf{0}$ (SDP, exemple du CM2 !)."
+        },
+        {
+          "text": "$\\mathbf{M} = \\begin{pmatrix} 2 & 1 \\\\ 0 & 1 \\end{pmatrix}$",
+          "correct": false,
+          "feedback": "Faux : cette matrice n'est pas symétrique ($m_{1,2} \\neq m_{2,1}$), donc $\\langle\\mathbf{x},\\mathbf{y}\\rangle \\neq \\langle\\mathbf{y},\\mathbf{x}\\rangle$."
+        },
+        {
+          "text": "$\\mathbf{M} = \\begin{pmatrix} 1 & 0 \\\\ 0 & -1 \\end{pmatrix}$",
+          "correct": false,
+          "feedback": "Faux : elle n'est pas définie positive (pour $\\mathbf{x}=(0,1)^t$, $\\mathbf{x}^t\\mathbf{M}\\mathbf{x} = -1 < 0$)."
+        },
+        {
+          "text": "$\\mathbf{M} = \\begin{pmatrix} 1 & 1 \\\\ 1 & 1 \\end{pmatrix}$",
+          "correct": false,
+          "feedback": "Faux : $\\det(\\mathbf{M}) = 0$, donc pour $\\mathbf{x} = (1,-1)^t \\neq \\mathbf{0}$, on a $\\mathbf{x}^t\\mathbf{M}\\mathbf{x} = 0$ (pas définie positive)."
+        }
+      ],
+      "explanation": "Critère rapide en $2\\times 2$ pour qu'une matrice symétrique $\\begin{pmatrix}a&b\\\\b&c\\end{pmatrix}$ soit SDP : $a > 0$ et $\\det = ac - b^2 > 0$.",
+      "source": "CM2 slide 7 — Notebook CM2"
+    },
+    {
+      "id": "qcm-cm2-04",
+      "chapter": "cm2",
+      "difficulty": 2,
+      "tags": [
+        "produit-scalaire",
+        "angle"
+      ],
+      "question": "Si l'on change le produit scalaire sur $\\mathbb{R}^2$ (en passant de $\\mathrm{Id}$ à une matrice SDP $\\mathbf{M} \\neq \\mathrm{Id}$), qu'arrive-t-il à l'angle $\\phi$ entre deux vecteurs $\\mathbf{x}$ et $\\mathbf{y}$ ?",
+      "choices": [
+        {
+          "text": "L'angle $\\phi$ change en général, car la norme et le produit scalaire changent",
+          "correct": true,
+          "feedback": "Exact ! Dans le Notebook CM2, l'angle entre $(4,2)^t$ et $(-6,7)^t$ passe de $104{,}0^\\circ$ (euclidien) à $114{,}2^\\circ$ avec $\\mathbf{M}=\\begin{pmatrix}2&1\\\\1&1\\end{pmatrix}$."
+        },
+        {
+          "text": "L'angle $\\phi$ reste identique, car $\\mathbf{M}$ se simplifie au numérateur et au dénominateur",
+          "correct": false,
+          "feedback": "Faux : $\\mathbf{M}$ ne se simplifie que si $\\mathbf{M} = \\alpha\\,\\mathrm{Id}$ (homothétie), pas pour une matrice SDP quelconque."
+        },
+        {
+          "text": "L'angle $\\phi$ est toujours multiplié par $\\det(\\mathbf{M})$",
+          "correct": false,
+          "feedback": "Faux : $\\det(\\mathbf{M})$ est lié au changement de surface/volume, pas à un facteur linéaire sur l'angle."
+        },
+        {
+          "text": "Deux vecteurs euclidiens orthogonaux restent toujours orthogonaux pour tout $\\mathbf{M}$",
+          "correct": false,
+          "feedback": "Faux : l'orthogonalité dépend du produit scalaire ($\\mathbf{x}^t\\mathbf{y}=0$ n'implique pas $\\mathbf{x}^t\\mathbf{M}\\mathbf{y}=0$)."
+        }
+      ],
+      "explanation": "La géométrie (longueurs, angles, orthogonalité) dépend directement du produit scalaire choisi.",
+      "source": "CM2 Notebook"
+    },
+    {
+      "id": "qcm-cm2-05",
+      "chapter": "cm2",
+      "difficulty": 1,
+      "tags": [
+        "angle",
+        "tp2"
+      ],
+      "question": "Dans le raytracing du TP2, on calcule `cosphi = (lpos @ p) / (norm(lpos) * norm(p))` pour un point $P$ du lapin. Que signifie `cosphi < 0` ?",
+      "choices": [
+        {
+          "text": "L'angle entre $\\overrightarrow{OS}$ et $\\overrightarrow{OP}$ est obtus ($>90^\\circ$) : le point est à l'ombre",
+          "correct": true,
+          "feedback": "Exact ! $\\cos(\\alpha) < 0 \\iff |\\alpha| > 90^\\circ$, le point tourne le dos à la lampe $S$."
+        },
+        {
+          "text": "L'angle entre $\\overrightarrow{OS}$ et $\\overrightarrow{OP}$ est aigu ($<90^\\circ$) : le point est éclairé",
+          "correct": false,
+          "feedback": "Faux : un angle aigu correspond à $\\cos(\\alpha) > 0$ (vecteurs orientés du même côté)."
+        },
+        {
+          "text": "Les vecteurs $\\overrightarrow{OS}$ et $\\overrightarrow{OP}$ sont perpendiculaires ($=90^\\circ$)",
+          "correct": false,
+          "feedback": "Faux : des vecteurs perpendiculaires donnent $\\cos(\\alpha) = 0$ (limite ombre/lumière)."
+        },
+        {
+          "text": "Le point $P$ est situé à l'intérieur de la source lumineuse $S$",
+          "correct": false,
+          "feedback": "Faux : le signe du cosinus ne dépend que de l'angle, jamais de la distance entre $P$ et $S$."
+        }
+      ],
+      "explanation": "Le signe du produit scalaire est l'outil le plus rapide en 3D pour tester de quel côté d'un plan se trouve un point.",
+      "source": "TP2 Partie 1"
+    },
+    {
+      "id": "qcm-cm2-06",
+      "chapter": "cm2",
+      "difficulty": 2,
+      "tags": [
+        "projection",
+        "formule"
+      ],
+      "question": "On veut projeter orthogonalement un point $\\mathbf{x} \\in \\mathbb{R}^3$ sur la droite $U$ dirigée par un seul vecteur non nul $\\mathbf{m} \\in \\mathbb{R}^3$. Que donne la formule générale $\\mathbf{M}(\\mathbf{M}^t\\mathbf{M})^{-1}\\mathbf{M}^t\\mathbf{x}$ ?",
+      "choices": [
+        {
+          "text": "$\\Pi_U(\\mathbf{x}) = \\dfrac{\\mathbf{m}^t\\mathbf{x}}{\\mathbf{m}^t\\mathbf{m}}\\,\\mathbf{m}$",
+          "correct": true,
+          "feedback": "Exact ! $\\mathbf{M}^t\\mathbf{M} = \\mathbf{m}^t\\mathbf{m} = \\|\\mathbf{m}\\|_2^2$ est un scalaire, et $\\mathbf{m}^t\\mathbf{x}$ est un scalaire, d'où ce multiple de $\\mathbf{m}$."
+        },
+        {
+          "text": "$\\Pi_U(\\mathbf{x}) = \\dfrac{\\mathbf{m}^t\\mathbf{x}}{\\|\\mathbf{m}\\|_2}\\,\\mathbf{m}$",
+          "correct": false,
+          "feedback": "Erreur classique : il faut diviser par $\\|\\mathbf{m}\\|_2^2$ (la norme au CARRÉ), pas par $\\|\\mathbf{m}\\|_2$ (sauf si $\\mathbf{m}$ est déjà unitaire)."
+        },
+        {
+          "text": "$\\Pi_U(\\mathbf{x}) = (\\mathbf{m}^t\\mathbf{x})\\,\\mathbf{m}$",
+          "correct": false,
+          "feedback": "Faux : cette formule simplifiée n'est vraie que si $\\mathbf{m}$ est unitaire ($\\|\\mathbf{m}\\|_2 = 1$)."
+        },
+        {
+          "text": "$\\Pi_U(\\mathbf{x}) = \\dfrac{\\mathbf{m}^t\\mathbf{x}}{\\mathbf{x}^t\\mathbf{x}}\\,\\mathbf{x}$",
+          "correct": false,
+          "feedback": "Faux : cela projette $\\mathbf{m}$ sur $\\mathbf{x}$, alors qu'on veut projeter $\\mathbf{x}$ sur la droite dirigée par $\\mathbf{m}$ !"
+        }
+      ],
+      "explanation": "Vérification d'homogénéité : si on remplace $\\mathbf{m}$ par $2\\mathbf{m}$ (même droite !), la projection ne doit pas changer — seul le dénominateur $\\mathbf{m}^t\\mathbf{m}$ garantit cela.",
+      "source": "CM2 slides 10–11"
+    },
+    {
+      "id": "qcm-cm2-07",
+      "chapter": "cm2",
+      "difficulty": 2,
+      "tags": [
+        "projection",
+        "tp2",
+        "piège"
+      ],
+      "question": "Dans `mirror()` (TP2), un étudiant écrit `B = np.array([dh, dv])` (en oubliant `.T`), puis `P = B @ np.linalg.inv(B.T @ B) @ B.T`. Que se passe-t-il ?",
+      "code": {
+        "language": "python",
+        "content": "# dh et dv sont deux vecteurs 3D orthogonaux de taille (3,)\nB = np.array([dh, dv])          # forme (2, 3) !\nP = B @ np.linalg.inv(B.T @ B) @ B.T"
+      },
+      "choices": [
+        {
+          "text": "`LinAlgError: Singular matrix`, car `B.T @ B` est $3\\times 3$ de rang 2 (non inversible)",
+          "correct": true,
+          "feedback": "Exact ! `B` ayant la forme `(2, 3)`, `B.T @ B` est $3\\times 3$ mais de rang au plus 2, donc son déterminant vaut 0 !"
+        },
+        {
+          "text": "Le code fonctionne et renvoie la matrice de projection orthogonale $3\\times 3$",
+          "correct": false,
+          "feedback": "Faux : les vecteurs générateurs doivent être en COLONNES (`B.shape == (3, 2)`) pour que `B.T @ B` soit $2\\times 2$ inversible."
+        },
+        {
+          "text": "Le code renvoie une matrice $2\\times 2$ correspondant aux coordonnées dans le plan",
+          "correct": false,
+          "feedback": "Faux : le plantage survient dès `np.linalg.inv(B.T @ B)` car `B.T @ B` est singulière."
+        },
+        {
+          "text": "Le code projette correctement mais inverse la hauteur et la largeur du miroir",
+          "correct": false,
+          "feedback": "Faux : échanger les colonnes `dh` et `dv` ne changerait rien au plan, mais les mettre en LIGNES casse complètement `B.T @ B`."
+        }
+      ],
+      "explanation": "Toujours ranger les vecteurs de base du sous-espace $U$ en **colonnes** (`B = np.array([dh, dv]).T`), afin que $\\mathbf{B}^t\\mathbf{B}$ soit $k\\times k$ inversible ($k = \\dim U$).",
+      "source": "TP2 Partie 2"
+    },
+    {
+      "id": "qcm-cm2-08",
+      "chapter": "cm2",
+      "difficulty": 2,
+      "tags": [
+        "tp2",
+        "in_bounds"
+      ],
+      "question": "Dans la fonction `in_bounds(points, bounds)` du TP2, comment détecte-t-on qu'un point projeté $M$ du plan du miroir se situe **à l'intérieur** du rectangle $C_0 C_1 C_2 C_3$ ?",
+      "choices": [
+        {
+          "text": "Les 4 produits scalaires entre les vecteurs $\\overrightarrow{C_{\\text{prec}}M}$ et les arêtes $\\mathbf{e}_i$ sont tous $\\le 0$",
+          "correct": true,
+          "feedback": "Exact ! C'est exactement ce que vérifie `np.prod(np.vecdot(vpoints, edges) <= 0, axis=1) == 1`."
+        },
+        {
+          "text": "La somme des 4 distances de $M$ aux 4 coins est inférieure au périmètre",
+          "correct": false,
+          "feedback": "Faux : ce critère n'est pas celui du rectangle (il définit plutôt une courbe ovale autour des coins)."
+        },
+        {
+          "text": "Le déterminant de la matrice formée par $M$ et les deux diagonales est nul",
+          "correct": false,
+          "feedback": "Faux : être dans le plan du miroir rend le déterminant nul même pour un point loin à l'extérieur du cadre."
+        },
+        {
+          "text": "Au moins un des 4 produits scalaires entre $\\overrightarrow{C_i M}$ et les arêtes est nul",
+          "correct": false,
+          "feedback": "Faux : un produit scalaire nul indique seulement que $M$ est sur la droite perpendiculaire passant par un coin, pas à l'intérieur."
+        }
+      ],
+      "explanation": "Dès que $M$ dépasse l'un des 4 côtés du rectangle, le produit scalaire correspondant bascule en strictement positif ($> 0$).",
+      "source": "TP2 Partie 2 — in_bounds()"
+    },
+    {
+      "id": "qcm-cm2-09",
+      "chapter": "cm2",
+      "difficulty": 1,
+      "tags": [
+        "déterminant",
+        "volume"
+      ],
+      "question": "On applique une matrice $\\mathbf{M} \\in \\mathbb{R}^{3\\times 3}$ telle que $\\det(\\mathbf{M}) = -6$ à un cube de volume $2\\,\\text{cm}^3$. Quel est le volume du solide obtenu ?",
+      "choices": [
+        {
+          "text": "$12\\,\\text{cm}^3$ (et l'orientation du solide a été inversée)",
+          "correct": true,
+          "feedback": "Exact ! Le volume est multiplié par $|\\det(\\mathbf{M})| = |-6| = 6$, donc $2 \\times 6 = 12\\,\\text{cm}^3$, et le signe $-$ inverse l'orientation."
+        },
+        {
+          "text": "$-12\\,\\text{cm}^3$ car un volume suit directement le signe du déterminant",
+          "correct": false,
+          "feedback": "Faux : un volume géométrique est toujours positif ; on multiplie par la valeur absolue $|\\det(\\mathbf{M})|$."
+        },
+        {
+          "text": "$2\\,\\text{cm}^3$ car toute matrice inversible conserve les volumes",
+          "correct": false,
+          "feedback": "Faux : seules les matrices vérifiant $|\\det(\\mathbf{M})| = 1$ (comme les isométries) conservent les volumes."
+        },
+        {
+          "text": "$432\\,\\text{cm}^3$ car en 3D on multiplie par $|\\det(\\mathbf{M})|^3$",
+          "correct": false,
+          "feedback": "Confusion classique ! C'est le facteur d'homothétie $k$ qui est élevé au cube ($\\det(k\\,\\mathrm{Id}_3) = k^3$), pas $\\det(\\mathbf{M})$ qui contient déjà les 3 dimensions."
+        }
+      ],
+      "explanation": "Le déterminant $\\det(\\mathbf{M})$ intègre déjà les facteurs d'échelle des $N$ dimensions : $\\mathrm{Vol}(\\mathbf{M}(\\Omega)) = |\\det(\\mathbf{M})|\\,\\mathrm{Vol}(\\Omega)$.",
+      "source": "CM2 slide 12"
+    },
+    {
+      "id": "qcm-cm2-10",
+      "chapter": "cm2",
+      "difficulty": 2,
+      "tags": [
+        "projection",
+        "propriétés"
+      ],
+      "question": "Quelles propriétés vérifie toute matrice de projection orthogonale $\\mathbf{P}_U = \\mathbf{M}(\\mathbf{M}^t\\mathbf{M})^{-1}\\mathbf{M}^t$ ?",
+      "choices": [
+        {
+          "text": "Elle est idempotente : $\\mathbf{P}_U^2 = \\mathbf{P}_U$",
+          "correct": true,
+          "feedback": "Exact ! Un point déjà projeté dans $U$ ne bouge plus si on le projette une deuxième fois."
+        },
+        {
+          "text": "Elle est symétrique : $\\mathbf{P}_U^t = \\mathbf{P}_U$",
+          "correct": true,
+          "feedback": "Exact ! En transposant $\\mathbf{M}(\\mathbf{M}^t\\mathbf{M})^{-1}\\mathbf{M}^t$, on retombe exactement sur $\\mathbf{P}_U$."
+        },
+        {
+          "text": "Elle est inversible dès que $U \\neq \\{\\mathbf{0}\\}$",
+          "correct": false,
+          "feedback": "Faux : dès que $U \\neq \\mathbb{R}^n$ (ex. un plan dans $\\mathbb{R}^3$), tous les vecteurs orthogonaux à $U$ sont envoyés sur $\\mathbf{0}$, donc $\\det(\\mathbf{P}_U) = 0$ !"
+        },
+        {
+          "text": "Elle est orthogonale : $\\mathbf{P}_U^t \\mathbf{P}_U = \\mathrm{Id}$",
+          "correct": false,
+          "feedback": "Faux : $\\mathbf{P}_U^t\\mathbf{P}_U = \\mathbf{P}_U^2 = \\mathbf{P}_U \\neq \\mathrm{Id}$ (une projection écrase la composante orthogonale à $U$)."
+        }
+      ],
+      "explanation": "Attention à ne pas confondre « matrice de projection orthogonale » ($\\mathbf{P}^2 = \\mathbf{P}$ et $\\mathbf{P}^t = \\mathbf{P}$) avec « matrice orthogonale » ($\\mathbf{Q}^t\\mathbf{Q} = \\mathrm{Id}$).",
+      "source": "CM2 slides 10–11"
+    },
+    {
+      "id": "qcm-cm3-01",
+      "chapter": "cm3",
+      "difficulty": 1,
+      "tags": [
+        "passage",
+        "définition"
+      ],
+      "question": "Soit $B = \\{\\mathbf{x}, \\mathbf{y}\\}$ la base canonique et $B' = \\{\\mathbf{x}', \\mathbf{y}'\\}$ obtenue en tournant $B$ d'un angle $\\theta$. Que contiennent les colonnes de la matrice de passage $\\mathbf{P}$ de $B$ vers $B'$ ?",
+      "choices": [
+        {
+          "text": "Les coordonnées de $\\mathbf{x}'$ et $\\mathbf{y}'$ exprimées dans la base $B$",
+          "correct": true,
+          "feedback": "Exact ! $\\mathbf{P} = \\mathbf{R}_\\theta = \\begin{pmatrix}\\cos\\theta & -\\sin\\theta \\\\ \\sin\\theta & \\cos\\theta\\end{pmatrix}$, dont les colonnes sont $\\mathbf{x}'$ et $\\mathbf{y}'$ dans $B$."
+        },
+        {
+          "text": "Les coordonnées de $\\mathbf{x}$ et $\\mathbf{y}$ exprimées dans la base $B'$",
+          "correct": false,
+          "feedback": "Faux : cela correspond à la matrice de passage inverse $\\mathbf{P}' = \\mathbf{P}^{-1}$ (de $B'$ vers $B$)."
+        },
+        {
+          "text": "Les coordonnées de $\\mathbf{x}'$ et $\\mathbf{y}'$ écrites en lignes de $\\mathbf{P}$",
+          "correct": false,
+          "feedback": "Faux : les vecteurs de la nouvelle base sont toujours rangés en COLONNES, jamais en lignes."
+        },
+        {
+          "text": "Les produits scalaires $\\langle\\mathbf{x}', \\mathbf{y}'\\rangle$ sur chaque diagonale",
+          "correct": false,
+          "feedback": "Faux : la matrice des produits scalaires $\\langle\\mathbf{b}_i, \\mathbf{b}_j\\rangle$ est la matrice de Gram (CM2), pas la matrice de passage."
+        }
+      ],
+      "explanation": "Définition fondamentale du CM3 : les colonnes de $\\mathbf{P}_{B\\to B'}$ sont les vecteurs de la nouvelle base $B'$ écrits dans l'ancienne base $B$.",
+      "source": "CM3 slides 3–4"
+    },
+    {
+      "id": "qcm-cm3-02",
+      "chapter": "cm3",
+      "difficulty": 2,
+      "tags": [
+        "changement-base",
+        "calcul"
+      ],
+      "question": "Dans le CM3 (Notebook), un vecteur $\\mathbf{v}$ a pour coordonnées $(1, 2)^t$ dans la base canonique $B$. La base $B'$ est tournée d'angle $\\theta$ (matrice de passage $\\mathbf{P} = \\mathbf{R}_\\theta$). Comment obtient-on les coordonnées de $\\mathbf{v}$ dans la nouvelle base $B'$ ?",
+      "choices": [
+        {
+          "text": "En calculant $\\mathbf{R}_\\theta^{-1}\\mathbf{v} = \\mathbf{R}_{-\\theta}\\mathbf{v}$",
+          "correct": true,
+          "feedback": "Exact ! Les coordonnées d'un vecteur se transforment par $\\mathbf{v}_{B'} = \\mathbf{P}^{-1}\\mathbf{v}_B = \\mathbf{R}_\\theta^{-1}\\mathbf{v}$."
+        },
+        {
+          "text": "En calculant $\\mathbf{R}_\\theta \\mathbf{v}$",
+          "correct": false,
+          "feedback": "Piège classique ! $\\mathbf{R}_\\theta \\mathbf{v}$ donne les coordonnées dans $B$ du vecteur *tourné* $\\mathbf{v}'$, pas les coordonnées de $\\mathbf{v}$ dans $B'$."
+        },
+        {
+          "text": "En calculant $\\mathbf{R}_\\theta \\mathbf{v} \\mathbf{R}_\\theta^{-1}$",
+          "correct": false,
+          "feedback": "Faux : la formule $\\mathbf{P}\\mathbf{A}\\mathbf{P}^{-1}$ s'applique à une matrice d'application linéaire, pas à un vecteur."
+        },
+        {
+          "text": "En additionnant $\\mathbf{v}$ aux deux colonnes de $\\mathbf{R}_\\theta$",
+          "correct": false,
+          "feedback": "Faux : le changement de base est une opération multiplicative ($\\mathbf{P}^{-1}\\mathbf{v}$), pas une addition."
+        }
+      ],
+      "explanation": "Point de vue passif : si les axes tournent de $+\\theta$, le vecteur fixe $\\mathbf{v}$ semble tourner de $-\\theta$ dans le nouveau repère ($\\mathbf{R}_\\theta^{-1}\\mathbf{v}$).",
+      "source": "CM3 slides 3–4 — Notebook CM3"
+    },
+    {
+      "id": "qcm-cm3-03",
+      "chapter": "cm3",
+      "difficulty": 2,
+      "tags": [
+        "tp3",
+        "changement-base"
+      ],
+      "question": "Dans le TP3, `cloud3d_B = AtoB @ cloud3d_A` représente ce que voit B exprimé dans le repère normal de A. Quelle opération affiche la vision de A **telle qu'elle apparaît du point de vue de B** ?",
+      "choices": [
+        {
+          "text": "`np.linalg.inv(AtoB) @ cloud3d_A`",
+          "correct": true,
+          "feedback": "Exact ! Pour que la vision de B devienne la référence normale (`inv(AtoB) @ cloud3d_B == cloud3d_A`), on applique `inv(AtoB)` à tous les nuages."
+        },
+        {
+          "text": "`AtoB @ cloud3d_B`",
+          "correct": false,
+          "feedback": "Faux : cela appliquerait deux fois la déformation de B au lieu d'inverser le point de vue."
+        },
+        {
+          "text": "`AtoB.T @ cloud3d_A`",
+          "correct": false,
+          "feedback": "Piège ! `AtoB` contient une homothétie ($\\times 2$) et une translation ($-30$), donc elle n'est PAS orthogonale : $\\mathbf{A}_{\\text{to}B}^{-1} \\neq \\mathbf{A}_{\\text{to}B}^t$ !"
+        },
+        {
+          "text": "`cloud3d_A - cloud3d_B`",
+          "correct": false,
+          "feedback": "Faux : soustraire les nuages ne correspond pas à un changement de repère."
+        }
+      ],
+      "explanation": "Attention : on ne peut remplacer `inv(P)` par `P.T` **que** si `P` est une matrice orthogonale pure (rotation/symétrie centrée). Dès qu'il y a étirement ou translation 4D, `inv(P)` est obligatoire.",
+      "source": "TP3"
+    },
+    {
+      "id": "qcm-cm3-04",
+      "chapter": "cm3",
+      "difficulty": 2,
+      "tags": [
+        "tp3",
+        "homogène"
+      ],
+      "question": "Dans le TP3, un étudiant écrit `cloud3d_A = np.concatenate((cloud3d.T, np.ones((1, cloud3d.shape[0]))), axis=0)`. Quelle est la forme (`shape`) de `cloud3d_A` si `cloud3d` a la forme `(21186, 3)` ?",
+      "choices": [
+        {
+          "text": "`(4, 21186)` (points 4D rangés en colonnes)",
+          "correct": true,
+          "feedback": "Exact ! On empile verticalement (`axis=0`) `(3, 21186)` et `(1, 21186)` pour obtenir `(4, 21186)`, directement prêt pour `AtoB @ cloud3d_A`."
+        },
+        {
+          "text": "`(21186, 4)` (points 4D rangés en lignes)",
+          "correct": false,
+          "feedback": "Faux : `(21186, 4)` serait obtenu sans le `.T` et avec `axis=1`."
+        },
+        {
+          "text": "`(3, 21187)` (un point supplémentaire ajouté)",
+          "correct": false,
+          "feedback": "Faux : on ajoute une 4e coordonnée (ligne) à chaque point, pas un 21 187e point."
+        },
+        {
+          "text": "Une erreur `ValueError` car les dimensions ne concordent pas",
+          "correct": false,
+          "feedback": "Faux : les deux tableaux ont tous deux 21 186 colonnes, donc la concaténation selon `axis=0` réussit parfaitement."
+        }
+      ],
+      "explanation": "En coordonnées homogènes, stocker le nuage en colonnes `(4, N)` évite de transposer à chaque produit `AtoB @ cloud3d_A`.",
+      "source": "TP3 — Cellule 5"
+    },
+    {
+      "id": "qcm-cm3-05",
+      "chapter": "cm3",
+      "difficulty": 1,
+      "tags": [
+        "valeurs-propres",
+        "définition"
+      ],
+      "question": "On sait que $\\mathbf{A}\\mathbf{v} = -3\\mathbf{v}$ pour un vecteur non nul $\\mathbf{v}$. Que se passe-t-il géométriquement si l'on applique $\\mathbf{A}$ deux fois de suite à $\\mathbf{v}$ ($\\mathbf{A}^2\\mathbf{v}$) ?",
+      "choices": [
+        {
+          "text": "$\\mathbf{A}^2\\mathbf{v} = 9\\mathbf{v}$ : le vecteur reste sur le même axe, dans le même sens, 9 fois plus long",
+          "correct": true,
+          "feedback": "Exact ! $\\mathbf{A}^2\\mathbf{v} = \\mathbf{A}(-3\\mathbf{v}) = (-3)^2\\mathbf{v} = 9\\mathbf{v}$."
+        },
+        {
+          "text": "$\\mathbf{A}^2\\mathbf{v} = -9\\mathbf{v}$ : le vecteur pointe en sens inverse et est 9 fois plus long",
+          "correct": false,
+          "feedback": "Erreur de signe : deux retournements successifs ramènent dans le sens d'origine ($(-3)^2 = +9$)."
+        },
+        {
+          "text": "$\\mathbf{A}^2\\mathbf{v} = -6\\mathbf{v}$ : la longueur est multipliée par $2 \\times (-3)$",
+          "correct": false,
+          "feedback": "Faux : les valeurs propres se multiplient (puissance $\\lambda^2$), elles ne s'additionnent pas ($2\\lambda$)."
+        },
+        {
+          "text": "On ne peut pas le savoir sans connaître les autres valeurs propres de $\\mathbf{A}$",
+          "correct": false,
+          "feedback": "Faux : pour un vecteur propre $\\mathbf{v}$, $\\mathbf{A}^n\\mathbf{v} = \\lambda^n\\mathbf{v}$ ne dépend que de sa propre valeur propre $\\lambda$."
+        }
+      ],
+      "explanation": "Si $\\mathbf{A}\\mathbf{v} = \\lambda\\mathbf{v}$, alors par récurrence immédiate $\\mathbf{A}^n\\mathbf{v} = \\lambda^n\\mathbf{v}$ pour tout entier $n \\ge 0$.",
+      "source": "CM3 slides 5–6"
+    },
+    {
+      "id": "qcm-cm3-06",
+      "chapter": "cm3",
+      "difficulty": 2,
+      "tags": [
+        "valeurs-propres",
+        "dynamique"
+      ],
+      "question": "Soit $\\mathbf{A} \\in \\mathbb{R}^{2\\times 2}$ diagonalisable de valeurs propres $\\lambda_1 = 3$ (vecteur propre $\\mathbf{p}_1$) et $\\lambda_2 = 0{,}5$ (vecteur propre $\\mathbf{p}_2$). On choisit un point initial $\\mathbf{x}_0 = 4\\mathbf{p}_2$ (exactement aligné sur $\\mathbf{p}_2$). Que fait $\\mathbf{A}^n\\mathbf{x}_0$ quand $n \\to +\\infty$ ?",
+      "choices": [
+        {
+          "text": "Il reste aligné sur $\\mathbf{p}_2$ et tend vers le vecteur nul $\\mathbf{0}$",
+          "correct": true,
+          "feedback": "Exact ! $\\mathbf{A}^n(4\\mathbf{p}_2) = 4\\cdot (0{,}5)^n \\mathbf{p}_2 \\to \\mathbf{0}$. Il n'est PAS attiré par $\\mathbf{p}_1$ car sa composante sur $\\mathbf{p}_1$ est exactement nulle !"
+        },
+        {
+          "text": "Il s'aligne progressivement sur $\\mathbf{p}_1$ et diverge vers l'infini",
+          "correct": false,
+          "feedback": "Piège explicite du CM3 slide 7 et CM4 slide 3 ! L'attraction vers $\\mathbf{p}_1$ n'a lieu que si $\\mathbf{x}_0$ a une composante non nulle selon $\\mathbf{p}_1$."
+        },
+        {
+          "text": "Il oscille indéfiniment entre $+4\\mathbf{p}_2$ et $-4\\mathbf{p}_2$",
+          "correct": false,
+          "feedback": "Faux : $\\lambda_2 = +0{,}5$ est positif et strictement inférieur à $1$, donc il y a contraction monotone sans oscillation."
+        },
+        {
+          "text": "Il reste fixe en $4\\mathbf{p}_2$ car $\\mathbf{p}_2$ est un axe propre invariant",
+          "correct": false,
+          "feedback": "Faux : la *direction* est invariante, mais la longueur est multipliée par $\\lambda_2 = 0{,}5$ à chaque étape."
+        }
+      ],
+      "explanation": "L'exception à ne jamais oublier (CM4 slide 3) : $\\frac{\\mathbf{A}^n\\mathbf{x}}{\\|\\mathbf{A}^n\\mathbf{x}\\|_2} \\to \\pm\\mathbf{v}_{\\max}$ **sauf** si $\\mathbf{x}$ est déjà aligné avec un autre vecteur propre.",
+      "source": "CM3 slide 7 — CM4 slide 3"
+    },
+    {
+      "id": "qcm-cm3-07",
+      "chapter": "cm3",
+      "difficulty": 2,
+      "tags": [
+        "valeurs-propres",
+        "calcul"
+      ],
+      "question": "Quelles sont les valeurs propres de la matrice triangulaire $\\mathbf{T} = \\begin{pmatrix} 4 & 7 & -2 \\\\ 0 & -1 & 5 \\\\ 0 & 0 & 3 \\end{pmatrix}$ ?",
+      "choices": [
+        {
+          "text": "$\\lambda_1 = 4$, $\\lambda_2 = -1$ et $\\lambda_3 = 3$ (les coefficients diagonaux)",
+          "correct": true,
+          "feedback": "Exact ! Pour toute matrice triangulaire (ou diagonale), $\\det(\\mathbf{T} - \\lambda\\mathrm{Id}) = (4-\\lambda)(-1-\\lambda)(3-\\lambda) = 0$."
+        },
+        {
+          "text": "Les sommes de chaque ligne : $9$, $4$ et $3$",
+          "correct": false,
+          "feedback": "Faux : la somme des lignes n'est une valeur propre que si elle est identique sur toutes les lignes (vecteur propre $(1,1,1)^t$)."
+        },
+        {
+          "text": "On ne peut pas les lire sans calculer la comatrice de $\\mathbf{T}$",
+          "correct": false,
+          "feedback": "Faux : le déterminant d'une matrice triangulaire est directement le produit de ses éléments diagonaux."
+        },
+        {
+          "text": "$\\lambda_1 = 0$, $\\lambda_2 = 0$ et $\\lambda_3 = -12$",
+          "correct": false,
+          "feedback": "Faux : $-12$ est le déterminant (le produit $4\\times(-1)\\times 3$), pas une valeur propre."
+        }
+      ],
+      "explanation": "Les valeurs propres d'une matrice triangulaire sont toujours ses éléments diagonaux. Ici elles sont 3 valeurs distinctes, donc $\\mathbf{T}$ est même diagonalisable !",
+      "source": "CM3 — CM4"
+    },
+    {
+      "id": "qcm-cm3-08",
+      "chapter": "cm3",
+      "difficulty": 2,
+      "tags": [
+        "valeurs-propres",
+        "déterminant"
+      ],
+      "question": "Si $\\mathbf{A} \\in \\mathbb{R}^{3\\times 3}$ possède une valeur propre égale à $0$, que peut-on immédiatement en conclure sur $\\mathbf{A}$ ?",
+      "choices": [
+        {
+          "text": "$\\det(\\mathbf{A}) = 0$ et $\\mathbf{A}$ n'est pas inversible",
+          "correct": true,
+          "feedback": "Exact ! Il existe $\\mathbf{p}\\neq\\mathbf{0}$ tel que $\\mathbf{A}\\mathbf{p} = 0\\cdot\\mathbf{p} = \\mathbf{0}$, donc $\\mathbf{A}$ écrase une direction (non inversible, $\\det = 0$)."
+        },
+        {
+          "text": "$\\mathbf{A}$ est nécessairement la matrice nulle",
+          "correct": false,
+          "feedback": "Faux : une matrice de projection orthogonale ou $\\mathrm{diag}(5, 2, 0)$ possède la valeur propre $0$ sans être nulle."
+        },
+        {
+          "text": "$\\mathbf{A}$ n'est jamais diagonalisable",
+          "correct": false,
+          "feedback": "Faux : $\\mathrm{diag}(5, 2, 0)$ a $0$ comme valeur propre et est pourtant déjà diagonale (donc diagonalisable !)."
+        },
+        {
+          "text": "Toutes les autres valeurs propres de $\\mathbf{A}$ valent $1$",
+          "correct": false,
+          "feedback": "Faux : aucune contrainte n'impose aux autres valeurs propres de valoir $1$."
+        }
+      ],
+      "explanation": "À retenir : $\\mathbf{A}$ est inversible $\\iff \\det(\\mathbf{A}) \\neq 0 \\iff 0$ n'est pas valeur propre de $\\mathbf{A}$.",
+      "source": "CM1 — CM3"
+    },
+    {
+      "id": "qcm-cm3-09",
+      "chapter": "cm3",
+      "difficulty": 2,
+      "tags": [
+        "changement-base",
+        "ef2"
+      ],
+      "question": "Soit $\\mathbf{A}$ une matrice diagonalisable et $\\mathbf{P}$ la matrice dont les colonnes sont ses vecteurs propres. Que calcule `lin.inv(P) @ A @ P` ?",
+      "choices": [
+        {
+          "text": "La matrice diagonale $\\mathbf{D}$ des valeurs propres (expression de $\\mathbf{A}$ dans la base propre)",
+          "correct": true,
+          "feedback": "Exact ! Comme $\\mathbf{A} = \\mathbf{P}\\mathbf{D}\\mathbf{P}^{-1}$, multiplier à gauche par $\\mathbf{P}^{-1}$ et à droite par $\\mathbf{P}$ isole $\\mathbf{D}$."
+        },
+        {
+          "text": "La matrice $\\mathbf{A}$ elle-même inchangée",
+          "correct": false,
+          "feedback": "Faux : $\\mathbf{P}^{-1}\\mathbf{A}\\mathbf{P}$ ne vaut $\\mathbf{A}$ que si $\\mathbf{A}$ commute avec $\\mathbf{P}$ (ex. $\\mathbf{A} = \\lambda\\mathrm{Id}$)."
+        },
+        {
+          "text": "La matrice inverse $\\mathbf{A}^{-1}$ exprimée dans la base canonique",
+          "correct": false,
+          "feedback": "Faux : l'inverse s'écrit $\\mathbf{P}\\mathbf{D}^{-1}\\mathbf{P}^{-1}$, pas $\\mathbf{P}^{-1}\\mathbf{A}\\mathbf{P}$."
+        },
+        {
+          "text": "La matrice identité $\\mathrm{Id}$ de même dimension que $\\mathbf{A}$",
+          "correct": false,
+          "feedback": "Faux : on obtient $\\mathbf{D} = \\mathrm{Diag}(\\lambda_1,\\dots,\\lambda_n)$, qui ne vaut $\\mathrm{Id}$ que si toutes les valeurs propres valent $1$."
+        }
+      ],
+      "explanation": "C'est exactement la Question 1 de l'Évaluation Formative 2 (`base_eig(A)`).",
+      "source": "CM3 — EF2 Q1"
+    },
+    {
+      "id": "qcm-cm3-10",
+      "chapter": "cm3",
+      "difficulty": 2,
+      "tags": [
+        "tp3",
+        "changement-base"
+      ],
+      "question": "Dans le TP3, C voit tout à l'envers sous le sol ($z' = -3z - 38$). Du **point de vue de C** (`CtoA = inv(AtoC)`), comment C voit-il le lapin normal de A ?",
+      "choices": [
+        {
+          "text": "À l'envers et **3 fois plus petit** verticalement ($z_{\\text{vu par C}} = -\\frac{1}{3}z - \\frac{38}{3}$)",
+          "correct": true,
+          "feedback": "Exact ! L'inverse de $z \\mapsto -3z - 38$ est $z \\mapsto -\\frac{1}{3}(z + 38) = -\\frac{1}{3}z - 12{,}67$."
+        },
+        {
+          "text": "À l'endroit et 3 fois plus grand verticalement ($z_{\\text{vu par C}} = +3z + 38$)",
+          "correct": false,
+          "feedback": "Faux : si C voit tout à l'envers et étiré $\\times 3$, alors un objet normal lui paraît inversé et 3 fois plus petit !"
+        },
+        {
+          "text": "À l'envers et 3 fois plus grand verticalement ($z_{\\text{vu par C}} = -3z + 38$)",
+          "correct": false,
+          "feedback": "Faux : l'inverse d'un facteur $-3$ est $-1/3$, pas $-3$."
+        },
+        {
+          "text": "Strictement identique à sa propre vision C (droit et centré)",
+          "correct": false,
+          "feedback": "Faux : c'est C lui-même (`cloud3d_CC = CtoA @ cloud3d_C`) qui paraît droit et centré, pas A."
+        }
+      ],
+      "explanation": "L'inverse d'une matrice homogène $\\begin{pmatrix}a & t \\\\ 0 & 1\\end{pmatrix}$ vaut $\\begin{pmatrix}1/a & -t/a \\\\ 0 & 1\\end{pmatrix}$ : ici $a = -3$ et $t = -38$ donnent $-1/3$ et $-38/3$.",
+      "source": "TP3 — Corrigé officiel"
+    },
+    {
+      "id": "qcm-cm4-01",
+      "chapter": "cm4",
+      "difficulty": 2,
+      "tags": [
+        "diagonalisation",
+        "piège"
+      ],
+      "question": "On appelle `l, P = np.linalg.eig(A)` sur une matrice $3\\times 3$ réelle et on observe `l = [1., 1., 1.]` et `np.round(P)` ayant pour colonnes `[0,0,1]`, `[0,0,-1]` et `[0,0,1]`. Que conclure ?",
+      "choices": [
+        {
+          "text": "$\\mathbf{A}$ est inversible ($\\det = 1$) mais n'est **pas diagonalisable**",
+          "correct": true,
+          "feedback": "Exact ! Le produit des valeurs propres vaut $1 \\neq 0$ (inversible), mais il n'y a qu'un seul vecteur propre indépendant (impossible d'inverser $\\mathbf{P}$)."
+        },
+        {
+          "text": "$\\mathbf{A}$ est diagonalisable car elle possède 3 valeurs propres réelles non nulles",
+          "correct": false,
+          "feedback": "Piège majeur du CM4 slide 8 ! Avoir des valeurs propres réelles non nulles ne suffit pas : il faut 3 vecteurs propres linéairement indépendants."
+        },
+        {
+          "text": "$\\mathbf{A}$ n'est pas inversible car `P` a des colonnes identiques",
+          "correct": false,
+          "feedback": "Confusion entre $\\mathbf{P}$ et $\\mathbf{A}$ : c'est $\\mathbf{P}$ qui n'est pas inversible, tandis que $\\det(\\mathbf{A}) = 1\\times 1\\times 1 = 1 \\neq 0$ !"
+        },
+        {
+          "text": "$\\mathbf{A}$ est forcément la matrice identité $\\mathrm{Id}_3$",
+          "correct": false,
+          "feedback": "Faux : pour $\\mathrm{Id}_3$, tout vecteur est propre et `eig` renvoie la base canonique (3 colonnes libres), pas 3 fois le même vecteur."
+        }
+      ],
+      "explanation": "C'est le scénario exact du CM4 slide 8 et de l'Annale ES2 Q2-1 : **inversible $\\neq$ diagonalisable** !",
+      "source": "CM4 slide 8 — Annale ES2 Q2-1"
+    },
+    {
+      "id": "qcm-cm4-02",
+      "chapter": "cm4",
+      "difficulty": 2,
+      "tags": [
+        "acp",
+        "covariance"
+      ],
+      "question": "Un nuage de points 3D a une matrice de covariance $\\mathbf{\\Sigma}$ de valeurs propres $\\lambda_1 = 0$, $\\lambda_2 = 18$ et $\\lambda_3 = 20$. Quelle est la forme géométrique de ce nuage ?",
+      "choices": [
+        {
+          "text": "Un nuage plat (contenu dans un plan) en forme de disque presque circulaire",
+          "correct": true,
+          "feedback": "Exact ! $\\lambda_1 = 0$ signifie aucune dispersion dans la 1re direction (donc plat dans un plan), et $\\lambda_2 \\approx \\lambda_3$ donne un disque quasi rond dans ce plan."
+        },
+        {
+          "text": "Un segment de droite 1D très fin aligné selon $\\mathbf{p}_3$",
+          "correct": false,
+          "feedback": "Faux : un segment de droite 1D aurait DEUX valeurs propres nulles ($\\lambda_1 = \\lambda_2 = 0$, $\\lambda_3 > 0$)."
+        },
+        {
+          "text": "Une sphère 3D étalée uniformément dans toutes les directions",
+          "correct": false,
+          "feedback": "Faux : une sphère 3D aurait les trois valeurs propres strictement positives et du même ordre ($\\lambda_1 \\approx \\lambda_2 \\approx \\lambda_3 > 0$)."
+        },
+        {
+          "text": "Un nuage centré en un unique point de variance totale nulle",
+          "correct": false,
+          "feedback": "Faux : un point unique aurait toutes ses valeurs propres nulles ($0, 0, 0$)."
+        }
+      ],
+      "explanation": "Le nombre de valeurs propres strictement positives de $\\mathbf{\\Sigma}$ indique la dimension géométrique effective du nuage de points.",
+      "source": "CM4 slide 7 — EF2 Q5"
+    },
+    {
+      "id": "qcm-cm4-03",
+      "chapter": "cm4",
+      "difficulty": 2,
+      "tags": [
+        "svd",
+        "dimensions"
+      ],
+      "question": "Soit une matrice rectangulaire $\\mathbf{M} \\in \\mathbb{R}^{5\\times 3}$. Quelles sont les dimensions des matrices $\\mathbf{U}$, $\\mathbf{S}$ et $\\mathbf{V}^t$ dans la SVD complète (`full_matrices=True`) $\\mathbf{M} = \\mathbf{U}\\mathbf{S}\\mathbf{V}^t$ ?",
+      "choices": [
+        {
+          "text": "$\\mathbf{U}$ est $5\\times 5$, $\\mathbf{S}$ est $5\\times 3$ (au plus 3 valeurs singulières) et $\\mathbf{V}^t$ est $3\\times 3$",
+          "correct": true,
+          "feedback": "Exact ! $\\mathbf{U} \\in \\mathcal{M}_{m,m}$, $\\mathbf{S} \\in \\mathcal{M}_{m,n}$ (avec $\\ell \\le \\min(m,n) = 3$ valeurs singulières) et $\\mathbf{V}^t \\in \\mathcal{M}_{n,n}$."
+        },
+        {
+          "text": "$\\mathbf{U}$ est $3\\times 3$, $\\mathbf{S}$ est $3\\times 5$ et $\\mathbf{V}^t$ est $5\\times 5$",
+          "correct": false,
+          "feedback": "Faux : tu as inversé $m$ et $n$ ; le produit $(3\\times 3)(3\\times 5)(5\\times 5)$ donnerait une matrice $3\\times 5$, pas $5\\times 3$."
+        },
+        {
+          "text": "$\\mathbf{U}$, $\\mathbf{S}$ et $\\mathbf{V}^t$ sont toutes de taille $5\\times 3$",
+          "correct": false,
+          "feedback": "Faux : $\\mathbf{U}$ et $\\mathbf{V}^t$ sont des matrices orthogonales, donc nécessairement **carrées**."
+        },
+        {
+          "text": "La SVD n'existe pas car $\\mathbf{M}$ n'est pas une matrice carrée",
+          "correct": false,
+          "feedback": "Faux : c'est justement la grande force de la SVD d'exister pour TOUTE matrice rectangulaire !"
+        }
+      ],
+      "explanation": "Vérification rapide des dimensions : $(m\\times m)\\cdot(m\\times n)\\cdot(n\\times n) = (m\\times n)$.",
+      "source": "CM4 slide 11"
+    },
+    {
+      "id": "qcm-cm4-04",
+      "chapter": "cm4",
+      "difficulty": 2,
+      "tags": [
+        "svd",
+        "géométrie"
+      ],
+      "question": "Dans la SVD d'une matrice $3\\times 3$ $\\mathbf{A} = \\mathbf{U}\\mathbf{S}\\mathbf{V}^t$, on trouve `S = [2.25, 0.80, 0.55]`. Quel est l'effet de l'étape intermédiaire $\\mathbf{S}$ sur le nuage $\\mathbf{V}^t\\mathbf{X}$ ?",
+      "choices": [
+        {
+          "text": "Il étire le nuage selon $x$ ($2{,}25 > 1$) et l'aplatit selon $y$ et $z$ ($< 1$)",
+          "correct": true,
+          "feedback": "Exact ! C'est exactement ce qu'on observe dans l'Annale ES2 Q2-2 c) : $s_1 > 1$ allonge le 1er axe, tandis que $s_2, s_3 < 1$ compriment les deux autres."
+        },
+        {
+          "text": "Il applique une rotation pure dans $\\mathbb{R}^3$ sans modifier les longueurs",
+          "correct": false,
+          "feedback": "Faux : ce sont $\\mathbf{V}^t$ et $\\mathbf{U}$ qui appliquent des isométries (rotations/réflexions), pas la matrice diagonale $\\mathbf{S}$."
+        },
+        {
+          "text": "Il agrandit le nuage uniformément selon les trois axes $x, y, z$",
+          "correct": false,
+          "feedback": "Faux : $s_2 = 0{,}80 < 1$ et $s_3 = 0{,}55 < 1$ produisent une contraction (aplatissement), pas un agrandissement."
+        },
+        {
+          "text": "Il projette le nuage en un plan 2D car deux valeurs sont inférieures à $1$",
+          "correct": false,
+          "feedback": "Faux : pour écraser totalement une dimension en un plan, il faudrait une valeur singulière exactement égale à $0$."
+        }
+      ],
+      "explanation": "Les valeurs singulières $s_k$ sont les facteurs d'étirement le long des axes canoniques après alignement par $\\mathbf{V}^t$ : $>1$ étire, $<1$ comprime, $=0$ écrase.",
+      "source": "CM4 slide 12 — Annale ES2 Q2-2"
+    },
+    {
+      "id": "qcm-cm4-05",
+      "chapter": "cm4",
+      "difficulty": 2,
+      "tags": [
+        "svd",
+        "acp",
+        "tp4"
+      ],
+      "question": "Soit $\\mathbf{A} = \\mathbf{U}\\mathbf{S}\\mathbf{V}^t$ la SVD d'une matrice réelle $\\mathbf{A}$. Quel est le lien exact entre cette SVD et les valeurs/vecteurs propres de $\\mathbf{A}\\mathbf{A}^t$ ?",
+      "choices": [
+        {
+          "text": "Les colonnes de $\\mathbf{U}$ sont les vecteurs propres de $\\mathbf{A}\\mathbf{A}^t$, associés aux valeurs propres $s_k^2$",
+          "correct": true,
+          "feedback": "Exact ! $\\mathbf{A}\\mathbf{A}^t = \\mathbf{U}\\mathbf{S}\\mathbf{V}^t\\mathbf{V}\\mathbf{S}^t\\mathbf{U}^t = \\mathbf{U}(\\mathbf{S}\\mathbf{S}^t)\\mathbf{U}^t$."
+        },
+        {
+          "text": "Les colonnes de $\\mathbf{V}$ sont les vecteurs propres de $\\mathbf{A}\\mathbf{A}^t$, associés aux valeurs propres $s_k$",
+          "correct": false,
+          "feedback": "Double confusion : les colonnes de $\\mathbf{V}$ sont vecteurs propres de $\\mathbf{A}^t\\mathbf{A}$ (pas $\\mathbf{A}\\mathbf{A}^t$), et les valeurs propres sont $s_k^2$ (au carré)."
+        },
+        {
+          "text": "Les colonnes de $\\mathbf{U}$ sont les vecteurs propres de $\\mathbf{A}\\mathbf{A}^t$, associés aux valeurs propres $\\sqrt{s_k}$",
+          "correct": false,
+          "feedback": "Faux : c'est l'inverse ! $s_k = \\sqrt{\\lambda_k}$, donc les valeurs propres de $\\mathbf{A}\\mathbf{A}^t$ valent $s_k^2$, pas $\\sqrt{s_k}$."
+        },
+        {
+          "text": "Il n'y a de lien que si $\\mathbf{A}$ est carrée et symétrique",
+          "correct": false,
+          "feedback": "Faux : la relation $\\mathbf{A}\\mathbf{A}^t = \\mathbf{U}(\\mathbf{S}\\mathbf{S}^t)\\mathbf{U}^t$ est vraie pour TOUTE matrice réelle $\\mathbf{A}$, même rectangulaire ou non symétrique !"
+        }
+      ],
+      "explanation": "Retenir les deux identités jumelles : $\\mathbf{A}\\mathbf{A}^t = \\mathbf{U}(\\mathbf{S}\\mathbf{S}^t)\\mathbf{U}^t$ et $\\mathbf{A}^t\\mathbf{A} = \\mathbf{V}(\\mathbf{S}^t\\mathbf{S})\\mathbf{V}^t$.",
+      "source": "TP4 Partie 4"
+    },
+    {
+      "id": "qcm-cm4-06",
+      "chapter": "cm4",
+      "difficulty": 2,
+      "tags": [
+        "tp4",
+        "pagerank"
+      ],
+      "question": "Dans l'algorithme itératif PageRank (TP4), on part de $\\mathbf{v} = (1,\\dots,1)^t$ et on répète `v = A @ v ; v = N * v / sum(v)` jusqu'à stabilisation. À convergence, quelle relation vérifie $\\mathbf{A}\\mathbf{v}$ ?",
+      "choices": [
+        {
+          "text": "$\\mathbf{A}\\mathbf{v} = \\lambda_{\\max}\\,\\mathbf{v}$ où $\\lambda_{\\max}$ est la plus grande valeur propre de $\\mathbf{A}$",
+          "correct": true,
+          "feedback": "Exact ! Dans le TP4 (`seed=42, N=8`), `Av / v` est constant et vaut $\\lambda_{\\max} \\approx 3{,}0713$."
+        },
+        {
+          "text": "$\\mathbf{A}\\mathbf{v} = \\mathbf{v}$ exactement sans aucun facteur multiplicatif",
+          "correct": false,
+          "feedback": "Piège subtil de l'énoncé ! Le point fixe est atteint *après* renormalisation : avant renormalisation, $\\mathbf{A}\\mathbf{v}$ est multiplié par $\\lambda_{\\max} \\neq 1$."
+        },
+        {
+          "text": "$\\mathbf{A}\\mathbf{v} = N\\,\\mathbf{v}$ où $N$ est le nombre de pages",
+          "correct": false,
+          "feedback": "Faux : $N$ est la norme $\\ell_1$ imposée à $\\mathbf{v}$, pas la valeur propre $\\lambda_{\\max}$ de $\\mathbf{A}$."
+        },
+        {
+          "text": "$\\mathbf{A}\\mathbf{v} = \\mathbf{0}$ car les différences entre itérations tendent vers zéro",
+          "correct": false,
+          "feedback": "Faux : c'est $\\mathbf{v}^{(k+1)} - \\mathbf{v}^{(k)} \\to \\mathbf{0}$, pas $\\mathbf{A}\\mathbf{v} \\to \\mathbf{0}$."
+        }
+      ],
+      "explanation": "La méthode des puissances itérées fait converger la direction de $\\mathbf{v}$ vers le vecteur propre dominant de $\\mathbf{A}$.",
+      "source": "TP4 Exercice 2"
+    },
+    {
+      "id": "qcm-cm4-07",
+      "chapter": "cm4",
+      "difficulty": 2,
+      "tags": [
+        "tp4",
+        "fibonacci"
+      ],
+      "question": "Pourquoi `fast_fibo(n)` (TP4) via `P @ np.diag(l**n) @ inv(P) @ y0` affiche-t-il un `RuntimeWarning: overflow encountered in power` pour très grand $n$ (ex. $n = 10^4$) ?",
+      "choices": [
+        {
+          "text": "Parce que $\\lambda_1^n \\approx 1{,}618^n$ dépasse la capacité maximale des flottants 64 bits ($\\sim 10^{308}$)",
+          "correct": true,
+          "feedback": "Exact ! Dès $n = 1475$, $\\varphi^n > 10^{308}$ déborde en `float64` (alors que les entiers Python arbitraires ne débordent pas)."
+        },
+        {
+          "text": "Parce que la matrice de Fibonacci n'est pas inversible pour grand $n$",
+          "correct": false,
+          "feedback": "Faux : $\\det(\\mathbf{A}) = -1 \\neq 0$ et la matrice $\\mathbf{A}$ ne dépend même pas de $n$."
+        },
+        {
+          "text": "Parce que `np.linalg.eig` échoue dès que $n$ dépasse $1000$",
+          "correct": false,
+          "feedback": "Faux : `eig` ne prend que la matrice $2\\times 2$ $\\mathbf{A}$ en entrée, indépendamment de $n$."
+        },
+        {
+          "text": "Parce que la complexité de `l**n` devient exponentielle en $n$",
+          "correct": false,
+          "feedback": "Faux : `l**n` en flottant s'exécute en temps constant $\\mathcal{O}(1)$ ; le problème est la limite de représentation flottante, pas le temps."
+        }
+      ],
+      "explanation": "Le corrigé officiel TP4 souligne ce compromis fondamental en analyse numérique : rapidité $\\mathcal{O}(1)$ vs précision et plage de valeurs en virgule flottante.",
+      "source": "TP4 Exercice 1 — Corrigé officiel"
+    },
+    {
+      "id": "qcm-cm4-08",
+      "chapter": "cm4",
+      "difficulty": 2,
+      "tags": [
+        "fourier",
+        "complexité"
+      ],
+      "question": "Pourquoi préfère-t-on effectuer une convolution d'un grand signal $\\mathbf{x} \\in \\mathbb{R}^n$ via la Transformée de Fourier $\\mathbf{y} = \\mathbf{F}^{-1}\\mathrm{Diag}(\\widehat{\\mathbf{k}})\\mathbf{F}\\mathbf{x}$ plutôt que par produit matriciel direct $\\mathbf{y} = \\mathbf{A}\\mathbf{x}$ ?",
+      "choices": [
+        {
+          "text": "Parce que la FFT abaisse la complexité de $\\mathcal{O}(n^2)$ à $\\mathcal{O}(n\\log n)$",
+          "correct": true,
+          "feedback": "Exact ! Passer dans la base de Fourier diagonalise la convolution et réduit drastiquement le temps de calcul pour grand $n$."
+        },
+        {
+          "text": "Parce que la convolution directe $\\mathbf{A}\\mathbf{x}$ ne donne qu'une approximation",
+          "correct": false,
+          "feedback": "Faux : les deux méthodes calculent le même résultat mathématique (la FFT est une accélération algorithmique)."
+        },
+        {
+          "text": "Parce que la matrice $\\mathbf{A}$ de convolution n'est pas carrée",
+          "correct": false,
+          "feedback": "Faux : pour un signal de taille $n$, la matrice de convolution $\\mathbf{A}$ est bien carrée $n\\times n$."
+        },
+        {
+          "text": "Parce que la FFT ramène la complexité à un temps constant $\\mathcal{O}(1)$",
+          "correct": false,
+          "feedback": "Faux : il faut au minimum lire les $n$ échantillons du signal ; la complexité de la FFT est $\\mathcal{O}(n\\log n)$."
+        }
+      ],
+      "explanation": "La Transformée de Fourier est un changement de base $\\mathbf{P} = \\mathbf{F}^{-1}$ qui diagonalise tous les opérateurs de convolution.",
+      "source": "CM4 slides 13–15"
+    },
+    {
+      "id": "qcm-cm4-09",
+      "chapter": "cm4",
+      "difficulty": 2,
+      "tags": [
+        "acp",
+        "tp4"
+      ],
+      "question": "Dans le TP4 Exercice 3, après avoir créé le nuage 3D $(x, y=x^2, z)$ et diagonalisé sa covariance, on trouve le 1er vecteur propre $\\mathbf{v}_1 = (v_{1,x}, v_{1,y}, v_{1,z})^t$. Comment extrait-on l'estimation du coefficient $\\alpha$ devant $x^2$ ?",
+      "choices": [
+        {
+          "text": "$\\hat{\\alpha} = v_{1,z} / v_{1,y}$ (`vec[2, 0] / vec[1, 0]`)",
+          "correct": true,
+          "feedback": "Exact ! La variance dominante du nuage 3D provient de la relation linéaire $z \\approx \\alpha y$, donc la pente dans le plan $(y,z)$ vaut $v_{1,z}/v_{1,y}$."
+        },
+        {
+          "text": "$\\hat{\\alpha} = v_{1,z} / v_{1,x}$ (`vec[2, 0] / vec[0, 0]`)",
+          "correct": false,
+          "feedback": "Faux : $v_{1,x}$ est presque nul (car $x$ varie symétriquement autour de $0$ sans corrélation avec $x^2$) ; diviser par $v_{1,x}$ exploserait !"
+        },
+        {
+          "text": "$\\hat{\\alpha} = \\lambda_1$ (la plus grande valeur propre directement)",
+          "correct": false,
+          "feedback": "Faux : $\\lambda_1$ est la variance le long de l'axe principal, pas la pente $\\alpha$ (qui est négative ici : $-1{,}3$)."
+        },
+        {
+          "text": "$\\hat{\\alpha} = v_{1,y} / v_{1,z}$ (`vec[1, 0] / vec[2, 0]`)",
+          "correct": false,
+          "feedback": "Faux : c'est l'inverse $1/\\alpha$ ! Comme $z = \\alpha y$, la pente est $\\Delta z / \\Delta y = v_{1,z}/v_{1,y}$."
+        }
+      ],
+      "explanation": "Vérification rapide : $z = \\alpha y \\implies \\frac{\\mathrm{d}z}{\\mathrm{d}y} = \\alpha$, donc toujours coordonnée de sortie ($z$, indice 2) divisée par coordonnée d'entrée ($y$, indice 1).",
+      "source": "TP4 Exercice 3"
+    },
+    {
+      "id": "qcm-cm4-10",
+      "chapter": "cm4",
+      "difficulty": 2,
+      "tags": [
+        "acp",
+        "covariance",
+        "piège"
+      ],
+      "question": "Un nuage 2D de $N=500$ points est stocké en **lignes** dans un tableau `X` de forme `(500, 2)`. Que retourne `np.cov(X)` par défaut ?",
+      "choices": [
+        {
+          "text": "Une énorme matrice $500\\times 500$ au lieu de la matrice de covariance $2\\times 2$ !",
+          "correct": true,
+          "feedback": "Piège NumPy très fréquent ! Par défaut `rowvar=True`, donc `np.cov` croit qu'il y a 500 variables. Il faut appeler `np.cov(X.T)` ou `np.cov(X, rowvar=False)`."
+        },
+        {
+          "text": "La matrice de covariance $2\\times 2$ correcte des coordonnées $x$ et $y$",
+          "correct": false,
+          "feedback": "Faux : `np.cov` suppose que chaque LIGNE est une variable. Pour `(500, 2)`, il faut transposer (`X.T`) ou préciser `rowvar=False`."
+        },
+        {
+          "text": "Un vecteur 1D contenant les deux variances $\\mathrm{Var}(x)$ et $\\mathrm{Var}(y)$",
+          "correct": false,
+          "feedback": "Faux : `np.cov` retourne toujours une matrice carrée symétrique (ici $500\\times 500$ par erreur)."
+        },
+        {
+          "text": "Une erreur `ValueError` car le nombre de lignes dépasse le nombre de colonnes",
+          "correct": false,
+          "feedback": "Faux : NumPy ne déclenche aucune erreur et calcule silencieusement une matrice $500\\times 500$ fausse !"
+        }
+      ],
+      "explanation": "Toujours vérifier `C.shape` après `np.cov(...)` : en 2D la covariance doit être `(2, 2)`, en 3D elle doit être `(3, 3)` !",
+      "source": "CM4 — TP4 — EF2 Q4"
+    },
+    {
+      "id": "qcm-es2-01",
+      "chapter": "es2",
+      "difficulty": 2,
+      "tags": [
+        "es1",
+        "base",
+        "piège"
+      ],
+      "question": "On donne $\\mathbf{v}_1 = (3,1,1)^t$, $\\mathbf{v}_2 = (-1,2,1)^t$, $\\mathbf{v}_3 = (1,4,-7)^t$ (Annale ES1 Ex 1). On vérifie $\\mathbf{v}_i^t\\mathbf{v}_j = 0$ pour $i\\neq j$, et $\\|\\mathbf{v}_1\\|_2^2 = 11$, $\\|\\mathbf{v}_2\\|_2^2 = 6$, $\\|\\mathbf{v}_3\\|_2^2 = 66$. Que forment ces 3 vecteurs ?",
+      "choices": [
+        {
+          "text": "Une base orthogonale de $\\mathbb{R}^3$, mais pas une base orthonormée",
+          "correct": true,
+          "feedback": "Exact ! Orthogonaux 2 à 2 et non nuls $\\implies$ 3 vecteurs libres dans $\\mathbb{R}^3$ = base orthogonale, mais normes $\\neq 1$ donc non orthonormée."
+        },
+        {
+          "text": "Une base orthonormée de $\\mathbb{R}^3$ car tous les produits scalaires croisés sont nuls",
+          "correct": false,
+          "feedback": "Piège classique d'annale ! « Orthonormée » exige orthogonaux ET de norme égale à $1$."
+        },
+        {
+          "text": "Une famille libre mais pas génératrice de $\\mathbb{R}^3$",
+          "correct": false,
+          "feedback": "Faux : 3 vecteurs libres en dimension 3 forment automatiquement une famille génératrice (donc une base)."
+        },
+        {
+          "text": "Une famille génératrice mais pas libre car leurs normes sont différentes",
+          "correct": false,
+          "feedback": "Faux : des normes différentes n'empêchent absolument pas l'indépendance linéaire !"
+        }
+      ],
+      "explanation": "Réflexe ES1 Ex 1 : toujours tester l'orthogonalité ($\\langle\\mathbf{v}_i, \\mathbf{v}_j\\rangle=0$) ET les normes ($\\|\\mathbf{v}_i\\|_2 \\stackrel{?}{=} 1$) pour conclure sans perdre de points sur l'AAV 1.",
+      "source": "Annale ES1 Ex 1"
+    },
+    {
+      "id": "qcm-es2-02",
+      "chapter": "es2",
+      "difficulty": 2,
+      "tags": [
+        "es1",
+        "terre-lune"
+      ],
+      "question": "Dans l'Annale ES1 Ex 2 (Terre–Lune 2D), la Terre tourne autour du Soleil (angle $\\theta_T = \\frac{2\\pi t}{365}$) et la Lune tourne autour de la Terre (angle $\\theta_L = \\frac{2\\pi t}{29}$) **dans le référentiel de la Terre**. Quelle est la position $f(t)$ de la Lune ?",
+      "choices": [
+        {
+          "text": "$f(t) = \\mathbf{R}_{\\text{terre}}(t)\\big(\\mathbf{x}_{st} + \\mathbf{R}_{\\text{lune}}(t)\\mathbf{x}_{tl}\\big)$",
+          "correct": true,
+          "feedback": "Exact ! Développé, cela donne $\\mathbf{R}_{\\text{terre}}(t)\\mathbf{x}_{st} + \\mathbf{R}_{\\text{terre+lune}}(t)\\mathbf{x}_{tl}$, gardant l'alignement Soleil–Terre–Lune tous les 29 jours."
+        },
+        {
+          "text": "$f(t) = \\mathbf{R}_{\\text{terre}}(t)\\mathbf{x}_{st} + \\mathbf{R}_{\\text{lune}}(t)\\mathbf{x}_{tl}$",
+          "correct": false,
+          "feedback": "Piège subtil de l'énoncé ! Sans composer $\\mathbf{R}_{\\text{terre}}$ sur la Lune, au bout de 29 jours la Terre a avancé mais la Lune pointerait toujours vers $+x$, donc ne serait plus alignée Soleil–Terre !"
+        },
+        {
+          "text": "$f(t) = \\mathbf{R}_{\\text{lune}}(t)\\big(\\mathbf{x}_{st} + \\mathbf{R}_{\\text{terre}}(t)\\mathbf{x}_{tl}\\big)$",
+          "correct": false,
+          "feedback": "Faux : cela ferait tourner la Terre autour du Soleil en 29 jours !"
+        },
+        {
+          "text": "$f(t) = \\mathbf{R}_{\\text{terre}}(t)\\mathbf{x}_{tl} + \\mathbf{x}_{st}$",
+          "correct": false,
+          "feedback": "Faux : ici la Terre ne bouge même plus de sa position initiale $\\mathbf{x}_{st}$."
+        }
+      ],
+      "explanation": "L'énoncé précise : « la Lune fait partie du système de la Terre » $\\implies$ on calcule d'abord la Lune dans le repère de la Terre, puis on applique $\\mathbf{R}_{\\text{terre}}(t)$ à tout le système !",
+      "source": "Annale ES1 Ex 2"
+    },
+    {
+      "id": "qcm-es2-03",
+      "chapter": "es2",
+      "difficulty": 2,
+      "tags": [
+        "es2",
+        "svd",
+        "notebook"
+      ],
+      "question": "Dans l'Annale ES2 Q2-2, on dispose de `XYZ` (forme `(N, 3)`) et de la SVD `U, S, Vt = lin.svd(A)`. Quelle séquence Python trace correctement les 3 étapes de $\\mathbf{A}\\mathbf{X} = \\mathbf{U}\\mathbf{S}\\mathbf{V}^t\\mathbf{X}$ ?",
+      "choices": [
+        {
+          "text": "`VtXYZ = (Vt @ XYZ.T).T` ; `SVtXYZ = (np.diag(S) @ VtXYZ.T).T` ; `USVtXYZ = (U @ SVtXYZ.T).T`",
+          "correct": true,
+          "feedback": "Exact ! Ordre droite $\\to$ gauche (`Vt`, puis `np.diag(S)`, puis `U`), avec `(M @ X.T).T` à chaque étape."
+        },
+        {
+          "text": "`UX = (U @ XYZ.T).T` ; `SUX = (np.diag(S) @ UX.T).T` ; `VSUX = (Vt @ SUX.T).T`",
+          "correct": false,
+          "feedback": "Piège d'ordre ! Appliquer `U` puis `S` puis `Vt` calcule $\\mathbf{V}^t\\mathbf{S}\\mathbf{U}\\mathbf{X} \\neq \\mathbf{A}\\mathbf{X}$."
+        },
+        {
+          "text": "`VtXYZ = (Vt.T @ XYZ.T).T` ; `SVtXYZ = (S @ VtXYZ.T).T` ; `USVtXYZ = (U @ SVtXYZ.T).T`",
+          "correct": false,
+          "feedback": "Double piège NumPy ! `Vt` est déjà transposée (ne pas faire `Vt.T`) et `S` est un vecteur 1D (il faut `np.diag(S)`)."
+        },
+        {
+          "text": "`VtXYZ = XYZ @ Vt` ; `SVtXYZ = VtXYZ @ np.diag(S)` ; `USVtXYZ = SVtXYZ @ U`",
+          "correct": false,
+          "feedback": "Piège vecteur ligne ! Multiplier à droite applique les transposées ($\\mathbf{U}^t\\mathbf{S}\\mathbf{V}$ au lieu de $\\mathbf{U}\\mathbf{S}\\mathbf{V}^t$)."
+        }
+      ],
+      "explanation": "C'est LA cellule centrale de l'ES2 Q2-2 (5,5 pts sur l'AAV 1) : droite $\\to$ gauche, `np.diag(S)`, pas de `.T` supplémentaire sur `Vt`, et toujours `(M @ X.T).T`.",
+      "source": "Annale ES2 Q2-2 — Notebook officiel"
+    },
+    {
+      "id": "qcm-es2-04",
+      "chapter": "es2",
+      "difficulty": 2,
+      "tags": [
+        "es2",
+        "numpy"
+      ],
+      "question": "Dans l'Annale ES2 Q2-2, pour calculer le nuage transformé par $\\mathbf{A}^{20}$ sur `XYZ` (forme `(N, 3)`), quelle ligne NumPy est correcte ?",
+      "choices": [
+        {
+          "text": "`(np.linalg.matrix_power(A, 20) @ XYZ.T).T`",
+          "correct": true,
+          "feedback": "Exact ! `matrix_power(A, 20)` calcule la vraie puissance matricielle $\\mathbf{A}^{20}$, appliquée à gauche sur les vecteurs colonnes `XYZ.T`."
+        },
+        {
+          "text": "`((A ** 20) @ XYZ.T).T`",
+          "correct": false,
+          "feedback": "Piège fatal ! Pour $\\mathbf{A} = \\begin{pmatrix}1&0&0\\\\1&1&0\\\\1&1&1\\end{pmatrix}$, `A ** 20` élève chaque $0$ et $1$ à la puissance $20$ et redonne simplement $\\mathbf{A}$ !"
+        },
+        {
+          "text": "`XYZ @ np.linalg.matrix_power(A, 20)`",
+          "correct": false,
+          "feedback": "Piège classique : multiplier à droite applique $(\\mathbf{A}^{20})^t$ au lieu de $\\mathbf{A}^{20}$ !"
+        },
+        {
+          "text": "`np.linalg.matrix_power(A @ XYZ.T, 20).T`",
+          "correct": false,
+          "feedback": "Faux : `A @ XYZ.T` est une matrice rectangulaire `(3, N)` qu'on ne peut pas élever à une puissance matricielle."
+        }
+      ],
+      "explanation": "L'exemple de $\\mathbf{A}$ remplie de $0$ et de $1$ rend le piège `A ** 20` encore plus vicieux : `A ** 20 == A` ! Toujours utiliser `np.linalg.matrix_power`.",
+      "source": "Annale ES2 Q2-2"
+    },
+    {
+      "id": "qcm-es2-05",
+      "chapter": "es2",
+      "difficulty": 2,
+      "tags": [
+        "ef1",
+        "quadratique"
+      ],
+      "question": "Quelle expression polynomiale correspond à la forme quadratique $\\mathbf{x}^t \\begin{pmatrix} 1 & 0{,}75 \\\\ 0{,}75 & 0{,}25 \\end{pmatrix} \\mathbf{x}$ ?",
+      "choices": [
+        {
+          "text": "$x_1^2 + 1{,}5\\,x_1 x_2 + 0{,}25\\,x_2^2$",
+          "correct": true,
+          "feedback": "Exact ! Les deux coefficients hors diagonale s'additionnent : $(0{,}75 + 0{,}75)x_1 x_2 = 1{,}5\\,x_1 x_2$."
+        },
+        {
+          "text": "$x_1^2 + 0{,}75\\,x_1 x_2 + 0{,}25\\,x_2^2$",
+          "correct": false,
+          "feedback": "Piège classique : tu as oublié le facteur 2 (somme de $m_{1,2}$ et $m_{2,1}$) devant le terme croisé $x_1 x_2$ !"
+        },
+        {
+          "text": "$x_1^2 + 0{,}5625\\,x_1 x_2 + 0{,}25\\,x_2^2$",
+          "correct": false,
+          "feedback": "Faux : les termes hors diagonale s'additionnent ($0{,}75 + 0{,}75$), ils ne se multiplient pas ($0{,}75^2$)."
+        },
+        {
+          "text": "$x_1^2 + 0{,}25\\,x_2^2$",
+          "correct": false,
+          "feedback": "Faux : il y a des coefficients non nuls hors de la diagonale, donc le terme croisé $x_1 x_2$ est présent."
+        }
+      ],
+      "explanation": "Inversement, pour passer de $a x_1^2 + b x_1 x_2 + c x_2^2$ à une matrice symétrique, on met $b/2$ sur les deux cases hors diagonale.",
+      "source": "EF1 Q21"
+    },
+    {
+      "id": "qcm-es2-06",
+      "chapter": "es2",
+      "difficulty": 2,
+      "tags": [
+        "ef2",
+        "récurrence"
+      ],
+      "question": "On veut vectoriser la suite $u^{[n+1]} = 2u^{[n]} - u^{[n-1]} + 0{,}5 u^{[n-2]}$ (EF2 Q2) avec $\\mathbf{y}_n = (u^{[n]},\\; u^{[n-1]},\\; u^{[n-2]})^t$. Quelle est la matrice $\\mathbf{M}$ telle que $\\mathbf{y}_{n+1} = \\mathbf{M}\\mathbf{y}_n$ ?",
+      "choices": [
+        {
+          "text": "$\\mathbf{M} = \\begin{pmatrix} 2 & -1 & 0{,}5 \\\\ 1 & 0 & 0 \\\\ 0 & 1 & 0 \\end{pmatrix}$",
+          "correct": true,
+          "feedback": "Exact ! La 1re ligne calcule $u^{[n+1]}$, la 2e recopie $u^{[n]}$ et la 3e recopie $u^{[n-1]}$."
+        },
+        {
+          "text": "$\\mathbf{M} = \\begin{pmatrix} 2 & -1 & 0{,}5 \\\\ 0 & 1 & 0 \\\\ 0 & 0 & 1 \\end{pmatrix}$",
+          "correct": false,
+          "feedback": "Faux : la 2e ligne recopierait $u^{[n-1]}$ au lieu de $u^{[n]}$, et la 3e recopierait $u^{[n-2]}$ au lieu de $u^{[n-1]}$ !"
+        },
+        {
+          "text": "$\\mathbf{M} = \\begin{pmatrix} 0{,}5 & -1 & 2 \\\\ 1 & 0 & 0 \\\\ 0 & 1 & 0 \\end{pmatrix}$",
+          "correct": false,
+          "feedback": "Erreur d'ordre des coefficients : puisque la 1re composante de $\\mathbf{y}_n$ est $u^{[n]}$, le coefficient $2$ doit être en 1re colonne."
+        },
+        {
+          "text": "$\\mathbf{M} = \\begin{pmatrix} 2 & 0 & 0 \\\\ 0 & -1 & 0 \\\\ 0 & 0 & 0{,}5 \\end{pmatrix}$",
+          "correct": false,
+          "feedback": "Faux : cette matrice diagonale ne mélange pas les termes passés et ne décale pas le vecteur d'état."
+        }
+      ],
+      "explanation": "Vérifier chaque ligne en faisant le produit $\\mathbf{M}\\,(u^{[n]}, u^{[n-1]}, u^{[n-2]})^t$ : on doit retrouver exactement $(u^{[n+1]}, u^{[n]}, u^{[n-1]})^t$.",
+      "source": "EF2 Q2"
+    },
+    {
+      "id": "qcm-es2-07",
+      "chapter": "es2",
+      "difficulty": 2,
+      "tags": [
+        "ef2",
+        "corrélation",
+        "piège"
+      ],
+      "question": "Un étudiant implémente `correlation(x, y)` (EF2 Q3) en écrivant `np.cov(x, y)[0, 1] / (x.std() * y.std())`. Quel défaut subtil comporte ce code ?",
+      "choices": [
+        {
+          "text": "Il est biaisé d'un facteur $\\frac{N}{N-1}$ car `np.cov` utilise `ddof=1` alors que `.std()` utilise `ddof=0`",
+          "correct": true,
+          "feedback": "Exact ! Sur $N=5$ points, `correlation(x, x)` renverrait $1{,}25 > 1$ ! Il faut soit mettre `ddof=1` dans `.std(ddof=1)`, soit calculer `np.mean((x-x.mean())*(y-y.mean()))/(x.std()*y.std())`."
+        },
+        {
+          "text": "Il renvoie toujours $0$ car `np.cov(x, y)[0, 1]` est la variance de `x`",
+          "correct": false,
+          "feedback": "Faux : `[0, 1]` est bien la covariance entre `x` et `y` (`[0, 0]` est la variance de `x`)."
+        },
+        {
+          "text": "Il plante si `x` et `y` ne sont pas déjà centrés autour de $0$",
+          "correct": false,
+          "feedback": "Faux : `np.cov` et `.std()` soustraient tous deux la moyenne automatiquement."
+        },
+        {
+          "text": "Il renvoie le carré de la corrélation $r^2$ au lieu de $r$",
+          "correct": false,
+          "feedback": "Faux : on divise bien par le produit des écarts-types (pas des variances), donc on obtient $r$ (au facteur $N/(N-1)$ près)."
+        }
+      ],
+      "explanation": "Test réflexe imparable en TP/examen : vérifier que `correlation(x, x)` renvoie exactement `1.0` sur un petit vecteur de 3 éléments !",
+      "source": "EF2 Q3"
+    },
+    {
+      "id": "qcm-es2-08",
+      "chapter": "es2",
+      "difficulty": 2,
+      "tags": [
+        "ef2",
+        "diagonalisable"
+      ],
+      "question": "Pourquoi écrire `lin.det(P) != 0` pour tester si une matrice `A` est diagonalisable (EF2 Q6) est-il risqué en arithmétique flottante ?",
+      "choices": [
+        {
+          "text": "Parce que les erreurs d'arrondi ($10^{-16}$) rendent `det(P)` très petit mais non exactement nul",
+          "correct": true,
+          "feedback": "Exact ! Pour la matrice triangulaire de l'ES2, `eig` produit des colonnes perturbées à $10^{-16}$ près, donc `det(P) != 0` peut renvoyer `True` à tort ! Utiliser `lin.matrix_rank(P) == A.shape[0]`."
+        },
+        {
+          "text": "Parce que la matrice `P` des vecteurs propres n'est jamais carrée",
+          "correct": false,
+          "feedback": "Faux : pour une matrice carrée $n\\times n$, `lin.eig(A)` renvoie toujours une matrice `P` carrée $n\\times n$."
+        },
+        {
+          "text": "Parce que `det(P)` vaut toujours $0$ lorsque les valeurs propres sont complexes",
+          "correct": false,
+          "feedback": "Faux : une rotation 2D a des valeurs propres complexes et sa matrice `P` complexe est parfaitement inversible ($|\\det(P)| = 1$)."
+        },
+        {
+          "text": "Parce que `lin.det(P)` est toujours égal à `lin.det(A)`",
+          "correct": false,
+          "feedback": "Faux : `det(P)` dépend des vecteurs propres (ex. vaut $\\pm 1$ si $\\mathbf{P}$ est orthogonale), alors que `det(A)` est le produit des valeurs propres."
+        }
+      ],
+      "explanation": "En calcul numérique, ne jamais comparer un flottant à `0` par `==` ou `!=` : préférer `lin.matrix_rank(P) == A.shape[0]` ou une tolérance (`abs(det) > 1e-10`).",
+      "source": "EF2 Q6 — ES2 Q2-1"
+    },
+    {
+      "id": "qcm-es2-09",
+      "chapter": "es2",
+      "difficulty": 2,
+      "tags": [
+        "ef2",
+        "lecture-spectre"
+      ],
+      "question": "Un nuage 2D a pour valeurs propres $\\lambda_1 = 76{,}86$ et $\\lambda_2 = 219{,}14$, avec vecteur propre dominant $\\mathbf{p}_2 = (-0{,}92;\\; -0{,}40)^t$ (EF2 Q5). Quelle est son allure ?",
+      "choices": [
+        {
+          "text": "Un nuage ovale incliné selon une diagonale **montante** (pente positive $+0{,}43$)",
+          "correct": true,
+          "feedback": "Exact ! Le ratio $219/77 \\approx 2{,}85$ donne un ovale net, et $(-0{,}40)/(-0{,}92) = +0{,}43 > 0$ (deux signes négatifs donnent la même direction que $+0{,}92, +0{,}40$ !)."
+        },
+        {
+          "text": "Un nuage ovale incliné selon une diagonale **descendante** (pente négative)",
+          "correct": false,
+          "feedback": "Piège classique du signe d'un vecteur propre ! $(-0{,}92; -0{,}40)$ est colinéaire à $(+0{,}92; +0{,}40)$, donc sa pente est POSITIVE !"
+        },
+        {
+          "text": "Un cigare très fin aligné presque verticalement le long de $Oy$",
+          "correct": false,
+          "feedback": "Faux : ici $|p_{2,x}| = 0{,}92 > |p_{2,y}| = 0{,}40$, donc le nuage est plutôt incliné vers l'horizontale ($Ox$), pas vertical."
+        },
+        {
+          "text": "Une ligne droite parfaite sans aucune épaisseur",
+          "correct": false,
+          "feedback": "Faux : une droite sans épaisseur aurait $\\lambda_1 = 0$, alors qu'ici $\\lambda_1 = 76{,}86$."
+        }
+      ],
+      "explanation": "Un vecteur propre $\\mathbf{p}$ est toujours défini au signe près ($\\mathbf{p}$ et $-\\mathbf{p}$ désignent la même droite) : c'est le rapport $p_y/p_x$ qui donne la pente !",
+      "source": "EF2 Q5 — CM4 slide 7"
+    },
+    {
+      "id": "qcm-es2-10",
+      "chapter": "es2",
+      "difficulty": 1,
+      "tags": [
+        "ef1",
+        "numpy",
+        "vectorisation"
+      ],
+      "question": "Soient deux matrices carrées `A` et `B` de grande taille $n\\times n$ (EF1 Q13). Comment calculer la **diagonale** du produit `A @ B` de façon optimale (sans calculer tout le produit en $\\mathcal{O}(n^3)$) ?",
+      "choices": [
+        {
+          "text": "`np.einsum('ij,ji->i', A, B)` ou `(A * B.T).sum(axis=1)` en $\\mathcal{O}(n^2)$",
+          "correct": true,
+          "feedback": "Exact ! Chaque terme diagonal vaut $\\sum_j A_{i,j} B_{j,i}$, soit la somme par ligne du produit terme à terme de `A` et `B.T` en $\\mathcal{O}(n^2)$."
+        },
+        {
+          "text": "`np.diag(A @ B)` qui ne calcule que la diagonale en $\\mathcal{O}(n^2)$",
+          "correct": false,
+          "feedback": "Faux : Python évalue d'abord `A @ B` en entier ($\\mathcal{O}(n^3)$) avant que `np.diag` ne jette les $n^2-n$ autres coefficients !"
+        },
+        {
+          "text": "`np.diag(A) * np.diag(B)` en $\\mathcal{O}(n)$",
+          "correct": false,
+          "feedback": "Faux : la diagonale de $\\mathbf{A}\\mathbf{B}$ ne vaut $a_{ii}b_{ii}$ que si les matrices sont diagonales (ou triangulaires de même sens)."
+        },
+        {
+          "text": "`(A * B).sum(axis=1)` en $\\mathcal{O}(n^2)$",
+          "correct": false,
+          "feedback": "Faux : sans transposer `B`, cela calcule $\\sum_j A_{i,j} B_{i,j} = (\\mathbf{A}\\mathbf{B}^t)_{i,i}$ au lieu de $(\\mathbf{A}\\mathbf{B})_{i,i}$ !"
+        }
+      ],
+      "explanation": "Vectoriser intelligemment (AAV 2) signifie éviter les calculs inutiles tout en supprimant les boucles Python lentes.",
+      "source": "EF1 Q13"
+    }
+  ]
+}
