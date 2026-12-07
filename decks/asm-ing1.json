@@ -1,0 +1,2863 @@
+{
+  "schema_version": 1,
+  "id": "asm-ing1",
+  "title": "Assembleur x86-64 (ING1)",
+  "subtitle": "Architecture AT&T, Lecture GCC/Waldo, ABI System V, Pile, Syscalls & Chasse à la doc",
+  "language": "fr",
+  "updated_at": "2026-12-07",
+  "chapters": [
+    {
+      "id": "ch1",
+      "title": "1. Architecture x86-64, Registres & AT&T"
+    },
+    {
+      "id": "ch2",
+      "title": "2. Lecture de code ASM (GCC & Waldo)"
+    },
+    {
+      "id": "ch3",
+      "title": "3. ABI System V (§3.1, §3.2, §3.4, §3.5)"
+    },
+    {
+      "id": "ch4",
+      "title": "4. La Pile (Stack) & Alignement 16 octets"
+    },
+    {
+      "id": "ch5",
+      "title": "5. Syscalls Linux & Outils (.S/.s, GAS)"
+    },
+    {
+      "id": "ch6",
+      "title": "6. Chasse à la doc (Intel Vol. 1/2, psABI, GAS)"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "fc-ch1-01",
+      "chapter": "ch1",
+      "type": "cloze",
+      "difficulty": 1,
+      "tags": [
+        "registres",
+        "tailles"
+      ],
+      "text": "Pour un registre numéroté comme `%r9` : `%r9` fait {{8}} octets (64 bits), `%r9d` fait {{4}} octets, `%r9w` fait {{2}} octets et `%r9b` fait {{1}} octet.",
+      "explanation": "Suffixes Intel : `d` = doubleword (4 o), `w` = word (2 o), `b` = byte (1 o). Sans suffixe = 8 octets.",
+      "source": "Cours §2.2 · cheat-sheet-x86.pdf p. 2"
+    },
+    {
+      "id": "fc-ch1-02",
+      "chapter": "ch1",
+      "type": "basic",
+      "difficulty": 1,
+      "tags": [
+        "registres",
+        "sous-registres"
+      ],
+      "front": "Quels sont les sous-registres 64, 32, 16 et 8 bits (poids faible) de `%rax`, `%rsi` et `%rbp` ?",
+      "back": "- `%rax` : `%rax` (8 o), `%eax` (4 o), `%ax` (2 o), `%al` (1 o ; plus `%ah` pour les bits 8–15)\n- `%rsi` : `%rsi` (8 o), `%esi` (4 o), `%si` (2 o), `%sil` (1 o)\n- `%rbp` : `%rbp` (8 o), `%ebp` (4 o), `%bp` (2 o), `%bpl` (1 o)",
+      "hint": "En 64 bits, les 8 bits bas de `%rsi/%rdi/%rbp/%rsp` prennent le suffixe `l`.",
+      "source": "Cours §2.2 · cheat-sheet-x86.pdf p. 2"
+    },
+    {
+      "id": "fc-ch1-03",
+      "chapter": "ch1",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "registres",
+        "zero-extension"
+      ],
+      "front": "Que deviennent les bits supérieurs d'un registre 64 bits quand on écrit dans son sous-registre **32 bits** (ex. `movl $1, %eax`) vs **8 ou 16 bits** (ex. `movb $1, %al`) ?",
+      "back": "- Écriture **32 bits** (`%eax`, `%r9d`...) : les **32 bits de poids fort sont automatiquement mis à zéro** (zero-extension).\n- Écriture **8 ou 16 bits** (`%al`, `%ax`...) : les bits supérieurs restent **inchangés**.",
+      "hint": "C'est pourquoi GCC écrit `xorl %ebx, %ebx` au lieu de `xorq %rbx, %rbx` pour mettre tout `%rbx` à 0.",
+      "source": "Cours §2.2 · intel-manual-vol-1.pdf §3.4.1.1"
+    },
+    {
+      "id": "fc-ch1-04",
+      "chapter": "ch1",
+      "type": "cloze",
+      "difficulty": 1,
+      "tags": [
+        "syntaxe",
+        "att"
+      ],
+      "text": "En syntaxe AT&T, l'ordre des opérandes est {{source, destination}} (inverse de la doc Intel), les registres commencent par {{`%`}} et les constantes immédiates par {{`$`}}.",
+      "explanation": "Exemple : `subq $8, %rsp` signifie `%rsp = %rsp - 8`. Dans `intel-manual-vol-2.pdf`, la même opération s'écrit `SUB RSP, 8`.",
+      "source": "Cours §2.4 · gnu-assembler.pdf §8.12.2"
+    },
+    {
+      "id": "fc-ch1-05",
+      "chapter": "ch1",
+      "type": "cloze",
+      "difficulty": 1,
+      "tags": [
+        "suffixes",
+        "att"
+      ],
+      "text": "En syntaxe AT&T, les suffixes d'instruction indiquent la taille : `b` = {{1}} octet, `w` = {{2}} octets, `l` = {{4}} octets et `q` = {{8}} octets.",
+      "explanation": "`b` = byte, `w` = word, `l` = long/doubleword, `q` = quadword. Le suffixe doit toujours correspondre à la taille du registre opérande.",
+      "source": "Cours §1 & §2.4 · cheat-sheet-x86.pdf p. 2"
+    },
+    {
+      "id": "fc-ch1-06",
+      "chapter": "ch1",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "adressage",
+        "formule"
+      ],
+      "front": "Quelle adresse mémoire calcule le mode d'adressage AT&T `D(%rb, %ri, S)` et quelles valeurs peut prendre `S` ?",
+      "back": "Adresse effective : `Mem[D + %rb + S * %ri]`\n\n- `D` : déplacement constant signé (0 si omis)\n- `%rb` : registre de base (0 si omis)\n- `%ri` : registre d'indice (0 si omis, jamais `%rsp`)\n- `S` : facteur d'échelle obligatoirement dans **`{1, 2, 4, 8}`** (1 si omis).",
+      "source": "Cours §2.4 · cheat-sheet-x86.pdf p. 1"
+    },
+    {
+      "id": "fc-ch1-07",
+      "chapter": "ch1",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "piège",
+        "att"
+      ],
+      "front": "Quelle est la différence cruciale entre `mov str, %rdi` et `mov $str, %rdi` en syntaxe AT&T ?",
+      "back": "- `mov str, %rdi` (sans `$`) : **déréférence la mémoire** et copie les 8 octets stockés à l'adresse `str` (ex. les caractères ASCII de la chaîne) dans `%rdi`.\n- `mov $str, %rdi` (avec `$`) : charge l'**adresse immédiate** (le pointeur `char *`) du label `str` dans `%rdi`.",
+      "hint": "Piège tombé aux examens 2026 Q12 et 2027 Q17 avec `call puts` !",
+      "source": "Cours §2.4 · Annales 2026 Q12 & 2027 Q17"
+    },
+    {
+      "id": "fc-ch1-08",
+      "chapter": "ch1",
+      "type": "basic",
+      "difficulty": 1,
+      "tags": [
+        "rflags",
+        "sauts"
+      ],
+      "front": "Quel registre 64 bits est lu par un saut conditionnel comme `jge 0x4060d1`, et quels sont les 4 drapeaux arithmétiques principaux ?",
+      "back": "Le registre lu est **`RFLAGS`** (et non `EFLAGS`, son nom 32 bits).\n\nLes 4 drapeaux arithmétiques principaux :\n- **ZF** (*Zero*) : résultat = 0\n- **SF** (*Sign*) : résultat négatif\n- **CF** (*Carry*) : retenue/emprunt **non signé**\n- **OF** (*Overflow*) : dépassement **signé**",
+      "source": "Cours §2.3 · intel-manual-vol-1.pdf §3.4.3"
+    },
+    {
+      "id": "fc-ch1-09",
+      "chapter": "ch1",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "cmp",
+        "att",
+        "piège"
+      ],
+      "text": "En syntaxe AT&T, `cmp a, b` calcule l'opération {{`b - a`}} sans modifier `b` ; ainsi `jge label` juste après saute si {{`b >= a`}} (signé).",
+      "explanation": "Attention à l'inversion AT&T : le deuxième opérande est toujours comparé au premier (`b` par rapport à `a`).",
+      "source": "Cours §2.3 · cheat-sheet-x86.pdf p. 1"
+    },
+    {
+      "id": "fc-ch1-10",
+      "chapter": "ch1",
+      "type": "cloze",
+      "difficulty": 1,
+      "tags": [
+        "sauts",
+        "signe"
+      ],
+      "text": "Pour les sauts conditionnels après `cmp`, les lettres `g`/`l` (*Greater/Less*) désignent des comparaisons {{signées}}, tandis que `a`/`b` (*Above/Below*) désignent des comparaisons {{non signées}}.",
+      "explanation": "Exemples : `jg`/`jge`/`jl`/`jle` (signé, testent `SF`/`OF`/`ZF`) vs `ja`/`jae`/`jb`/`jbe` (non signé, testent `CF`/`ZF`).",
+      "source": "Cours §2.3 · cheat-sheet-x86.pdf p. 1"
+    },
+    {
+      "id": "fc-ch1-11",
+      "chapter": "ch1",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "lea",
+        "instructions"
+      ],
+      "front": "Que fait l'instruction `lea addr, dst` (ex. `leal 1(%rax,%rax,2), %eax`) et accède-t-elle à la RAM ?",
+      "back": "`lea` (*Load Effective Address*) calcule uniquement l'adresse `D + %rb + S * %ri` et la stocke dans `dst` **sans jamais lire la mémoire** et **sans modifier `RFLAGS`**.\n\nExemple : `leal 1(%rax,%rax,2), %eax` calcule simplement `3 * %eax + 1` en 1 instruction.",
+      "source": "Cours §2.5 · intel-manual-vol-2.pdf p. 3-552"
+    },
+    {
+      "id": "fc-ch1-12",
+      "chapter": "ch1",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "decalages",
+        "division"
+      ],
+      "text": "Pour diviser un entier par 2 : l'instruction idiomatique pour un **non signé** est {{`shr $1, %rax`}} (décalage logique, insère 0), tandis que pour un **signé** on utilise {{`sar $1, %rax`}} (recopie le bit de signe).",
+      "explanation": "Question tombée à l'examen 2027 Q15 ! En revanche, pour multiplier par 2, `shl` et `sal` sont identiques.",
+      "source": "Cours §2.5 · Annale 2027 Q15 · intel-manual-vol-2.pdf p. 4-594"
+    },
+    {
+      "id": "fc-ch1-13",
+      "chapter": "ch1",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "division",
+        "idiv"
+      ],
+      "front": "Quels registres sont utilisés par `idivq S` (division entière signée 64 bits) et à quoi sert `cqto` juste avant ?",
+      "back": "- `idivq S` divise l'entier signé 128 bits **`%rdx:%rax`** par `S`.\n- **Quotient** écrit dans **`%rax`**, **reste** écrit dans **`%rdx`**.\n- `cqto` (`CQO` en Intel) étend le bit de signe de `%rax` dans tout `%rdx` avant `idivq` (pour une division non signée `divq`, on met `%rdx` à 0).",
+      "source": "Cours §2.5 · cheat-sheet-x86.pdf p. 1"
+    },
+    {
+      "id": "fc-ch1-14",
+      "chapter": "ch1",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "extensions",
+        "movzx"
+      ],
+      "front": "Quelle est la différence entre `movzbl`, `movsbl` et `movslq` ?",
+      "back": "- `movzbl` : copie **1 octet → 4 octets** avec **extension de zéro** (pour `unsigned char` → `int`).\n- `movsbl` : copie **1 octet → 4 octets** avec **extension de signe** (pour `signed char` → `int`).\n- `movslq` : copie **4 octets → 8 octets** avec **extension de signe** (très fréquent pour convertir un indice `int` en offset 64 bits).",
+      "source": "Cours §2.5 · intel-manual-vol-2.pdf p. 4-121 & 4-131"
+    },
+    {
+      "id": "fc-ch2-01",
+      "chapter": "ch2",
+      "type": "basic",
+      "difficulty": 1,
+      "tags": [
+        "gcc",
+        "if-else"
+      ],
+      "front": "Quel indice visuel permet de reconnaître immédiatement un `if / else` (sans boucle) dans du code ASM généré par GCC ?",
+      "back": "**Aucun saut ne remonte vers le haut** : tous les `jcc` / `jmp` pointent vers des labels situés plus bas dans la fonction.",
+      "source": "Cours §3.1 · Annales 2026 Q8 & 2027 Q5"
+    },
+    {
+      "id": "fc-ch2-02",
+      "chapter": "ch2",
+      "type": "basic",
+      "difficulty": 1,
+      "tags": [
+        "gcc",
+        "switch"
+      ],
+      "front": "Quelle est la signature visuelle infaillible d'un `switch` compilé par GCC avec une table de saut ?",
+      "back": "1. Une normalisation + test de borne non signé (`subl $min, %eax` ; `cmpb $range, %al` ; `ja .default`).\n2. Un **saut indirect indexé** : `jmp *.L4(,%rax,8)`.\n3. Une table de labels d'adresses déclarée avec **`.quad .L3`, `.quad .L9`...**",
+      "source": "Cours §3.1 · Annales 2026 Q8 & 2027 Q5"
+    },
+    {
+      "id": "fc-ch2-03",
+      "chapter": "ch2",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "gcc",
+        "for-while"
+      ],
+      "front": "Comment distinguer rapidement une boucle `for` d'une boucle `while` dans du code ASM généré par GCC ?",
+      "back": "Les deux ont un **saut vers l'arrière** (`jne .L3`), mais :\n- **`for`** : initialise un compteur dédié (souvent callee-saved comme `xorl %ebx, %ebx`), l'incrémente (`addl $1, %ebx`) et le compare à une borne (`cmpl $10, %ebx`).\n- **`while`** : aucun compteur incrémenté ; le test dépend d'une condition modifiée dynamiquement (ex. par un `call` via pointeurs).",
+      "source": "Cours §3.1 · Annales 2026 Q8 & 2027 Q5"
+    },
+    {
+      "id": "fc-ch2-04",
+      "chapter": "ch2",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "types",
+        "mov"
+      ],
+      "front": "Pourquoi `mov (%rdi,%rcx,8), %rax` NE peut-il PAS correspondre à un tableau `double[]` ?",
+      "back": "Bien que l'échelle `8` corresponde à 8 octets, le registre destination `%rax` est un **registre entier (GPR)**. Un `double` serait chargé dans un registre vectoriel **`%xmm*`** (`movsd`).\n\nTypes valides : `long[]`, `unsigned long[]`, `long long[]`, `void *[]`.",
+      "source": "Cours §2.6 · Annale 2026 Q3"
+    },
+    {
+      "id": "fc-ch2-05",
+      "chapter": "ch2",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "types",
+        "piège"
+      ],
+      "front": "Pourquoi `movb -8(%rbp), %edx` et `movl -28(%rbp), %rdx` sont-ils invalides en assembleur AT&T ?",
+      "back": "Il y a **incohérence entre le suffixe de taille et la largeur du registre destination** :\n- `movb` (1 octet) vs `%edx` (4 octets) $\\rightarrow$ invalide / ambigu.\n- `movl` (4 octets) vs `%rdx` (8 octets) $\\rightarrow$ ne compile pas.\n\nIl faut `movzbl`/`movsbl` ou `movslq`.",
+      "source": "Cours §2.4 & §2.6 · Annales 2026 Q5 & 2027 Q7"
+    },
+    {
+      "id": "fc-ch2-06",
+      "chapter": "ch2",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "waldo",
+        "tableaux"
+      ],
+      "front": "Dans `int matrix_get(int **matrix, int row, int col)` avec `matrix` dans `%rdi` et `row` (étendu 64 bits) dans `%rsi`, quelle expression désigne le pointeur `int *waldo = matrix[row]` ?",
+      "back": "**`(%rdi, %rsi, 8)`**\n\nCar `matrix` est un `int **` : chaque élément `matrix[row]` est un pointeur `int *` qui occupe **8 octets** (échelle `8`), alors que `waldo[col]` qui suit est un `int` de **4 octets** (`(%rax, %rdx, 4)`).",
+      "source": "Cours §3.2 · CM Stack slide 19 · Annale 2027 Q19"
+    },
+    {
+      "id": "fc-ch2-07",
+      "chapter": "ch2",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "waldo",
+        "piège"
+      ],
+      "front": "Dans `int int_array_get(int *a, int waldo) { return a[waldo]; }`, quel est le piège classique si `***` est placé juste avant `mov (%rdi,%rsi,4), %eax` ?",
+      "back": "Ne pas répondre `(%rdi,%rsi,4)` ! Cette expression vaut `a[waldo]`, pas `waldo`.\n\n`waldo` est le **2e argument** (l'indice), donc sa valeur se trouve simplement dans **`%rsi`** (ou `%esi`).",
+      "source": "Cours §3.2 · Annale 2027 Q19"
+    },
+    {
+      "id": "fc-ch2-08",
+      "chapter": "ch2",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "gcc",
+        "idiomes"
+      ],
+      "front": "Que fait la séquence GCC `shrl $31, %eax ; addl %edx, %eax ; sarl %eax` quand `%eax` et `%edx` contiennent un `int` signé `n` ?",
+      "back": "C'est la **division signée par 2 arrondie vers zéro** (`n / 2` en C).\n\n`shrl $31, %eax` extrait le bit de signe (1 si `n < 0`, 0 sinon) et l'ajoute avant `sarl` pour éviter qu'un nombre négatif impair comme `-3` ne donne `-2` au lieu de `-1`.",
+      "source": "Cours §2.5 & §3.1 (`f1`) · Annale 2026 Q8 / 2027 Q5"
+    },
+    {
+      "id": "fc-ch3-01",
+      "chapter": "ch3",
+      "type": "cloze",
+      "difficulty": 1,
+      "tags": [
+        "abi",
+        "lp64",
+        "types"
+      ],
+      "text": "Sous Linux x86-64 (modèle LP64, psABI §3.1.2) : `int` occupe {{4}} octets, `long` occupe {{8}} octets et tout pointeur (`void *`, `char *`) occupe {{8}} octets.",
+      "explanation": "LP64 signifie *Long and Pointers are 64-bit*, tandis que `int` reste sur 32 bits (4 o). `char` = 1 o, `short` = 2 o, `size_t` = `unsigned long` (8 o).",
+      "source": "Cours §4.1 · x86-64-psABI-1.0.pdf Fig. 3.1 (p. 14)"
+    },
+    {
+      "id": "fc-ch3-02",
+      "chapter": "ch3",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "abi",
+        "long-double",
+        "padding"
+      ],
+      "front": "Quelle est la taille et l'alignement d'un `long double` en System V AMD64 ABI (§3.1.2), et combien d'octets sont réellement significatifs ?",
+      "back": "- **`sizeof(long double)` = 16 octets**, alignement = **16 octets**.\n- Seuls les **10 premiers octets** (80 bits x87) sont significatifs ; les **6 octets restants** sont du padding indéfini.",
+      "source": "Cours §4.1 · x86-64-psABI-1.0.pdf §3.1.2 (p. 13–15)"
+    },
+    {
+      "id": "fc-ch3-03",
+      "chapter": "ch3",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "abi",
+        "alignement",
+        "tableaux"
+      ],
+      "text": "En psABI §3.1.2, une `struct` prend l'alignement de {{son membre le plus strictement aligné}}, et tout tableau local/global d'au moins 16 octets (ou VLA) a un alignement d'au moins {{16}} octets.",
+      "explanation": "L'alignement à 16 octets des tableaux >= 16 o permet au compilateur d'utiliser des instructions SSE alignées dessus.",
+      "source": "Cours §4.1 · x86-64-psABI-1.0.pdf §3.1.2 (p. 15)"
+    },
+    {
+      "id": "fc-ch3-04",
+      "chapter": "ch3",
+      "type": "cloze",
+      "difficulty": 1,
+      "tags": [
+        "abi",
+        "arguments"
+      ],
+      "text": "Ordre des 6 registres d'arguments `INTEGER` en System V AMD64 ABI : 1er–3e {{`%rdi, %rsi, %rdx`}}, 4e {{`%rcx`}}, puis 5e–6e {{`%r8, %r9`}}.",
+      "explanation": "Moyen mnémotechnique : **DI-SI-D-C-8-9**. Les 8 premiers arguments flottants (`SSE`) passent indépendamment dans `%xmm0` à `%xmm7`.",
+      "source": "Cours §4.2 · x86-64-psABI-1.0.pdf §3.2.3 (p. 22)"
+    },
+    {
+      "id": "fc-ch3-05",
+      "chapter": "ch3",
+      "type": "cloze",
+      "difficulty": 1,
+      "tags": [
+        "abi",
+        "retour"
+      ],
+      "text": "Registres de valeur de retour en ABI System V : classe `INTEGER` dans {{`%rax`}} (puis {{`%rdx`}} si 9–16 o), classe `SSE` dans {{`%xmm0`}} (puis `%xmm1`).",
+      "explanation": "Pour une valeur de classe `MEMORY` (ex. struct > 16 o), l'appelant alloue l'espace et passe son adresse en 1er argument caché dans `%rdi`.",
+      "source": "Cours §4.2 · x86-64-psABI-1.0.pdf §3.2.3 (p. 24–25)"
+    },
+    {
+      "id": "fc-ch3-06",
+      "chapter": "ch3",
+      "type": "cloze",
+      "difficulty": 1,
+      "tags": [
+        "abi",
+        "callee-saved"
+      ],
+      "text": "Les 7 registres généraux **callee-saved** (à sauvegarder avant usage dans une fonction et restaurer avant `ret`) sont : {{`%rbx`}}, {{`%rbp`}}, {{`%rsp`}} et {{`%r12` à `%r15`}}.",
+      "explanation": "Tous les autres GPR (`%rax`, `%rcx`, `%rdx`, `%rsi`, `%rdi`, `%r8`–`%r11`) et tous les `%xmm*` sont **caller-saved** (volatiles).",
+      "source": "Cours §4.3 · x86-64-psABI-1.0.pdf Fig. 3.4 (p. 23)"
+    },
+    {
+      "id": "fc-ch3-07",
+      "chapter": "ch3",
+      "type": "basic",
+      "difficulty": 3,
+      "tags": [
+        "piège",
+        "cheat-sheet",
+        "callee-saved"
+      ],
+      "front": "Piège lexical de `cheat-sheet-x86.pdf` : que signifient « Caller-owned » et « Callee-owned » par rapport à callee-saved / caller-saved ?",
+      "back": "C'est l'**inverse lexical** :\n- **Caller-owned** (`%rbx`, `%rbp`, `%r12`–`%r15`) = appartient à l'appelant $\\Longleftrightarrow$ **CALLEE-SAVED** (l'appelée doit le sauvegarder).\n- **Callee-owned** (`%r10`, `%r11`, etc.) = appartient à l'appelée $\\Longleftrightarrow$ **CALLER-SAVED** (l'appelée peut l'écraser).",
+      "hint": "En cas de doute le jour J, vérifie `x86-64-psABI-1.0.pdf` Fig. 3.4 (p. 23), colonne *Preserved across function calls*.",
+      "source": "Cours §4.3 · cheat-sheet-x86.pdf p. 2"
+    },
+    {
+      "id": "fc-ch3-08",
+      "chapter": "ch3",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "abi",
+        "structs"
+      ],
+      "front": "Comment une `struct` passée par valeur est-elle transmise selon sa taille en System V ABI (§3.2.3 & CM Stack) ?",
+      "back": "- **Taille $\\le 16$ octets** : découpée en 1 ou 2 *eightbytes* classés séparément (`INTEGER` ou `SSE`) et passés dans les registres correspondants (si assez de registres libres, sinon toute la struct part sur la pile).\n- **Taille $> 16$ octets** (ou champ non aligné / classe `MEMORY`) : la **struct entière** est passée sur la pile.",
+      "source": "Cours §4.2 · x86-64-psABI-1.0.pdf §3.2.3 (p. 21–22)"
+    },
+    {
+      "id": "fc-ch3-09",
+      "chapter": "ch3",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "abi",
+        "varargs"
+      ],
+      "text": "Avant d'appeler une fonction variadique (comme `printf`), l'appelant doit placer dans {{`%al`}} le nombre de {{registres vectoriels (`%xmm*`)}} utilisés pour les arguments (entre 0 et 8).",
+      "explanation": "C'est pourquoi GCC génère `movl $0, %eax` avant `call printf` quand il n'y a aucun argument flottant.",
+      "source": "Cours §4.2 · x86-64-psABI-1.0.pdf §3.2.3 (p. 24)"
+    },
+    {
+      "id": "fc-ch3-10",
+      "chapter": "ch3",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "abi",
+        "flags",
+        "df"
+      ],
+      "front": "Quelle règle l'ABI System V impose-t-elle sur le drapeau `DF` (*Direction Flag*) de `RFLAGS` ?",
+      "back": "Le drapeau **`DF` doit toujours être à `0`** (direction « vers l'avant ») à l'**entrée** et au **retour** de toute fonction. Les autres drapeaux utilisateurs (`ZF`, `SF`, `CF`, `OF`) ne sont pas préservés entre appels.",
+      "source": "Cours §2.3 & §4.3 · x86-64-psABI-1.0.pdf §3.2.1 (p. 18)"
+    },
+    {
+      "id": "fc-ch3-11",
+      "chapter": "ch3",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "abi",
+        "process-init",
+        "start"
+      ],
+      "text": "Au démarrage d'un processus Linux au label {{`_start`}} (lié depuis `crt0`), la pile contient `argc` à {{`0(%rsp)`}}, `argv[0]` à {{`8(%rsp)`}}, puis `NULL`, puis `envp[0]...` et `NULL`.",
+      "explanation": "`_start` lit ces éléments sur la pile initiale et prépare les arguments pour appeler `main(argc, argv, envp)`.",
+      "source": "Cours §4.5 · x86-64-psABI-1.0.pdf §3.4.1 Fig. 3.9 (p. 32)"
+    },
+    {
+      "id": "fc-ch3-12",
+      "chapter": "ch3",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "abi",
+        "process-init"
+      ],
+      "front": "Quels sont les seuls 3 registres généraux mentionnés comme spécifiés (ou explicitement non spécifiés) à l'entrée du processus (`_start`, psABI §3.4.1) ?",
+      "back": "- **`%rsp`** : adresse du bas de la pile initiale (**garanti aligné sur 16 octets**).\n- **`%rdx`** : pointeur de fonction à enregistrer via `atexit()` (si non nul).\n- **`%rbp`** : contenu **non spécifié** (le code utilisateur doit le mettre à 0 pour marquer la base de la pile d'appels).",
+      "source": "Cours §4.5 · x86-64-psABI-1.0.pdf §3.4.1 (p. 32–33)"
+    },
+    {
+      "id": "fc-ch3-13",
+      "chapter": "ch3",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "abi",
+        "pic",
+        "section35"
+      ],
+      "front": "Dans psABI §3.5 (*Coding Examples*), comment le code indépendant de la position (PIC) accède-t-il aux données locales, aux symboles globaux et aux fonctions externes ?",
+      "back": "- Données locales / statiques : **adressage relatif à `%rip`** (`movl a(%rip), %eax`, `leaq str(%rip), %rdi`).\n- Données globales externes : via la **GOT** (`a@GOTPCREL(%rip)`).\n- Fonctions externes : via la **PLT** (`call func@PLT`).",
+      "source": "Cours §4.6 · x86-64-psABI-1.0.pdf §3.5.4–3.5.5 (p. 40–50)"
+    },
+    {
+      "id": "fc-ch3-14",
+      "chapter": "ch3",
+      "type": "basic",
+      "difficulty": 3,
+      "tags": [
+        "abi",
+        "varargs",
+        "section35"
+      ],
+      "front": "Dans psABI §3.5.7 (*Variable Argument Lists*), comment fonctionne la *Register Save Area* pour `va_list` ?",
+      "back": "Au prologue d'une fonction variadique, les 6 GPR d'arguments (48 octets) puis (si `%al != 0`) les 8 registres `%xmm0`–`%xmm7` sont sauvegardés dans une zone contiguë sur la pile (*Register Save Area*). `va_list` suit sa lecture via `gp_offset`, `fp_offset`, `overflow_arg_area` et `reg_save_area`.",
+      "source": "Cours §4.6 · x86-64-psABI-1.0.pdf §3.5.7 Fig. 3.33–3.34 (p. 55–56)"
+    },
+    {
+      "id": "fc-ch4-01",
+      "chapter": "ch4",
+      "type": "cloze",
+      "difficulty": 1,
+      "tags": [
+        "stack",
+        "push",
+        "pop"
+      ],
+      "text": "En x86-64, la pile croît vers les adresses {{basses}} : `pushq` {{décrémente}} `%rsp` de 8 octets puis écrit la valeur, tandis que `popq` lit la valeur puis {{incrémente}} `%rsp` de 8 octets.",
+      "explanation": "Question classique des annales 2026 Q9 et 2027 Q1 : empiler diminue toujours `%rsp` de la taille poussée.",
+      "source": "Cours §5.1 · Annales 2026 Q9 & 2027 Q1"
+    },
+    {
+      "id": "fc-ch4-02",
+      "chapter": "ch4",
+      "type": "basic",
+      "difficulty": 1,
+      "tags": [
+        "stack",
+        "call",
+        "ret"
+      ],
+      "front": "Que font exactement les instructions matérielles `call func` et `ret` sur la pile et `%rip` ?",
+      "back": "- **`call func`** : empile l'adresse de l'instruction suivante (`%rip`) sur la pile (`%rsp -= 8`), puis saute à `func`.\n- **`ret`** : dépile l'adresse au sommet de la pile (`%rsp += 8`) et la place dans `%rip` pour reprendre chez l'appelant.",
+      "source": "Cours §5.1 · CM Stack slide 6"
+    },
+    {
+      "id": "fc-ch4-03",
+      "chapter": "ch4",
+      "type": "cloze",
+      "difficulty": 1,
+      "tags": [
+        "stack",
+        "alignement"
+      ],
+      "text": "Selon l'ABI System V (§3.2.2), la pile doit être alignée sur {{16}} octets juste avant un `call`, ce qui implique que `(%rsp + 8)` est multiple de {{16}} à l'entrée de la fonction appelée.",
+      "explanation": "Car `call` vient d'empiler l'adresse de retour (8 octets). En hexadécimal, une adresse alignée sur 16 finit obligatoirement par `0`.",
+      "source": "Cours §5.3 · x86-64-psABI-1.0.pdf §3.2.2 (p. 18)"
+    },
+    {
+      "id": "fc-ch4-04",
+      "chapter": "ch4",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "stack",
+        "alignement",
+        "hex"
+      ],
+      "front": "Comment vérifier en 1 seconde si une adresse de `%rsp` (ex. `0x7fffffff8884` ou `0x7fffffff8880`) est alignée sur 16 octets ?",
+      "back": "En hexadécimal, un entier est multiple de 16 $\\Longleftrightarrow$ **son dernier chiffre est `0`**.\n\n- `0x7fffffff8880` $\\rightarrow$ **Aligné**\n- `0x7fffffff8888` $\\rightarrow$ Désaligné de 8 (typique à l'entrée après `call`)\n- `0x7fffffff8884` $\\rightarrow$ **Non aligné** (Annales 2026 Q11 & 2027 Q18).",
+      "source": "Cours §5.3 · Annales 2026 Q11 & 2027 Q18"
+    },
+    {
+      "id": "fc-ch4-05",
+      "chapter": "ch4",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "stack",
+        "alignement",
+        "piège"
+      ],
+      "front": "Vrai ou Faux : « After a function call, the stack is always unaligned. » Pourquoi ?",
+      "back": "**FAUX !**\n\nÀ l'**entrée** de la fonction appelée (juste après `call`), `%rsp` est désaligné de 8 octets à cause de l'adresse de retour empilée. Mais **après** l'appel de fonction (une fois `ret` exécuté), ces 8 octets ont été dépilés et la pile retrouve son alignement sur 16 octets !",
+      "source": "Cours §5.3 · Annales 2026 Q10 & 2027 Q16"
+    },
+    {
+      "id": "fc-ch4-06",
+      "chapter": "ch4",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "stack-frame",
+        "offsets"
+      ],
+      "text": "Dans une stack frame standard après `pushq %rbp ; movq %rsp, %rbp` : `0(%rbp)` contient {{l'ancien `%rbp`}}, `8(%rbp)` contient {{l'adresse de retour}}, `16(%rbp)` contient {{le 7e argument entier}} et les variables locales sont aux offsets {{négatifs}}.",
+      "explanation": "Schéma exact de la Figure 3.3 de `x86-64-psABI-1.0.pdf` (p. 18).",
+      "source": "Cours §5.2 · x86-64-psABI-1.0.pdf Fig. 3.3 (p. 18)"
+    },
+    {
+      "id": "fc-ch4-07",
+      "chapter": "ch4",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "stack",
+        "red-zone"
+      ],
+      "text": "La **Red Zone** (psABI §3.2.2) est une zone de {{128}} octets située sous `%rsp` (`-128(%rsp)` à `0(%rsp)`), utilisable surtout par les {{fonctions feuilles (*leaf functions*)}} sans déplacer `%rsp`, mais **interdite** dans {{le noyau Linux}}.",
+      "explanation": "En espace utilisateur, les signaux et interruptions ne modifient pas la Red Zone. Le noyau Linux est compilé avec `-mno-red-zone` (§A.2.2).",
+      "source": "Cours §5.2 · x86-64-psABI-1.0.pdf §3.2.2 (p. 19) & §A.2.2 (p. 148)"
+    },
+    {
+      "id": "fc-ch4-08",
+      "chapter": "ch4",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "stack",
+        "leave"
+      ],
+      "front": "À quelles deux instructions exactes équivaut l'instruction `leave` ?",
+      "back": "```asm\nmovq %rbp, %rsp\npopq %rbp\n```\nElle libère la stack frame courante et restaure l'ancien Frame Pointer juste avant `ret`.",
+      "source": "Cours §5.1 & §5.2 · intel-manual-vol-2.pdf p. 3-555"
+    },
+    {
+      "id": "fc-ch4-09",
+      "chapter": "ch4",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "stack",
+        "subq8"
+      ],
+      "front": "Pourquoi GCC place-t-il souvent `subq $8, %rsp` (ou un seul `pushq %rbx`) au début d'une fonction qui appelle une autre fonction ?",
+      "back": "À l'entrée d'une fonction, `call` a empilé 8 octets (`%rip`), donc `%rsp % 16 == 8`. Avant de faire un nouveau `call`, la fonction doit réaligner `%rsp` sur 16 octets en retranchant `8` (ou `8 + 16k`, ex. `subq $40, %rsp` ou `pushq %rbx`).",
+      "source": "Cours §5.3 · Annales `f1`/`f2`/`f3`/`f4`"
+    },
+    {
+      "id": "fc-ch4-10",
+      "chapter": "ch4",
+      "type": "basic",
+      "difficulty": 1,
+      "tags": [
+        "stack",
+        "arguments"
+      ],
+      "front": "Dans quel ordre les arguments excédentaires (7e, 8e, 9e entier...) sont-ils empilés sur la pile en System V ABI, et où se trouve le 7e argument à l'entrée de la fonction (sans prologue) ?",
+      "back": "Ils sont poussés de **droite à gauche** (du dernier au premier).\n\nAinsi, juste à l'entrée de la fonction (avant `push %rbp`), `0(%rsp)` est l'adresse de retour et **`8(%rsp)` est le 7e argument** (puis `16(%rsp)` le 8e, etc.).",
+      "source": "Cours §4.2 · CM ABI slide 11 · CM Stack slide 12"
+    },
+    {
+      "id": "fc-ch5-01",
+      "chapter": "ch5",
+      "type": "cloze",
+      "difficulty": 1,
+      "tags": [
+        "syscall",
+        "registres"
+      ],
+      "text": "Pour un `syscall` Linux x86-64 : le numéro va dans {{`%rax`}}, et les 6 arguments maximum vont dans `%rdi`, `%rsi`, `%rdx`, {{`%r10`}}, `%r8`, `%r9`.",
+      "explanation": "Différence critique par rapport aux appels C : **`%r10` remplace `%rcx`** car l'instruction `syscall` écrase `%rcx` avec `%rip` !",
+      "source": "Cours §4.4 · x86-64-psABI-1.0.pdf §A.2.1 (p. 147–148)"
+    },
+    {
+      "id": "fc-ch5-02",
+      "chapter": "ch5",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "syscall",
+        "clobber"
+      ],
+      "text": "Lors de l'exécution de `syscall`, le CPU/noyau détruit les deux registres {{`%rcx`}} (sauvegarde de `%rip`) et {{`%r11`}} (sauvegarde de `RFLAGS`), et retourne le résultat dans {{`%rax`}}.",
+      "explanation": "Une valeur de retour dans `%rax` comprise entre `-4095` et `-1` indique une erreur (`-errno`).",
+      "source": "Cours §4.4 · x86-64-psABI-1.0.pdf §A.2.1 (p. 148)"
+    },
+    {
+      "id": "fc-ch5-03",
+      "chapter": "ch5",
+      "type": "basic",
+      "difficulty": 1,
+      "tags": [
+        "syscall",
+        "piège"
+      ],
+      "front": "Vrai ou Faux : « Un programme utilisateur pousse l'adresse de la fonction syscall sur la pile avant d'exécuter `syscall`. »",
+      "back": "**FAUX !** On passe uniquement le **numéro** du syscall dans `%rax` et jusqu'à 6 arguments dans les registres. Rien n'est poussé sur la pile : le CPU saute au point d'entrée du noyau via un registre matériel interne (`MSR LSTAR`).",
+      "source": "Cours §4.4 · Annales 2026 Q14 & 2027 Q6"
+    },
+    {
+      "id": "fc-ch5-04",
+      "chapter": "ch5",
+      "type": "cloze",
+      "difficulty": 1,
+      "tags": [
+        "gcc",
+        "extensions"
+      ],
+      "text": "Avec `gcc`, un fichier assembleur `.S` (majuscule) est passé au {{préprocesseur C (`cpp`)}} (permettant les {{macros}} `#define`/`#include`), contrairement à un fichier `.s` (minuscule).",
+      "explanation": "Question tombée à l'examen 2026 Q16 (réponse en un mot : `macros` ou `preprocessor`).",
+      "source": "Cours §2.1 · Annale 2026 Q16 · gnu-assembler.pdf §3.1"
+    },
+    {
+      "id": "fc-ch5-05",
+      "chapter": "ch5",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "gas",
+        "directives"
+      ],
+      "front": "Quelle est la différence entre les directives GNU Assembler `.ascii` et `.asciz` (ou `.string`) ?",
+      "back": "- `.ascii \"Hello\"` : assemble les octets de la chaîne **sans octet nul final**.\n- `.asciz \"Hello\"` (et `.string`) : ajoute automatiquement un **octet nul `\\0`** à la fin (chaîne C).",
+      "source": "gnu-assembler.pdf §7.4–7.5 (p. 42)"
+    },
+    {
+      "id": "fc-ch5-06",
+      "chapter": "ch5",
+      "type": "basic",
+      "difficulty": 1,
+      "tags": [
+        "gas",
+        "sections"
+      ],
+      "front": "À quoi servent les sections ELF `.text`, `.rodata`, `.data` et `.bss` en assembleur ?",
+      "back": "- `.text` : code exécutable (instructions machine).\n- `.rodata` : constantes en lecture seule (chaînes littérales, jump tables).\n- `.data` : variables globales/statiques **initialisées** (lecture/écriture).\n- `.bss` : variables globales/statiques **non initialisées** (mises à zéro au chargement, ne prennent pas de place dans le fichier ELF).",
+      "source": "gnu-assembler.pdf Ch. 4 (p. 27–32)"
+    },
+    {
+      "id": "fc-ch5-07",
+      "chapter": "ch5",
+      "type": "basic",
+      "difficulty": 1,
+      "tags": [
+        "gas",
+        "directives"
+      ],
+      "front": "Quelle taille de donnée réservent les directives GAS `.byte`, `.word`/`.short`, `.long` et `.quad` ?",
+      "back": "- `.byte` : 1 octet\n- `.word` / `.short` : 2 octets\n- `.long` : 4 octets\n- `.quad` : **8 octets** (utilisé pour stocker des adresses 64 bits dans une jump table de `switch` !)",
+      "source": "gnu-assembler.pdf Ch. 7 (p. 42–64)"
+    },
+    {
+      "id": "fc-ch5-08",
+      "chapter": "ch5",
+      "type": "basic",
+      "difficulty": 1,
+      "tags": [
+        "outils",
+        "compilation"
+      ],
+      "front": "Sur Godbolt / en local, quels flags GCC permettent d'obtenir un code ASM 64 bits lisible sans optimisations obscures ?",
+      "back": "- `-m64` : garantit la génération de code x86-64.\n- `-O0` : désactive les optimisations pour lire la correspondance directe C $\\leftrightarrow$ ASM.\n- Sur Godbolt, **décocher *Intel asm syntax*** pour afficher la syntaxe AT&T du cours.",
+      "source": "Cours §2.1 · CM Intro slides 12 & 17"
+    },
+    {
+      "id": "fc-ch6-01",
+      "chapter": "ch6",
+      "type": "basic",
+      "difficulty": 1,
+      "tags": [
+        "docs",
+        "methode"
+      ],
+      "front": "Parmi les 7 PDF de `intranet-docs/`, lequel ne faut-il **jamais** ouvrir par défaut, et quels sont les 3 à garder ouverts dès la minute 0 ?",
+      "back": "- **Ne pas ouvrir :** `intel-manual-1-2-3-4.pdf` (5 237 p., simple fusion lente des Vol. 1–4).\n- **Garder ouverts dès la minute 0 :** `cheat-sheet-x86.pdf` (2 p.), `x86-64-psABI-1.0.pdf` (157 p.) et `intel-manual-vol-2.pdf` (instructions A–Z, avec le panneau des signets ouvert).",
+      "source": "Cours §6.1 & §6.5"
+    },
+    {
+      "id": "fc-ch6-02",
+      "chapter": "ch6",
+      "type": "cloze",
+      "difficulty": 1,
+      "tags": [
+        "docs",
+        "intel-vol-2"
+      ],
+      "text": "Dans `intel-manual-vol-2.pdf` (référence des instructions), le **Chapter 3** couvre les lettres {{A à L}}, le **Chapter 4** couvre {{M à U}}, le **Chapter 5** couvre {{V}} et le **Chapter 6** couvre {{W à Z}}.",
+      "explanation": "Ouvrir les signets de Chapter 3 ou 4 permet d'atteindre n'importe quelle instruction en 5 secondes.",
+      "source": "Cours §6.3 · intel-manual-vol-2.pdf TOC"
+    },
+    {
+      "id": "fc-ch6-03",
+      "chapter": "ch6",
+      "type": "basic",
+      "difficulty": 1,
+      "tags": [
+        "docs",
+        "intel-vol-2"
+      ],
+      "front": "Dans une fiche d'instruction de `intel-manual-vol-2.pdf`, quelles sont les 4 rubriques essentielles à lire ?",
+      "back": "1. **Tableau Opcode / Instruction / Description** (résumé + synonymes, en syntaxe Intel `dst, src` !)\n2. **Description** (registres implicites lus/modifiés)\n3. **Operation** (pseudo-code exact exécuté par le CPU)\n4. **Flags Affected** (bits de `RFLAGS` modifiés, forcés ou *None*).",
+      "source": "Cours §6.3"
+    },
+    {
+      "id": "fc-ch6-04",
+      "chapter": "ch6",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "docs",
+        "rep",
+        "annale"
+      ],
+      "front": "Quelle est la différence entre `REPZ` et `REPE`, et où vérifier cela en 10 secondes dans les docs d'examen ?",
+      "back": "**Aucune (`None`)** : ce sont des synonymes exacts (même opcode `F3`, *Repeat While Equal / While Zero*, teste `ZF=1`).\n\n📍 `intel-manual-vol-2.pdf` $\\rightarrow$ Signet Chapter 4 (M–U) $\\rightarrow$ `REPE/REPZ` (page `4-556`).",
+      "source": "Cours §6.3 · Annale 2027 Q2 · intel-manual-vol-2.pdf p. 4-556"
+    },
+    {
+      "id": "fc-ch6-05",
+      "chapter": "ch6",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "docs",
+        "rep",
+        "annale"
+      ],
+      "front": "Quel registre est lu comme compteur lors d'une instruction avec préfixe `REP` pur en 64 bits, et `REP` pur teste-t-il `RFLAGS` ?",
+      "back": "- Registre lu : **`%rcx`** (compteur décrémenté jusqu'à 0).\n- **`REP` pur ne teste PAS `RFLAGS`** (contrairement à `REPE`/`REPZ` et `REPNE`/`REPNZ` qui testent aussi `ZF`).\n\n📍 `intel-manual-vol-2.pdf` p. `4-556`.",
+      "source": "Cours §6.3 · Annale 2027 Q4 · intel-manual-vol-2.pdf p. 4-556"
+    },
+    {
+      "id": "fc-ch6-06",
+      "chapter": "ch6",
+      "type": "cloze",
+      "difficulty": 1,
+      "tags": [
+        "docs",
+        "psabi"
+      ],
+      "text": "Dans `x86-64-psABI-1.0.pdf` : types C & alignements en {{§3.1 (p. 13–16)}}, conventions d'appel & Fig. 3.4 en {{§3.2 (p. 17–26)}}, et syscalls Linux en {{§A.2.1 (p. 147)}}.",
+      "explanation": "Retiens aussi §3.4.1 (p. 30–32) pour la pile initiale et §3.5 (p. 36–58) pour PIC/varargs. Attention : les slides de CM citent les pages de la v0.99 !",
+      "source": "Cours §6.4 · x86-64-psABI-1.0.pdf"
+    },
+    {
+      "id": "fc-ch6-07",
+      "chapter": "ch6",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "docs",
+        "intel-vol-1"
+      ],
+      "front": "Pour quelles questions faut-il ouvrir `intel-manual-vol-1.pdf` plutôt que le Volume 2 ?",
+      "back": "Pour les questions d'**architecture générale** (et non sur une instruction unique) :\n- Registres généraux : §3.4.1 (p. `3-11`)\n- Bits détaillés de `RFLAGS` : §3.4.3 (p. `3-15` à `3-18`)\n- Modes d'adressage : §3.7 (p. `3-19`)\n- Fonctionnement matériel de la pile / `CALL` / `RET` : §6.2 & §6.4 (p. `6-1`, `6-4`).",
+      "source": "Cours §6.1 & §6.4 · intel-manual-vol-1.pdf"
+    },
+    {
+      "id": "fc-ch6-08",
+      "chapter": "ch6",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "docs",
+        "gas"
+      ],
+      "front": "Pour quelles questions faut-il ouvrir `gnu-assembler.pdf`, et quelles sont ses 3 sections clés ?",
+      "back": "Pour tout ce qui concerne l'assembleur GNU `as` :\n- **§3.1** *Preprocessing* (p. 21) : prétraitement `.S` vs `.s`\n- **Ch. 7** *Assembler Directives* (p. 41–65) : `.ascii`, `.asciz`, `.quad`, `.align`, `.section`...\n- **§8.12.2** *AT&T Syntax versus Intel Syntax* (p. 106).",
+      "source": "Cours §6.4 · gnu-assembler.pdf"
+    },
+    {
+      "id": "fc-ch6-09",
+      "chapter": "ch6",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "docs",
+        "flags"
+      ],
+      "front": "Quelles instructions très courantes ont **`Flags Affected: None`** dans `intel-manual-vol-2.pdf` ?",
+      "back": "**`MOV`**, **`LEA`**, **`PUSH`**, **`POP`**, **`CALL`**, **`RET`**, **`MOVSX`**, **`MOVZX`**, **`CMOVcc`**, **`SETcc`**, **`NOP`** ne modifient aucun drapeau de `RFLAGS` !\n\nÀ l'inverse, `ADD`, `SUB`, `CMP`, `TEST`, `AND`, `OR`, `XOR`, `SHL/SHR/SAR` modifient `RFLAGS`.",
+      "source": "Cours §6.3 · intel-manual-vol-2.pdf"
+    },
+    {
+      "id": "fc-ch6-10",
+      "chapter": "ch6",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "docs",
+        "bt"
+      ],
+      "front": "Dans quel drapeau de `RFLAGS` l'instruction `BT` (*Bit Test*, Intel Vol. 2 p. `3-114`) copie-t-elle la valeur du bit testé ?",
+      "back": "Dans le **Carry Flag (`CF`)** ! (Et non dans `ZF`, contrairement à `TEST` !)\n\n📍 `intel-manual-vol-2.pdf` $\\rightarrow$ Chapter 3 $\\rightarrow$ `BT—Bit Test` (p. `3-114`).",
+      "source": "Cours §6.3 · intel-manual-vol-2.pdf p. 3-114"
+    },
+    {
+      "id": "fc-ch6-11",
+      "chapter": "ch6",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "docs",
+        "xor"
+      ],
+      "front": "Quels drapeaux de `RFLAGS` sont systématiquement mis à `0` par `XOR` (ainsi que `AND`, `OR`, `TEST`) ?",
+      "back": "**`CF = 0`** et **`OF = 0`** ! (`SF`, `ZF`, `PF` sont mis à jour selon le résultat ; `AF` est indéfini.)\n\n📍 `intel-manual-vol-2.pdf` $\\rightarrow$ Chapter 6 $\\rightarrow$ `XOR` (p. `6-39`, rubrique *Flags Affected*).",
+      "source": "Cours §6.3 · intel-manual-vol-2.pdf p. 6-39"
+    }
+  ],
+  "qcm": [
+    {
+      "id": "qcm-ch1-01",
+      "chapter": "ch1",
+      "difficulty": 1,
+      "tags": [
+        "registres",
+        "annale"
+      ],
+      "question": "Combien d'octets peuvent être stockés dans le registre `%r9w` ?",
+      "choices": [
+        {
+          "text": "2 octets (16 bits)",
+          "correct": true,
+          "feedback": "Exact ! Le suffixe `w` (*word*) désigne toujours le sous-registre 16 bits (2 octets) de `%r9`."
+        },
+        {
+          "text": "4 octets (32 bits)",
+          "correct": false,
+          "feedback": "Faux : 4 octets correspond au suffixe `d` (*doubleword*), soit `%r9d`."
+        },
+        {
+          "text": "8 octets (64 bits)",
+          "correct": false,
+          "feedback": "Faux : 8 octets correspond au registre complet sans suffixe, soit `%r9`."
+        },
+        {
+          "text": "1 octet (8 bits)",
+          "correct": false,
+          "feedback": "Faux : 1 octet correspond au suffixe `b` (*byte*), soit `%r9b`."
+        }
+      ],
+      "explanation": "Pour `%r8` à `%r15` : sans suffixe = 8 o, `d` = 4 o, `w` = 2 o, `b` = 1 o.\n\n📍 **Où trouver l'info le jour J :** `cheat-sheet-x86.pdf` p. 2, tableau *Register Names* (colonne *16-bit sub-register*) ; ou `intel-manual-vol-1.pdf` §3.4.1 (p. `3-11`).",
+      "source": "Cours §2.2 · Annale 2026 Q1"
+    },
+    {
+      "id": "qcm-ch1-02",
+      "chapter": "ch1",
+      "difficulty": 1,
+      "tags": [
+        "registres",
+        "types",
+        "annale"
+      ],
+      "question": "Parmi les registres suivants, lequel est le plus susceptible d'être utilisé pour stocker une variable C de type `long` sous Linux x86-64 ?",
+      "choices": [
+        {
+          "text": "`%rdx` (64 bits)",
+          "correct": true,
+          "feedback": "Exact ! En modèle LP64 (Linux x86-64), `long` occupe 8 octets (64 bits), ce qui correspond au registre `%rdx`."
+        },
+        {
+          "text": "`%eax` (32 bits)",
+          "correct": false,
+          "feedback": "Faux : `%eax` fait 4 octets (32 bits), utilisé pour `int` ou `unsigned int`, pas `long` en LP64."
+        },
+        {
+          "text": "`%bx` (16 bits)",
+          "correct": false,
+          "feedback": "Faux : `%bx` fait 2 octets (16 bits), utilisé pour `short`."
+        },
+        {
+          "text": "`%cl` (8 bits)",
+          "correct": false,
+          "feedback": "Faux : `%cl` fait 1 octet (8 bits), utilisé pour `char`."
+        }
+      ],
+      "explanation": "En System V AMD64 (LP64), `sizeof(long) == 8` octets, donc il utilise un registre 64 bits (`%r**`).\n\n📍 **Où trouver l'info le jour J :** `x86-64-psABI-1.0.pdf` §3.1.2 Fig. 3.1 (p. 14, *Ctrl+F* `Scalar Types`) pour `sizeof(long) = 8`, puis `cheat-sheet-x86.pdf` p. 2.",
+      "source": "Cours §2.2 & §4.1 · Annales 2026 Q7 & 2027 Q9"
+    },
+    {
+      "id": "qcm-ch1-03",
+      "chapter": "ch1",
+      "difficulty": 2,
+      "tags": [
+        "registres",
+        "zero-extension"
+      ],
+      "question": "Si `%rax` contient `0xFFFFFFFFFFFFFFFF`, quelle est sa valeur exacte après l'exécution de `movl $0x12, %eax` ?",
+      "choices": [
+        {
+          "text": "`0x0000000000000012` (32 bits hauts mis à zéro)",
+          "correct": true,
+          "feedback": "Exact ! En x86-64, toute écriture dans un registre 32 bits remet automatiquement à 0 les 32 bits supérieurs."
+        },
+        {
+          "text": "`0xFFFFFFFF00000012` (32 bits hauts inchangés)",
+          "correct": false,
+          "feedback": "Faux : ce comportement (bits hauts inchangés) ne s'applique qu'aux écritures 8 bits (`%al`) et 16 bits (`%ax`), pas 32 bits !"
+        },
+        {
+          "text": "`0xFFFFFFFFFFFFFF12` (seul l'octet bas est modifié)",
+          "correct": false,
+          "feedback": "Faux : cela correspondrait à `movb $0x12, %al`, pas `movl` sur `%eax`."
+        },
+        {
+          "text": "`0x0000001200000000` (écrit dans les 32 bits hauts)",
+          "correct": false,
+          "feedback": "Faux : `%eax` correspond toujours aux 32 bits de poids faible (bits 0 à 31) de `%rax`."
+        }
+      ],
+      "explanation": "La zero-extension implicite des opérations 32 bits vers 64 bits est une règle architecturale fondamentale d'AMD64.\n\n📍 **Où trouver l'info le jour J :** `intel-manual-vol-1.pdf` §3.4.1.1 (*General-Purpose Registers in 64-Bit Mode*, p. `3-12`, *Ctrl+F* `32-bit operands generate a 32-bit result, zero-extended`).",
+      "source": "Cours §2.2"
+    },
+    {
+      "id": "qcm-ch1-04",
+      "chapter": "ch1",
+      "difficulty": 1,
+      "tags": [
+        "rflags",
+        "sauts",
+        "annale"
+      ],
+      "question": "On considère l'instruction `jge 0x4060d1` en x86-64. Quel registre est lu par le processeur pour décider d'effectuer ou non ce saut ?",
+      "choices": [
+        {
+          "text": "`RFLAGS` (drapeaux `SF` et `OF`)",
+          "correct": true,
+          "feedback": "Exact ! `jge` (signé >=) vérifie `SF == OF` dans le registre 64 bits `RFLAGS`."
+        },
+        {
+          "text": "`RIP` (pointeur d'instruction courant)",
+          "correct": false,
+          "feedback": "Faux : `RIP` est modifié si le saut est pris, mais la condition de saut est lue dans `RFLAGS`."
+        },
+        {
+          "text": "`RCX` (compteur de boucle implicite)",
+          "correct": false,
+          "feedback": "Faux : `RCX` est lu par `LOOP` ou `REP`, pas par `jge`."
+        },
+        {
+          "text": "`RAX` (registre accumulateur de retour)",
+          "correct": false,
+          "feedback": "Faux : `jge` ne regarde jamais directement `%rax`, uniquement les bits d'état de `RFLAGS`."
+        }
+      ],
+      "explanation": "Toutes les instructions `Jcc` lisent le registre `RFLAGS` (`SF == OF` pour `jge`).\n\n📍 **Où trouver l'info le jour J :** `intel-manual-vol-2.pdf` Ch. 3 $\\rightarrow$ `Jcc` (p. `3-503`, ligne `JGE`) et `cheat-sheet-x86.pdf` p. 1 (`jge`: `SF=OF`).",
+      "source": "Cours §2.3 · Annales 2026 Q15 & 2027 Q3"
+    },
+    {
+      "id": "qcm-ch1-05",
+      "chapter": "ch1",
+      "difficulty": 2,
+      "tags": [
+        "cmp",
+        "att",
+        "piège"
+      ],
+      "question": "En syntaxe AT&T, que teste exactement la séquence suivante ?\n\n```asm\ncmpl %esi, %edi\njg   .L1\n```",
+      "choices": [
+        {
+          "text": "Saute à `.L1` si `%edi > %esi` (comparaison signée)",
+          "correct": true,
+          "feedback": "Exact ! `cmpl a, b` calcule `b - a` (ici `%edi - %esi`), et `jg` teste `>` en signé."
+        },
+        {
+          "text": "Saute à `.L1` si `%esi > %edi` (comparaison signée)",
+          "correct": false,
+          "feedback": "Piège AT&T classique ! Tu as inversé les opérandes : `cmp a, b` compare toujours le 2e (`b`) au 1er (`a`)."
+        },
+        {
+          "text": "Saute à `.L1` si `%edi > %esi` (comparaison non signée)",
+          "correct": false,
+          "feedback": "Faux : `jg` (*Greater*) est signé ! Pour du non signé, il faudrait `ja` (*Above*)."
+        },
+        {
+          "text": "Saute à `.L1` si `%edi >= %esi` (comparaison signée)",
+          "correct": false,
+          "feedback": "Faux : `jg` est strictement supérieur (`>`). Supérieur ou égal serait `jge`."
+        }
+      ],
+      "explanation": "Réflexe AT&T : lire `cmp a, b ; jXX` comme `if (b XX a)`.\n\n📍 **Où trouver l'info le jour J :** `cheat-sheet-x86.pdf` p. 1 (`cmp a, b` $\\rightarrow$ `b - a, set flags`, puis tableau `jg` vs `ja`).",
+      "source": "Cours §2.3"
+    },
+    {
+      "id": "qcm-ch1-06",
+      "chapter": "ch1",
+      "difficulty": 2,
+      "tags": [
+        "decalages",
+        "annale"
+      ],
+      "question": "Quelle est la façon idiomatique en assembleur x86-64 (AT&T) de calculer le quotient d'une division **non signée** par 2 de `%rax` ?",
+      "choices": [
+        {
+          "text": "`shr $1, %rax`",
+          "correct": true,
+          "feedback": "Exact ! `shr` (*Shift Right* logique) décale vers la droite en insérant un `0` à gauche, ce qui divise un non signé par 2."
+        },
+        {
+          "text": "`sar $1, %rax`",
+          "correct": false,
+          "feedback": "Piège d'annale ! `sar` (*Shift Arithmetic Right*) recopie le bit de signe (bit 63) : c'est pour un entier **signé**, pas non signé."
+        },
+        {
+          "text": "`shl $1, %rax`",
+          "correct": false,
+          "feedback": "Faux : `shl` décale vers la gauche, ce qui **multiplie** par 2."
+        },
+        {
+          "text": "`sal $1, %rax`",
+          "correct": false,
+          "feedback": "Faux : `sal` est strictement synonyme de `shl` et **multiplie** par 2."
+        }
+      ],
+      "explanation": "Retenir : `shr` = logique (non signé $\\div 2$), `sar` = arithmétique (signé $\\div 2$).\n\n📍 **Où trouver l'info le jour J :** `cheat-sheet-x86.pdf` p. 1 (`sar` vs `shr`) et `intel-manual-vol-2.pdf` Ch. 4 $\\rightarrow$ `SAL/SAR/SHL/SHR` (p. `4-594`, rubrique *Description*).",
+      "source": "Cours §2.5 · Annale 2027 Q15"
+    },
+    {
+      "id": "qcm-ch1-07",
+      "chapter": "ch1",
+      "difficulty": 2,
+      "tags": [
+        "att",
+        "piège",
+        "annale"
+      ],
+      "question": "Ce code assembleur qui tente d'afficher `\"Hello!\"` via `puts` est-il valide selon l'ABI et la syntaxe AT&T ?",
+      "code": {
+        "language": "asm",
+        "content": "main:\n    push %rbp\n    mov  %rsp, %rbp\n    mov  str, %rdi\n    call puts\n    mov  $0, %eax\n    pop  %rbp\n    ret\n.section .data\nstr:\n    .asciz \"Hello!\""
+      },
+      "choices": [
+        {
+          "text": "Non : `mov str, %rdi` charge les octets de la chaîne au lieu de son adresse (`mov $str, %rdi`)",
+          "correct": true,
+          "feedback": "Exact ! Sans `$`, `str` est un adressage direct mémoire qui lit les caractères ASCII de `\"Hello!\"` dans `%rdi` au lieu du pointeur."
+        },
+        {
+          "text": "Oui : `str` est un label, donc `mov str, %rdi` passe automatiquement son adresse à `puts`",
+          "correct": false,
+          "feedback": "Faux : en syntaxe AT&T (contrairement à NASM/Intel), un nom de symbole sans `$` déréférence la mémoire à cette adresse !"
+        },
+        {
+          "text": "Non : la pile est désalignée avant `call puts` car il manque un `sub $8, %rsp`",
+          "correct": false,
+          "feedback": "Faux : à l'entrée de `main`, `%rsp % 16 == 8`, donc `push %rbp` (8 octets) a justement **réaligné** `%rsp` sur 16 octets !"
+        },
+        {
+          "text": "Non : la valeur de retour `0` doit être placée dans `%rdi` et non dans `%eax`",
+          "correct": false,
+          "feedback": "Faux : la valeur de retour entière va bien dans `%eax`/`%rax`, tandis que `%rdi` est le 1er argument."
+        }
+      ],
+      "explanation": "Piège tombé aux examens 2026 Q12 et 2027 Q17 : en AT&T, il faut `mov $str, %rdi` (immédiat) ou `leaq str(%rip), %rdi` (PIC).\n\n📍 **Où trouver l'info le jour J :** `cheat-sheet-x86.pdf` p. 1 (*Addressing modes* : `$val` vs `0xaddr`) et `gnu-assembler.pdf` §8.12.2 (p. 106, *Ctrl+F* `AT&T Syntax`).",
+      "source": "Cours §2.4 · Annales 2026 Q12 & 2027 Q17"
+    },
+    {
+      "id": "qcm-ch1-08",
+      "chapter": "ch1",
+      "difficulty": 2,
+      "tags": [
+        "types",
+        "adressage",
+        "annale"
+      ],
+      "question": "Quels sont les types C les plus probables pour la donnée lue par `mov (%rdi,%rcx,8), %rax` ? (Choix multiples)",
+      "choices": [
+        {
+          "text": "Tableau de `long` ou `unsigned long`",
+          "correct": true,
+          "feedback": "Exact ! Échelle `8` + registre GPR 64 bits `%rax` $\\rightarrow$ entier 8 octets en LP64."
+        },
+        {
+          "text": "Tableau de `void *` (pointeurs)",
+          "correct": true,
+          "feedback": "Exact ! Un pointeur fait 8 octets en x86-64 et passe par un GPR comme `%rax`."
+        },
+        {
+          "text": "Tableau de `long long` ou `unsigned long long`",
+          "correct": true,
+          "feedback": "Exact ! `long long` fait également 8 octets et utilise un GPR 64 bits."
+        },
+        {
+          "text": "Tableau de `double`",
+          "correct": false,
+          "feedback": "Piège classique ! Bien que `sizeof(double) == 8`, un `double` serait chargé dans un registre vectoriel `%xmm*`, jamais dans `%rax`."
+        },
+        {
+          "text": "Tableau d'`int` ou `unsigned int`",
+          "correct": false,
+          "feedback": "Faux : un tableau d'`int` aurait une échelle `4` (`(%rdi,%rcx,4)`) et une destination 32 bits (`%eax`)."
+        }
+      ],
+      "explanation": "Toujours croiser l'échelle `S` (8 octets) ET la famille du registre destination (GPR = entier/pointeur, XMM = flottant).\n\n📍 **Où trouver l'info le jour J :** `x86-64-psABI-1.0.pdf` §3.1.2 Fig. 3.1 (p. 14) et `cheat-sheet-x86.pdf` p. 1 (*Indirect scaled-index*).",
+      "source": "Cours §2.6 · Annale 2026 Q3"
+    },
+    {
+      "id": "qcm-ch1-09",
+      "chapter": "ch1",
+      "difficulty": 2,
+      "tags": [
+        "types",
+        "suffixes",
+        "annale"
+      ],
+      "question": "Quel diagnostic s'applique à l'instruction AT&T `movl -28(%rbp), %rdx` ?",
+      "choices": [
+        {
+          "text": "Elle ne compile pas (incohérence entre suffixe `l` et `%rdx`)",
+          "correct": true,
+          "feedback": "Exact ! `l` impose 4 octets alors que `%rdx` est un registre 8 octets : GAS rejette l'instruction."
+        },
+        {
+          "text": "Elle lit une variable locale `int` et l'étend sur 64 bits",
+          "correct": false,
+          "feedback": "Faux : pour étendre un `int` (4 o) vers un registre 64 bits, il faudrait écrire `movslq -28(%rbp), %rdx`."
+        },
+        {
+          "text": "Elle lit un pointeur `char *` stocké sur la pile",
+          "correct": false,
+          "feedback": "Faux : un pointeur fait 8 octets (`movq`), jamais `movl`."
+        },
+        {
+          "text": "Elle lit un `unsigned short` avec mise à zéro des bits hauts",
+          "correct": false,
+          "feedback": "Faux : un `unsigned short` fait 2 octets et nécessiterait `movzwl` ou `movw`."
+        }
+      ],
+      "explanation": "Le suffixe AT&T (`b`=1, `w`=2, `l`=4, `q`=8) doit impérativement correspondre à la largeur du registre opérande.\n\n📍 **Où trouver l'info le jour J :** `cheat-sheet-x86.pdf` p. 2 (*Instruction suffixes* & *Register Names*) ; `gnu-assembler.pdf` §8.12.2 (p. 106).",
+      "source": "Cours §2.4 & §2.6 · Annale 2027 Q7"
+    },
+    {
+      "id": "qcm-ch1-10",
+      "chapter": "ch1",
+      "difficulty": 1,
+      "tags": [
+        "types",
+        "annale"
+      ],
+      "question": "Quel est le type C le plus probable pour la variable accédée par `movb -8(%rbp), %dl` ?",
+      "choices": [
+        {
+          "text": "`unsigned char` (ou `char`, 1 octet)",
+          "correct": true,
+          "feedback": "Exact ! Suffixe `b` (1 octet) cohérent avec `%dl` (1 octet) et offset local `-8(%rbp)`."
+        },
+        {
+          "text": "`unsigned short` (2 octets)",
+          "correct": false,
+          "feedback": "Faux : un `short` utiliserait `movw` et un registre 16 bits comme `%dx`."
+        },
+        {
+          "text": "`int` (4 octets)",
+          "correct": false,
+          "feedback": "Faux : un `int` utiliserait `movl` et un registre 32 bits comme `%edx`."
+        },
+        {
+          "text": "`char *` (pointeur, 8 octets)",
+          "correct": false,
+          "feedback": "Faux : un pointeur `char *` fait 8 octets (`movq` vers `%rdx`), pas 1 octet."
+        }
+      ],
+      "explanation": "`b` + `%dl` = 1 octet cohérent, offset fixe `-8(%rbp)` = variable locale scalaire de 1 octet.\n\n📍 **Où trouver l'info le jour J :** `cheat-sheet-x86.pdf` p. 2 (`b` = byte, `%dl` = 8-bit) et `x86-64-psABI-1.0.pdf` Fig. 3.1 (p. 14).",
+      "source": "Cours §2.6 · Annales 2026 Q4 & 2027 Q8"
+    },
+    {
+      "id": "qcm-ch1-11",
+      "chapter": "ch1",
+      "difficulty": 2,
+      "tags": [
+        "lea",
+        "arithmetique"
+      ],
+      "question": "Si `%rax` vaut `7`, quelle valeur contient `%eax` après `leal 1(%rax,%rax,2), %eax`, et la mémoire à l'adresse `22` est-elle lue ?",
+      "choices": [
+        {
+          "text": "`%eax = 22` et la mémoire n'est pas lue",
+          "correct": true,
+          "feedback": "Exact ! `lea` calcule `1 + 7 + 2*7 = 22` comme simple calcul d'adresse sans aucun accès RAM."
+        },
+        {
+          "text": "`%eax = 22` après lecture de la RAM à l'adresse 22",
+          "correct": false,
+          "feedback": "Faux : contrairement à `mov`, `lea` (*Load Effective Address*) ne déréférence jamais la mémoire !"
+        },
+        {
+          "text": "`%eax = 15` et la mémoire n'est pas lue",
+          "correct": false,
+          "feedback": "Erreur de formule : `1(%rax,%rax,2)` vaut `1 + %rax + 2*%rax = 3*%rax + 1 = 22`, pas `2*%rax + 1`."
+        },
+        {
+          "text": "Erreur de segmentation car l'adresse `22` n'est pas mappée",
+          "correct": false,
+          "feedback": "Faux : comme `lea` n'accède pas à la RAM, aucune faute de page (`SIGSEGV`) ne peut se produire !"
+        }
+      ],
+      "explanation": "GCC utilise massivement `lea` pour calculer `a + b*S + D` en un cycle sans toucher aux flags ni à la RAM.\n\n📍 **Où trouver l'info le jour J :** `intel-manual-vol-2.pdf` Ch. 3 $\\rightarrow$ `LEA` (p. `3-552`, *Operation* : calcule l'adresse effective sans lire la mémoire) ; `cheat-sheet-x86.pdf` p. 1.",
+      "source": "Cours §2.5 & §3.1 (`f1`)"
+    },
+    {
+      "id": "qcm-ch2-01",
+      "chapter": "ch2",
+      "difficulty": 1,
+      "tags": [
+        "gcc",
+        "structures",
+        "annale"
+      ],
+      "question": "Quelle structure de contrôle C correspond à cet extrait ASM généré par GCC ?",
+      "code": {
+        "language": "asm",
+        "content": "f1:\n    subq  $8, %rsp\n    call  callfunc\n    movl  %eax, %edx\n    leal  1(%rax,%rax,2), %eax\n    testb $1, %dl\n    jne   .L3\n    movl  %edx, %eax\n    shrl  $31, %eax\n    addl  %edx, %eax\n    sarl  %eax\n.L3:\n    addq  $8, %rsp\n    ret"
+      },
+      "choices": [
+        {
+          "text": "Uniquement un bloc `if / else`",
+          "correct": true,
+          "feedback": "Exact ! Le seul saut (`jne .L3`) va vers le bas : aucun retour en arrière, donc aucune boucle."
+        },
+        {
+          "text": "Une boucle `for` à compteur entier",
+          "correct": false,
+          "feedback": "Faux : une boucle nécessite obligatoirement un saut vers un label situé plus haut."
+        },
+        {
+          "text": "Une boucle `while` sur une condition binaire",
+          "correct": false,
+          "feedback": "Faux : `.L3` est situé après `jne .L3`, donc le flux descend une seule fois jusqu'à `ret`."
+        },
+        {
+          "text": "Une instruction `switch` avec table de saut",
+          "correct": false,
+          "feedback": "Faux : aucun saut indirect (`jmp *...`) ni table `.quad` ici."
+        }
+      ],
+      "explanation": "C'est une étape de Collatz (`if (n & 1) return 3*n + 1; else return n / 2;`). Absence de saut arrière = `if/else`.\n\n📍 **Où trouver l'info le jour J :** `cheat-sheet-x86.pdf` p. 1 (`test`, `jne`, `lea`, `shr`, `sar`) pour suivre le flux d'exécution.",
+      "source": "Cours §3.1 · Annales 2026 Q8 & 2027 Q5"
+    },
+    {
+      "id": "qcm-ch2-02",
+      "chapter": "ch2",
+      "difficulty": 1,
+      "tags": [
+        "gcc",
+        "structures",
+        "annale"
+      ],
+      "question": "Quelle structure de contrôle C correspond à cet extrait ASM, et pourquoi `%rbx` est-il empilé au début ?",
+      "code": {
+        "language": "asm",
+        "content": "f2:\n    pushq %rbx\n    xorl  %ebx, %ebx\n.L3:\n    movl  %ebx, %edi\n    addl  $1, %ebx\n    call  callfunc\n    cmpl  $10, %ebx\n    jne   .L3\n    popq  %rbx\n    ret"
+      },
+      "choices": [
+        {
+          "text": "Une boucle `for` ; `%rbx` est callee-saved pour survivre à `callfunc`",
+          "correct": true,
+          "feedback": "Exact ! Compteur `%ebx` de 0 à 9, incrémenté de 1, saut arrière `jne .L3` ; `%rbx` est callee-saved (et `pushq` aligne aussi la pile !)."
+        },
+        {
+          "text": "Une boucle `while` ; `%rbx` sert à passer le 1er argument",
+          "correct": false,
+          "feedback": "Faux : le 1er argument passe dans `%edi`, et le compteur incrémenté jusqu'à 10 signe clairement une boucle `for`."
+        },
+        {
+          "text": "Un `if / else` ; `%rbx` stocke la valeur de retour de `callfunc`",
+          "correct": false,
+          "feedback": "Faux : `jne .L3` saute vers le haut (boucle), et la valeur de retour est dans `%eax`, pas `%rbx`."
+        },
+        {
+          "text": "Un `switch` ; `%rbx` indexe la table des cas",
+          "correct": false,
+          "feedback": "Faux : il n'y a aucune jump table ni saut indirect ici."
+        }
+      ],
+      "explanation": "`for (int i = 0; i < 10; i++) callfunc(i);`. Noter le double rôle de `pushq %rbx` : sauver un registre callee-saved ET réaligner `%rsp` sur 16 octets avant `call`.\n\n📍 **Où trouver l'info le jour J :** `x86-64-psABI-1.0.pdf` Fig. 3.4 (p. 23, `%rbx` = *Preserved: Yes*) et §3.2.2 (p. 18).",
+      "source": "Cours §3.1 · Annales 2026 Q8 & 2027 Q5"
+    },
+    {
+      "id": "qcm-ch2-03",
+      "chapter": "ch2",
+      "difficulty": 1,
+      "tags": [
+        "gcc",
+        "switch",
+        "annale"
+      ],
+      "question": "Quelle structure C génère les instructions `subl $97, %eax ; cmpb $4, %al ; ja .L2 ; jmp *.L4(,%rax,8)` suivies d'une série de `.quad` ?",
+      "choices": [
+        {
+          "text": "Un `switch` compilé avec une jump table (sur `'a'` à `'e'`)",
+          "correct": true,
+          "feedback": "Exact ! `97` = `'a'` en ASCII, `ja .L2` envoie tout ce qui est hors `0..4` vers `default`, et `jmp *.L4(,%rax,8)` saute au bon `case`."
+        },
+        {
+          "text": "Une boucle `for` parcourant un tableau de 5 pointeurs",
+          "correct": false,
+          "feedback": "Faux : il n'y a ni compteur de boucle ni appel répété ; `jmp *...` est un saut calculé unique."
+        },
+        {
+          "text": "Un appel récursif terminal sur un tableau de chaînes",
+          "correct": false,
+          "feedback": "Faux : `.quad .L3` contient des adresses de labels de code internes, pas des appels de fonctions."
+        },
+        {
+          "text": "Une boucle `while` comparant deux variables locales",
+          "correct": false,
+          "feedback": "Faux : le saut indirect indexé dans une table de `.quad` est la signature typique d'un `switch`."
+        }
+      ],
+      "explanation": "L'astuce `subl $97` + `cmpb $4` + `ja` (non signé !) teste simultanément `c < 'a'` (qui devient un grand non signé > 4) et `c > 'e'` en un seul saut !\n\n📍 **Où trouver l'info le jour J :** `x86-64-psABI-1.0.pdf` §3.5.6 Fig. 3.29 (p. 53, *Absolute Switch Code*) et `gnu-assembler.pdf` §7.57 (`.quad`).",
+      "source": "Cours §3.1 · Annales 2026 Q8 & 2027 Q5"
+    },
+    {
+      "id": "qcm-ch2-04",
+      "chapter": "ch2",
+      "difficulty": 2,
+      "tags": [
+        "gcc",
+        "while",
+        "annale"
+      ],
+      "question": "Dans l'extrait `f4` ci-dessous, pourquoi s'agit-il d'une boucle `while` et que fait `leaq 16(%rsp), %rsi` ?",
+      "code": {
+        "language": "asm",
+        "content": "f4:\n    subq $40, %rsp\n    movl $1, (%rsp)\n    movl $0, 16(%rsp)\n.L2:\n    leaq 16(%rsp), %rsi\n    movq %rsp, %rdi\n    call callfunc\n    movl 16(%rsp), %eax\n    cmpl %eax, (%rsp)\n    jne  .L2\n    addq $40, %rsp\n    ret"
+      },
+      "choices": [
+        {
+          "text": "Boucle sans compteur (`a != b`) ; `leaq` passe l'adresse `&b` en 2e argument",
+          "correct": true,
+          "feedback": "Exact ! `a` est à `(%rsp)` et `b` à `16(%rsp)` ; `callfunc(&a, &b)` est appelé tant que `a != b`."
+        },
+        {
+          "text": "Boucle `for` de 40 itérations ; `leaq` passe la valeur `b` en 2e argument",
+          "correct": false,
+          "feedback": "Faux : `subq $40, %rsp` alloue 40 octets sur la pile (pas 40 tours), et `leaq` passe l'**adresse** `&b`, pas la valeur."
+        },
+        {
+          "text": "Bloc `if / else` ; `leaq` lit la valeur de retour dans `%rsi`",
+          "correct": false,
+          "feedback": "Faux : `jne .L2` saute vers l'arrière (c'est une boucle) et `%rsi` est le 2e argument."
+        },
+        {
+          "text": "Boucle `while` ; `leaq` passe l'adresse `&a` en 1er argument",
+          "correct": false,
+          "feedback": "Faux : le 1er argument (`&a`) est passé dans `%rdi` via `movq %rsp, %rdi`, tandis que `%rsi` est le 2e argument (`&b`)."
+        }
+      ],
+      "explanation": "Code C équivalent : `int a = 1, b = 0; while (a != b) callfunc(&a, &b);` (ou `do ... while`).\n\n📍 **Où trouver l'info le jour J :** `cheat-sheet-x86.pdf` p. 1 (`lea`) & p. 2 (`%rdi` = 1er arg, `%rsi` = 2e arg).",
+      "source": "Cours §3.1 · Annales 2026 Q8 & 2027 Q5"
+    },
+    {
+      "id": "qcm-ch2-05",
+      "chapter": "ch2",
+      "difficulty": 2,
+      "tags": [
+        "waldo",
+        "annale"
+      ],
+      "question": "**Where is Waldo?** Quelle expression contient la valeur de `waldo` au point marqué `***` ?",
+      "code": {
+        "language": "asm",
+        "content": "// int f1(int a, int b, int waldo, int d)\nf1:\n    // ***\n    push %rbp\n    mov  %rsp, %rbp\n    mov  %edi, -0x4(%rbp)\n    mov  %esi, -0x8(%rbp)\n    mov  %edx, -0xc(%rbp)\n    mov  %ecx, -0x10(%rbp)"
+      },
+      "choices": [
+        {
+          "text": "`%edx` (uniquement)",
+          "correct": true,
+          "feedback": "Exact ! `waldo` est le 3e argument (`int` = 4 o) et `***` est AVANT le prologue : seule la valeur dans `%edx` existe déjà."
+        },
+        {
+          "text": "`-0xc(%rbp)` (ou `%edx`)",
+          "correct": false,
+          "feedback": "Piège sur la position de `***` ! À l'endroit `***`, `mov %edx, -0xc(%rbp)` ne s'est pas encore exécuté !"
+        },
+        {
+          "text": "`%ecx` (uniquement)",
+          "correct": false,
+          "feedback": "Faux : `%ecx` contient le 4e argument (`d`), pas le 3e (`waldo`)."
+        },
+        {
+          "text": "`%esi` (uniquement)",
+          "correct": false,
+          "feedback": "Faux : `%esi` contient le 2e argument (`b`), pas le 3e (`waldo`)."
+        }
+      ],
+      "explanation": "Toujours vérifier la position exacte du marqueur `***` ! Avant la sauvegarde sur la pile, seul le registre d'argument ABI est valide.\n\n📍 **Où trouver l'info le jour J :** `cheat-sheet-x86.pdf` p. 2 (`%rdx` = 3rd argument) et `x86-64-psABI-1.0.pdf` Fig. 3.4 (p. 23).",
+      "source": "Cours §3.2 · CM Stack slide 18 · Annale 2027 Q19"
+    },
+    {
+      "id": "qcm-ch2-06",
+      "chapter": "ch2",
+      "difficulty": 2,
+      "tags": [
+        "waldo",
+        "tableaux",
+        "annale"
+      ],
+      "question": "**Where is Waldo?** Quelle expression contient `waldo` au point `***` dans `matrix_get` ?",
+      "code": {
+        "language": "asm",
+        "content": "// int matrix_get(int **matrix, int row, int col) {\n//     int *waldo = matrix[row]; return waldo[col];\n// }\nmatrix_get:\n    movslq %esi, %rsi\n    movslq %edx, %rdx\n    // ***\n    mov    ??, %rax\n    mov    (%rax,%rdx,4), %eax\n    ret"
+      },
+      "choices": [
+        {
+          "text": "`(%rdi,%rsi,8)`",
+          "correct": true,
+          "feedback": "Exact ! `matrix` (`int **`) est dans `%rdi`, `row` est dans `%rsi`, et chaque élément `matrix[row]` est un pointeur `int *` de 8 octets."
+        },
+        {
+          "text": "`(%rdi,%rsi,4)`",
+          "correct": false,
+          "feedback": "Piège classique ! L'échelle `4` vaut pour `int`, mais `matrix[row]` est un pointeur `int *` (8 octets en 64 bits)."
+        },
+        {
+          "text": "`%rax`",
+          "correct": false,
+          "feedback": "Faux : `***` est situé **avant** `mov ??, %rax`, donc `%rax` ne contient pas encore `waldo` !"
+        },
+        {
+          "text": "`(%rax,%rdx,4)`",
+          "correct": false,
+          "feedback": "Faux : `(%rax,%rdx,4)` correspond à `waldo[col]` (l'entier retourné), pas au pointeur `waldo`."
+        }
+      ],
+      "explanation": "Un `int **` est un tableau de pointeurs de 8 octets, puis chaque `int *` pointe vers des `int` de 4 octets.\n\n📍 **Où trouver l'info le jour J :** `x86-64-psABI-1.0.pdf` Fig. 3.1 (p. 14 : pointeur = 8 o, `int` = 4 o) et `cheat-sheet-x86.pdf` p. 1.",
+      "source": "Cours §3.2 · CM Stack slide 19 · Annale 2027 Q19"
+    },
+    {
+      "id": "qcm-ch2-07",
+      "chapter": "ch2",
+      "difficulty": 2,
+      "tags": [
+        "waldo",
+        "annale"
+      ],
+      "question": "**Where is Waldo?** Quelle expression contient la valeur de `waldo` au point `***` ?",
+      "code": {
+        "language": "asm",
+        "content": "// int int_array_get(int *a, int waldo) {\n//     int x = a[waldo]; return x;\n// }\nint_array_get:\n    // INSTRUCTIONS OMITTED (sign-extend %esi -> %rsi)\n    // ***\n    mov (%rdi,%rsi,4), %eax\n    retq"
+      },
+      "choices": [
+        {
+          "text": "`%rsi`",
+          "correct": true,
+          "feedback": "Exact ! `waldo` est le 2e paramètre (l'indice du tableau), étendu sur 64 bits dans `%rsi`."
+        },
+        {
+          "text": "`(%rdi,%rsi,4)`",
+          "correct": false,
+          "feedback": "Piège fréquent ! `(%rdi,%rsi,4)` vaut `a[waldo]` (la variable `x`), pas `waldo`."
+        },
+        {
+          "text": "`(%rdi,%rsi,8)`",
+          "correct": false,
+          "feedback": "Faux : double erreur (déréférencement du tableau ET mauvaise échelle pour un `int *`)."
+        },
+        {
+          "text": "`%eax`",
+          "correct": false,
+          "feedback": "Faux : `%eax` recevra `a[waldo]` seulement **après** l'instruction `mov`."
+        }
+      ],
+      "explanation": "Bien relire la déclaration C : ici `waldo` est l'**indice** (2e argument = `%rsi`), pas la valeur lue dans le tableau !\n\n📍 **Où trouver l'info le jour J :** `cheat-sheet-x86.pdf` p. 2 (`%rsi` = 2nd argument).",
+      "source": "Cours §3.2 · Annale 2027 Q19"
+    },
+    {
+      "id": "qcm-ch2-08",
+      "chapter": "ch2",
+      "difficulty": 2,
+      "tags": [
+        "waldo",
+        "stack-frame"
+      ],
+      "question": "**Where is Waldo?** Dans `identity`, quelles expressions contiennent toutes la valeur de `waldo` au point `***` ? (Choix multiples)",
+      "code": {
+        "language": "asm",
+        "content": "// int identity(int waldo) { return waldo; }\nidentity:\n    push %rbp\n    mov  %rsp, %rbp\n    mov  %edi, -0x4(%rbp)\n    mov  -0x4(%rbp), %eax\n    // ***\n    pop  %rbp\n    retq"
+      },
+      "choices": [
+        {
+          "text": "`%edi`",
+          "correct": true,
+          "feedback": "Exact ! `%edi` n'a pas été modifié depuis l'entrée de la fonction."
+        },
+        {
+          "text": "`-0x4(%rbp)`",
+          "correct": true,
+          "feedback": "Exact ! `mov %edi, -0x4(%rbp)` a copié `waldo` dans la stack frame."
+        },
+        {
+          "text": "`%eax`",
+          "correct": true,
+          "feedback": "Exact ! `mov -0x4(%rbp), %eax` vient de charger `waldo` dans le registre de retour."
+        },
+        {
+          "text": "`%rbp`",
+          "correct": false,
+          "feedback": "Faux : `%rbp` contient l'adresse de base de la stack frame, pas la valeur de `waldo`."
+        },
+        {
+          "text": "`0x4(%rbp)`",
+          "correct": false,
+          "feedback": "Faux : attention au signe ! La variable locale est à `-0x4(%rbp)` (offset négatif), pas `+0x4(%rbp)`."
+        }
+      ],
+      "explanation": "Après recopie en pile puis dans `%eax`, les 3 emplacements (`%edi`, `-0x4(%rbp)`, `%eax`) contiennent simultanément `waldo`.\n\n📍 **Où trouver l'info le jour J :** `x86-64-psABI-1.0.pdf` Fig. 3.3 (p. 18 : offsets négatifs pour la frame courante).",
+      "source": "Cours §3.2 · CM Stack slide 17 · Annale 2027 Q19"
+    },
+    {
+      "id": "qcm-ch2-09",
+      "chapter": "ch2",
+      "difficulty": 2,
+      "tags": [
+        "gcc",
+        "idiomes",
+        "xor"
+      ],
+      "question": "Pourquoi GCC génère-t-il systématiquement `xorl %ebx, %ebx` plutôt que `movq $0, %rbx` pour initialiser un compteur 64 bits à zéro ?",
+      "choices": [
+        {
+          "text": "Encodage plus court et mise à zéro des 64 bits par zero-extension 32 bits",
+          "correct": true,
+          "feedback": "Exact ! `xorl %ebx, %ebx` ne prend que 2 octets (contre 7 pour `movq $0, %rbx`), casse les dépendances CPU et remet aussi les 32 bits hauts à 0."
+        },
+        {
+          "text": "Parce que `movq $0, %rbx` est une instruction interdite en mode 64 bits",
+          "correct": false,
+          "feedback": "Faux : `movq $0, %rbx` est tout à fait valide, simplement plus long à encoder."
+        },
+        {
+          "text": "Parce que `xorl` ne modifie aucun drapeau de `RFLAGS` contrairement à `movq`",
+          "correct": false,
+          "feedback": "C'est l'inverse ! `movq` ne modifie aucun flag, alors que `xorl` modifie `ZF`, `SF`, `PF` et met `CF=OF=0`."
+        },
+        {
+          "text": "Parce que `%rbx` ne peut pas recevoir d'immédiat étant callee-saved",
+          "correct": false,
+          "feedback": "Faux : callee-saved est une convention logicielle ABI, pas une restriction matérielle sur les instructions."
+        }
+      ],
+      "explanation": "`xorl %reg, %reg` est l'idiome universel de mise à zéro en x86-64 (2 octets + zero-extension implicite 32→64 bits).\n\n📍 **Où trouver l'info le jour J :** `intel-manual-vol-1.pdf` §3.4.1.1 (zero-extension 32→64) et `intel-manual-vol-2.pdf` Ch. 6 `XOR` (p. `6-39`).",
+      "source": "Cours §2.2 & §2.5"
+    },
+    {
+      "id": "qcm-ch3-01",
+      "chapter": "ch3",
+      "difficulty": 1,
+      "tags": [
+        "abi",
+        "callee-saved",
+        "annale"
+      ],
+      "question": "Parmi les registres suivants, lesquels **doivent** être sauvegardés avant leur première utilisation à l'intérieur d'une fonction ? (Choix multiples)",
+      "choices": [
+        {
+          "text": "`%rbx`",
+          "correct": true,
+          "feedback": "Exact ! `%rbx` est callee-saved (préservé entre appels)."
+        },
+        {
+          "text": "`%r13`",
+          "correct": true,
+          "feedback": "Exact ! `%r12` à `%r15` sont tous callee-saved."
+        },
+        {
+          "text": "`%r15`",
+          "correct": true,
+          "feedback": "Exact ! `%r15` est callee-saved."
+        },
+        {
+          "text": "`%rax`",
+          "correct": false,
+          "feedback": "Faux : `%rax` est caller-saved (registre temporaire et de retour)."
+        },
+        {
+          "text": "`%rcx`",
+          "correct": false,
+          "feedback": "Faux : `%rcx` est caller-saved (4e argument)."
+        },
+        {
+          "text": "`%rdi`",
+          "correct": false,
+          "feedback": "Faux : en AMD64 (contrairement à l'ancien i386), `%rdi` et `%rsi` sont caller-saved !"
+        }
+      ],
+      "explanation": "Les 7 GPR callee-saved sont `%rbx`, `%rbp`, `%rsp`, `%r12`, `%r13`, `%r14`, `%r15`.\n\n📍 **Où trouver l'info le jour J :** `x86-64-psABI-1.0.pdf` §3.2.3 Fig. 3.4 *Register Usage* (p. 23, colonne *Preserved across function calls* = `Yes`). Attention au piège *Caller-owned* de `cheat-sheet-x86.pdf` !",
+      "source": "Cours §4.3 · Annale 2026 Q13"
+    },
+    {
+      "id": "qcm-ch3-02",
+      "chapter": "ch3",
+      "difficulty": 2,
+      "tags": [
+        "abi",
+        "arguments",
+        "flottants"
+      ],
+      "question": "Lors de l'appel C `f(int a, double x, int b, float y, long c)`, dans quels registres arrivent respectivement `b` et `y` ?",
+      "choices": [
+        {
+          "text": "`b` dans `%esi` et `y` dans `%xmm1`",
+          "correct": true,
+          "feedback": "Exact ! Les séquences `INTEGER` (`%rdi`, `%rsi`, `%rdx`...) et `SSE` (`%xmm0`, `%xmm1`...) avancent **indépendamment**."
+        },
+        {
+          "text": "`b` dans `%edx` et `y` dans `%xmm3`",
+          "correct": false,
+          "feedback": "Piège classique ! Un argument `double` ne consomme pas de registre entier, et un `int` ne consomme pas de `%xmm`."
+        },
+        {
+          "text": "`b` dans `%esi` et `y` dans `%xmm0`",
+          "correct": false,
+          "feedback": "Faux : `%xmm0` est déjà occupé par le 1er flottant `x` (`double`), donc `y` va dans `%xmm1`."
+        },
+        {
+          "text": "`b` dans `%edx` et `y` dans `%xmm1`",
+          "correct": false,
+          "feedback": "Faux : `a` prend `%edi`, donc le 2e entier `b` prend `%esi` (et non `%edx`)."
+        }
+      ],
+      "explanation": "Mapping complet : `a`→`%edi`, `x`→`%xmm0`, `b`→`%esi`, `y`→`%xmm1`, `c`→`%rdx`.\n\n📍 **Où trouver l'info le jour J :** `x86-64-psABI-1.0.pdf` §3.2.3 (p. 22 & exemple Fig. 3.5–3.6 p. 26).",
+      "source": "Cours §4.2"
+    },
+    {
+      "id": "qcm-ch3-03",
+      "chapter": "ch3",
+      "difficulty": 2,
+      "tags": [
+        "abi",
+        "structs",
+        "retour"
+      ],
+      "question": "Comment une fonction C retourne-t-elle une `struct` de 40 octets (classe `MEMORY`) selon l'ABI System V ?",
+      "choices": [
+        {
+          "text": "L'appelant réserve l'espace et passe son adresse en 1er argument caché dans `%rdi`",
+          "correct": true,
+          "feedback": "Exact ! Ce pointeur caché décale les vrais arguments entiers (le 1er vrai entier va en `%rsi`), et la fonction renvoie cette adresse dans `%rax`."
+        },
+        {
+          "text": "La fonction alloue la struct sur le tas (`malloc`) et renvoie son pointeur dans `%rax`",
+          "correct": false,
+          "feedback": "Faux : l'ABI n'invoque jamais `malloc` implicitement ; le tampon est alloué par l'appelant (souvent sur sa pile)."
+        },
+        {
+          "text": "La struct est découpée et renvoyée dans `%rax`, `%rdx`, `%rcx`, `%r8` et `%r9`",
+          "correct": false,
+          "feedback": "Faux : seuls 2 registres entiers (`%rax` et `%rdx`, soit 16 octets max) peuvent servir de valeur de retour."
+        },
+        {
+          "text": "La struct est laissée dans la Red Zone sous `%rsp` avant l'instruction `ret`",
+          "correct": false,
+          "feedback": "Faux : la Red Zone n'est jamais utilisée pour retourner des valeurs de classe `MEMORY`."
+        }
+      ],
+      "explanation": "Toute valeur de retour de classe `MEMORY` (> 16 o) utilise un pointeur caché passé dans `%rdi` et recopié dans `%rax` au retour.\n\n📍 **Où trouver l'info le jour J :** `x86-64-psABI-1.0.pdf` §3.2.3 *Returning of Values* étape 2 (p. 24, *Ctrl+F* `hidden`).",
+      "source": "Cours §4.2 · CM ABI slide 8"
+    },
+    {
+      "id": "qcm-ch3-04",
+      "chapter": "ch3",
+      "difficulty": 2,
+      "tags": [
+        "abi",
+        "structs",
+        "arguments"
+      ],
+      "question": "Soit `typedef struct { int a, b; long c, d; } S2;` (24 octets). Comment un paramètre `S2 elem` passé par valeur est-il transmis à `void f(S2 elem)` ?",
+      "choices": [
+        {
+          "text": "Entièrement sur la pile (car taille > 16 octets)",
+          "correct": true,
+          "feedback": "Exact ! Toute structure dépassant 16 octets (2 eightbytes, hors vecteurs AVX) est classée `MEMORY` et passée en entier sur la pile."
+        },
+        {
+          "text": "Les 16 premiers octets dans `%rdi` et `%rsi`, et `d` sur la pile",
+          "correct": false,
+          "feedback": "Faux : une struct n'est jamais coupée à moitié entre registres et pile ; au-delà de 16 octets, tout passe sur la pile."
+        },
+        {
+          "text": "Dans les trois registres `%rdi`, `%rsi` et `%rdx`",
+          "correct": false,
+          "feedback": "Faux : une struct entière/mixte est limitée à 2 eightbytes (16 octets) maximum pour passer en registres."
+        },
+        {
+          "text": "Par pointeur caché dans `%rdi` pointant vers une copie dans `.data`",
+          "correct": false,
+          "feedback": "Faux : en C, le passage par valeur d'une struct `MEMORY` copie ses octets sur la pile de l'appelant."
+        }
+      ],
+      "explanation": "Exemple exact de `cm_stack.pdf` slide 15 : `sizeof(S2) = 4+4+8+8 = 24 > 16` $\\Rightarrow$ toute la struct passe sur la pile.\n\n📍 **Où trouver l'info le jour J :** `x86-64-psABI-1.0.pdf` §3.2.3 *Classification* règle 5(c) (p. 22).",
+      "source": "Cours §4.2 · CM Stack slides 14–15"
+    },
+    {
+      "id": "qcm-ch3-05",
+      "chapter": "ch3",
+      "difficulty": 2,
+      "tags": [
+        "abi",
+        "varargs"
+      ],
+      "question": "Avant d'appeler `printf(\"x = %f, y = %f\\n\", x, y)` avec deux `double` dans `%xmm0` et `%xmm1`, quelle valeur doit contenir `%al` ?",
+      "choices": [
+        {
+          "text": "`2` (nombre de registres vectoriels `%xmm*` utilisés)",
+          "correct": true,
+          "feedback": "Exact ! Pour tout appel variadique, `%al` contient le nombre (ou une borne supérieure, 0–8) de registres `%xmm*` utilisés."
+        },
+        {
+          "text": "`3` (nombre total d'arguments passés à `printf`)",
+          "correct": false,
+          "feedback": "Piège fréquent ! `%al` compte uniquement les registres **vectoriels** (`%xmm*`), pas les arguments entiers/pointeurs."
+        },
+        {
+          "text": "`0` (car `printf` n'utilise pas de registres AVX-512)",
+          "correct": false,
+          "feedback": "Faux : `%al = 0` ne s'emploie que lorsqu'aucun argument flottant/SSE n'est passé."
+        },
+        {
+          "text": "`16` (taille totale en octets des deux `double`)",
+          "correct": false,
+          "feedback": "Faux : `%al` indique un nombre de registres (entre 0 et 8), pas une taille en octets."
+        }
+      ],
+      "explanation": "Cela permet au prologue de `printf` d'éviter de sauvegarder inutilement les 8 registres `%xmm0`–`%xmm7` dans la *Register Save Area*.\n\n📍 **Où trouver l'info le jour J :** `x86-64-psABI-1.0.pdf` §3.2.3 (p. 24, *Ctrl+F* `varargs`) et §3.5.7 (p. 54–56).",
+      "source": "Cours §4.2 & §4.6"
+    },
+    {
+      "id": "qcm-ch3-06",
+      "chapter": "ch3",
+      "difficulty": 2,
+      "tags": [
+        "abi",
+        "padding",
+        "section31"
+      ],
+      "question": "Quelle est la taille `sizeof(struct P)` en System V AMD64 ABI (LP64) pour `struct P { char c; int i; char d; };` ?",
+      "choices": [
+        {
+          "text": "12 octets (alignement de la struct = 4 octets)",
+          "correct": true,
+          "feedback": "Exact ! `c` à 0 (1 o) + 3 o padding + `i` à 4 (4 o) + `d` à 8 (1 o) + 3 o padding final = 12 o (multiple de 4)."
+        },
+        {
+          "text": "6 octets (somme directe 1 + 4 + 1 sans padding)",
+          "correct": false,
+          "feedback": "Faux : `int` exige un alignement sur 4 octets (offset 4), et la taille totale doit être multiple de 4."
+        },
+        {
+          "text": "9 octets (padding avant `i` mais aucun padding final)",
+          "correct": false,
+          "feedback": "Piège classique ! La taille totale d'une struct est toujours arrondie au multiple de son alignement (ici 4 → 12) pour les tableaux de structs."
+        },
+        {
+          "text": "16 octets (alignement minimal de toute struct sur 8 octets)",
+          "correct": false,
+          "feedback": "Faux : l'alignement est celui du membre le plus strictement aligné (ici `int` = 4, pas 8)."
+        }
+      ],
+      "explanation": "Règle d'or §3.1.2 : chaque champ est aligné sur son alignement naturel, et `sizeof(struct)` est multiple de `max(align(champs))`.\n\n📍 **Où trouver l'info le jour J :** `x86-64-psABI-1.0.pdf` §3.1.2 *Aggregates and Unions* (p. 15, *Ctrl+F* `most strictly aligned`).",
+      "source": "Cours §4.1"
+    },
+    {
+      "id": "qcm-ch3-07",
+      "chapter": "ch3",
+      "difficulty": 2,
+      "tags": [
+        "abi",
+        "process-init"
+      ],
+      "question": "À l'entrée d'un processus Linux au label `_start` (avant que `crt0` n'appelle `main`), que trouve-t-on respectivement à `0(%rsp)` et `8(%rsp)` ?",
+      "choices": [
+        {
+          "text": "`argc` à `0(%rsp)` et `argv[0]` à `8(%rsp)`",
+          "correct": true,
+          "feedback": "Exact ! `0(%rsp)` contient le nombre d'arguments `argc`, suivi immédiatement du tableau de pointeurs `argv[0]`, `argv[1]`, ..., `NULL`."
+        },
+        {
+          "text": "L'adresse de retour du noyau à `0(%rsp)` et `argc` à `8(%rsp)`",
+          "correct": false,
+          "feedback": "Faux : `_start` n'est pas appelé par un `call` (il ne fait jamais `ret`, il termine par `exit`), donc il n'y a aucune adresse de retour !"
+        },
+        {
+          "text": "`argv` dans `%rdi` et `argc` dans `%rsi` (rien sur la pile)",
+          "correct": false,
+          "feedback": "Faux : c'est `crt0` (`_start`) qui lit la pile initiale pour ensuite remplir `%rdi` (`argc`) et `%rsi` (`argv`) avant d'appeler `main`."
+        },
+        {
+          "text": "`envp[0]` à `0(%rsp)` et `argc` à `8(%rsp)`",
+          "correct": false,
+          "feedback": "Faux : `envp` se trouve plus haut sur la pile, après le pointeur `NULL` qui termine `argv`."
+        }
+      ],
+      "explanation": "La pile initiale est préparée par le noyau lors de `execve()` : `argc`, `argv[]`, `NULL`, `envp[]`, `NULL`, `auxv[]`.\n\n📍 **Où trouver l'info le jour J :** `x86-64-psABI-1.0.pdf` §3.4.1 Fig. 3.9 *Initial Process Stack* (p. 32, *Ctrl+F* `Initial Process Stack`).",
+      "source": "Cours §4.5 · CM ABI slides 15–17"
+    },
+    {
+      "id": "qcm-ch3-08",
+      "chapter": "ch3",
+      "difficulty": 2,
+      "tags": [
+        "abi",
+        "process-init"
+      ],
+      "question": "À l'entrée du processus (`_start`), quel est l'état garanti de `%rbp` et `%rsp` selon la System V ABI (§3.4.1) ?",
+      "choices": [
+        {
+          "text": "`%rbp` est non spécifié (à mettre à 0) et `%rsp` est aligné sur 16 octets",
+          "correct": true,
+          "feedback": "Exact ! Le code utilisateur met `%rbp` à 0 pour marquer la fin du chaînage de frames, et `%rsp` est garanti aligné sur 16 octets."
+        },
+        {
+          "text": "`%rbp` vaut l'adresse de `main` et `%rsp` est désaligné de 8 octets",
+          "correct": false,
+          "feedback": "Faux : `%rbp` n'est pas initialisé par le noyau, et `%rsp` est aligné sur 16 octets à `_start` (pas de `call` préalable)."
+        },
+        {
+          "text": "`%rbp` et `%rsp` valent tous deux 0 avant l'allocation de la pile",
+          "correct": false,
+          "feedback": "Faux : le noyau a déjà alloué et rempli la pile initiale pointée par `%rsp`."
+        },
+        {
+          "text": "`%rbp` pointe vers `envp` et `%rsp` pointe vers `argv[0]`",
+          "correct": false,
+          "feedback": "Faux : `%rsp` pointe vers `argc`, et `%rbp` est non spécifié."
+        }
+      ],
+      "explanation": "Seuls `%rsp` (pile alignée 16 o) et `%rdx` (pointeur `atexit`) ont des valeurs définies à `_start`.\n\n📍 **Où trouver l'info le jour J :** `x86-64-psABI-1.0.pdf` §3.4.1 (p. 32–33, *Ctrl+F* `unspecified at process initialization`).",
+      "source": "Cours §4.5"
+    },
+    {
+      "id": "qcm-ch3-09",
+      "chapter": "ch3",
+      "difficulty": 2,
+      "tags": [
+        "abi",
+        "pic",
+        "section35"
+      ],
+      "question": "Dans du code indépendant de la position (PIC, psABI §3.5), pourquoi utilise-t-on `leaq str(%rip), %rdi` plutôt que `movq $str, %rdi` ?",
+      "choices": [
+        {
+          "text": "Parce que le code PIC interdit les adresses absolues et calcule l'adresse relativement à `%rip`",
+          "correct": true,
+          "feedback": "Exact ! Une bibliothèque partagée (`.so`) pouvant être chargée n'importe où en mémoire, l'offset relatif à `%rip` reste toujours valide."
+        },
+        {
+          "text": "Parce que `movq $str, %rdi` est plus lent que `leaq` sur les processeurs 64 bits",
+          "correct": false,
+          "feedback": "Faux : la raison est architecturale (indépendance de position / ASLR), pas une question de latence."
+        },
+        {
+          "text": "Parce que `%rip` contient toujours l'adresse de la section `.data` du programme",
+          "correct": false,
+          "feedback": "Faux : `%rip` contient l'adresse de l'instruction suivante ; l'éditeur de liens calcule le décalage constant entre cette instruction et `str`."
+        },
+        {
+          "text": "Parce que `leaq` est la seule instruction autorisée à écrire dans `%rdi`",
+          "correct": false,
+          "feedback": "Faux : `movq` écrit très bien dans `%rdi`, mais `$str` encode une adresse fixe non-PIC."
+        }
+      ],
+      "explanation": "L'adressage relatif à `%rip` est l'une des innovations majeures d'AMD64 pour rendre le code PIC rapide et compact.\n\n📍 **Où trouver l'info le jour J :** `x86-64-psABI-1.0.pdf` §3.5.4 Fig. 3.14 (*Position-Independent Load and Store*, p. 41).",
+      "source": "Cours §4.6"
+    },
+    {
+      "id": "qcm-ch3-10",
+      "chapter": "ch3",
+      "difficulty": 3,
+      "tags": [
+        "abi",
+        "code-models",
+        "section35"
+      ],
+      "question": "Dans psABI §3.5.1, pourquoi le *Small code model* limite-t-il le code et les données à l'espace d'adressage inférieur à 2 Go ?",
+      "choices": [
+        {
+          "text": "Car les déplacements immédiats et offsets `%rip` font 32 bits signés (plage $\\pm 2$ Go)",
+          "correct": true,
+          "feedback": "Exact ! En x86-64, la plupart des instructions n'acceptent que des immédiats/offsets 32 bits étendus en signe."
+        },
+        {
+          "text": "Car les processeurs AMD64 ne peuvent pas adresser plus de 2 Go de RAM virtuelle",
+          "correct": false,
+          "feedback": "Faux : l'espace d'adressage virtuel 64 bits est gigantesque (48 bits canoniques = 256 To) ; c'est l'encodage des immédiats qui est en 32 bits."
+        },
+        {
+          "text": "Car la taille maximale d'une pile Linux est fixée à 2 Go par la norme POSIX",
+          "correct": false,
+          "feedback": "Faux : la limite de 2 Go du *Small code model* concerne les symboles/adresses encodables en 32 bits, pas la taille de la pile."
+        },
+        {
+          "text": "Car le linker `ld` ne supporte les adresses 64 bits que dans le *Kernel code model*",
+          "correct": false,
+          "feedback": "Faux : le *Kernel code model* utilise aussi des adresses 32 bits signées (les 2 Go négatifs du haut) ; seul le *Large* utilise partout 64 bits."
+        }
+      ],
+      "explanation": "Le *Small code model* permet des instructions courtes et rapides ; si un programme dépasse 2 Go de données, on passe au *Medium* ou *Large code model*.\n\n📍 **Où trouver l'info le jour J :** `x86-64-psABI-1.0.pdf` §3.5.1 *Architectural Constraints* (p. 36–39, *Ctrl+F* `Small code model`).",
+      "source": "Cours §4.6"
+    },
+    {
+      "id": "qcm-ch4-01",
+      "chapter": "ch4",
+      "difficulty": 1,
+      "tags": [
+        "stack",
+        "push",
+        "annale"
+      ],
+      "question": "Que se passe-t-il pour le pointeur de pile (`%rsp`) lorsqu'une valeur est empilée avec `push` en x86-64 ?",
+      "choices": [
+        {
+          "text": "Il diminue de la taille de la valeur empilée",
+          "correct": true,
+          "feedback": "Exact ! La pile croît vers les adresses basses, donc `pushq` soustrait 8 à `%rsp` avant d'écrire."
+        },
+        {
+          "text": "Il augmente de la taille de la valeur empilée",
+          "correct": false,
+          "feedback": "Piège classique ! C'est `pop` (dépiler) qui augmente `%rsp`, pas `push`."
+        },
+        {
+          "text": "Il reste inchangé car `%rbp` est mis à jour à sa place",
+          "correct": false,
+          "feedback": "Faux : `push` modifie toujours `%rsp` et ne touche jamais à `%rbp`."
+        },
+        {
+          "text": "Il est déplacé vers une adresse fixe au sommet du tas",
+          "correct": false,
+          "feedback": "Faux : `%rsp` évolue simplement par décréments/incréments contigus dans la région stack."
+        }
+      ],
+      "explanation": "En x86-64, `pushq src` $\\equiv$ `subq $8, %rsp ; movq src, (%rsp)`.\n\n📍 **Où trouver l'info le jour J :** `cheat-sheet-x86.pdf` p. 1 (`push src`: `Mem[--%rsp] = src`) et `intel-manual-vol-2.pdf` Ch. 4 `PUSH` (p. `4-513`).",
+      "source": "Cours §5.1 · Annales 2026 Q9 & 2027 Q1"
+    },
+    {
+      "id": "qcm-ch4-02",
+      "chapter": "ch4",
+      "difficulty": 1,
+      "tags": [
+        "stack",
+        "alignement",
+        "annale"
+      ],
+      "question": "Le pointeur de pile `rsp: 0x7fffffff8884` est-il aligné selon l'ABI System V ?",
+      "choices": [
+        {
+          "text": "Faux : il n'est pas multiple de 16 (finit par `4`, pas `0`)",
+          "correct": true,
+          "feedback": "Exact ! En hexadécimal, être aligné sur 16 octets équivaut exactement à terminer par le chiffre `0`."
+        },
+        {
+          "text": "Vrai : il est multiple de 4, ce qui suffit pour les entiers `int`",
+          "correct": false,
+          "feedback": "Faux : l'ABI System V impose un alignement de la pile sur **16 octets** avant tout `call`, pas 4 octets."
+        },
+        {
+          "text": "Vrai : `0x8884` est un nombre pair donc la pile est alignée",
+          "correct": false,
+          "feedback": "Faux : un nombre pair est seulement multiple de 2, pas de 16."
+        },
+        {
+          "text": "Vrai : il est exactement dans l'état attendu à l'entrée d'une fonction",
+          "correct": false,
+          "feedback": "Faux : à l'entrée d'une fonction (après `call`), `%rsp` finit obligatoirement par **`8`** (`(%rsp + 8) % 16 == 0`), jamais `4`."
+        }
+      ],
+      "explanation": "Test instantané en hexa : dernier chiffre `0` = aligné 16 o ; dernier chiffre `8` = juste après `call` ; tout autre chiffre = non aligné.\n\n📍 **Où trouver l'info le jour J :** `x86-64-psABI-1.0.pdf` §3.2.2 (p. 18, *Ctrl+F* `16 byte boundary`).",
+      "source": "Cours §5.3 · Annales 2026 Q11 & 2027 Q18"
+    },
+    {
+      "id": "qcm-ch4-03",
+      "chapter": "ch4",
+      "difficulty": 2,
+      "tags": [
+        "stack",
+        "alignement",
+        "annale"
+      ],
+      "question": "L'affirmation « *After a function call, the stack is always unaligned.* » est-elle vraie ou fausse ?",
+      "choices": [
+        {
+          "text": "Faux : après `ret`, l'adresse de retour est dépilée et la pile est de nouveau alignée",
+          "correct": true,
+          "feedback": "Exact ! `call` désaligne de 8 octets à l'entrée de l'appelée, mais `ret` dépile ces 8 octets en sortant."
+        },
+        {
+          "text": "Vrai : `call` empile toujours 8 octets qui ne sont jamais retirés",
+          "correct": false,
+          "feedback": "Faux : `ret` dépile systématiquement les 8 octets de l'adresse de retour empilés par `call`."
+        },
+        {
+          "text": "Vrai : une fonction appelée laisse systématiquement ses variables locales sur la pile",
+          "correct": false,
+          "feedback": "Faux : l'épilogue (`mov %rbp, %rsp` ou `addq $N, %rsp`) nettoie toute la stack frame avant `ret`."
+        },
+        {
+          "text": "Faux : même à l'entrée de la fonction juste après `call`, la pile est alignée sur 16 octets",
+          "correct": false,
+          "feedback": "Attention ! Juste à l'**entrée** de la fonction (après `call`), `%rsp % 16 == 8` (désaligné) ; c'est **après la fin de l'appel** (`ret`) qu'elle est alignée."
+        }
+      ],
+      "explanation": "Bien distinguer : *avant `call`* (`%rsp % 16 == 0`), *à l'entrée* (`%rsp % 16 == 8`), et *après l'appel / `ret`* (`%rsp % 16 == 0`).\n\n📍 **Où trouver l'info le jour J :** `x86-64-psABI-1.0.pdf` §3.2.2 (p. 18 : `(%rsp + 8)` multiple de 16 à l'entrée).",
+      "source": "Cours §5.3 · Annales 2026 Q10 & 2027 Q16"
+    },
+    {
+      "id": "qcm-ch4-04",
+      "chapter": "ch4",
+      "difficulty": 2,
+      "tags": [
+        "stack",
+        "alignement",
+        "prologue"
+      ],
+      "question": "Au début d'une fonction sans `pushq %rbp`, on veut sauvegarder 2 registres callee-saved (`%rbx`, `%r12`) puis appeler `printf`. Quelle instruction supplémentaire faut-il avant `call printf` pour respecter l'alignement ABI ?",
+      "choices": [
+        {
+          "text": "`subq $8, %rsp` (pour retrancher $8 + 16 = 24$ octets au total)",
+          "correct": true,
+          "feedback": "Exact ! À l'entrée `%rsp % 16 == 8`. Deux `pushq` retirent 16 octets (reste `% 16 == 8`), donc il faut `subq $8, %rsp` pour revenir à `0 mod 16` !"
+        },
+        {
+          "text": "Aucune : deux `pushq` font 16 octets donc la pile est déjà alignée",
+          "correct": false,
+          "feedback": "Piège classique ! À l'entrée, `%rsp` est déjà décalé de 8 octets (`call`). Retirer 16 octets laisse `%rsp % 16 == 8` !"
+        },
+        {
+          "text": "`subq $16, %rsp` (car tout ajustement de pile doit être multiple de 16)",
+          "correct": false,
+          "feedback": "Faux : retirer 16 octets de plus laisserait toujours `%rsp % 16 == 8` ! Il faut un nombre **impair** de multiples de 8."
+        },
+        {
+          "text": "`addq $8, %rsp` (pour annuler l'adresse de retour)",
+          "correct": false,
+          "feedback": "Catastrophe ! `addq $8, %rsp` écraserait ton adresse de retour lors du `call` suivant !"
+        }
+      ],
+      "explanation": "Règle simple : à l'entrée (`mod 16 == 8`), un nombre **impair** de `pushq` (1, 3, 5...) réaligne la pile ; un nombre **pair** (0, 2, 4...) nécessite un `subq $8, %rsp` (ou `8 + 16k`).\n\n📍 **Où trouver l'info le jour J :** `x86-64-psABI-1.0.pdf` §3.2.2 (p. 18).",
+      "source": "Cours §5.3"
+    },
+    {
+      "id": "qcm-ch4-05",
+      "chapter": "ch4",
+      "difficulty": 2,
+      "tags": [
+        "stack-frame",
+        "arguments"
+      ],
+      "question": "Une fonction `pack(a, b, c, d, e, f, g)` reçoit 7 `int` et **n'utilise pas** de Frame Pointer (`%rbp`). Où se trouve le 7e argument `g` juste à l'entrée de `pack` ?",
+      "choices": [
+        {
+          "text": "À `8(%rsp)` (juste au-dessus de l'adresse de retour)",
+          "correct": true,
+          "feedback": "Exact ! `0(%rsp)` contient l'adresse de retour poussée par `call`, donc le 7e argument est à `8(%rsp)`."
+        },
+        {
+          "text": "À `0(%rsp)` (au sommet immédiat de la pile)",
+          "correct": false,
+          "feedback": "Faux : `0(%rsp)` contient l'adresse de retour empilée par `call` !"
+        },
+        {
+          "text": "À `16(%rsp)` (car la pile est alignée sur 16 octets)",
+          "correct": false,
+          "feedback": "Faux : `16(%rbp)` s'applique **après** `pushq %rbp ; movq %rsp, %rbp`. Sans `pushq %rbp`, c'est `8(%rsp)`."
+        },
+        {
+          "text": "Dans le registre `%r10d` (7e registre général)",
+          "correct": false,
+          "feedback": "Faux : seuls 6 registres servent aux arguments entiers (`%rdi`..`%r9`) ; le 7e passe sur la pile."
+        }
+      ],
+      "explanation": "Exemple exact de `cm_abi.pdf` slide 11 (`addl 8(%rsp), %edi`). Avec prologue (`pushq %rbp`), il passe à `16(%rbp)`.\n\n📍 **Où trouver l'info le jour J :** `x86-64-psABI-1.0.pdf` Fig. 3.3 (p. 18 : `16(%rbp)` avec frame pointer = `8(%rsp)` sans frame pointer).",
+      "source": "Cours §4.2 & §5.2 · CM ABI slide 11"
+    },
+    {
+      "id": "qcm-ch4-06",
+      "chapter": "ch4",
+      "difficulty": 2,
+      "tags": [
+        "stack",
+        "red-zone"
+      ],
+      "question": "Parmi ces affirmations sur la **Red Zone** en System V AMD64 ABI, laquelle est exacte ?",
+      "choices": [
+        {
+          "text": "Elle mesure 128 octets sous `%rsp` et ne peut pas être utilisée pour conserver des données à travers un `call`",
+          "correct": true,
+          "feedback": "Exact ! Elle est protégée contre les signaux/interruptions, mais tout `call` empile l'adresse de retour dedans et l'écrase."
+        },
+        {
+          "text": "Elle mesure 128 octets au-dessus de `%rbp` et sert à passer les arguments excédentaires",
+          "correct": false,
+          "feedback": "Faux : elle se trouve **sous `%rsp`** (`-128(%rsp)` à `0(%rsp)`), dans la zone non encore allouée."
+        },
+        {
+          "text": "Elle mesure 64 octets sous `%rsp` et est obligatoire dans le code du noyau Linux",
+          "correct": false,
+          "feedback": "Double erreur : elle fait **128 octets**, et elle est **interdite** dans le noyau Linux (`-mno-red-zone`)."
+        },
+        {
+          "text": "Elle est réservée aux registres flottants `%xmm0`–`%xmm7` des fonctions variadiques",
+          "correct": false,
+          "feedback": "Faux : c'est une zone temporaire générale (typiquement pour les fonctions feuilles sans prologue)."
+        }
+      ],
+      "explanation": "La Red Zone permet aux fonctions feuilles d'éviter `subq $N, %rsp` / `addq $N, %rsp`, mais jamais à travers un `call`.\n\n📍 **Où trouver l'info le jour J :** `x86-64-psABI-1.0.pdf` §3.2.2 (p. 19, *Ctrl+F* `red zone`) et §A.2.2 (p. 148).",
+      "source": "Cours §5.2"
+    },
+    {
+      "id": "qcm-ch4-07",
+      "chapter": "ch4",
+      "difficulty": 1,
+      "tags": [
+        "stack",
+        "historique"
+      ],
+      "question": "Pourquoi les premières machines à programme enregistré sans pile matérielle (EDSAC 1949, IBM 701 1952) ne pouvaient-elles pas supporter la récursion ?",
+      "choices": [
+        {
+          "text": "L'adresse de retour était sauvée à un emplacement fixe, écrasé dès qu'une fonction s'appelait elle-même",
+          "correct": true,
+          "feedback": "Exact ! Sans pile empilant une nouvelle adresse de retour à chaque appel, un appel récursif écrasait la précédente."
+        },
+        {
+          "text": "Leurs instructions de saut ne pouvaient sauter que vers des adresses croissantes",
+          "correct": false,
+          "feedback": "Faux : elles avaient bien des sauts arrière (pour les boucles), le problème était la sauvegarde des adresses de retour."
+        },
+        {
+          "text": "Elles ne possédaient aucun registre de comparaison équivalent à `RFLAGS`",
+          "correct": false,
+          "feedback": "Faux : la récursion ne bloque pas sur les tests conditionnels mais sur l'empilement des contextes d'appels."
+        },
+        {
+          "text": "Elles ne disposaient pas d'un éditeur de liens pour résoudre les symboles récursifs",
+          "correct": false,
+          "feedback": "Faux : l'adresse du sous-programme était connue, c'est le stockage multiple des adresses de retour qui manquait."
+        }
+      ],
+      "explanation": "La pile résout la récursion, le stockage local rapide (cache-friendly), les appels imbriqués et le changement de contexte/thread.\n\n📍 **Où trouver l'info le jour J :** Notions de cours `cm_stack.pdf` slides 3–4 (et `intel-manual-vol-1.pdf` §6.2 p. `6-1`).",
+      "source": "Cours §5.1 · CM Stack slides 3–4"
+    },
+    {
+      "id": "qcm-ch4-08",
+      "chapter": "ch4",
+      "difficulty": 2,
+      "tags": [
+        "stack",
+        "leave"
+      ],
+      "question": "Juste avant `ret`, une fonction exécute l'instruction `leave`. Quelle séquence d'instructions remplace-t-elle exactement ?",
+      "choices": [
+        {
+          "text": "`movq %rbp, %rsp` suivi de `popq %rbp`",
+          "correct": true,
+          "feedback": "Exact ! Elle ramène `%rsp` à la base de la frame puis dépile l'ancien `%rbp`."
+        },
+        {
+          "text": "`popq %rbp` suivi de `movq %rbp, %rsp`",
+          "correct": false,
+          "feedback": "Faux ordre ! Si on dépile `%rbp` d'abord, `%rsp` pointe sur les variables locales et on restaure une mauvaise valeur dans `%rbp`."
+        },
+        {
+          "text": "`pushq %rbp` suivi de `movq %rsp, %rbp`",
+          "correct": false,
+          "feedback": "Faux : cela correspond au **prologue** (`enter`), pas à l'épilogue (`leave`)."
+        },
+        {
+          "text": "`addq $16, %rsp` suivi de `popq %rip`",
+          "correct": false,
+          "feedback": "Faux : `leave` ne touche jamais à `%rip` (c'est le rôle de `ret`) et ne suppose pas une taille fixe de 16 octets."
+        }
+      ],
+      "explanation": "`leave` défait exactement le prologue standard `pushq %rbp ; movq %rsp, %rbp`.\n\n📍 **Où trouver l'info le jour J :** `intel-manual-vol-2.pdf` Ch. 3 $\\rightarrow$ `LEAVE` (p. `3-555`, rubrique *Operation* : `RSP <- RBP; RBP <- Pop()`).",
+      "source": "Cours §5.1 & §5.2"
+    },
+    {
+      "id": "qcm-ch5-01",
+      "chapter": "ch5",
+      "difficulty": 1,
+      "tags": [
+        "syscall",
+        "annale"
+      ],
+      "question": "L'affirmation « *A user assembly program pushes the syscall function address on to the stack prior calling the syscall instruction.* » est-elle vraie ou fausse ?",
+      "choices": [
+        {
+          "text": "Faux : on passe le numéro du syscall dans `%rax` sans rien pousser sur la pile",
+          "correct": true,
+          "feedback": "Exact ! `syscall` ne prend ni adresse de fonction ni arguments sur la pile : numéro dans `%rax`, args dans `%rdi..%r9` (avec `%r10`)."
+        },
+        {
+          "text": "Vrai : le noyau dépile l'adresse de la fonction cible juste après `syscall`",
+          "correct": false,
+          "feedback": "Faux : le noyau ne lit jamais une adresse utilisateur sur la pile pour savoir quel syscall exécuter (ce serait une faille totale !)."
+        },
+        {
+          "text": "Vrai : uniquement lorsque le syscall possède plus de 4 arguments",
+          "correct": false,
+          "feedback": "Faux : les syscalls Linux ont au maximum 6 arguments, tous passés par registres."
+        },
+        {
+          "text": "Faux : on pousse le numéro du syscall sur la pile au lieu de son adresse",
+          "correct": false,
+          "feedback": "Faux : on ne pousse **rien** sur la pile ; le numéro du syscall va dans `%rax`."
+        }
+      ],
+      "explanation": "Question Vrai/Faux tombée aux examens 2026 Q14 et 2027 Q6.\n\n📍 **Où trouver l'info le jour J :** `x86-64-psABI-1.0.pdf` §A.2.1 *Calling Conventions* (p. 147–148, *Ctrl+F* `syscall`).",
+      "source": "Cours §4.4 · Annales 2026 Q14 & 2027 Q6"
+    },
+    {
+      "id": "qcm-ch5-02",
+      "chapter": "ch5",
+      "difficulty": 2,
+      "tags": [
+        "syscall",
+        "registres"
+      ],
+      "question": "Pour invoquer un `syscall` Linux à 4 arguments, dans quel registre passe le **4e argument**, et quels deux registres sont détruits par l'instruction `syscall` ?",
+      "choices": [
+        {
+          "text": "4e arg dans `%r10` ; registres détruits : `%rcx` et `%r11`",
+          "correct": true,
+          "feedback": "Exact ! `syscall` sauvegarde `%rip` dans `%rcx` et `RFLAGS` dans `%r11`, d'où le remplacement de `%rcx` par `%r10`."
+        },
+        {
+          "text": "4e arg dans `%rcx` ; registres détruits : `%r10` et `%r11`",
+          "correct": false,
+          "feedback": "Piège classique ! Tu confonds avec la convention d'appel C : en syscall, c'est `%rcx` qui est détruit, donc `%r10` porte le 4e arg."
+        },
+        {
+          "text": "4e arg dans `%r10` ; registres détruits : `%rdi` et `%rsi`",
+          "correct": false,
+          "feedback": "Faux : le noyau préserve tous les registres utilisateurs sauf `%rcx`, `%r11` (et `%rax` pour le retour)."
+        },
+        {
+          "text": "4e arg sur la pile ; registres détruits : `%rcx` et `%rdx`",
+          "correct": false,
+          "feedback": "Faux : un syscall prend jusqu'à 6 arguments en registres et ne détruit pas `%rdx`."
+        }
+      ],
+      "explanation": "Séquence syscall : `%rax` (numéro), puis `%rdi`, `%rsi`, `%rdx`, **`%r10`**, `%r8`, `%r9`. Détruits : `%rcx` et `%r11`.\n\n📍 **Où trouver l'info le jour J :** `x86-64-psABI-1.0.pdf` §A.2.1 (p. 148, points 1 et 2) et `intel-manual-vol-2.pdf` `SYSCALL` (p. `4-689`).",
+      "source": "Cours §4.4 · CM ABI slide 14"
+    },
+    {
+      "id": "qcm-ch5-03",
+      "chapter": "ch5",
+      "difficulty": 2,
+      "tags": [
+        "syscall",
+        "erreur"
+      ],
+      "question": "Comment un programme assembleur détecte-t-il qu'un `syscall` Linux a échoué (ex. `ENOENT` ou `EFAULT`) ?",
+      "choices": [
+        {
+          "text": "`%rax` contient une valeur comprise entre `-4095` et `-1` (soit `-errno`)",
+          "correct": true,
+          "feedback": "Exact ! Le noyau renvoie `-errno` dans `%rax` (entre `-4095` et `-1`), sans toucher à une variable globale `errno`."
+        },
+        {
+          "text": "Le Carry Flag (`CF`) de `RFLAGS` est positionné à `1` par le noyau",
+          "correct": false,
+          "feedback": "Faux : c'est la convention FreeBSD/macOS, pas Linux x86-64 !"
+        },
+        {
+          "text": "`%rax` vaut toujours `-1` et le code d'erreur est placé dans `%rdx`",
+          "correct": false,
+          "feedback": "Faux : c'est le wrapper C de la `libc` qui traduit `-errno` en retournant `-1` et en écrivant `errno` ; le noyau renvoie directement `-errno` dans `%rax`."
+        },
+        {
+          "text": "`%rax` vaut `0` en cas d'erreur et une valeur positive en cas de succès",
+          "correct": false,
+          "feedback": "Faux : `0` est souvent un code de succès (ex. `close`, `read` EOF), pas une erreur."
+        }
+      ],
+      "explanation": "L'intervalle `[-4095, -1]` permet même à `mmap()` de retourner des adresses hautes sans ambiguïté.\n\n📍 **Où trouver l'info le jour J :** `x86-64-psABI-1.0.pdf` §A.2.1 point 5 (p. 148, *Ctrl+F* `-4095`).",
+      "source": "Cours §4.4"
+    },
+    {
+      "id": "qcm-ch5-04",
+      "chapter": "ch5",
+      "difficulty": 1,
+      "tags": [
+        "gcc",
+        "extensions",
+        "annale"
+      ],
+      "question": "Quelle différence principale `gcc` applique-t-il à un fichier source assembleur `.S` (majuscule) par rapport à un fichier `.s` (minuscule) ?",
+      "choices": [
+        {
+          "text": "Le fichier `.S` passe par le préprocesseur C (macros `#define`, `#include`)",
+          "correct": true,
+          "feedback": "Exact ! `.S` est prétraité par `cpp` avant l'assemblage par `as`, contrairement à `.s`."
+        },
+        {
+          "text": "Le fichier `.S` est assemblé en syntaxe Intel alors que `.s` utilise AT&T",
+          "correct": false,
+          "feedback": "Faux : la casse de l'extension ne change pas la syntaxe (AT&T par défaut dans les deux cas)."
+        },
+        {
+          "text": "Le fichier `.S` génère du code 64 bits alors que `.s` génère du 32 bits",
+          "correct": false,
+          "feedback": "Faux : l'architecture cible dépend de la cible du compilateur / flag `-m64`, pas de l'extension."
+        },
+        {
+          "text": "Le fichier `.S` active automatiquement les optimisations `-O2` de `as`",
+          "correct": false,
+          "feedback": "Faux : la seule différence est le passage préalable par le préprocesseur C."
+        }
+      ],
+      "explanation": "Question tombée à l'examen 2026 Q16 (en un mot : `macros` ou `preprocessor`).\n\n📍 **Où trouver l'info le jour J :** `gnu-assembler.pdf` §3.1 *Preprocessing* (p. 21, *Ctrl+F* `Preprocessing`).",
+      "source": "Cours §2.1 · Annale 2026 Q16"
+    },
+    {
+      "id": "qcm-ch5-05",
+      "chapter": "ch5",
+      "difficulty": 2,
+      "tags": [
+        "gas",
+        "directives"
+      ],
+      "question": "Dans un fichier GNU Assembler, quelle est la différence entre `.ascii \"Hi\"` et `.asciz \"Hi\"` ?",
+      "choices": [
+        {
+          "text": "`.asciz` ajoute automatiquement un octet nul `\\0` en fin de chaîne, pas `.ascii`",
+          "correct": true,
+          "feedback": "Exact ! Le `z` de `.asciz` signifie *zero* (terminée par un zéro, indispensable pour `puts`/`strlen`)."
+        },
+        {
+          "text": "`.ascii` place la chaîne dans `.rodata` tandis que `.asciz` la place dans `.data`",
+          "correct": false,
+          "feedback": "Faux : les deux écrivent dans la section courante active."
+        },
+        {
+          "text": "`.asciz` compresse la chaîne en ASCII 7 bits alors que `.ascii` utilise UTF-8",
+          "correct": false,
+          "feedback": "Faux : aucune compression ; `.asciz` ajoute simplement l'octet `0x00` final."
+        },
+        {
+          "text": "`.ascii` aligne la chaîne sur 8 octets tandis que `.asciz` ne l'aligne pas",
+          "correct": false,
+          "feedback": "Faux : l'alignement est géré séparément par `.align` / `.balign`."
+        }
+      ],
+      "explanation": "En C, oublier le `z` (utiliser `.ascii` au lieu de `.asciz`/`.string`) provoque une lecture hors limites par `puts` ou `printf` !\n\n📍 **Où trouver l'info le jour J :** `gnu-assembler.pdf` §7.4 `.ascii` & §7.5 `.asciz` (p. 42, *Ctrl+F* `.asciz`).",
+      "source": "Cours §6.4 · gnu-assembler.pdf p. 42"
+    },
+    {
+      "id": "qcm-ch5-06",
+      "chapter": "ch5",
+      "difficulty": 1,
+      "tags": [
+        "abi",
+        "interop"
+      ],
+      "question": "Dans la démo du CM ABI (`clang -c a.c`, `ccomp -c b.c`, `tcc -c c.c`, puis `gcc -o main ...`), qu'est-ce qui rend possible l'édition de liens entre 4 compilateurs différents ?",
+      "choices": [
+        {
+          "text": "Ils respectent tous le même contrat binaire : la System V AMD64 ABI",
+          "correct": true,
+          "feedback": "Exact ! L'ABI fixe le format ELF, les tailles de types, les registres d'arguments/retour et la pile."
+        },
+        {
+          "text": "Ils traduisent tous d'abord leur code source en un fichier C intermédiaire commun",
+          "correct": false,
+          "feedback": "Faux : chacun génère directement son propre code objet binaire `.o`."
+        },
+        {
+          "text": "`gcc` récompile automatiquement les fichiers `.o` dans son propre format",
+          "correct": false,
+          "feedback": "Faux : `gcc` appelle simplement l'éditeur de liens `ld` sur les `.o` déjà compilés."
+        },
+        {
+          "text": "Le processeur x86-64 convertit à la volée les conventions d'appel différentes",
+          "correct": false,
+          "feedback": "Faux : le CPU ignore totalement les conventions d'appel ; c'est un contrat purement logiciel."
+        }
+      ],
+      "explanation": "L'ABI garantit qu'un objet compilé par n'importe quel compilateur (ou écrit en assembleur) peut appeler la `libc` et d'autres `.o`.\n\n📍 **Où trouver l'info le jour J :** `x86-64-psABI-1.0.pdf` Ch. 1 *Introduction* (p. 11) et CM ABI slides 2–4.",
+      "source": "Cours §4.1 · CM ABI slides 2–4"
+    },
+    {
+      "id": "qcm-ch6-01",
+      "chapter": "ch6",
+      "difficulty": 2,
+      "tags": [
+        "chasse-doc",
+        "rep",
+        "annale"
+      ],
+      "question": "**[Chasse à la doc]** Quelle est la différence entre les préfixes d'instruction `REPZ` et `REPE` en x86-64 ?",
+      "choices": [
+        {
+          "text": "Aucune : ce sont deux mnémoniques synonymes pour le même opcode (`F3`)",
+          "correct": true,
+          "feedback": "Exact ! `REPE` (*Repeat While Equal*) et `REPZ` (*Repeat While Zero*) testent tous deux `ZF == 1` et partagent l'opcode `F3`."
+        },
+        {
+          "text": "`REPZ` teste le Zero Flag (`ZF=1`) alors que `REPE` compare deux registres",
+          "correct": false,
+          "feedback": "Faux : l'égalité (`E`) et zéro (`Z`) correspondent au même drapeau `ZF=1`."
+        },
+        {
+          "text": "`REPZ` s'arrête quand `ZF=1` alors que `REPE` continue tant que `ZF=1`",
+          "correct": false,
+          "feedback": "Faux : pour continuer tant que `ZF=0`, le préfixe est `REPNE` / `REPNZ` (opcode `F2`)."
+        },
+        {
+          "text": "`REPZ` n'est valide qu'en mode 32 bits et remplacé par `REPE` en 64 bits",
+          "correct": false,
+          "feedback": "Faux : les deux synonymes sont valides dans tous les modes."
+        }
+      ],
+      "explanation": "Question tombée telle quelle à l'examen 2027 Q2 (réponse en un mot : `None`).\n\n📍 **Où trouver l'info le jour J :** `intel-manual-vol-2.pdf` $\\rightarrow$ Signet **Chapter 4 (M–U)** $\\rightarrow$ `REPE/REPZ—Repeat String Operation While Zero (Prefix)` (page `4-556`).",
+      "source": "Cours §6.3 · Annale 2027 Q2 · intel-manual-vol-2.pdf p. 4-556"
+    },
+    {
+      "id": "qcm-ch6-02",
+      "chapter": "ch6",
+      "difficulty": 2,
+      "tags": [
+        "chasse-doc",
+        "rep",
+        "annale"
+      ],
+      "question": "**[Chasse à la doc]** Quel(s) registre(s) parmi les suivants sont lus par le processeur pour contrôler le nombre d'itérations d'un préfixe `REP` pur en 64 bits ?",
+      "choices": [
+        {
+          "text": "`%rcx` uniquement",
+          "correct": true,
+          "feedback": "Exact ! `REP` pur décrémente `%rcx` jusqu'à 0 et ne vérifie PAS `RFLAGS` (seuls `REPE`/`REPNE` testent aussi `ZF`)."
+        },
+        {
+          "text": "`%rcx` et `RFLAGS`",
+          "correct": false,
+          "feedback": "Piège subtil ! C'est vrai pour `REPE`/`REPZ`/`REPNE`/`REPNZ` (qui testent `ZF`), mais `REP` pur ne teste que `%rcx == 0`."
+        },
+        {
+          "text": "`%rdx` uniquement",
+          "correct": false,
+          "feedback": "Faux : `%rdx` ne sert pas de compteur à `REP`."
+        },
+        {
+          "text": "`%r8` et `%rcx`",
+          "correct": false,
+          "feedback": "Faux : `%r8` n'a aucun rôle implicite dans `REP`."
+        }
+      ],
+      "explanation": "Question tombée à l'examen 2027 Q4 ! Ne jamais deviner sur les préfixes `REP` : vérifier Table 4-15 dans Intel Vol. 2.\n\n📍 **Où trouver l'info le jour J :** `intel-manual-vol-2.pdf` Ch. 4 $\\rightarrow$ `REP/REPE/REPZ` (page `4-556`, Table 4-15 *Repeat Prefixes*).",
+      "source": "Cours §6.3 · Annale 2027 Q4 · intel-manual-vol-2.pdf p. 4-556"
+    },
+    {
+      "id": "qcm-ch6-03",
+      "chapter": "ch6",
+      "difficulty": 2,
+      "tags": [
+        "chasse-doc",
+        "bt",
+        "intel-vol-2"
+      ],
+      "question": "**[Chasse à la doc]** L'instruction `BT` (*Bit Test*) sélectionne le $n$-ième bit de son premier opérande. Dans quel drapeau de `RFLAGS` stocke-t-elle la valeur de ce bit ?",
+      "choices": [
+        {
+          "text": "Dans le Carry Flag (`CF`)",
+          "correct": true,
+          "feedback": "Exact ! `BT` copie le bit testé dans `CF` (d'où un saut typique `jc`/`jb` ensuite)."
+        },
+        {
+          "text": "Dans le Zero Flag (`ZF`)",
+          "correct": false,
+          "feedback": "Piège ! `TEST` utilise `ZF`, mais `BT` ne modifie PAS `ZF` : il écrit dans `CF` !"
+        },
+        {
+          "text": "Dans le Sign Flag (`SF`)",
+          "correct": false,
+          "feedback": "Faux : `SF` est laissé indéfini par `BT`, le bit est mis dans `CF`."
+        },
+        {
+          "text": "Dans le Parity Flag (`PF`)",
+          "correct": false,
+          "feedback": "Faux : `PF` est laissé indéfini par `BT`."
+        }
+      ],
+      "explanation": "Exemple parfait d'une question impossible à deviner au hasard mais résolue en 15 s dans le Volume 2.\n\n📍 **Où trouver l'info le jour J :** `intel-manual-vol-2.pdf` $\\rightarrow$ Signet **Chapter 3 (A–L)** $\\rightarrow$ `BT—Bit Test` (page `3-114`, rubrique *Flags Affected*).",
+      "source": "Cours §6.3 · intel-manual-vol-2.pdf p. 3-114"
+    },
+    {
+      "id": "qcm-ch6-04",
+      "chapter": "ch6",
+      "difficulty": 2,
+      "tags": [
+        "chasse-doc",
+        "flags",
+        "intel-vol-2"
+      ],
+      "question": "**[Chasse à la doc]** Parmi ces quatre instructions, lesquelles ne modifient **aucun** drapeau de `RFLAGS` (*Flags Affected: None*) ? (Choix multiples)",
+      "choices": [
+        {
+          "text": "`LEA`",
+          "correct": true,
+          "feedback": "Exact ! `LEA` calcule une adresse sans jamais modifier `RFLAGS`."
+        },
+        {
+          "text": "`MOV`",
+          "correct": true,
+          "feedback": "Exact ! `MOV` ne touche à aucun drapeau."
+        },
+        {
+          "text": "`CMOVcc`",
+          "correct": true,
+          "feedback": "Exact ! `CMOVcc` **lit** `RFLAGS` pour décider la copie, mais ne modifie aucun drapeau."
+        },
+        {
+          "text": "`ADD`",
+          "correct": false,
+          "feedback": "Faux : `ADD` met à jour `OF`, `SF`, `ZF`, `AF`, `CF` et `PF`."
+        },
+        {
+          "text": "`XOR`",
+          "correct": false,
+          "feedback": "Faux : `XOR` met `OF=0`, `CF=0` et met à jour `SF`, `ZF`, `PF`."
+        }
+      ],
+      "explanation": "Savoir que `LEA` et `MOV` ne touchent pas `RFLAGS` explique pourquoi GCC peut les glisser entre `cmp` et `jcc` !\n\n📍 **Où trouver l'info le jour J :** `intel-manual-vol-2.pdf`, rubrique *Flags Affected* de chaque fiche (`LEA` p. `3-552`, `CMOVcc` p. `3-159`, `MOV` p. `4-28`).",
+      "source": "Cours §6.3 · intel-manual-vol-2.pdf"
+    },
+    {
+      "id": "qcm-ch6-05",
+      "chapter": "ch6",
+      "difficulty": 2,
+      "tags": [
+        "chasse-doc",
+        "cqo",
+        "intel-vol-2"
+      ],
+      "question": "**[Chasse à la doc]** Que fait l'instruction Intel `CQO` (notée `cqto` en AT&T) et quels registres modifie-t-elle ?",
+      "choices": [
+        {
+          "text": "Étend le bit de signe de `RAX` dans tout le registre `RDX` (`RDX:RAX`)",
+          "correct": true,
+          "feedback": "Exact ! Si `RAX >= 0`, `RDX = 0` ; si `RAX < 0`, `RDX = 0xFFFFFFFFFFFFFFFF` (indispensable avant `IDIV`)."
+        },
+        {
+          "text": "Étend le bit de signe d'`EAX` dans `RAX` sans modifier `RDX`",
+          "correct": false,
+          "feedback": "Faux : cela correspond à `CDQE` (`cltq` en AT&T), pas `CQO`."
+        },
+        {
+          "text": "Met à zéro `RDX` pour préparer une division non signée `DIV`",
+          "correct": false,
+          "feedback": "Faux : `CQO` fait une extension de **signe** (peut mettre `RDX` à `-1`), donc pour `IDIV` (signé)."
+        },
+        {
+          "text": "Multiplie `RAX` par 8 et stocke la retenue dans `RDX`",
+          "correct": false,
+          "feedback": "Faux : `CQO` (*Convert Quadword to Octoword*) ne multiplie rien, elle recopie le bit 63 de `RAX` dans tout `RDX`."
+        }
+      ],
+      "explanation": "Attention au nom différent entre AT&T (`cqto`) et Intel (`CQO`), mais la fiche Vol. 2 regroupe `CWD/CDQ/CQO` ensemble.\n\n📍 **Où trouver l'info le jour J :** `intel-manual-vol-2.pdf` Ch. 3 $\\rightarrow$ `CWD/CDQ/CQO` (page `3-266`) ou `cheat-sheet-x86.pdf` p. 1 (`cqto`).",
+      "source": "Cours §2.5 & §6.3 · intel-manual-vol-2.pdf p. 3-266"
+    },
+    {
+      "id": "qcm-ch6-06",
+      "chapter": "ch6",
+      "difficulty": 2,
+      "tags": [
+        "chasse-doc",
+        "psabi",
+        "section31"
+      ],
+      "question": "**[Chasse à la doc]** Selon `x86-64-psABI-1.0.pdf`, quel est l'alignement minimal d'un tableau local `char buf[20];` déclaré dans une fonction C ?",
+      "choices": [
+        {
+          "text": "16 octets (car sa taille totale est d'au moins 16 octets)",
+          "correct": true,
+          "feedback": "Exact ! Exception explicite de la §3.1.2 : tout tableau local/global de taille $\\ge 16$ octets (ou VLA) est aligné sur au moins 16 octets."
+        },
+        {
+          "text": "1 octet (car chaque élément est un `char` d'alignement 1)",
+          "correct": false,
+          "feedback": "Piège ! C'est vrai uniquement si la taille du tableau est strictement inférieure à 16 octets."
+        },
+        {
+          "text": "8 octets (alignement maximal des types entiers en LP64)",
+          "correct": false,
+          "feedback": "Faux : l'ABI exige 16 octets pour permettre les instructions SSE alignées sur le tableau."
+        },
+        {
+          "text": "32 octets (puissance de 2 immédiatement supérieure à 20)",
+          "correct": false,
+          "feedback": "Faux : la règle fixe un seuil de 16 octets, pas la puissance de 2 supérieure à la taille."
+        }
+      ],
+      "explanation": "Subtilité typique de la section 3.1 recommandée par le prof !\n\n📍 **Où trouver l'info le jour J :** `x86-64-psABI-1.0.pdf` §3.1.2 *Aggregates and Unions* (page 15, *Ctrl+F* `at least 16 bytes`).",
+      "source": "Cours §4.1 & §6.4 · x86-64-psABI-1.0.pdf p. 15"
+    },
+    {
+      "id": "qcm-ch6-07",
+      "chapter": "ch6",
+      "difficulty": 2,
+      "tags": [
+        "chasse-doc",
+        "psabi",
+        "section31"
+      ],
+      "question": "**[Chasse à la doc]** Dans `x86-64-psABI-1.0.pdf`, quels types C **exigent** matériellement d'être alignés en mémoire (un accès non aligné pouvant déclencher une exception), contrairement aux entiers classiques ?",
+      "choices": [
+        {
+          "text": "Les types vectoriels `__m128`, `__m256` et `__m512`",
+          "correct": true,
+          "feedback": "Exact ! La §3.1.2 précise que les accès scalaires non alignés sont juste plus lents, mais `__m128`/`__m256`/`__m512` doivent être alignés."
+        },
+        {
+          "text": "Les pointeurs `void *` et les entiers `long`",
+          "correct": false,
+          "feedback": "Faux : sur AMD64, un accès non aligné à un `long` ou pointeur est plus lent mais fonctionne identiquement."
+        },
+        {
+          "text": "Uniquement `double` et `long double`",
+          "correct": false,
+          "feedback": "Faux : les seules exceptions citées en §3.1.2 sont `__m128`, `__m256` et `__m512`."
+        },
+        {
+          "text": "Tous les types de taille strictement supérieure à 1 octet",
+          "correct": false,
+          "feedback": "Faux : contrairement à certaines architectures RISC anciennes, AMD64 tolère les accès scalaires non alignés."
+        }
+      ],
+      "explanation": "C'est d'ailleurs pour les instructions SSE alignées (`movaps`) sur 128 bits que la pile doit être alignée sur 16 octets !\n\n📍 **Où trouver l'info le jour J :** `x86-64-psABI-1.0.pdf` §3.1.2 (page 15, *Ctrl+F* `Misaligned data accesses`).",
+      "source": "Cours §4.1 · x86-64-psABI-1.0.pdf p. 15"
+    },
+    {
+      "id": "qcm-ch6-08",
+      "chapter": "ch6",
+      "difficulty": 2,
+      "tags": [
+        "chasse-doc",
+        "psabi",
+        "section32"
+      ],
+      "question": "**[Chasse à la doc]** Selon `x86-64-psABI-1.0.pdf` §3.2.1, quel est le comportement de préservation du registre `MXCSR` (SSE2) entre appels de fonction ?",
+      "choices": [
+        {
+          "text": "Les bits de contrôle sont callee-saved, tandis que les bits de statut sont caller-saved",
+          "correct": true,
+          "feedback": "Exact ! Fig. 3.4 indique `partial` et §3.2.1 précise : control bits = callee-saved, status bits = caller-saved."
+        },
+        {
+          "text": "Tout le registre `MXCSR` est caller-saved (non préservé)",
+          "correct": false,
+          "feedback": "Faux : les bits de contrôle (mode d'arrondi, masques d'exceptions) doivent être préservés par l'appelée."
+        },
+        {
+          "text": "Tout le registre `MXCSR` est callee-saved (entièrement préservé)",
+          "correct": false,
+          "feedback": "Faux : les bits de statut (flags d'exceptions flottantes) ne sont pas préservés."
+        },
+        {
+          "text": "Les bits de statut sont callee-saved, tandis que les bits de contrôle sont caller-saved",
+          "correct": false,
+          "feedback": "Inversé ! Ce sont les bits de contrôle (comme `x87 CW`) qui sont callee-saved."
+        }
+      ],
+      "explanation": "Même logique que pour x87 : le mot de contrôle (`x87 CW`) est callee-saved, le mot de statut (`x87 SW`) est caller-saved.\n\n📍 **Où trouver l'info le jour J :** `x86-64-psABI-1.0.pdf` §3.2.1 (page 18, *Ctrl+F* `MXCSR`) et Fig. 3.4 (page 23).",
+      "source": "Cours §4.3 · x86-64-psABI-1.0.pdf p. 18 & 23"
+    },
+    {
+      "id": "qcm-ch6-09",
+      "chapter": "ch6",
+      "difficulty": 2,
+      "tags": [
+        "chasse-doc",
+        "psabi",
+        "section32"
+      ],
+      "question": "**[Chasse à la doc]** Selon `x86-64-psABI-1.0.pdf` §3.2.3, quel est le rôle spécial documenté du registre `%r10` (hors syscalls Linux) ?",
+      "choices": [
+        {
+          "text": "Registre temporaire, utilisé pour passer le *static chain pointer* d'une fonction imbriquée",
+          "correct": true,
+          "feedback": "Exact ! Fig. 3.4 indique explicitement *temporary register, used for passing a function's static chain pointer*."
+        },
+        {
+          "text": "Registre callee-saved utilisé comme pointeur de base de la GOT",
+          "correct": false,
+          "feedback": "Faux : c'est **`%r15`** qui peut optionnellement servir de *GOT base pointer* (et qui est callee-saved)."
+        },
+        {
+          "text": "Registre réservé au système pour le stockage local au thread (TLS)",
+          "correct": false,
+          "feedback": "Faux : le registre réservé au TLS sur Linux x86-64 est le registre de segment **`%fs`**."
+        },
+        {
+          "text": "7e registre utilisé pour passer les arguments entiers aux fonctions C",
+          "correct": false,
+          "feedback": "Faux : `%r10` ne passe pas d'arguments C standard (il passe le 4e argument des *syscalls* Linux)."
+        }
+      ],
+      "explanation": "La Figure 3.4 de la psABI est un condensé d'or : tous les rôles subtils (`%r10`, `%r11`, `%r15`, `%fs`) y tiennent sur 1 seule page !\n\n📍 **Où trouver l'info le jour J :** `x86-64-psABI-1.0.pdf` Fig. 3.4 *Register Usage* (page 23, *Ctrl+F* `static chain`).",
+      "source": "Cours §4.3 · x86-64-psABI-1.0.pdf p. 23"
+    },
+    {
+      "id": "qcm-ch6-10",
+      "chapter": "ch6",
+      "difficulty": 2,
+      "tags": [
+        "chasse-doc",
+        "intel-vol-1",
+        "rflags"
+      ],
+      "question": "**[Chasse à la doc]** Quels sont les numéros de bits exacts des drapeaux `CF`, `ZF`, `SF` et `OF` dans le registre `RFLAGS` ?",
+      "choices": [
+        {
+          "text": "`CF` = bit 0, `ZF` = bit 6, `SF` = bit 7, `OF` = bit 11",
+          "correct": true,
+          "feedback": "Exact ! `CF`(0), `PF`(2), `AF`(4), `ZF`(6), `SF`(7), `DF`(10), `OF`(11)."
+        },
+        {
+          "text": "`CF` = bit 0, `ZF` = bit 1, `SF` = bit 2, `OF` = bit 3",
+          "correct": false,
+          "feedback": "Faux : les bits 1, 3 et 5 sont réservés (le bit 1 vaut toujours 1) ; les drapeaux ne sont pas contigus."
+        },
+        {
+          "text": "`CF` = bit 1, `ZF` = bit 4, `SF` = bit 8, `OF` = bit 12",
+          "correct": false,
+          "feedback": "Faux : `CF` est tout en bas au bit 0, `ZF` au bit 6 et `OF` au bit 11."
+        },
+        {
+          "text": "`CF` = bit 32, `ZF` = bit 38, `SF` = bit 39, `OF` = bit 43",
+          "correct": false,
+          "feedback": "Faux : les 32 bits supérieurs de `RFLAGS` (bits 32 à 63) sont tous réservés et mis à 0 !"
+        }
+      ],
+      "explanation": "Inutile de mémoriser les numéros de bits : savoir les retrouver en 10 s dans le Volume 1 suffit !\n\n📍 **Où trouver l'info le jour J :** `intel-manual-vol-1.pdf` §3.4.3 Fig. 3-8 *EFLAGS Register* (page `3-15`, *Ctrl+F* `3.4.3 EFLAGS`).",
+      "source": "Cours §2.3 & §6.4 · intel-manual-vol-1.pdf p. 3-15"
+    },
+    {
+      "id": "qcm-ch6-11",
+      "chapter": "ch6",
+      "difficulty": 1,
+      "tags": [
+        "chasse-doc",
+        "methode"
+      ],
+      "question": "**[Réflexe Docs]** Une question Moodle te demande : *« Que fait l'instruction `BSF` et quel drapeau modifie-t-elle si la source vaut 0 ? »* Quel fichier et quel chapitre ouvres-tu en premier ?",
+      "choices": [
+        {
+          "text": "`intel-manual-vol-2.pdf`, Chapter 3 (instructions A–L)",
+          "correct": true,
+          "feedback": "Exact ! `BSF` commence par B $\\rightarrow$ `intel-manual-vol-2.pdf` Chapter 3 via les signets, réponse trouvée en 10 secondes (`ZF=1`)."
+        },
+        {
+          "text": "`intel-manual-1-2-3-4.pdf` avec une recherche globale `Ctrl+F`",
+          "correct": false,
+          "feedback": "Mauvais réflexe ! Le fichier de 5 237 pages est lent et génère des centaines de faux positifs."
+        },
+        {
+          "text": "`x86-64-psABI-1.0.pdf`, Section 3.1 (*Machine Interface*)",
+          "correct": false,
+          "feedback": "Faux : l'ABI définit les conventions Linux/C, pas la sémantique détaillée de chaque instruction CPU."
+        },
+        {
+          "text": "`intel-manual-vol-3.pdf`, Guide de programmation système",
+          "correct": false,
+          "feedback": "Faux : le Volume 3 traite du noyau (pagination, interruptions, MSR), pas du dictionnaire des instructions."
+        }
+      ],
+      "explanation": "Instruction précise $\\rightarrow$ toujours `intel-manual-vol-2.pdf` (Ch. 3 A–L, Ch. 4 M–U, Ch. 5 V, Ch. 6 W–Z).\n\n📍 **Où trouver l'info le jour J :** Arbre de décision du Cours §6.2 ; pour `BSF`, `intel-manual-vol-2.pdf` Ch. 3 $\\rightarrow$ `BSF—Bit Scan Forward`.",
+      "source": "Cours §6.2 & §6.3"
+    }
+  ]
+}
