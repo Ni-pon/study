@@ -16,6 +16,7 @@
       --primary-hover: #4338ca;
       --primary-soft: #eef2ff;
       --teal: #0d9488;
+      --teal-soft: #f0fdfa;
       --green: #059669;
       --green-soft: #ecfdf5;
       --amber: #d97706;
@@ -36,6 +37,7 @@
       --primary-hover: #6366f1;
       --primary-soft: rgba(99, 102, 241, 0.16);
       --teal: #2dd4bf;
+      --teal-soft: rgba(45, 212, 191, 0.12);
       --green: #34d399;
       --green-soft: rgba(16, 185, 129, 0.14);
       --amber: #fbbf24;
@@ -44,31 +46,66 @@
     }
     * { box-sizing: border-box; }
     body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); line-height: 1.5; }
-    .container { max-width: 960px; margin: 0 auto; padding: 24px 16px 64px; }
-    .header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; margin-bottom: 22px; }
-    .header h1 { margin: 0; font-size: 1.7rem; font-weight: 900; letter-spacing: -0.02em; }
-    .header p { margin: 4px 0 0; color: var(--text-muted); font-size: 0.95rem; }
+    .container { max-width: 1040px; margin: 0 auto; padding: 24px 16px 64px; }
+    .header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+    .header h1 { margin: 0; font-size: 1.75rem; font-weight: 900; letter-spacing: -0.02em; }
+    .header p { margin: 4px 0 0; color: var(--text-muted); font-size: 0.94rem; }
     .actions { display: flex; gap: 8px; }
-    .btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-weight: 700; font-size: 0.88rem; cursor: pointer; transition: 0.15s; text-decoration: none; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 9px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-weight: 700; font-size: 0.88rem; cursor: pointer; transition: 0.15s; text-decoration: none; }
     .btn:hover { border-color: var(--primary); color: var(--primary); }
     .btn-primary { background: var(--primary); color: #fff; border-color: transparent; }
     .btn-primary:hover { background: var(--primary-hover); color: #fff; }
-    .search-bar { width: 100%; padding: 12px 16px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 0.95rem; margin-bottom: 20px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
-    .deck-card { display: flex; flex-direction: column; justify-content: space-between; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); text-decoration: none; color: inherit; transition: transform 0.15s, border-color 0.15s; }
-    .deck-card:hover { transform: translateY(-2px); border-color: var(--primary); }
-    .deck-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
-    .deck-title { margin: 0; font-size: 1.15rem; font-weight: 800; }
-    .pill { font-size: 0.74rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+    .btn-block { width: 100%; }
+
+    .controls { display: flex; flex-direction: column; gap: 12px; margin-bottom: 22px; }
+    .search-bar { width: 100%; padding: 12px 16px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 0.95rem; }
+    .search-bar:focus { outline: 2px solid var(--primary-soft); border-color: var(--primary); }
+    .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; }
+    .filter-btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text-muted); font-weight: 700; font-size: 0.84rem; cursor: pointer; transition: 0.15s; }
+    .filter-btn:hover { border-color: var(--primary); color: var(--text); }
+    .filter-btn.active { background: var(--primary); color: #fff; border-color: transparent; }
+    .filter-count { font-size: 0.74rem; padding: 1px 7px; border-radius: 999px; background: var(--surface-2); color: var(--text-muted); }
+    .filter-btn.active .filter-count { background: rgba(255, 255, 255, 0.22); color: #fff; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(305px, 1fr)); gap: 16px; }
+    .subject-card { display: flex; flex-direction: column; justify-content: space-between; gap: 14px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); transition: transform 0.15s, border-color 0.15s; }
+    .subject-card:hover { transform: translateY(-2px); border-color: var(--primary); }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 6px; }
+    .card-title { margin: 0; font-size: 1.12rem; font-weight: 800; line-height: 1.3; }
+    .card-sub { margin: 0; font-size: 0.86rem; color: var(--text-muted); }
+    .pill { font-size: 0.73rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; white-space: nowrap; flex-shrink: 0; }
     .pill.due { background: var(--amber-soft); color: var(--amber); }
     .pill.ok { background: var(--green-soft); color: var(--green); }
-    .deck-sub { margin: 0 0 14px; font-size: 0.88rem; color: var(--text-muted); }
-    .meta-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
-    .tag { font-size: 0.78rem; font-weight: 600; padding: 3px 8px; border-radius: 7px; background: var(--surface-2); color: var(--text-muted); }
+    .pill.pdf { background: var(--primary-soft); color: var(--primary); }
+
+    .section-block { display: flex; flex-direction: column; gap: 8px; padding-top: 12px; border-top: 1px solid var(--border); }
+    .section-label { font-size: 0.74rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); }
+    .doc-list { display: flex; flex-direction: column; gap: 6px; }
+    .doc-link { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 11px; border-radius: 10px; background: var(--surface-2); border: 1px solid transparent; color: var(--text); text-decoration: none; font-size: 0.86rem; font-weight: 600; transition: 0.15s; }
+    .doc-link:hover { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
+    .doc-name { display: flex; align-items: center; gap: 7px; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+    .doc-badge { font-size: 0.7rem; font-weight: 800; padding: 2px 6px; border-radius: 5px; background: var(--primary-soft); color: var(--primary); flex-shrink: 0; }
+    .doc-badge.guide { background: var(--teal-soft); color: var(--teal); }
+    .doc-meta { font-size: 0.75rem; color: var(--text-muted); white-space: nowrap; flex-shrink: 0; }
+
+    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip-link { display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 8px; background: var(--surface-2); border: 1px solid var(--border); color: var(--text); text-decoration: none; font-size: 0.8rem; font-weight: 700; transition: 0.15s; }
+    .chip-link:hover { border-color: var(--teal); background: var(--teal-soft); color: var(--teal); }
+
+    details.sub-docs { margin-top: 2px; }
+    details.sub-docs summary { cursor: pointer; font-size: 0.8rem; font-weight: 700; color: var(--text-muted); user-select: none; padding: 4px 2px; }
+    details.sub-docs summary:hover { color: var(--primary); }
+    details.sub-docs[open] summary { margin-bottom: 6px; color: var(--primary); }
+
+    .meta-row { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tag { font-size: 0.76rem; font-weight: 600; padding: 3px 8px; border-radius: 7px; background: var(--surface-2); color: var(--text-muted); }
     .bar-head { display: flex; justify-content: space-between; font-size: 0.8rem; font-weight: 700; color: var(--text-muted); margin-bottom: 5px; }
-    .track { height: 7px; background: var(--border); border-radius: 999px; overflow: hidden; }
+    .track { height: 7px; background: var(--border); border-radius: 999px; overflow: hidden; margin-bottom: 10px; }
     .fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--teal)); border-radius: 999px; }
+
+    .empty-state { grid-column: 1 / -1; text-align: center; padding: 36px 16px; color: var(--text-muted); background: var(--surface); border: 1px dashed var(--border); border-radius: var(--radius); }
     .footer-note { margin-top: 28px; text-align: center; font-size: 0.84rem; color: var(--text-muted); }
+
     .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.58); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100; }
     .modal-backdrop.open { display: flex; }
     .modal { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); width: 100%; max-width: 560px; padding: 22px; box-shadow: 0 20px 50px rgba(0,0,0,0.3); }
@@ -76,7 +113,7 @@
     .modal-head h2 { margin: 0; font-size: 1.15rem; }
     textarea { width: 100%; min-height: 82px; padding: 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-family: var(--mono); font-size: 0.78rem; }
     .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
-    .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 0.88rem; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity 0.2s; }
+    .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 0.88rem; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 200; }
     .toast.show { opacity: 1; }
   </style>
 </head>
@@ -85,7 +122,7 @@
     <header class="header">
       <div>
         <h1 id="hub-title">Mes Révisions</h1>
-        <p id="hub-subtitle">QCM diagnostiques & Flashcards à répétition espacée — progression locale privée par appareil.</p>
+        <p id="hub-subtitle">Cours PDF, TPs corrigés, QCM diagnostiques & Flashcards à répétition espacée — progression locale privée par appareil.</p>
       </div>
       <div class="actions">
         <button class="btn" id="btn-global-sync">Synchro globale</button>
@@ -93,8 +130,17 @@
       </div>
     </header>
 
-    <input type="search" id="search" class="search-bar" placeholder="Rechercher une matière…" />
-    <main id="deck-grid" class="grid"></main>
+    <div class="controls">
+      <input type="search" id="search" class="search-bar" placeholder="Rechercher une matière, un cours, un TP…" />
+      <div class="filter-bar" id="filter-bar" role="tablist" aria-label="Filtrer par type de ressource">
+        <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">Tout <span class="filter-count" id="cnt-all">0</span></button>
+        <button class="filter-btn" data-filter="cours" role="tab" aria-selected="false">Cours PDF <span class="filter-count" id="cnt-cours">0</span></button>
+        <button class="filter-btn" data-filter="tps" role="tab" aria-selected="false">TPs & Guides <span class="filter-count" id="cnt-tps">0</span></button>
+        <button class="filter-btn" data-filter="quiz" role="tab" aria-selected="false">QCM & Flashcards <span class="filter-count" id="cnt-quiz">0</span></button>
+      </div>
+    </div>
+
+    <main id="subject-grid" class="grid"></main>
 
     <div class="footer-note">
       Chacun conserve sa propre progression localement dans son navigateur. Utilise « Synchro globale » pour transférer ta progression entre ton PC et ton téléphone.
@@ -124,7 +170,9 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    let HUB = {"title":"Mes Révisions","decks":[{"id":"asm-ing1","title":"Assembleur x86-64 (ING1)","subtitle":"Architecture AT&T, Lecture GCC/Waldo, ABI System V, Pile, Syscalls & Chasse à la doc","path":"app.html?deck=asm-ing1","chapters_count":6,"flashcards_count":65,"qcm_count":55,"total_items":120,"item_ids":["fc-ch1-01","fc-ch1-02","fc-ch1-03","fc-ch1-04","fc-ch1-05","fc-ch1-06","fc-ch1-07","fc-ch1-08","fc-ch1-09","fc-ch1-10","fc-ch1-11","fc-ch1-12","fc-ch1-13","fc-ch1-14","fc-ch2-01","fc-ch2-02","fc-ch2-03","fc-ch2-04","fc-ch2-05","fc-ch2-06","fc-ch2-07","fc-ch2-08","fc-ch3-01","fc-ch3-02","fc-ch3-03","fc-ch3-04","fc-ch3-05","fc-ch3-06","fc-ch3-07","fc-ch3-08","fc-ch3-09","fc-ch3-10","fc-ch3-11","fc-ch3-12","fc-ch3-13","fc-ch3-14","fc-ch4-01","fc-ch4-02","fc-ch4-03","fc-ch4-04","fc-ch4-05","fc-ch4-06","fc-ch4-07","fc-ch4-08","fc-ch4-09","fc-ch4-10","fc-ch5-01","fc-ch5-02","fc-ch5-03","fc-ch5-04","fc-ch5-05","fc-ch5-06","fc-ch5-07","fc-ch5-08","fc-ch6-01","fc-ch6-02","fc-ch6-03","fc-ch6-04","fc-ch6-05","fc-ch6-06","fc-ch6-07","fc-ch6-08","fc-ch6-09","fc-ch6-10","fc-ch6-11","qcm-ch1-01","qcm-ch1-02","qcm-ch1-03","qcm-ch1-04","qcm-ch1-05","qcm-ch1-06","qcm-ch1-07","qcm-ch1-08","qcm-ch1-09","qcm-ch1-10","qcm-ch1-11","qcm-ch2-01","qcm-ch2-02","qcm-ch2-03","qcm-ch2-04","qcm-ch2-05","qcm-ch2-06","qcm-ch2-07","qcm-ch2-08","qcm-ch2-09","qcm-ch3-01","qcm-ch3-02","qcm-ch3-03","qcm-ch3-04","qcm-ch3-05","qcm-ch3-06","qcm-ch3-07","qcm-ch3-08","qcm-ch3-09","qcm-ch3-10","qcm-ch4-01","qcm-ch4-02","qcm-ch4-03","qcm-ch4-04","qcm-ch4-05","qcm-ch4-06","qcm-ch4-07","qcm-ch4-08","qcm-ch5-01","qcm-ch5-02","qcm-ch5-03","qcm-ch5-04","qcm-ch5-05","qcm-ch5-06","qcm-ch6-01","qcm-ch6-02","qcm-ch6-03","qcm-ch6-04","qcm-ch6-05","qcm-ch6-06","qcm-ch6-07","qcm-ch6-08","qcm-ch6-09","qcm-ch6-10","qcm-ch6-11"],"updated_at":"2026-12-07"},{"id":"systeme-ing1","title":"Système d'Exploitation (ING1)","subtitle":"Introduction, Processus & ELF, Mémoire Virtuelle, Scheduling et Filesystems","path":"app.html?deck=systeme-ing1","chapters_count":5,"flashcards_count":70,"qcm_count":50,"total_items":120,"item_ids":["fc-ch1-01","fc-ch1-02","fc-ch1-03","fc-ch1-04","fc-ch1-05","fc-ch1-06","fc-ch1-07","fc-ch1-08","fc-ch1-09","fc-ch1-10","fc-ch1-11","fc-ch1-12","fc-ch1-13","fc-ch1-14","fc-ch2-01","fc-ch2-02","fc-ch2-03","fc-ch2-04","fc-ch2-05","fc-ch2-06","fc-ch2-07","fc-ch2-08","fc-ch2-09","fc-ch2-10","fc-ch2-11","fc-ch2-12","fc-ch2-13","fc-ch2-14","fc-ch3-01","fc-ch3-02","fc-ch3-03","fc-ch3-04","fc-ch3-05","fc-ch3-06","fc-ch3-07","fc-ch3-08","fc-ch3-09","fc-ch3-10","fc-ch3-11","fc-ch3-12","fc-ch3-13","fc-ch3-14","fc-ch4-01","fc-ch4-02","fc-ch4-03","fc-ch4-04","fc-ch4-05","fc-ch4-06","fc-ch4-07","fc-ch4-08","fc-ch4-09","fc-ch4-10","fc-ch4-11","fc-ch4-12","fc-ch4-13","fc-ch4-14","fc-ch5-01","fc-ch5-02","fc-ch5-03","fc-ch5-04","fc-ch5-05","fc-ch5-06","fc-ch5-07","fc-ch5-08","fc-ch5-09","fc-ch5-10","fc-ch5-11","fc-ch5-12","fc-ch5-13","fc-ch5-14","qcm-ch1-01","qcm-ch1-02","qcm-ch1-03","qcm-ch1-04","qcm-ch1-05","qcm-ch1-06","qcm-ch1-07","qcm-ch1-08","qcm-ch1-09","qcm-ch1-10","qcm-ch2-01","qcm-ch2-02","qcm-ch2-03","qcm-ch2-04","qcm-ch2-05","qcm-ch2-06","qcm-ch2-07","qcm-ch2-08","qcm-ch2-09","qcm-ch2-10","qcm-ch3-01","qcm-ch3-02","qcm-ch3-03","qcm-ch3-04","qcm-ch3-05","qcm-ch3-06","qcm-ch3-07","qcm-ch3-08","qcm-ch3-09","qcm-ch3-10","qcm-ch4-01","qcm-ch4-02","qcm-ch4-03","qcm-ch4-04","qcm-ch4-05","qcm-ch4-06","qcm-ch4-07","qcm-ch4-08","qcm-ch4-09","qcm-ch4-10","qcm-ch5-01","qcm-ch5-02","qcm-ch5-03","qcm-ch5-04","qcm-ch5-05","qcm-ch5-06","qcm-ch5-07","qcm-ch5-08","qcm-ch5-09","qcm-ch5-10"],"updated_at":"2026-12-07"}],"updated_at":"2026-12-07"};
+    let HUB = {"title":"Mes Révisions","decks":[{"id":"anglais-toeic-test2-listening","title":"Anglais TOEIC — Vocabulaire Test 2","subtitle":"Official Test 2 Vocabulary Bank — Listening (Parts 1 à 4, 60 expressions)","path":"app.html?deck=anglais-toeic-test2-listening","chapters_count":4,"flashcards_count":72,"qcm_count":45,"total_items":117,"item_ids":["fc-p1-01","fc-p1-02","fc-p1-03","fc-p1-04","fc-p1-05","fc-p1-06","fc-p1-07","fc-p1-08","fc-p1-09","fc-p1-10","fc-p1-11","fc-p1-12","fc-p1-13","fc-p1-14","fc-p1-15","fc-p1-16","fc-p1-17","fc-p2-01","fc-p2-02","fc-p2-03","fc-p2-04","fc-p2-05","fc-p2-06","fc-p2-07","fc-p2-08","fc-p2-09","fc-p2-10","fc-p2-11","fc-p2-12","fc-p2-13","fc-p2-14","fc-p2-15","fc-p2-16","fc-p2-17","fc-p2-18","fc-p3-01","fc-p3-02","fc-p3-03","fc-p3-04","fc-p3-05","fc-p3-06","fc-p3-07","fc-p3-08","fc-p3-09","fc-p3-10","fc-p3-11","fc-p3-12","fc-p3-13","fc-p3-14","fc-p3-15","fc-p3-16","fc-p3-17","fc-p3-18","fc-p3-19","fc-p3-20","fc-p3-21","fc-p3-22","fc-p3-23","fc-p3-24","fc-p3-25","fc-p4-01","fc-p4-02","fc-p4-03","fc-p4-04","fc-p4-05","fc-p4-06","fc-p4-07","fc-p4-08","fc-p4-09","fc-p4-10","fc-p4-11","fc-p4-12","qcm-p1-01","qcm-p1-02","qcm-p1-03","qcm-p1-04","qcm-p1-05","qcm-p1-06","qcm-p1-07","qcm-p1-08","qcm-p1-09","qcm-p1-10","qcm-p2-01","qcm-p2-02","qcm-p2-03","qcm-p2-04","qcm-p2-05","qcm-p2-06","qcm-p2-07","qcm-p2-08","qcm-p2-09","qcm-p2-10","qcm-p2-11","qcm-p2-12","qcm-p3-01","qcm-p3-02","qcm-p3-03","qcm-p3-04","qcm-p3-05","qcm-p3-06","qcm-p3-07","qcm-p3-08","qcm-p3-09","qcm-p3-10","qcm-p3-11","qcm-p3-12","qcm-p3-13","qcm-p3-14","qcm-p3-15","qcm-p4-01","qcm-p4-02","qcm-p4-03","qcm-p4-04","qcm-p4-05","qcm-p4-06","qcm-p4-07","qcm-p4-08"],"updated_at":"2026-11-26"},{"id":"asm-ing1","title":"Assembleur x86-64 (ING1)","subtitle":"Architecture AT&T, Lecture GCC/Waldo, ABI System V, Pile, Syscalls & Chasse à la doc","path":"app.html?deck=asm-ing1","chapters_count":6,"flashcards_count":65,"qcm_count":55,"total_items":120,"item_ids":["fc-ch1-01","fc-ch1-02","fc-ch1-03","fc-ch1-04","fc-ch1-05","fc-ch1-06","fc-ch1-07","fc-ch1-08","fc-ch1-09","fc-ch1-10","fc-ch1-11","fc-ch1-12","fc-ch1-13","fc-ch1-14","fc-ch2-01","fc-ch2-02","fc-ch2-03","fc-ch2-04","fc-ch2-05","fc-ch2-06","fc-ch2-07","fc-ch2-08","fc-ch3-01","fc-ch3-02","fc-ch3-03","fc-ch3-04","fc-ch3-05","fc-ch3-06","fc-ch3-07","fc-ch3-08","fc-ch3-09","fc-ch3-10","fc-ch3-11","fc-ch3-12","fc-ch3-13","fc-ch3-14","fc-ch4-01","fc-ch4-02","fc-ch4-03","fc-ch4-04","fc-ch4-05","fc-ch4-06","fc-ch4-07","fc-ch4-08","fc-ch4-09","fc-ch4-10","fc-ch5-01","fc-ch5-02","fc-ch5-03","fc-ch5-04","fc-ch5-05","fc-ch5-06","fc-ch5-07","fc-ch5-08","fc-ch6-01","fc-ch6-02","fc-ch6-03","fc-ch6-04","fc-ch6-05","fc-ch6-06","fc-ch6-07","fc-ch6-08","fc-ch6-09","fc-ch6-10","fc-ch6-11","qcm-ch1-01","qcm-ch1-02","qcm-ch1-03","qcm-ch1-04","qcm-ch1-05","qcm-ch1-06","qcm-ch1-07","qcm-ch1-08","qcm-ch1-09","qcm-ch1-10","qcm-ch1-11","qcm-ch2-01","qcm-ch2-02","qcm-ch2-03","qcm-ch2-04","qcm-ch2-05","qcm-ch2-06","qcm-ch2-07","qcm-ch2-08","qcm-ch2-09","qcm-ch3-01","qcm-ch3-02","qcm-ch3-03","qcm-ch3-04","qcm-ch3-05","qcm-ch3-06","qcm-ch3-07","qcm-ch3-08","qcm-ch3-09","qcm-ch3-10","qcm-ch4-01","qcm-ch4-02","qcm-ch4-03","qcm-ch4-04","qcm-ch4-05","qcm-ch4-06","qcm-ch4-07","qcm-ch4-08","qcm-ch5-01","qcm-ch5-02","qcm-ch5-03","qcm-ch5-04","qcm-ch5-05","qcm-ch5-06","qcm-ch6-01","qcm-ch6-02","qcm-ch6-03","qcm-ch6-04","qcm-ch6-05","qcm-ch6-06","qcm-ch6-07","qcm-ch6-08","qcm-ch6-09","qcm-ch6-10","qcm-ch6-11"],"updated_at":"2026-12-07"},{"id":"systeme-ing1","title":"Système d'Exploitation (ING1)","subtitle":"Introduction, Processus & ELF, Mémoire Virtuelle, Scheduling et Filesystems","path":"app.html?deck=systeme-ing1","chapters_count":5,"flashcards_count":70,"qcm_count":50,"total_items":120,"item_ids":["fc-ch1-01","fc-ch1-02","fc-ch1-03","fc-ch1-04","fc-ch1-05","fc-ch1-06","fc-ch1-07","fc-ch1-08","fc-ch1-09","fc-ch1-10","fc-ch1-11","fc-ch1-12","fc-ch1-13","fc-ch1-14","fc-ch2-01","fc-ch2-02","fc-ch2-03","fc-ch2-04","fc-ch2-05","fc-ch2-06","fc-ch2-07","fc-ch2-08","fc-ch2-09","fc-ch2-10","fc-ch2-11","fc-ch2-12","fc-ch2-13","fc-ch2-14","fc-ch3-01","fc-ch3-02","fc-ch3-03","fc-ch3-04","fc-ch3-05","fc-ch3-06","fc-ch3-07","fc-ch3-08","fc-ch3-09","fc-ch3-10","fc-ch3-11","fc-ch3-12","fc-ch3-13","fc-ch3-14","fc-ch4-01","fc-ch4-02","fc-ch4-03","fc-ch4-04","fc-ch4-05","fc-ch4-06","fc-ch4-07","fc-ch4-08","fc-ch4-09","fc-ch4-10","fc-ch4-11","fc-ch4-12","fc-ch4-13","fc-ch4-14","fc-ch5-01","fc-ch5-02","fc-ch5-03","fc-ch5-04","fc-ch5-05","fc-ch5-06","fc-ch5-07","fc-ch5-08","fc-ch5-09","fc-ch5-10","fc-ch5-11","fc-ch5-12","fc-ch5-13","fc-ch5-14","qcm-ch1-01","qcm-ch1-02","qcm-ch1-03","qcm-ch1-04","qcm-ch1-05","qcm-ch1-06","qcm-ch1-07","qcm-ch1-08","qcm-ch1-09","qcm-ch1-10","qcm-ch2-01","qcm-ch2-02","qcm-ch2-03","qcm-ch2-04","qcm-ch2-05","qcm-ch2-06","qcm-ch2-07","qcm-ch2-08","qcm-ch2-09","qcm-ch2-10","qcm-ch3-01","qcm-ch3-02","qcm-ch3-03","qcm-ch3-04","qcm-ch3-05","qcm-ch3-06","qcm-ch3-07","qcm-ch3-08","qcm-ch3-09","qcm-ch3-10","qcm-ch4-01","qcm-ch4-02","qcm-ch4-03","qcm-ch4-04","qcm-ch4-05","qcm-ch4-06","qcm-ch4-07","qcm-ch4-08","qcm-ch4-09","qcm-ch4-10","qcm-ch5-01","qcm-ch5-02","qcm-ch5-03","qcm-ch5-04","qcm-ch5-05","qcm-ch5-06","qcm-ch5-07","qcm-ch5-08","qcm-ch5-09","qcm-ch5-10"],"updated_at":"2026-12-07"}],"updated_at":"2026-12-07"};
+    let COURSES = {"courses":[{"id":"anglais-toeic-test2-listening","title":"Anglais TOEIC — Vocabulaire Test 2","subtitle":"Official Test 2 Vocabulary Bank — Listening (Parts 1 à 4, 60 expressions)","updated_at":"2026-11-26","docs":[{"id":"vocabulaire-toeic-test2-listening","label":"Vocabulaire Officiel Test 2 (Listening)","category":"cours","filename":"Vocabulaire_TOEIC_Test2_Listening.pdf","path":"cours/anglais-toeic-test2-listening/Vocabulaire_TOEIC_Test2_Listening.pdf","size_kb":397,"updated_at":"2026-11-26"}]},{"id":"asm-ing1","title":"Assembleur x86-64 (ING1)","subtitle":"Architecture AT&T, Lecture GCC/Waldo, ABI System V, Pile, Syscalls & Chasse à la doc","updated_at":"2026-12-07","docs":[{"id":"condense-cours-asm","label":"Cours complet expliqué","category":"cours","filename":"Condense_Cours_ASM.pdf","path":"cours/asm-ing1/Condense_Cours_ASM.pdf","size_kb":776,"updated_at":"2026-12-07"}]},{"id":"cpxa-ing1","title":"CPXA — Complexité des Algorithmes (ING1)","subtitle":"Cours guidé Partie 1 (Semaines 1 à 7) & Corrections TDs 1, 2, 3, 5","updated_at":"2026-12-07","docs":[{"id":"cours-cpxa-partie1","label":"Cours complet guidé (Partie 1)","category":"cours","filename":"Cours_CPXA_Partie1.pdf","path":"cours/cpxa-ing1/Cours_CPXA_Partie1.pdf","size_kb":889,"updated_at":"2026-12-07"},{"id":"corrections-tds-cpxa-td1-2-3-5","label":"Corrections TDs 1, 2, 3 & 5","category":"guide","filename":"Corrections_TDs_CPXA_TD1_2_3_5.pdf","path":"cours/cpxa-ing1/Corrections_TDs_CPXA_TD1_2_3_5.pdf","size_kb":606,"updated_at":"2026-11-24"}]},{"id":"mana-ing1","title":"MANA — Algèbre Matricielle & Analyse Numérique (ING1)","subtitle":"CM1 à CM4, TD1–TD2, Notebooks, Guide ES2 & TPs Python","updated_at":"2026-12-07","docs":[{"id":"condense-cours-mana","label":"Cours complet expliqué","category":"cours","filename":"Condense_Cours_MANA.pdf","path":"cours/mana-ing1/Condense_Cours_MANA.pdf","size_kb":768,"updated_at":"2026-11-25"},{"id":"guide-revision-es2-mana","label":"Guide Révision ES2","category":"guide","filename":"Guide_Revision_ES2_MANA.pdf","path":"cours/mana-ing1/Guide_Revision_ES2_MANA.pdf","size_kb":803,"updated_at":"2026-12-07"},{"id":"tp1-guide-corrige","label":"TP1","category":"tp","filename":"TP1_Guide_Corrige.pdf","path":"cours/mana-ing1/tps/TP1_Guide_Corrige.pdf","size_kb":676,"updated_at":"2026-11-25"},{"id":"tp2-guide-corrige","label":"TP2","category":"tp","filename":"TP2_Guide_Corrige.pdf","path":"cours/mana-ing1/tps/TP2_Guide_Corrige.pdf","size_kb":909,"updated_at":"2026-11-25"},{"id":"tp3-guide-corrige","label":"TP3","category":"tp","filename":"TP3_Guide_Corrige.pdf","path":"cours/mana-ing1/tps/TP3_Guide_Corrige.pdf","size_kb":737,"updated_at":"2026-11-25"},{"id":"tp4-guide-corrige","label":"TP4","category":"tp","filename":"TP4_Guide_Corrige.pdf","path":"cours/mana-ing1/tps/TP4_Guide_Corrige.pdf","size_kb":896,"updated_at":"2026-11-25"}]},{"id":"stats-ing1","title":"Statistiques (ING1)","subtitle":"Chapitres 1 à 5 — Lois usuelles, estimateurs, tests d'hypothèses & TPs Python","updated_at":"2026-11-25","docs":[{"id":"condense-cours-statistiques","label":"Cours complet (Ch. 1 à 5)","category":"cours","filename":"Condense_Cours_Statistiques.pdf","path":"cours/stats-ing1/Condense_Cours_Statistiques.pdf","size_kb":863,"updated_at":"2026-11-25"},{"id":"fiche-complete-de-statistiques-chapitres-1-a-4","label":"Fiche complète (Ch. 1 à 4)","category":"guide","filename":"Fiche_Complete_de_Statistiques_Chapitres_1_a_4.pdf","path":"cours/stats-ing1/Fiche_Complete_de_Statistiques_Chapitres_1_a_4.pdf","size_kb":419,"updated_at":"2026-11-22"},{"id":"tp1-guide-corrige","label":"TP1","category":"tp","filename":"TP1_Guide_Corrige.pdf","path":"cours/stats-ing1/tps/TP1_Guide_Corrige.pdf","size_kb":659,"updated_at":"2026-11-25"},{"id":"tp2-guide-corrige","label":"TP2","category":"tp","filename":"TP2_Guide_Corrige.pdf","path":"cours/stats-ing1/tps/TP2_Guide_Corrige.pdf","size_kb":814,"updated_at":"2026-11-25"},{"id":"tp3-guide-corrige","label":"TP3","category":"tp","filename":"TP3_Guide_Corrige.pdf","path":"cours/stats-ing1/tps/TP3_Guide_Corrige.pdf","size_kb":697,"updated_at":"2026-11-25"},{"id":"tp4-guide-corrige","label":"TP4","category":"tp","filename":"TP4_Guide_Corrige.pdf","path":"cours/stats-ing1/tps/TP4_Guide_Corrige.pdf","size_kb":628,"updated_at":"2026-11-25"},{"id":"tp5-guide-corrige","label":"TP5","category":"tp","filename":"TP5_Guide_Corrige.pdf","path":"cours/stats-ing1/tps/TP5_Guide_Corrige.pdf","size_kb":1035,"updated_at":"2026-11-25"}]},{"id":"systeme-ing1","title":"Système d'Exploitation (ING1)","subtitle":"Introduction, Processus & ELF, Mémoire Virtuelle, Scheduling et Filesystems","updated_at":"2026-12-07","docs":[{"id":"cours-complet-systeme","label":"Cours complet (Ch. 1 à 5)","category":"cours","filename":"Cours_Complet_Systeme.pdf","path":"cours/systeme-ing1/Cours_Complet_Systeme.pdf","size_kb":2886,"updated_at":"2026-12-07"},{"id":"cours-1-introduction","label":"Ch. 1 — Introduction","category":"cours","filename":"Cours_1_Introduction.pdf","path":"cours/systeme-ing1/Cours_1_Introduction.pdf","size_kb":548,"updated_at":"2026-11-24"},{"id":"cours-2-process","label":"Ch. 2 — Processus & ELF","category":"cours","filename":"Cours_2_Process.pdf","path":"cours/systeme-ing1/Cours_2_Process.pdf","size_kb":534,"updated_at":"2026-11-24"},{"id":"cours-3-memory-management","label":"Ch. 3 — Mémoire Virtuelle","category":"cours","filename":"Cours_3_Memory_Management.pdf","path":"cours/systeme-ing1/Cours_3_Memory_Management.pdf","size_kb":666,"updated_at":"2026-11-24"},{"id":"cours-4-scheduling","label":"Ch. 4 — Scheduling","category":"cours","filename":"Cours_4_Scheduling.pdf","path":"cours/systeme-ing1/Cours_4_Scheduling.pdf","size_kb":466,"updated_at":"2026-11-24"},{"id":"cours-5-filesystems","label":"Ch. 5 — Filesystems","category":"cours","filename":"Cours_5_Filesystems.pdf","path":"cours/systeme-ing1/Cours_5_Filesystems.pdf","size_kb":536,"updated_at":"2026-11-24"}]},{"id":"thl-ing1","title":"Théorie des Langages — THL (ING1)","subtitle":"Mots, expressions régulières, automates finis (DFA/NFA), Flex & grammaires","updated_at":"2026-11-25","docs":[{"id":"condense-cours-thl","label":"Cours complet expliqué","category":"cours","filename":"Condense_Cours_THL.pdf","path":"cours/thl-ing1/Condense_Cours_THL.pdf","size_kb":809,"updated_at":"2026-11-25"}]}],"updated_at":"2026-12-07"};
+    let ACTIVE_FILTER = "all";
     const THEME_KEY = "study_trainer_theme";
 
     function toast(msg) {
@@ -139,6 +187,27 @@
       document.documentElement.setAttribute("data-theme", t);
       document.getElementById("btn-theme").textContent = t === "dark" ? "Clair" : "Sombre";
       try { localStorage.setItem(THEME_KEY, t); } catch (e) {}
+    }
+
+    function escapeHtml(s) {
+      return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function safeHref(path) {
+      return String(path || "").split("/").map(seg => encodeURIComponent(seg)).join("/");
+    }
+
+    function formatShortDate(iso) {
+      if (!iso || typeof iso !== "string") return "";
+      const parts = iso.split("-");
+      if (parts.length !== 3) return iso;
+      return `${parts[2]}/${parts[1]}`;
+    }
+
+    function formatSize(kb) {
+      if (!kb || kb <= 0) return "";
+      if (kb >= 1024) return (kb / 1024).toFixed(1).replace(".", ",") + " Mo";
+      return Math.round(kb) + " Ko";
     }
 
     function readDeckProgress(deck) {
@@ -161,43 +230,190 @@
       }
     }
 
-    function escapeHtml(s) {
-      return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    function buildUnifiedSubjects() {
+      const map = new Map();
+      (HUB.decks || []).forEach(deck => {
+        map.set(deck.id, {
+          id: deck.id,
+          title: deck.title || deck.id,
+          subtitle: deck.subtitle || "",
+          updated_at: deck.updated_at || "",
+          deck,
+          docs: []
+        });
+      });
+      ((COURSES && COURSES.courses) || []).forEach(course => {
+        const existing = map.get(course.id);
+        const docs = Array.isArray(course.docs) ? course.docs : [];
+        if (existing) {
+          existing.docs = docs;
+          if (!existing.subtitle && course.subtitle) existing.subtitle = course.subtitle;
+          if (course.updated_at && course.updated_at > (existing.updated_at || "")) {
+            existing.updated_at = course.updated_at;
+          }
+        } else {
+          map.set(course.id, {
+            id: course.id,
+            title: course.title || course.id,
+            subtitle: course.subtitle || "",
+            updated_at: course.updated_at || "",
+            deck: null,
+            docs
+          });
+        }
+      });
+      return Array.from(map.values()).sort((a, b) => a.title.localeCompare(b.title, "fr", { sensitivity: "base" }));
+    }
+
+    function categorizeDocs(docs) {
+      const cours = docs.filter(d => (d.category || "cours") === "cours");
+      const guides = docs.filter(d => d.category === "guide");
+      const tps = docs.filter(d => d.category === "tp");
+      return { cours, guides, tps };
+    }
+
+    function renderDocRow(doc) {
+      const cat = doc.category || "cours";
+      const badgeText = cat === "guide" ? "Guide" : "PDF";
+      const badgeCls = cat === "guide" ? "doc-badge guide" : "doc-badge";
+      const metaParts = [formatSize(doc.size_kb), formatShortDate(doc.updated_at)].filter(Boolean);
+      return `
+        <a class="doc-link" href="${safeHref(doc.path)}" target="_blank" rel="noopener">
+          <span class="doc-name"><span class="${badgeCls}">${badgeText}</span><span>${escapeHtml(doc.label || doc.filename)}</span></span>
+          <span class="doc-meta">${escapeHtml(metaParts.join(" · "))}</span>
+        </a>`;
+    }
+
+    function renderDocsSection(subj, filter) {
+      const { cours, guides, tps } = categorizeDocs(subj.docs || []);
+      let html = "";
+
+      const showCours = (filter === "all" || filter === "cours") && cours.length > 0;
+      const showGuides = (filter === "all" || filter === "cours" || filter === "tps") && guides.length > 0;
+      const showTps = (filter === "all" || filter === "tps") && tps.length > 0;
+
+      if (showCours || (showGuides && filter !== "tps")) {
+        const primaryCours = cours.length > 2 ? cours.slice(0, 1) : cours;
+        const extraCours = cours.length > 2 ? cours.slice(1) : [];
+        const rows = [];
+        if (showCours) primaryCours.forEach(d => rows.push(renderDocRow(d)));
+        if (showGuides && filter !== "tps") guides.forEach(d => rows.push(renderDocRow(d)));
+
+        let extraHtml = "";
+        if (showCours && extraCours.length > 0) {
+          extraHtml = `
+            <details class="sub-docs">
+              <summary>Autres chapitres / fichiers (${extraCours.length})</summary>
+              <div class="doc-list">${extraCours.map(renderDocRow).join("")}</div>
+            </details>`;
+        }
+        if (rows.length || extraHtml) {
+          html += `
+            <div class="section-block">
+              <span class="section-label">Cours & Fiches PDF</span>
+              <div class="doc-list">${rows.join("")}</div>
+              ${extraHtml}
+            </div>`;
+        }
+      }
+
+      if (filter === "tps" && showGuides) {
+        html += `
+          <div class="section-block">
+            <span class="section-label">Guides & Corrections</span>
+            <div class="doc-list">${guides.map(renderDocRow).join("")}</div>
+          </div>`;
+      }
+
+      if (showTps) {
+        html += `
+          <div class="section-block">
+            <span class="section-label">TPs corrigés (${tps.length})</span>
+            <div class="chip-row">
+              ${tps.map(d => `<a class="chip-link" href="${safeHref(d.path)}" target="_blank" rel="noopener">${escapeHtml(d.label || d.filename)}</a>`).join("")}
+            </div>
+          </div>`;
+      }
+
+      return html;
+    }
+
+    function renderQuizSection(subj, filter) {
+      if (!subj.deck || (filter !== "all" && filter !== "quiz")) return "";
+      const d = subj.deck;
+      const st = readDeckProgress(d);
+      const pct = st.total ? Math.round((st.mastered / st.total) * 100) : 0;
+      return `
+        <div class="section-block">
+          <div class="meta-row">
+            <span class="tag">${d.qcm_count} QCM</span>
+            <span class="tag">${d.flashcards_count} Flashcards</span>
+            <span class="tag">${d.chapters_count} chap.</span>
+          </div>
+          <div>
+            <div class="bar-head"><span>Maîtrise</span><span>${pct}%</span></div>
+            <div class="track"><div class="fill" style="width:${pct}%;"></div></div>
+            <a class="btn btn-primary btn-block" href="${escapeHtml(d.path)}">S'entraîner (QCM & Flashcards) →</a>
+          </div>
+        </div>`;
+    }
+
+    function updateFilterCounts(subjects) {
+      const cntAll = subjects.length;
+      const cntCours = subjects.filter(s => (s.docs || []).some(d => (d.category || "cours") === "cours" || d.category === "guide")).length;
+      const cntTps = subjects.filter(s => (s.docs || []).some(d => d.category === "tp" || d.category === "guide")).length;
+      const cntQuiz = subjects.filter(s => Boolean(s.deck)).length;
+      document.getElementById("cnt-all").textContent = cntAll;
+      document.getElementById("cnt-cours").textContent = cntCours;
+      document.getElementById("cnt-tps").textContent = cntTps;
+      document.getElementById("cnt-quiz").textContent = cntQuiz;
     }
 
     function renderGrid(query = "") {
       const q = query.trim().toLowerCase();
-      const decks = (HUB.decks || []).filter(d => !q || (d.title + " " + (d.subtitle || "")).toLowerCase().includes(q));
-      const grid = document.getElementById("deck-grid");
-      if (!decks.length) {
-        grid.innerHTML = `<p style="color:var(--text-muted);">Aucune matière trouvée.</p>`;
+      const allSubjects = buildUnifiedSubjects();
+      updateFilterCounts(allSubjects);
+
+      const filtered = allSubjects.filter(s => {
+        if (ACTIVE_FILTER === "cours" && !(s.docs || []).some(d => (d.category || "cours") === "cours" || d.category === "guide")) return false;
+        if (ACTIVE_FILTER === "tps" && !(s.docs || []).some(d => d.category === "tp" || d.category === "guide")) return false;
+        if (ACTIVE_FILTER === "quiz" && !s.deck) return false;
+        if (!q) return true;
+        const docText = (s.docs || []).map(d => (d.label || "") + " " + (d.filename || "")).join(" ");
+        return (s.title + " " + s.subtitle + " " + docText).toLowerCase().includes(q);
+      });
+
+      const grid = document.getElementById("subject-grid");
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="empty-state">Aucune ressource ne correspond à ce filtre ou cette recherche.</div>`;
         return;
       }
-      grid.innerHTML = decks.map(d => {
-        const st = readDeckProgress(d);
-        const pct = st.total ? Math.round((st.mastered / st.total) * 100) : 0;
-        const badge = st.due > 0
-          ? `<span class="pill due">${st.due} à réviser</span>`
-          : `<span class="pill ok">À jour ✓</span>`;
+
+      grid.innerHTML = filtered.map(s => {
+        let badge = "";
+        if (s.deck && (ACTIVE_FILTER === "all" || ACTIVE_FILTER === "quiz")) {
+          const st = readDeckProgress(s.deck);
+          badge = st.due > 0
+            ? `<span class="pill due">${st.due} à réviser</span>`
+            : `<span class="pill ok">À jour ✓</span>`;
+        } else if (s.updated_at) {
+          badge = `<span class="pill pdf">MAJ ${escapeHtml(formatShortDate(s.updated_at))}</span>`;
+        }
+
+        const docsHtml = renderDocsSection(s, ACTIVE_FILTER);
+        const quizHtml = renderQuizSection(s, ACTIVE_FILTER);
         return `
-          <a class="deck-card" href="${escapeHtml(d.path)}">
+          <article class="subject-card">
             <div>
-              <div class="deck-top">
-                <h2 class="deck-title">${escapeHtml(d.title)}</h2>
+              <div class="card-top">
+                <h2 class="card-title">${escapeHtml(s.title)}</h2>
                 ${badge}
               </div>
-              <p class="deck-sub">${escapeHtml(d.subtitle || "")}</p>
-              <div class="meta-row">
-                <span class="tag">${d.qcm_count} QCM</span>
-                <span class="tag">${d.flashcards_count} Flashcards</span>
-                <span class="tag">${d.chapters_count} chap.</span>
-              </div>
+              ${s.subtitle ? `<p class="card-sub">${escapeHtml(s.subtitle)}</p>` : ""}
+              ${docsHtml}
             </div>
-            <div>
-              <div class="bar-head"><span>Maîtrise</span><span>${pct}%</span></div>
-              <div class="track"><div class="fill" style="width:${pct}%;"></div></div>
-            </div>
-          </a>`;
+            ${quizHtml}
+          </article>`;
       }).join("");
     }
 
@@ -252,10 +468,15 @@
     window.addEventListener("DOMContentLoaded", async () => {
       try {
         if (location.protocol !== "file:") {
-          const r = await fetch("decks/manifest.json", { cache: "no-cache" });
-          if (r.ok) HUB = await r.json();
+          const [rDecks, rCourses] = await Promise.all([
+            fetch("decks/manifest.json", { cache: "no-cache" }).catch(() => null),
+            fetch("cours/manifest.json", { cache: "no-cache" }).catch(() => null)
+          ]);
+          if (rDecks && rDecks.ok) HUB = await rDecks.json();
+          if (rCourses && rCourses.ok) COURSES = await rCourses.json();
         }
       } catch (e) {}
+
       document.getElementById("hub-title").textContent = HUB.title || "Mes Révisions";
       document.title = (HUB.title || "Mes Révisions") + " — Hub de Révision";
       const t = localStorage.getItem(THEME_KEY) || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
@@ -266,6 +487,17 @@
         applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
       });
       document.getElementById("search").addEventListener("input", (e) => renderGrid(e.target.value));
+      document.getElementById("filter-bar").addEventListener("click", (e) => {
+        const btn = e.target.closest(".filter-btn");
+        if (!btn) return;
+        ACTIVE_FILTER = btn.dataset.filter || "all";
+        document.querySelectorAll(".filter-btn").forEach(b => {
+          const on = b === btn;
+          b.classList.toggle("active", on);
+          b.setAttribute("aria-selected", on ? "true" : "false");
+        });
+        renderGrid(document.getElementById("search").value);
+      });
       document.getElementById("btn-global-sync").addEventListener("click", () => {
         document.getElementById("sync-out").value = encodeSync(exportAll());
         document.getElementById("sync-in").value = "";

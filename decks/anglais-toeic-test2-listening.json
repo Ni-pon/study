@@ -1,0 +1,2526 @@
+{
+  "schema_version": 1,
+  "id": "anglais-toeic-test2-listening",
+  "title": "Anglais TOEIC — Vocabulaire Test 2",
+  "subtitle": "Official Test 2 Vocabulary Bank — Listening (Parts 1 à 4, 60 expressions)",
+  "language": "fr",
+  "updated_at": "2026-11-26",
+  "chapters": [
+    {
+      "id": "part1",
+      "title": "Part 1 — Photographies (14 termes)"
+    },
+    {
+      "id": "part2",
+      "title": "Part 2 — Questions-Réponses (15 termes)"
+    },
+    {
+      "id": "part3",
+      "title": "Part 3 — Conversations (22 termes)"
+    },
+    {
+      "id": "part4",
+      "title": "Part 4 — Exposés & Annonces (9 termes)"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "fc-p1-01",
+      "chapter": "part1",
+      "type": "basic",
+      "difficulty": 1,
+      "tags": [
+        "part1",
+        "bureau"
+      ],
+      "front": "**drawer** *(n.)*\n\nQuelle est sa traduction et son usage au TOEIC ?",
+      "back": "**tiroir**\n\nCompartiment coulissant d'un bureau, d'un classeur ou d'un meuble de cuisine.\n\n*Ex. :* \"A woman is opening a desk **drawer** to look for a folder.\"",
+      "source": "Part 1 — Photographies"
+    },
+    {
+      "id": "fc-p1-02",
+      "chapter": "part1",
+      "type": "basic",
+      "difficulty": 1,
+      "tags": [
+        "part1",
+        "bureau"
+      ],
+      "front": "**business cards** *(n. pl.)*\n\nQuelle est la traduction de cette expression ?",
+      "back": "**cartes de visite**\n\nPetites cartes comportant nom, poste et coordonnées professionnels.\n\n*Ex. :* \"The colleagues are exchanging **business cards** after the meeting.\"",
+      "source": "Part 1 — Photographies"
+    },
+    {
+      "id": "fc-p1-03",
+      "chapter": "part1",
+      "type": "basic",
+      "difficulty": 1,
+      "tags": [
+        "part1",
+        "double-sens"
+      ],
+      "front": "**umbrella** *(n.)*\n\nQuels sont ses **deux** sens utiles en photo Part 1 ?",
+      "back": "**parapluie** *ou* **parasol**\n\nEn Part 1, *umbrella* désigne aussi bien un parapluie sous la pluie qu'un grand parasol de terrasse ou de plage.\n\n*Ex. :* \"Customers are seated under patio **umbrellas**.\"",
+      "hint": "Pense à la pluie, mais aussi aux terrasses ensoleillées.",
+      "source": "Part 1 — Photographies"
+    },
+    {
+      "id": "fc-p1-04",
+      "chapter": "part1",
+      "type": "basic",
+      "difficulty": 1,
+      "tags": [
+        "part1",
+        "action"
+      ],
+      "front": "**to erase** *(v.)*\n\nQue signifie ce verbe ?",
+      "back": "**effacer**\n\nSupprimer une écriture sur un tableau, un tracé au crayon ou des données.\n\n*Ex. :* \"The teacher is **erasing** notes from the board.\"",
+      "source": "Part 1 — Photographies"
+    },
+    {
+      "id": "fc-p1-05",
+      "chapter": "part1",
+      "type": "basic",
+      "difficulty": 1,
+      "tags": [
+        "part1",
+        "bureau"
+      ],
+      "front": "**chalkboard** *(n.)*\n\nQue signifie ce mot ?",
+      "back": "**tableau noir (à craie)**\n\nSynonyme britannique : *blackboard* (à opposer à *whiteboard* = tableau blanc).\n\n*Ex. :* \"Several diagrams have been drawn on the **chalkboard**.\"",
+      "hint": "*chalk* = craie.",
+      "source": "Part 1 — Photographies"
+    },
+    {
+      "id": "fc-p1-06",
+      "chapter": "part1",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "part1",
+        "action"
+      ],
+      "front": "**to lean against** *(v.)*\n\nQue signifie cette expression très fréquente en Part 1 ?",
+      "back": "**s'appuyer contre / être appuyé contre**\n\nUtilisé aussi bien pour une personne (adossée à un mur/une rampe) que pour un objet (échelle, vélo).\n\n*Ex. :* \"A ladder is **leaning against** the brick wall.\"",
+      "hint": "Position inclinée contre un support vertical.",
+      "source": "Part 1 — Photographies"
+    },
+    {
+      "id": "fc-p1-07",
+      "chapter": "part1",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "part1",
+        "piège"
+      ],
+      "front": "**occupied** *(adj.)*\n\nQuelle est sa traduction et quelle est la différence avec *busy* ?",
+      "back": "**occupé (pour un lieu, un siège, une salle)**\n\n- **occupied** : siège, table, salle de réunion, toilettes déjà pris.\n- **busy** : personne qui a beaucoup de travail (ou rue très animée).\n\n*Ex. :* \"All the chairs in the conference room are **occupied**.\"",
+      "hint": "S'applique aux lieux et aux sièges, pas à l'emploi du temps d'une personne.",
+      "source": "Part 1 — Photographies"
+    },
+    {
+      "id": "fc-p1-08",
+      "chapter": "part1",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "part1",
+        "double-sens"
+      ],
+      "front": "**runway** *(n.)*\n\nQuels sont les deux sens de ce mot au TOEIC ?",
+      "back": "**piste d'atterrissage / décollage** (aéroport) *ou* **podium** (défilé de mode)\n\n*Ex. :* \"An airplane is taxiing along the **runway** before takeoff.\"",
+      "hint": "Aviation et univers de la mode.",
+      "source": "Part 1 — Photographies"
+    },
+    {
+      "id": "fc-p1-09",
+      "chapter": "part1",
+      "type": "basic",
+      "difficulty": 1,
+      "tags": [
+        "part1",
+        "lieux"
+      ],
+      "front": "**staircase** *(n.)*\n\nQue signifie ce mot ?",
+      "back": "**escalier** (la structure complète avec marches et rampe)\n\n*Ex. :* \"A wide wooden **staircase** leads up to the gallery.\"",
+      "source": "Part 1 — Photographies"
+    },
+    {
+      "id": "fc-p1-10",
+      "chapter": "part1",
+      "type": "basic",
+      "difficulty": 1,
+      "tags": [
+        "part1",
+        "cuisine"
+      ],
+      "front": "**cutting board** *(n.)*\n\nQue signifie cette expression ?",
+      "back": "**planche à découper**\n\nSynonyme britannique : *chopping board*.\n\n*Ex. :* \"Fresh vegetables are being sliced on a **cutting board**.\"",
+      "source": "Part 1 — Photographies"
+    },
+    {
+      "id": "fc-p1-11",
+      "chapter": "part1",
+      "type": "basic",
+      "difficulty": 1,
+      "tags": [
+        "part1",
+        "cuisine"
+      ],
+      "front": "**bowls** *(n. pl.)*\n\nQue signifie ce mot ?",
+      "back": "**bols / saladiers**\n\n*Ex. :* \"Ceramic **bowls** have been stacked neatly on the counter.\"",
+      "source": "Part 1 — Photographies"
+    },
+    {
+      "id": "fc-p1-12",
+      "chapter": "part1",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "part1",
+        "grammaire"
+      ],
+      "front": "**shelf** *(n.)*\n\nQuelle est sa traduction et son **pluriel irrégulier** ?",
+      "back": "**étagère / rayon** — pluriel : **shelves**\n\nAttention au changement *-f* $\\rightarrow$ *-ves* très fréquent à l'oral.\n\n*Ex. :* \"Employees are stocking the **shelves** in the store.\"",
+      "hint": "Comme *leaf* $\\rightarrow$ *leaves*.",
+      "source": "Part 1 — Photographies"
+    },
+    {
+      "id": "fc-p1-13",
+      "chapter": "part1",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "part1",
+        "indénombrable"
+      ],
+      "front": "**cookware** *(n. ind.)*\n\nQue signifie ce mot et quelle règle grammaticale faut-il retenir ?",
+      "back": "**batterie de cuisine / ustensiles de cuisson** (casseroles, poêles, marmites)\n\nNom **indénombrable** : jamais au pluriel (jamais *cookwares*).\n\n*Ex. :* \"Copper **cookware** is hanging above the kitchen island.\"",
+      "hint": "Tout ce qui sert à cuire (*cook*), toujours au singulier.",
+      "source": "Part 1 — Photographies"
+    },
+    {
+      "id": "fc-p1-14",
+      "chapter": "part1",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "part1",
+        "cuisine"
+      ],
+      "front": "**stove (oven)** *(n.)*\n\nQuelle est la traduction et la distinction entre les deux mots ?",
+      "back": "**cuisinière / plaques de cuisson** (*stove*) et **four** (*oven*)\n\n- **stove** : l'appareil entier ou les brûleurs/plaques du dessus.\n- **oven** : le compartiment fermé pour cuire au four.\n\n*Ex. :* \"A pot is simmering on the **stove** while bread bakes in the **oven**.\"",
+      "source": "Part 1 — Photographies"
+    },
+    {
+      "id": "fc-p1-15",
+      "chapter": "part1",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "part1",
+        "contexte"
+      ],
+      "text": "Photo Part 1 : « A bicycle is {{leaning against::appuyé contre}} the storefront window, and all the outdoor tables are {{occupied::occupées}}. »",
+      "explanation": "*lean against* décrit un objet ou une personne inclinée contre un mur/une vitre ; *occupied* s'emploie pour des places ou des lieux.",
+      "source": "Part 1 — Mise en contexte"
+    },
+    {
+      "id": "fc-p1-16",
+      "chapter": "part1",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "part1",
+        "cuisine"
+      ],
+      "text": "Photo Part 1 (cuisine) : « A chef is slicing carrots on a {{cutting board::planche à découper}}, while stainless-steel {{cookware::batterie de cuisine}} hangs above the {{stove::cuisinière}}. »",
+      "explanation": "Attention : *cookware* est indénombrable (pas de *-s*) et *stove* désigne la cuisinière / les plaques.",
+      "source": "Part 1 — Mise en contexte"
+    },
+    {
+      "id": "fc-p1-17",
+      "chapter": "part1",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "part1",
+        "bureau"
+      ],
+      "text": "Photo Part 1 (salle de classe) : « The instructor is {{erasing::en train d'effacer}} diagrams from the {{chalkboard::tableau noir}}, and books are arranged on the top {{shelf::étagère}}. »",
+      "explanation": "*to erase* = effacer ; *chalkboard* = tableau à la craie ; *shelf* = étagère (pluriel : *shelves*).",
+      "source": "Part 1 — Mise en contexte"
+    },
+    {
+      "id": "fc-p2-01",
+      "chapter": "part2",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "part2",
+        "phonétique"
+      ],
+      "front": "**movie / moving**\n\nQue signifient ces deux mots et pourquoi sont-ils regroupés au TOEIC ?",
+      "back": "- **movie** *(n.)* : **film** (anglais américain)\n- **moving** *(n. / adj.)* : **déménagement** / en mouvement / émouvant\n\n**Piège sonore Part 2** : deux mots aux sonorités très proches utilisés comme distracteurs à l'écoute.\n\n*Ex. :* \"When are we **moving** to the new office?\" (Piège : \"I enjoyed that **movie**.\")",
+      "hint": "Pense à un piège d'écoute entre le cinéma et un changement de locaux.",
+      "source": "Part 2 — Questions-Réponses"
+    },
+    {
+      "id": "fc-p2-02",
+      "chapter": "part2",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "part2",
+        "faux-ami",
+        "indénombrable"
+      ],
+      "front": "**furniture** *(n. ind.)*\n\nQuelle est sa traduction et quel double piège faut-il éviter ?",
+      "back": "**meubles / mobilier**\n\n1. **Faux ami** : ne veut PAS dire « fournitures » (= *supplies*).\n2. **Indénombrable** : jamais *furnitures* ni *a furniture* (dire *a piece of furniture*).\n\n*Ex. :* \"We ordered new office **furniture** for the lobby.\"",
+      "hint": "Faux ami avec le français + règle singulier/pluriel.",
+      "source": "Part 2 — Questions-Réponses"
+    },
+    {
+      "id": "fc-p2-03",
+      "chapter": "part2",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "part2",
+        "phrasal-verb"
+      ],
+      "front": "**take apart** *(v. phr.)*\n\nQue signifie ce verbe à particule ?",
+      "back": "**démonter / désassembler**\n\nSéparer les pièces d'un meuble ou d'un appareil (séparable : *take it apart*). Contraire : *assemble / put together*.\n\n*Ex. :* \"A technician had to **take apart** the faulty device.\"",
+      "hint": "Mettre les pièces « à part » les unes des autres.",
+      "source": "Part 2 — Questions-Réponses"
+    },
+    {
+      "id": "fc-p2-04",
+      "chapter": "part2",
+      "type": "basic",
+      "difficulty": 1,
+      "tags": [
+        "part2",
+        "délai"
+      ],
+      "front": "**by the end of the week** *(expr.)*\n\nQue signifie cette expression de temps ?",
+      "back": "**d'ici la fin de la semaine / au plus tard à la fin de la semaine**\n\nLa préposition **by** exprime une date butoir maximale (avant ou au moment indiqué).\n\n*Ex. :* \"Please send me your report **by the end of the week**.\"",
+      "source": "Part 2 — Questions-Réponses"
+    },
+    {
+      "id": "fc-p2-05",
+      "chapter": "part2",
+      "type": "basic",
+      "difficulty": 1,
+      "tags": [
+        "part2",
+        "entreprise"
+      ],
+      "front": "**donation** *(n.)*\n\nQue signifie ce mot ?",
+      "back": "**don / contribution** (financière ou matérielle)\n\n*Ex. :* \"The company made a generous **donation** to the local charity.\"",
+      "source": "Part 2 — Questions-Réponses"
+    },
+    {
+      "id": "fc-p2-06",
+      "chapter": "part2",
+      "type": "basic",
+      "difficulty": 1,
+      "tags": [
+        "part2",
+        "événement"
+      ],
+      "front": "**banquet** *(n.)*\n\nQue signifie ce mot en contexte professionnel ?",
+      "back": "**banquet / dîner officiel (de gala)**\n\nGrand repas formel clôturant une conférence, un séminaire ou une remise de prix.\n\n*Ex. :* \"The event will conclude with a formal **banquet**.\"",
+      "source": "Part 2 — Questions-Réponses"
+    },
+    {
+      "id": "fc-p2-07",
+      "chapter": "part2",
+      "type": "basic",
+      "difficulty": 1,
+      "tags": [
+        "part2",
+        "entreprise"
+      ],
+      "front": "**human resources** *(n.)*\n\nQue désigne cette expression ?",
+      "back": "**ressources humaines (service RH / HR)**\n\nService chargé du recrutement, des contrats, des congés et du personnel.\n\n*Ex. :* \"Please submit your leave request to **human resources**.\"",
+      "source": "Part 2 — Questions-Réponses"
+    },
+    {
+      "id": "fc-p2-08",
+      "chapter": "part2",
+      "type": "basic",
+      "difficulty": 1,
+      "tags": [
+        "part2",
+        "prix"
+      ],
+      "front": "**expensive** *(adj.)*\n\nQue signifie cet adjectif (et quels sont ses synonymes TOEIC) ?",
+      "back": "**cher / coûteux**\n\nSynonymes fréquents : *costly*, *pricey*. Contraires : *affordable*, *inexpensive*.\n\n*Ex. :* \"Express shipping is faster, but much more **expensive**.\"",
+      "source": "Part 2 — Questions-Réponses"
+    },
+    {
+      "id": "fc-p2-09",
+      "chapter": "part2",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "part2",
+        "grammaire"
+      ],
+      "front": "**downstairs** *(adv. / adj.)*\n\nQue signifie ce mot et quelle erreur de préposition éviter ?",
+      "back": "**en bas / à l'étage inférieur / au rez-de-chaussée**\n\n**Piège** : jamais de *to* devant (*go downstairs*, jamais *go to downstairs*). Contraire : *upstairs*.\n\n*Ex. :* \"The conference room is **downstairs**, next to reception.\"",
+      "hint": "Pense à *go home* : pas de préposition de direction.",
+      "source": "Part 2 — Questions-Réponses"
+    },
+    {
+      "id": "fc-p2-10",
+      "chapter": "part2",
+      "type": "basic",
+      "difficulty": 1,
+      "tags": [
+        "part2",
+        "délai"
+      ],
+      "front": "**deadline** *(n.)*\n\nQue signifie ce mot et quels verbes l'accompagnent souvent ?",
+      "back": "**date limite / échéance**\n\nCollocations clés : *meet a deadline* (respecter), *miss a deadline* (manquer), *extend a deadline* (repousser).\n\n*Ex. :* \"We may miss our contractual **deadline**.\"",
+      "source": "Part 2 — Questions-Réponses"
+    },
+    {
+      "id": "fc-p2-11",
+      "chapter": "part2",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "part2",
+        "faux-ami"
+      ],
+      "front": "**supplies** *(n. pl.)*\n\nQue signifie ce mot ?",
+      "back": "**fournitures / matériel / provisions**\n\nÀ ne confondre ni avec *furniture* (meubles) ni avec le verbe français « supplier ».\n\n*Ex. :* \"Our factory is running out of essential **supplies**.\"",
+      "hint": "*office supplies* = stylos, papier, classeurs...",
+      "source": "Part 2 — Questions-Réponses"
+    },
+    {
+      "id": "fc-p2-12",
+      "chapter": "part2",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "part2",
+        "grammaire"
+      ],
+      "front": "**responsible for** *(adj.)*\n\nQue signifie cette expression et quelle forme de verbe la suit ?",
+      "back": "**responsable de / chargé de**\n\nToujours suivi de **for** + nom ou **verbe en -ing** (jamais *to* + infinitif).\n\n*Ex. :* \"She is **responsible for** managing the training budget.\"",
+      "hint": "Préposition *for* + gérondif (*-ing*).",
+      "source": "Part 2 — Questions-Réponses"
+    },
+    {
+      "id": "fc-p2-13",
+      "chapter": "part2",
+      "type": "basic",
+      "difficulty": 1,
+      "tags": [
+        "part2",
+        "événement"
+      ],
+      "front": "**photoshoot** *(n.)*\n\nQue signifie ce mot ?",
+      "back": "**séance photo** (professionnelle)\n\nUtilisé en marketing, presse ou communication (catalogue, portraits d'équipe).\n\n*Ex. :* \"The photographer arrived early for the catalog **photoshoot**.\"",
+      "source": "Part 2 — Questions-Réponses"
+    },
+    {
+      "id": "fc-p2-14",
+      "chapter": "part2",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "part2",
+        "piège"
+      ],
+      "front": "**cancelled** *(adj. / v.)*\n\nQue signifie ce mot et quelle distinction faire avec *postponed* ?",
+      "back": "**annulé** (US : *canceled*)\n\n- **cancelled** : supprimé définitivement (n'aura pas lieu).\n- **postponed / rescheduled** : reporté à une date ultérieure.\n\n*Ex. :* \"Our afternoon meeting was **cancelled** due to the storm.\"",
+      "hint": "Supprimé vs décalé.",
+      "source": "Part 2 — Questions-Réponses"
+    },
+    {
+      "id": "fc-p2-15",
+      "chapter": "part2",
+      "type": "basic",
+      "difficulty": 3,
+      "tags": [
+        "part2",
+        "faux-ami"
+      ],
+      "front": "**to attend** *(v.)*\n\nQuelle est sa vraie traduction et quelle erreur de construction éviter ?",
+      "back": "**assister à / participer à**\n\n1. **Faux ami majeur** : ne signifie JAMAIS « attendre » (= *to wait for*).\n2. **Transitif direct** : pas de préposition *to* (*attend a meeting*, jamais *attend to a meeting*).\n\n*Ex. :* \"All engineers are required to **attend** the safety briefing.\"",
+      "hint": "L'un des faux amis les plus célèbres entre le français et l'anglais.",
+      "source": "Part 2 — Questions-Réponses"
+    },
+    {
+      "id": "fc-p2-16",
+      "chapter": "part2",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "part2",
+        "faux-ami"
+      ],
+      "text": "All managers must {{attend::assister à}} the annual {{banquet::banquet / dîner officiel}}, and confirm their presence {{by the end of the week::d'ici la fin de la semaine}}.",
+      "explanation": "*attend* se construit sans *to* et signifie « assister à » ; *by the end of the week* fixe une échéance maximale.",
+      "source": "Part 2 — Mise en contexte"
+    },
+    {
+      "id": "fc-p2-17",
+      "chapter": "part2",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "part2",
+        "faux-ami"
+      ],
+      "text": "The office manager is {{responsible for::chargée de}} ordering paper {{supplies::fournitures}} and new wooden {{furniture::mobilier / meubles}}.",
+      "explanation": "*responsible for* + V-ing ; bien opposer *supplies* (fournitures) et *furniture* (mobilier, indénombrable).",
+      "source": "Part 2 — Mise en contexte"
+    },
+    {
+      "id": "fc-p2-18",
+      "chapter": "part2",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "part2",
+        "contexte"
+      ],
+      "text": "Before moving the desk {{downstairs::en bas}}, we have to {{take apart::démonter}} the frame so we don't miss our {{deadline::date limite}}.",
+      "explanation": "*downstairs* s'emploie sans *to* ; *take apart* = démonter ; *miss a deadline* = manquer une échéance.",
+      "source": "Part 2 — Mise en contexte"
+    },
+    {
+      "id": "fc-p3-01",
+      "chapter": "part3",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "part3",
+        "planning"
+      ],
+      "front": "**to take my shift** *(expr.)*\n\nQue signifie cette expression ?",
+      "back": "**prendre mon quart / reprendre mon créneau de travail**\n\nUtilisé pour les emplois à horaires postés (magasin, accueil, hôpital, usine).\n\n*Ex. :* \"Could you **take my shift** on Friday evening?\"",
+      "hint": "*shift* = créneau / quart de travail.",
+      "source": "Part 3 — Conversations"
+    },
+    {
+      "id": "fc-p3-02",
+      "chapter": "part3",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "part3",
+        "planning"
+      ],
+      "front": "**to cover my shift** *(expr.)*\n\nQue signifie cette expression (très proche de *to take my shift*) ?",
+      "back": "**me remplacer sur mon créneau / assurer ma permanence**\n\n*Cover* insiste sur le fait de dépanner un collègue absent pour que le poste reste assuré.\n\n*Ex. :* \"I have an appointment tomorrow, so I asked Alex to **cover my shift**.\"",
+      "source": "Part 3 — Conversations"
+    },
+    {
+      "id": "fc-p3-03",
+      "chapter": "part3",
+      "type": "basic",
+      "difficulty": 1,
+      "tags": [
+        "part3",
+        "planning"
+      ],
+      "front": "**to trade / exchange** *(v.)*\n\nQue signifient ces deux verbes ?",
+      "back": "**échanger / permuter**\n\n- *trade shifts* : échanger des créneaux entre collègues.\n- *exchange an item* : échanger un article en magasin.\n\n*Ex. :* \"Would you like to **trade** shifts with me next week?\"",
+      "source": "Part 3 — Conversations"
+    },
+    {
+      "id": "fc-p3-04",
+      "chapter": "part3",
+      "type": "basic",
+      "difficulty": 1,
+      "tags": [
+        "part3",
+        "finance"
+      ],
+      "front": "**accounting dept.** *(n.)*\n\nQue désigne cette abréviation ?",
+      "back": "**service comptabilité** (*accounting department*)\n\nService qui gère les factures, paiements, notes de frais et bilans financiers.\n\n*Ex. :* \"Please forward all travel receipts to the **accounting dept.**\"",
+      "source": "Part 3 — Conversations"
+    },
+    {
+      "id": "fc-p3-05",
+      "chapter": "part3",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "part3",
+        "grammaire"
+      ],
+      "front": "**to subscribe** *(v.)*\n\nQue signifie ce verbe et avec quelle préposition se construit-il ?",
+      "back": "**s'abonner** — toujours suivi de la préposition **to**\n\n*Ex. :* \"Our department decided to **subscribe to** this technical journal.\"",
+      "hint": "*subscribe ___ a newsletter*.",
+      "source": "Part 3 — Conversations"
+    },
+    {
+      "id": "fc-p3-06",
+      "chapter": "part3",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "part3",
+        "bâtiment"
+      ],
+      "front": "**bathroom tiles** *(n. pl.)*\n\nQue signifie cette expression ?",
+      "back": "**carrelage / carreaux de salle de bain**\n\n*tiles* = carreaux de céramique ou de pierre (sol ou mur).\n\n*Ex. :* \"The contractor is replacing the cracked **bathroom tiles**.\"",
+      "source": "Part 3 — Conversations"
+    },
+    {
+      "id": "fc-p3-07",
+      "chapter": "part3",
+      "type": "basic",
+      "difficulty": 1,
+      "tags": [
+        "part3",
+        "logistique"
+      ],
+      "front": "**warehouse** *(n.)*\n\nQue signifie ce mot ?",
+      "back": "**entrepôt / dépôt logistique**\n\nGrand bâtiment où les marchandises sont stockées avant livraison.\n\n*Ex. :* \"The spare parts are available at a nearby **warehouse**.\"",
+      "source": "Part 3 — Conversations"
+    },
+    {
+      "id": "fc-p3-08",
+      "chapter": "part3",
+      "type": "basic",
+      "difficulty": 1,
+      "tags": [
+        "part3",
+        "logistique"
+      ],
+      "front": "**delivery** *(n.)*\n\nQue signifie ce mot ?",
+      "back": "**livraison** (verbe : *to deliver*)\n\n*Ex. :* \"The **delivery** of the new computers is scheduled for Monday.\"",
+      "source": "Part 3 — Conversations"
+    },
+    {
+      "id": "fc-p3-09",
+      "chapter": "part3",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "part3",
+        "finance"
+      ],
+      "front": "**price estimate** *(n.)*\n\nQue signifie cette expression ?",
+      "back": "**devis / estimation de prix**\n\nÉvaluation chiffrée du coût prévisible d'un service ou d'une commande.\n\n*Ex. :* \"We requested a revised **price estimate** for transport.\"",
+      "source": "Part 3 — Conversations"
+    },
+    {
+      "id": "fc-p3-10",
+      "chapter": "part3",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "part3",
+        "finance"
+      ],
+      "front": "**to quote a price** *(expr.)*\n\nQue signifie cette expression verbale ?",
+      "back": "**faire un devis / annoncer un tarif / chiffrer un prix**\n\nC'est le verbe correspondant à *a quote* (un devis officiel).\n\n*Ex. :* \"The vendor **quoted a lower price** for a bulk order.\"",
+      "hint": "En commerce, *quote* ≠ citer un auteur, mais chiffrer un tarif.",
+      "source": "Part 3 — Conversations"
+    },
+    {
+      "id": "fc-p3-11",
+      "chapter": "part3",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "part3",
+        "finance",
+        "indénombrable"
+      ],
+      "front": "**funding** *(n. ind.)*\n\nQue signifie ce mot ?",
+      "back": "**financement / fonds** (indénombrable)\n\nArgent alloué pour lancer ou soutenir un projet, une recherche ou une entreprise.\n\n*Ex. :* \"The startup secured additional **funding** from investors.\"",
+      "source": "Part 3 — Conversations"
+    },
+    {
+      "id": "fc-p3-12",
+      "chapter": "part3",
+      "type": "basic",
+      "difficulty": 1,
+      "tags": [
+        "part3",
+        "finance"
+      ],
+      "front": "**budget** *(n.)*\n\nQue signifie ce mot et quelles expressions l'utilisent au TOEIC ?",
+      "back": "**budget** (enveloppe financière planifiée)\n\nExpressions clés : *within budget* (dans le budget), *over budget* (en dépassement), *budget cuts* (coupes budgétaires).\n\n*Ex. :* \"We must keep the renovation strictly within **budget**.\"",
+      "source": "Part 3 — Conversations"
+    },
+    {
+      "id": "fc-p3-13",
+      "chapter": "part3",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "part3",
+        "piège"
+      ],
+      "front": "**relieved** *(adj.)*\n\nQue signifie cet adjectif (à ne pas confondre avec *released*) ?",
+      "back": "**soulagé**\n\nSentiment de soulagement lorsqu'un problème est résolu. (Piège : *released* = sorti / publié / libéré).\n\n*Ex. :* \"I was **relieved** when a colleague found my access card.\"",
+      "hint": "Émotion positive après un stress.",
+      "source": "Part 3 — Conversations"
+    },
+    {
+      "id": "fc-p3-14",
+      "chapter": "part3",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "part3",
+        "marketing"
+      ],
+      "front": "**pamphlets / brochures** *(n. pl.)*\n\nQue désignent ces deux mots ?",
+      "back": "**brochures / dépliants / prospectus**\n\nSupports papier informatifs ou promotionnels distribués aux visiteurs ou clients.\n\n*Ex. :* \"Promotional **pamphlets** will be distributed at the trade show.\"",
+      "source": "Part 3 — Conversations"
+    },
+    {
+      "id": "fc-p3-15",
+      "chapter": "part3",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "part3",
+        "documents"
+      ],
+      "front": "**a rough version** *(n.)*\n\nQue signifie cette expression ?",
+      "back": "**une version préliminaire / une ébauche / première version approximative**\n\nTravail encore brut qui doit être retravaillé et affiné.\n\n*Ex. :* \"Here is **a rough version** of the schedule; we will polish it tomorrow.\"",
+      "hint": "*rough* = brut, approximatif, non poli.",
+      "source": "Part 3 — Conversations"
+    },
+    {
+      "id": "fc-p3-16",
+      "chapter": "part3",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "part3",
+        "documents"
+      ],
+      "front": "**a draft** *(n.)*\n\nQue signifie ce mot en contexte de bureau ?",
+      "back": "**un brouillon / un projet de document**\n\nPremière rédaction d'un rapport, contrat, e-mail ou discours (*first draft*, *final draft*).\n\n*Ex. :* \"A preliminary **draft** of the presentation will be reviewed today.\"",
+      "source": "Part 3 — Conversations"
+    },
+    {
+      "id": "fc-p3-17",
+      "chapter": "part3",
+      "type": "basic",
+      "difficulty": 1,
+      "tags": [
+        "part3",
+        "commercial"
+      ],
+      "front": "**product sample** *(n.)*\n\nQue signifie cette expression ?",
+      "back": "**échantillon de produit**\n\nExemplaire d'essai fourni pour tester la qualité avant de passer une grosse commande.\n\n*Ex. :* \"The supplier sent us a free **product sample** to inspect.\"",
+      "source": "Part 3 — Conversations"
+    },
+    {
+      "id": "fc-p3-18",
+      "chapter": "part3",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "part3",
+        "bâtiment"
+      ],
+      "front": "**a wing of a building** *(n.)*\n\nQue signifie cette expression ?",
+      "back": "**une aile d'un bâtiment**\n\nPartie latérale ou extension d'un grand édifice (hôpital, musée, hôtel, bureaux : *east wing*).\n\n*Ex. :* \"The new laboratories are located in the west **wing of the building**.\"",
+      "hint": "*wing* = aile (d'un oiseau, d'un avion ou d'un bâtiment).",
+      "source": "Part 3 — Conversations"
+    },
+    {
+      "id": "fc-p3-19",
+      "chapter": "part3",
+      "type": "basic",
+      "difficulty": 3,
+      "tags": [
+        "part3",
+        "faux-ami"
+      ],
+      "front": "**to expedite** *(v.)*\n\nQuelle est sa vraie signification (attention au faux ami) ?",
+      "back": "**accélérer / hâter / traiter en urgence**\n\n**Faux ami partiel** : ne signifie pas simplement « expédier » (= *to ship / send*), mais **accélérer** une livraison, une commande ou une procédure.\n\n*Ex. :* \"We asked the supplier to **expedite** the shipment.\"",
+      "hint": "Idée de rapidité / traitement prioritaire (express).",
+      "source": "Part 3 — Conversations"
+    },
+    {
+      "id": "fc-p3-20",
+      "chapter": "part3",
+      "type": "basic",
+      "difficulty": 1,
+      "tags": [
+        "part3",
+        "matières"
+      ],
+      "front": "**wool** *(n. ind.)*\n\nQue signifie ce mot ?",
+      "back": "**laine**\n\nFibre textile chaude issue du mouton (manteaux, pulls, tapis).\n\n*Ex. :* \"These winter coats are made of 100% pure **wool**.\"",
+      "source": "Part 3 — Conversations"
+    },
+    {
+      "id": "fc-p3-21",
+      "chapter": "part3",
+      "type": "basic",
+      "difficulty": 1,
+      "tags": [
+        "part3",
+        "matières"
+      ],
+      "front": "**silk** *(n. ind.)*\n\nQue signifie ce mot ?",
+      "back": "**soie**\n\nFibre textile fine, douce et brillante (foulards, chemisiers, cravates).\n\n*Ex. :* \"The designer unveiled a new line of **silk** scarves.\"",
+      "source": "Part 3 — Conversations"
+    },
+    {
+      "id": "fc-p3-22",
+      "chapter": "part3",
+      "type": "basic",
+      "difficulty": 1,
+      "tags": [
+        "part3",
+        "événement"
+      ],
+      "front": "**to save seats** *(expr.)*\n\nQue signifie cette expression ?",
+      "back": "**garder / réserver des places**\n\nRetenir des sièges libres dans un auditorium, une salle de réunion ou un restaurant pour des personnes qui arrivent plus tard.\n\n*Ex. :* \"I will arrive early to **save seats** near the front row.\"",
+      "source": "Part 3 — Conversations"
+    },
+    {
+      "id": "fc-p3-23",
+      "chapter": "part3",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "part3",
+        "logistique"
+      ],
+      "text": "The goods are stored at the {{warehouse::entrepôt}}, so we asked the supplier to {{expedite::accélérer / traiter en urgence}} the {{delivery::livraison}}.",
+      "explanation": "*warehouse* = entrepôt ; *expedite* = accélérer / traiter en priorité ; *delivery* = livraison.",
+      "source": "Part 3 — Mise en contexte"
+    },
+    {
+      "id": "fc-p3-24",
+      "chapter": "part3",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "part3",
+        "finance"
+      ],
+      "text": "Before approving the {{budget::budget}}, the {{accounting dept.::service comptabilité}} asked the vendor to {{quote a price::faire un devis / chiffrer un tarif}}.",
+      "explanation": "*to quote a price* est l'action de chiffrer un tarif (correspondant au nom *price estimate* / *quote*).",
+      "source": "Part 3 — Mise en contexte"
+    },
+    {
+      "id": "fc-p3-25",
+      "chapter": "part3",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "part3",
+        "planning"
+      ],
+      "text": "I was so {{relieved::soulagé}} when Maya agreed to {{cover my shift::me remplacer sur mon créneau}} so I could finish the first {{draft::brouillon}} of the report.",
+      "explanation": "*relieved* = soulagé (≠ *released*) ; *cover my shift* = remplacer sur un créneau ; *draft* = brouillon.",
+      "source": "Part 3 — Mise en contexte"
+    },
+    {
+      "id": "fc-p4-01",
+      "chapter": "part4",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "part4",
+        "objet"
+      ],
+      "front": "**scratched lens** *(n.)*\n\nQue signifie cette expression ?",
+      "back": "**verre rayé / lentille rayée / objectif rayé**\n\nS'applique aux lunettes, à un appareil photo ou à un projecteur (*scratched* = rayé, *lens* = verre/objectif).\n\n*Ex. :* \"I returned the camera because it had a **scratched lens**.\"",
+      "source": "Part 4 — Exposés & Annonces"
+    },
+    {
+      "id": "fc-p4-02",
+      "chapter": "part4",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "part4",
+        "immobilier"
+      ],
+      "front": "**tenants** *(n. pl.)*\n\nQue signifie ce mot (et quel est son contraire) ?",
+      "back": "**locataires** (d'un appartement, bureau ou local commercial)\n\nContraire : **landlord** (propriétaire bailleur).\n\n*Ex. :* \"All building **tenants** will receive a new keycard on Monday.\"",
+      "hint": "Ceux qui louent et signent un bail (*lease*).",
+      "source": "Part 4 — Exposés & Annonces"
+    },
+    {
+      "id": "fc-p4-03",
+      "chapter": "part4",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "part4",
+        "immobilier"
+      ],
+      "front": "**sign a lease** *(expr.)*\n\nQue signifie cette expression ?",
+      "back": "**signer un bail** (contrat de location)\n\nS'applique à la location d'un appartement, d'un bureau ou parfois de matériel professionnel.\n\n*Ex. :* \"The firm plans to **sign a three-year lease** downtown.\"",
+      "hint": "*lease* = bail / contrat de location.",
+      "source": "Part 4 — Exposés & Annonces"
+    },
+    {
+      "id": "fc-p4-04",
+      "chapter": "part4",
+      "type": "basic",
+      "difficulty": 3,
+      "tags": [
+        "part4",
+        "faux-ami"
+      ],
+      "front": "**prospective** *(adj.)*\n\nQue signifie cet adjectif (à ne pas confondre avec *perspective*) ?",
+      "back": "**potentiel / futur / pressenti**\n\nUtilisé avant un nom : *prospective clients / tenants / employees*. (Attention : *perspective* = point de vue).\n\n*Ex. :* \"The company is inviting **prospective** clients to the exhibition.\"",
+      "hint": "Même famille que le mot français « prospect » (client potentiel).",
+      "source": "Part 4 — Exposés & Annonces"
+    },
+    {
+      "id": "fc-p4-05",
+      "chapter": "part4",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "part4",
+        "médias"
+      ],
+      "front": "**broadcast** *(n. / v.)*\n\nQue signifie ce mot et quelle est sa particularité grammaticale ?",
+      "back": "**diffusion / émission** *(n.)* ou **diffuser / retransmettre** *(v.)* (radio, TV, en ligne)\n\nVerbe irrégulier **invariable** : *broadcast – broadcast – broadcast*.\n\n*Ex. :* \"The announcement will be **broadcast** live on our website.\"",
+      "hint": "En anglais standard TOEIC, le participe passé reste invariable.",
+      "source": "Part 4 — Exposés & Annonces"
+    },
+    {
+      "id": "fc-p4-06",
+      "chapter": "part4",
+      "type": "basic",
+      "difficulty": 1,
+      "tags": [
+        "part4",
+        "entreprise"
+      ],
+      "front": "**expansion** *(n.)*\n\nQue signifie ce mot en contexte TOEIC ?",
+      "back": "**expansion / agrandissement / développement**\n\nDéveloppement commercial vers de nouveaux marchés ou agrandissement physique d'un bâtiment.\n\n*Ex. :* \"The store's **expansion** will create twenty new jobs.\"",
+      "source": "Part 4 — Exposés & Annonces"
+    },
+    {
+      "id": "fc-p4-07",
+      "chapter": "part4",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "part4",
+        "nuance"
+      ],
+      "front": "**to misplace** *(v.)*\n\nQue signifie ce verbe et quelle nuance a-t-il par rapport à *to lose* ?",
+      "back": "**égarer / ne plus savoir où l'on a posé quelque chose**\n\nNuance plus légère et temporaire que *to lose* (on a mal rangé l'objet et on espère le retrouver).\n\n*Ex. :* \"I **misplaced** my access card this morning.\"",
+      "hint": "*mis-* (mal) + *place* (poser/ranger).",
+      "source": "Part 4 — Exposés & Annonces"
+    },
+    {
+      "id": "fc-p4-08",
+      "chapter": "part4",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "part4",
+        "piège"
+      ],
+      "front": "**board meeting** *(n.)*\n\nQue désigne cette expression (attention au sens de *board*) ?",
+      "back": "**réunion du conseil d'administration**\n\nIci *board* = *board of directors* (conseil d'administration), et non un tableau (*chalkboard / cutting board*).\n\n*Ex. :* \"The draft proposal will be discussed at Friday's **board meeting**.\"",
+      "source": "Part 4 — Exposés & Annonces"
+    },
+    {
+      "id": "fc-p4-09",
+      "chapter": "part4",
+      "type": "basic",
+      "difficulty": 1,
+      "tags": [
+        "part4",
+        "entreprise"
+      ],
+      "front": "**crucial** *(adj.)*\n\nQue signifie cet adjectif ?",
+      "back": "**crucial / essentiel / déterminant**\n\nD'une importance capitale pour le succès d'une décision ou d'un projet.\n\n*Ex. :* \"Testing the prototype early is **crucial** to avoid delays.\"",
+      "source": "Part 4 — Exposés & Annonces"
+    },
+    {
+      "id": "fc-p4-10",
+      "chapter": "part4",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "part4",
+        "immobilier"
+      ],
+      "text": "The property manager is showing the newly renovated office to {{prospective::potentiels}} {{tenants::locataires}} before they {{sign a lease::signent un bail}}.",
+      "explanation": "Trio classique de l'immobilier TOEIC : *prospective* (potentiel) + *tenants* (locataires) + *sign a lease* (signer un bail).",
+      "source": "Part 4 — Mise en contexte"
+    },
+    {
+      "id": "fc-p4-11",
+      "chapter": "part4",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "part4",
+        "entreprise"
+      ],
+      "text": "The company's international {{expansion::expansion / développement}} will be discussed during tomorrow's {{board meeting::réunion du conseil d'administration}}, which is {{crucial::cruciale}} for investors.",
+      "explanation": "*board meeting* désigne la réunion du conseil d'administration (*board of directors*).",
+      "source": "Part 4 — Mise en contexte"
+    },
+    {
+      "id": "fc-p4-12",
+      "chapter": "part4",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "part4",
+        "contexte"
+      ],
+      "text": "The keynote will be {{broadcast::diffusée}} live at 10 a.m., unless I've {{misplaced::égaré}} the microphone adapter again.",
+      "explanation": "*broadcast* reste invariable au participe passé ; *misplace* = égarer temporairement un objet.",
+      "source": "Part 4 — Mise en contexte"
+    }
+  ],
+  "qcm": [
+    {
+      "id": "qcm-p1-01",
+      "chapter": "part1",
+      "difficulty": 1,
+      "tags": [
+        "part1",
+        "bureau"
+      ],
+      "question": "En Part 1, vous entendez : *\"A man is pulling open a desk drawer.\"* Que fait cet homme ?",
+      "choices": [
+        {
+          "text": "Il ouvre un tiroir de bureau",
+          "correct": true,
+          "feedback": "Exact ! *drawer* signifie « tiroir » et *pull open* signifie « tirer pour ouvrir »."
+        },
+        {
+          "text": "Il range un classeur sur une étagère",
+          "correct": false,
+          "feedback": "Faux : une étagère se dit *shelf* et un classeur *binder/folder*, pas *drawer*."
+        },
+        {
+          "text": "Il dessine un schéma sur le bureau",
+          "correct": false,
+          "feedback": "Piège classique : bien que *to draw* signifie « dessiner », le nom *drawer* désigne ici un tiroir."
+        },
+        {
+          "text": "Il déplace une chaise de bureau",
+          "correct": false,
+          "feedback": "Faux : rien dans la phrase ne mentionne une chaise (*chair*) ni un déplacement de siège."
+        }
+      ],
+      "explanation": "Ne pas confondre le verbe *to draw* (dessiner / tirer) avec le nom très fréquent au TOEIC *drawer* (tiroir).",
+      "source": "Part 1 — Photographies"
+    },
+    {
+      "id": "qcm-p1-02",
+      "chapter": "part1",
+      "difficulty": 2,
+      "tags": [
+        "part1",
+        "piège"
+      ],
+      "question": "Sur une photo, toutes les chaises d'une salle de réunion sont prises. Quelle phrase TOEIC est correcte ?",
+      "choices": [
+        {
+          "text": "All the chairs around the table are occupied.",
+          "correct": true,
+          "feedback": "Exact ! On utilise *occupied* pour un siège, une table, une salle ou des toilettes déjà pris."
+        },
+        {
+          "text": "All the chairs around the table are busy.",
+          "correct": false,
+          "feedback": "Piège classique : *busy* s'emploie pour une personne surchargée de travail ou une rue animée, pas pour des chaises."
+        },
+        {
+          "text": "All the chairs around the table are erased.",
+          "correct": false,
+          "feedback": "Faux : *to erase* signifie « effacer » (un tableau, un texte)."
+        },
+        {
+          "text": "All the chairs around the table are relieved.",
+          "correct": false,
+          "feedback": "Faux : *relieved* signifie « soulagé », ce qui ne peut décrire que le ressenti d'une personne."
+        }
+      ],
+      "explanation": "Retenir la paire *occupied* (lieu ou siège pris) vs *busy* (personne très occupée).",
+      "source": "Part 1 — Photographies"
+    },
+    {
+      "id": "qcm-p1-03",
+      "chapter": "part1",
+      "difficulty": 2,
+      "tags": [
+        "part1",
+        "action"
+      ],
+      "question": "Que décrit la phrase : *\"A ladder is leaning against the wall\"* ?",
+      "choices": [
+        {
+          "text": "Une échelle est appuyée contre le mur",
+          "correct": true,
+          "feedback": "Exact ! *to lean against* signifie « être appuyé / s'appuyer contre »."
+        },
+        {
+          "text": "Une échelle est démontée au pied du mur",
+          "correct": false,
+          "feedback": "Faux : « démonter » se dit *to take apart*, pas *to lean against*."
+        },
+        {
+          "text": "Une échelle est suspendue au plafond",
+          "correct": false,
+          "feedback": "Faux : « suspendu » se dit *hanging*, alors que *leaning against* implique un appui incliné."
+        },
+        {
+          "text": "Une échelle est rangée dans un tiroir",
+          "correct": false,
+          "feedback": "Faux : *lean against* exprime une posture inclinée contre un support vertical."
+        }
+      ],
+      "explanation": "*to lean against* est un grand classique de la Part 1, aussi bien pour une personne (adossée à une rambarde) que pour un objet (échelle, vélo).",
+      "source": "Part 1 — Photographies"
+    },
+    {
+      "id": "qcm-p1-04",
+      "chapter": "part1",
+      "difficulty": 2,
+      "tags": [
+        "part1",
+        "indénombrable"
+      ],
+      "question": "Quelle phrase est grammaticalement correcte et fidèle au sens de *cookware* ?",
+      "choices": [
+        {
+          "text": "The stainless-steel cookware is stacked on the counter.",
+          "correct": true,
+          "feedback": "Exact ! *cookware* est un nom indénombrable (toujours singulier) désignant les casseroles et poêles."
+        },
+        {
+          "text": "Several cookwares are hanging above the dining table.",
+          "correct": false,
+          "feedback": "Erreur grammaticale : *cookware* est indénombrable et ne prend jamais de *-s* au pluriel."
+        },
+        {
+          "text": "The chef is wearing clean white cookware in the kitchen.",
+          "correct": false,
+          "feedback": "Confusion de sens : *cookware* désigne les ustensiles de cuisson (casseroles, poêles), pas des vêtements."
+        },
+        {
+          "text": "A cookware is being sliced on a wooden cutting board.",
+          "correct": false,
+          "feedback": "Double erreur : *cookware* ne prend pas l'article *a* et désigne la batterie de cuisine, pas un aliment."
+        }
+      ],
+      "explanation": "Comme *furniture*, le mot *cookware* est indénombrable en anglais : toujours singulier, jamais de *-s*.",
+      "source": "Part 1 — Photographies"
+    },
+    {
+      "id": "qcm-p1-05",
+      "chapter": "part1",
+      "difficulty": 2,
+      "tags": [
+        "part1",
+        "grammaire"
+      ],
+      "question": "Un employé range des livres sur plusieurs étagères. Quel pluriel correct entendrez-vous en Part 1 ?",
+      "choices": [
+        {
+          "text": "shelves",
+          "correct": true,
+          "feedback": "Exact ! Le pluriel de *shelf* est irrégulier : le *-f* devient *-ves* (*shelves*)."
+        },
+        {
+          "text": "shelfs",
+          "correct": false,
+          "feedback": "Erreur orthographique : *shelf* suit la règle *-f* → *-ves* comme *leaf/leaves*."
+        },
+        {
+          "text": "shelvings",
+          "correct": false,
+          "feedback": "Faux : *shelving* (indénombrable) existe sans *-s*, mais le pluriel normal de *shelf* est *shelves*."
+        },
+        {
+          "text": "shelfes",
+          "correct": false,
+          "feedback": "Erreur : il faut transformer le *f* en *v* avant d'ajouter *-es*."
+        }
+      ],
+      "explanation": "*shelf* → *shelves* est très fréquent dans les photos de magasins, bibliothèques et entrepôts (*stocking the shelves*).",
+      "source": "Part 1 — Photographies"
+    },
+    {
+      "id": "qcm-p1-06",
+      "chapter": "part1",
+      "difficulty": 2,
+      "tags": [
+        "part1",
+        "double-sens"
+      ],
+      "question": "Sur une photo de terrasse ensoleillée sans pluie, la phrase *\"Diners are sitting under umbrellas\"* est-elle vraie ?",
+      "choices": [
+        {
+          "text": "Oui, car umbrella signifie aussi parasol",
+          "correct": true,
+          "feedback": "Exact ! En anglais, *umbrella* désigne aussi bien un parapluie qu'un parasol de terrasse ou de plage."
+        },
+        {
+          "text": "Non, car umbrella ne s'utilise que sous la pluie",
+          "correct": false,
+          "feedback": "Piège classique : le mot anglais couvre les deux usages (pluie et soleil)."
+        },
+        {
+          "text": "Non, car un parasol se dit uniquement runway",
+          "correct": false,
+          "feedback": "Faux : *runway* désigne une piste d'atterrissage ou un podium de défilé."
+        },
+        {
+          "text": "Oui, mais seulement si les tables sont vides",
+          "correct": false,
+          "feedback": "Faux : *diners are sitting* signifie justement que des clients sont assis aux tables."
+        }
+      ],
+      "explanation": "Ne jamais éliminer *umbrella* sur une photo ensoleillée : les terrasses de cafés au TOEIC sont presque toujours décrites avec *umbrellas* (= parasols).",
+      "source": "Part 1 — Photographies"
+    },
+    {
+      "id": "qcm-p1-07",
+      "chapter": "part1",
+      "difficulty": 2,
+      "tags": [
+        "part1",
+        "double-sens"
+      ],
+      "question": "Dans quel duo de contextes rencontre-t-on le nom *runway* au TOEIC ?",
+      "choices": [
+        {
+          "text": "Une piste d'aéroport et un podium de mode",
+          "correct": true,
+          "feedback": "Exact ! *runway* désigne la piste de décollage/atterrissage d'un avion ainsi que le podium d'un défilé."
+        },
+        {
+          "text": "Un escalier de secours et un couloir de bureau",
+          "correct": false,
+          "feedback": "Faux : un escalier se dit *staircase* et un couloir *hallway/corridor*."
+        },
+        {
+          "text": "Un entrepôt logistique et un quai de livraison",
+          "correct": false,
+          "feedback": "Faux : un entrepôt se dit *warehouse* et une livraison *delivery*."
+        },
+        {
+          "text": "Une salle de conférence et une aile de bâtiment",
+          "correct": false,
+          "feedback": "Faux : une aile de bâtiment se dit *a wing of a building*."
+        }
+      ],
+      "explanation": "Retenir les deux sens de *runway* évite d'être surpris dans une photo d'aéroport ou un texte sur la mode.",
+      "source": "Part 1 — Photographies"
+    },
+    {
+      "id": "qcm-p1-08",
+      "chapter": "part1",
+      "difficulty": 1,
+      "tags": [
+        "part1",
+        "cuisine"
+      ],
+      "question": "Quelle distinction précise existe entre *stove* et *oven* en cuisine ?",
+      "choices": [
+        {
+          "text": "Stove désigne les plaques/cuisinière et oven le four",
+          "correct": true,
+          "feedback": "Exact ! Une casserole chauffe *on the stove*, tandis qu'un plat cuit *in the oven*."
+        },
+        {
+          "text": "Stove désigne la planche à découper et oven le bol",
+          "correct": false,
+          "feedback": "Faux : planche à découper = *cutting board* et bol = *bowl*."
+        },
+        {
+          "text": "Stove désigne le four fermé et oven les plaques",
+          "correct": false,
+          "feedback": "C'est l'inverse : *oven* correspond au compartiment four fermé et *stove* aux plaques/cuisinière."
+        },
+        {
+          "text": "Stove désigne les couverts et oven les casseroles",
+          "correct": false,
+          "feedback": "Faux : les casseroles et poêles correspondent à *cookware*."
+        }
+      ],
+      "explanation": "En Part 1, les prépositions confirment le sens : *on the stove* (sur la cuisinière) vs *in the oven* (dans le four).",
+      "source": "Part 1 — Photographies"
+    },
+    {
+      "id": "qcm-p1-09",
+      "chapter": "part1",
+      "difficulty": 1,
+      "tags": [
+        "part1",
+        "bureau"
+      ],
+      "question": "Que signifie la phrase : *\"The presenter is erasing the chalkboard\"* ?",
+      "choices": [
+        {
+          "text": "L'intervenant efface le tableau noir à craie",
+          "correct": true,
+          "feedback": "Exact ! *to erase* = effacer et *chalkboard* = tableau noir à craie."
+        },
+        {
+          "text": "L'intervenant découpe un carton sur une planche",
+          "correct": false,
+          "feedback": "Confusion sur *board* : *cutting board* = planche à découper, *chalkboard* = tableau noir."
+        },
+        {
+          "text": "L'intervenant anime une réunion du conseil",
+          "correct": false,
+          "feedback": "Confusion sur *board* : une réunion du conseil se dit *board meeting*, pas *chalkboard*."
+        },
+        {
+          "text": "L'intervenant distribue des cartes de visite",
+          "correct": false,
+          "feedback": "Faux : des cartes de visite se disent *business cards*."
+        }
+      ],
+      "explanation": "Attention aux mots composés avec *board* dans cette liste : *chalkboard* (tableau noir), *cutting board* (planche à découper) et *board meeting* (conseil d'administration).",
+      "source": "Part 1 — Photographies"
+    },
+    {
+      "id": "qcm-p1-10",
+      "chapter": "part1",
+      "difficulty": 1,
+      "tags": [
+        "part1",
+        "cuisine"
+      ],
+      "question": "Quel trio de termes correspond exactement à « escalier », « bols » et « planche à découper » ?",
+      "choices": [
+        {
+          "text": "staircase — bowls — cutting board",
+          "correct": true,
+          "feedback": "Exact ! Les trois termes correspondent parfaitement aux définitions de la Part 1."
+        },
+        {
+          "text": "downstairs — cookware — chalkboard",
+          "correct": false,
+          "feedback": "Faux : *downstairs* = en bas, *cookware* = batterie de cuisine, *chalkboard* = tableau noir."
+        },
+        {
+          "text": "staircase — shelves — business cards",
+          "correct": false,
+          "feedback": "Faux : *shelves* = étagères et *business cards* = cartes de visite."
+        },
+        {
+          "text": "runway — bowls — bathroom tiles",
+          "correct": false,
+          "feedback": "Faux : *runway* = piste/podium et *bathroom tiles* = carrelage de salle de bain."
+        }
+      ],
+      "explanation": "Bien maîtriser ces noms concrets permet d'éliminer instantanément les faux objets cités dans les 4 propositions audio de la Part 1.",
+      "source": "Part 1 — Photographies"
+    },
+    {
+      "id": "qcm-p2-01",
+      "chapter": "part2",
+      "difficulty": 3,
+      "tags": [
+        "part2",
+        "faux-ami"
+      ],
+      "question": "Quelle phrase traduit correctement : « Combien de personnes assisteront à la conférence ? »",
+      "choices": [
+        {
+          "text": "How many people will attend the conference?",
+          "correct": true,
+          "feedback": "Exact ! *to attend* signifie « assister à » et se construit directement sans préposition *to*."
+        },
+        {
+          "text": "How many people will attend to the conference?",
+          "correct": false,
+          "feedback": "Erreur de préposition : *attend* est transitif direct, on ne met pas *to* devant l'événement."
+        },
+        {
+          "text": "How many people will wait for the conference?",
+          "correct": false,
+          "feedback": "Faux ami inversé : *wait for* signifie « attendre », pas « assister à »."
+        },
+        {
+          "text": "How many people will subscribe the conference?",
+          "correct": false,
+          "feedback": "Double erreur : *subscribe to* signifie « s'abonner à » et exige la préposition *to*."
+        }
+      ],
+      "explanation": "*to attend* = assister à (sans préposition). Ne jamais le confondre avec *to wait for* (attendre).",
+      "source": "Part 2 — Questions-Réponses"
+    },
+    {
+      "id": "qcm-p2-02",
+      "chapter": "part2",
+      "difficulty": 3,
+      "tags": [
+        "part2",
+        "faux-ami",
+        "indénombrable"
+      ],
+      "question": "Vous voulez acheter de nouveaux meubles de bureau. Quelle formulation est correcte ?",
+      "choices": [
+        {
+          "text": "We need to buy new office furniture.",
+          "correct": true,
+          "feedback": "Exact ! *furniture* signifie « meubles / mobilier » et est toujours indénombrable (sans *-s*)."
+        },
+        {
+          "text": "We need to buy new office furnitures.",
+          "correct": false,
+          "feedback": "Erreur grammaticale : *furniture* est indénombrable et ne prend jamais de *-s*."
+        },
+        {
+          "text": "We need to buy new office supplies.",
+          "correct": false,
+          "feedback": "Faux ami : *office supplies* désigne les fournitures (papier, stylos), pas les meubles."
+        },
+        {
+          "text": "We need to buy a new office furniture.",
+          "correct": false,
+          "feedback": "Erreur grammaticale : on ne peut pas mettre *a* devant *furniture* (dire *a piece of furniture*)."
+        }
+      ],
+      "explanation": "Bien distinguer le duo piège *furniture* (mobilier, indénombrable) et *supplies* (fournitures/consommables).",
+      "source": "Part 2 — Questions-Réponses"
+    },
+    {
+      "id": "qcm-p2-03",
+      "chapter": "part2",
+      "difficulty": 2,
+      "tags": [
+        "part2",
+        "phonétique"
+      ],
+      "question": "En Part 2, on vous demande : *\"When is the marketing team moving to the third floor?\"* Quelle réponse évite le piège sonore ?",
+      "choices": [
+        {
+          "text": "By the end of the week, once the desks arrive.",
+          "correct": true,
+          "feedback": "Exact ! La question porte sur le déménagement (*moving*) : la réponse donne une échéance logique."
+        },
+        {
+          "text": "Yes, I watched that movie last weekend.",
+          "correct": false,
+          "feedback": "Piège phonétique classique Part 2 : *movie* (film) reprend le son de *moving* (déménager) pour tromper l'oreille."
+        },
+        {
+          "text": "The movie theater is right across the street.",
+          "correct": false,
+          "feedback": "Piège sonore sur *movie/moving* : hors-sujet par rapport à un changement d'étage au bureau."
+        },
+        {
+          "text": "No, the speech was very moving indeed.",
+          "correct": false,
+          "feedback": "Piège de sens : ici *moving* est pris au sens « émouvant » et répond par *No* à une question *When*."
+        }
+      ],
+      "explanation": "La paire *movie / moving* est un distracteur phonétique typique de la Part 2. Repérer aussi le mot interrogatif (*When* → délai).",
+      "source": "Part 2 — Questions-Réponses"
+    },
+    {
+      "id": "qcm-p2-04",
+      "chapter": "part2",
+      "difficulty": 2,
+      "tags": [
+        "part2",
+        "phrasal-verb"
+      ],
+      "question": "Dans *\"A technician had to take apart the faulty printer\"*, que signifie *take apart* ?",
+      "choices": [
+        {
+          "text": "Démonter / désassembler l'appareil",
+          "correct": true,
+          "feedback": "Exact ! *take apart* signifie séparer les éléments d'un meuble ou d'une machine."
+        },
+        {
+          "text": "Mettre l'appareil de côté pour le vendre",
+          "correct": false,
+          "feedback": "Faux : « mettre de côté » se dirait plutôt *set aside*, pas *take apart*."
+        },
+        {
+          "text": "Commander des fournitures de rechange",
+          "correct": false,
+          "feedback": "Faux : cela correspondrait à *order replacement supplies*."
+        },
+        {
+          "text": "Accélérer la livraison de l'appareil",
+          "correct": false,
+          "feedback": "Faux : « accélérer » se dit *to expedite*, pas *to take apart*."
+        }
+      ],
+      "explanation": "*take apart* (démonter) est un verbe à particule séparable : on peut dire *take apart the desk* ou *take the desk apart*.",
+      "source": "Part 2 — Questions-Réponses"
+    },
+    {
+      "id": "qcm-p2-05",
+      "chapter": "part2",
+      "difficulty": 2,
+      "tags": [
+        "part2",
+        "délai"
+      ],
+      "question": "Que signifie l'instruction : *\"Submit the invoice by the end of the week\"* ?",
+      "choices": [
+        {
+          "text": "Envoyez la facture au plus tard à la fin de la semaine",
+          "correct": true,
+          "feedback": "Exact ! *by* indique une date butoir maximale à ne pas dépasser."
+        },
+        {
+          "text": "Envoyez la facture uniquement après la fin de la semaine",
+          "correct": false,
+          "feedback": "Contresens : *by* marque une limite maximale (avant ou au plus tard à ce moment), jamais « après »."
+        },
+        {
+          "text": "Travaillez sur la facture toute la semaine sans pause",
+          "correct": false,
+          "feedback": "Confusion : une durée continue utiliserait *until* ou *all week*, pas *by*."
+        },
+        {
+          "text": "Annulez la facture avant la fin de la semaine",
+          "correct": false,
+          "feedback": "Faux : *submit* signifie « soumettre / envoyer », pas annuler (*cancel*)."
+        }
+      ],
+      "explanation": "La préposition *by* devant une date ou un moment exprime toujours une échéance limite (« d'ici / au plus tard »).",
+      "source": "Part 2 — Questions-Réponses"
+    },
+    {
+      "id": "qcm-p2-06",
+      "chapter": "part2",
+      "difficulty": 2,
+      "tags": [
+        "part2",
+        "piège"
+      ],
+      "question": "Un vol est *cancelled* et une réunion est *postponed*. Quelle est la différence ?",
+      "choices": [
+        {
+          "text": "Le vol est supprimé ; la réunion est reportée",
+          "correct": true,
+          "feedback": "Exact ! *cancelled* = annulé définitivement ; *postponed* = décalé à une date ultérieure."
+        },
+        {
+          "text": "Le vol est reporté ; la réunion est supprimée",
+          "correct": false,
+          "feedback": "C'est l'inverse exact : *cancelled* signifie annulé et *postponed* signifie reporté."
+        },
+        {
+          "text": "Les deux événements sont simplement raccourcis",
+          "correct": false,
+          "feedback": "Faux : aucun des deux mots ne signifie « raccourci » (*shortened*)."
+        },
+        {
+          "text": "Les deux événements sont confirmés à l'avance",
+          "correct": false,
+          "feedback": "Contresens : *cancelled* signifie justement que l'événement n'aura pas lieu."
+        }
+      ],
+      "explanation": "En Part 2/3/4, une question classique demande si un événement a été annulé (*cancelled*) ou simplement décalé (*postponed / rescheduled*).",
+      "source": "Part 2 — Questions-Réponses"
+    },
+    {
+      "id": "qcm-p2-07",
+      "chapter": "part2",
+      "difficulty": 2,
+      "tags": [
+        "part2",
+        "grammaire"
+      ],
+      "question": "Quelle phrase utilisant *downstairs* est grammaticalement correcte ?",
+      "choices": [
+        {
+          "text": "Please go downstairs to pick up your visitor badge.",
+          "correct": true,
+          "feedback": "Exact ! *downstairs* est un adverbe de direction qui s'utilise sans la préposition *to*."
+        },
+        {
+          "text": "Please go to downstairs to pick up your visitor badge.",
+          "correct": false,
+          "feedback": "Erreur fréquente chez les francophones : on ne met jamais *to* devant *downstairs* (ni *upstairs*)."
+        },
+        {
+          "text": "Please go at downstairs to pick up your visitor badge.",
+          "correct": false,
+          "feedback": "Erreur de préposition : *downstairs* fonctionne seul après un verbe de mouvement."
+        },
+        {
+          "text": "Please go on the downstairs to pick up your badge.",
+          "correct": false,
+          "feedback": "Erreur grammaticale : on dit directement *go downstairs* ou *it is downstairs*."
+        }
+      ],
+      "explanation": "Comme *home*, *upstairs* et *downstairs* s'emploient directement sans préposition *to*.",
+      "source": "Part 2 — Questions-Réponses"
+    },
+    {
+      "id": "qcm-p2-08",
+      "chapter": "part2",
+      "difficulty": 2,
+      "tags": [
+        "part2",
+        "grammaire"
+      ],
+      "question": "Complétez la phrase correctement : *\"David is responsible ___ the catering for the banquet.\"*",
+      "choices": [
+        {
+          "text": "for organizing",
+          "correct": true,
+          "feedback": "Exact ! On dit *responsible for* + nom ou verbe en *-ing*."
+        },
+        {
+          "text": "to organize",
+          "correct": false,
+          "feedback": "Calque du français (« responsable de ») : on n'utilise pas *to* + infinitif après *responsible*."
+        },
+        {
+          "text": "of organizing",
+          "correct": false,
+          "feedback": "Faux : en anglais, la préposition obligatoire après *responsible* est *for*, jamais *of*."
+        },
+        {
+          "text": "at organizing",
+          "correct": false,
+          "feedback": "Faux : *at* s'emploie après *good at*, mais pas après *responsible*."
+        }
+      ],
+      "explanation": "Retenir la structure figée : *be responsible for + nom / V-ing*.",
+      "source": "Part 2 — Questions-Réponses"
+    },
+    {
+      "id": "qcm-p2-09",
+      "chapter": "part2",
+      "difficulty": 1,
+      "tags": [
+        "part2",
+        "délai"
+      ],
+      "question": "Que signifie l'expression *to miss a deadline* ?",
+      "choices": [
+        {
+          "text": "Manquer / dépasser une date limite",
+          "correct": true,
+          "feedback": "Exact ! *deadline* = date limite / échéance, et *miss* = rater / manquer."
+        },
+        {
+          "text": "Respecter une date limite en avance",
+          "correct": false,
+          "feedback": "Contresens : respecter une échéance se dit *to meet a deadline*."
+        },
+        {
+          "text": "Repousser une date limite d'une semaine",
+          "correct": false,
+          "feedback": "Faux : repousser une échéance se dit *to extend a deadline*."
+        },
+        {
+          "text": "Égarer un document important au bureau",
+          "correct": false,
+          "feedback": "Faux : égarer un objet se dit *to misplace*, pas *miss a deadline*."
+        }
+      ],
+      "explanation": "Maîtriser les 3 collocations de *deadline* : *meet* (respecter), *miss* (manquer) et *extend* (prolonger).",
+      "source": "Part 2 — Questions-Réponses"
+    },
+    {
+      "id": "qcm-p2-10",
+      "chapter": "part2",
+      "difficulty": 1,
+      "tags": [
+        "part2",
+        "entreprise"
+      ],
+      "question": "Quel service contacteriez-vous (*human resources*) dans une entreprise anglophone ?",
+      "choices": [
+        {
+          "text": "Pour un contrat, un recrutement ou des congés",
+          "correct": true,
+          "feedback": "Exact ! *human resources* (RH) gère le personnel, les recrutements et les contrats."
+        },
+        {
+          "text": "Pour payer une facture fournisseur en retard",
+          "correct": false,
+          "feedback": "Faux : les factures et paiements relèvent du service comptabilité (*accounting dept.*)."
+        },
+        {
+          "text": "Pour stocker des palettes dans un entrepôt",
+          "correct": false,
+          "feedback": "Faux : cela relève de la logistique / de l'entrepôt (*warehouse*)."
+        },
+        {
+          "text": "Pour réparer le carrelage d'une salle de bain",
+          "correct": false,
+          "feedback": "Faux : cela relève de la maintenance du bâtiment, pas des ressources humaines."
+        }
+      ],
+      "explanation": "Bien distinguer les deux services d'entreprise du vocabulaire : *human resources* (RH) et *accounting dept.* (comptabilité).",
+      "source": "Part 2 — Questions-Réponses"
+    },
+    {
+      "id": "qcm-p2-11",
+      "chapter": "part2",
+      "difficulty": 1,
+      "tags": [
+        "part2",
+        "événement"
+      ],
+      "question": "Que désignent respectivement *donation*, *banquet* et *photoshoot* ?",
+      "choices": [
+        {
+          "text": "Un don, un dîner officiel et une séance photo",
+          "correct": true,
+          "feedback": "Exact ! Ces trois noms apparaissent souvent dans les événements d'entreprise au TOEIC."
+        },
+        {
+          "text": "Un devis, un brouillon et un échantillon",
+          "correct": false,
+          "feedback": "Faux : devis = *price estimate*, brouillon = *draft*, échantillon = *product sample*."
+        },
+        {
+          "text": "Une livraison, un entrepôt et une échéance",
+          "correct": false,
+          "feedback": "Faux : livraison = *delivery*, entrepôt = *warehouse*, échéance = *deadline*."
+        },
+        {
+          "text": "Un bail, un locataire et une diffusion radio",
+          "correct": false,
+          "feedback": "Faux : bail = *lease*, locataire = *tenant*, diffusion = *broadcast*."
+        }
+      ],
+      "explanation": "Ces trois noms appartiennent au champ lexical de la communication et des événements d'entreprise.",
+      "source": "Part 2 — Questions-Réponses"
+    },
+    {
+      "id": "qcm-p2-12",
+      "chapter": "part2",
+      "difficulty": 1,
+      "tags": [
+        "part2",
+        "prix"
+      ],
+      "question": "Si un collègue juge un fournisseur *too expensive*, que reproche-t-il ?",
+      "choices": [
+        {
+          "text": "Que ses tarifs sont trop élevés",
+          "correct": true,
+          "feedback": "Exact ! *expensive* signifie « cher / coûteux »."
+        },
+        {
+          "text": "Que ses locaux sont en cours d'agrandissement",
+          "correct": false,
+          "feedback": "Confusion visuelle avec *expansion* (agrandissement / développement) !"
+        },
+        {
+          "text": "Que ses livraisons arrivent trop vite",
+          "correct": false,
+          "feedback": "Confusion possible avec *expedite* (accélérer), mais *expensive* porte uniquement sur le prix."
+        },
+        {
+          "text": "Que ses produits sont déjà épuisés",
+          "correct": false,
+          "feedback": "Faux : épuisé se dit *out of stock*, pas *expensive*."
+        }
+      ],
+      "explanation": "Attention à ne pas confondre à l'oreille *expensive* (cher) et *expansion* (agrandissement, Part 4).",
+      "source": "Part 2 — Questions-Réponses"
+    },
+    {
+      "id": "qcm-p3-01",
+      "chapter": "part3",
+      "difficulty": 3,
+      "tags": [
+        "part3",
+        "faux-ami"
+      ],
+      "question": "Un client demande au fournisseur : *\"Can you expedite the shipment?\"* Que veut-il exactement ?",
+      "choices": [
+        {
+          "text": "Accélérer et traiter l'envoi en urgence",
+          "correct": true,
+          "feedback": "Exact ! *to expedite* signifie « accélérer / hâter / traiter en priorité »."
+        },
+        {
+          "text": "Annuler l'envoi et rembourser la facture",
+          "correct": false,
+          "feedback": "Faux : annuler se dit *to cancel* et rembourser *to refund*."
+        },
+        {
+          "text": "Stocker le colis plus longtemps en entrepôt",
+          "correct": false,
+          "feedback": "Contresens : *expedite* vise au contraire à réduire les délais au maximum."
+        },
+        {
+          "text": "Simplement enregistrer l'adresse d'expédition",
+          "correct": false,
+          "feedback": "Faux ami partiel : *expedite* ne veut pas simplement dire « expédier », il ajoute toujours l'idée d'urgence."
+        }
+      ],
+      "explanation": "*to expedite* est un faux ami très rentable au TOEIC : il implique systématiquement une accélération ou un traitement prioritaire.",
+      "source": "Part 3 — Conversations"
+    },
+    {
+      "id": "qcm-p3-02",
+      "chapter": "part3",
+      "difficulty": 2,
+      "tags": [
+        "part3",
+        "planning"
+      ],
+      "question": "Un employé dit : *\"I have a doctor's appointment tomorrow. Could you cover my shift?\"* Que demande-t-il ?",
+      "choices": [
+        {
+          "text": "De le remplacer sur son créneau de travail",
+          "correct": true,
+          "feedback": "Exact ! *to cover someone's shift* (ou *take someone's shift*) signifie assurer la plage horaire d'un collègue."
+        },
+        {
+          "text": "De réserver sa place dans la salle de réunion",
+          "correct": false,
+          "feedback": "Faux : réserver une place se dit *to save a seat*."
+        },
+        {
+          "text": "De relire le brouillon de son rapport médical",
+          "correct": false,
+          "feedback": "Faux : un brouillon se dit *a draft* ; *shift* désigne un quart/créneau de travail."
+        },
+        {
+          "text": "De prendre en charge le prix de sa consultation",
+          "correct": false,
+          "feedback": "Faux : *cover* peut vouloir dire « financer » devant *costs*, mais *cover a shift* concerne l'horaire de travail."
+        }
+      ],
+      "explanation": "Les trois expressions de planning à connaître ensemble : *take my shift*, *cover my shift* et *trade shifts*.",
+      "source": "Part 3 — Conversations"
+    },
+    {
+      "id": "qcm-p3-03",
+      "chapter": "part3",
+      "difficulty": 2,
+      "tags": [
+        "part3",
+        "planning"
+      ],
+      "question": "Deux collègues conviennent de *trade shifts* cette semaine. Que vont-ils faire ?",
+      "choices": [
+        {
+          "text": "Échanger / permuter leurs horaires de travail",
+          "correct": true,
+          "feedback": "Exact ! *to trade* (ou *to exchange*) signifie « échanger / permuter »."
+        },
+        {
+          "text": "Travailler ensemble sur le même créneau",
+          "correct": false,
+          "feedback": "Faux : *trade* implique un échange entre deux créneaux différents, pas un travail simultané."
+        },
+        {
+          "text": "Demander une augmentation au service RH",
+          "correct": false,
+          "feedback": "Faux : cela n'a aucun rapport avec *trade shifts*."
+        },
+        {
+          "text": "Annuler leurs créneaux de la semaine",
+          "correct": false,
+          "feedback": "Faux : les créneaux restent assurés, ils sont simplement permutés."
+        }
+      ],
+      "explanation": "*to trade / exchange* s'emploie aussi bien pour permuter des horaires (*trade shifts*) que pour échanger un produit en magasin (*exchange an item*).",
+      "source": "Part 3 — Conversations"
+    },
+    {
+      "id": "qcm-p3-04",
+      "chapter": "part3",
+      "difficulty": 2,
+      "tags": [
+        "part3",
+        "finance"
+      ],
+      "question": "Quelle phrase relie correctement *price estimate* et *to quote a price* ?",
+      "choices": [
+        {
+          "text": "Le vendeur quote a price pour fournir un price estimate",
+          "correct": true,
+          "feedback": "Exact ! *to quote a price* est le verbe (chiffrer un tarif) et *price estimate* est le nom (le devis / estimation)."
+        },
+        {
+          "text": "Price estimate est un verbe et to quote a price un nom",
+          "correct": false,
+          "feedback": "C'est l'inverse : *price estimate* est un groupe nominal et *to quote a price* une locution verbale."
+        },
+        {
+          "text": "Les deux signifient « payer comptant à la livraison »",
+          "correct": false,
+          "feedback": "Faux : ils concernent l'étape préalable du devis, avant l'achat et le paiement."
+        },
+        {
+          "text": "Les deux signifient « réduire le budget d'un projet »",
+          "correct": false,
+          "feedback": "Faux : réduire un budget se dirait *cut the budget*, pas *quote a price*."
+        }
+      ],
+      "explanation": "Dans les dialogues Part 3 entre clients et prestataires, *price estimate* et *quote* (nom ou verbe) sont quasi-interchangeables autour de la notion de devis.",
+      "source": "Part 3 — Conversations"
+    },
+    {
+      "id": "qcm-p3-05",
+      "chapter": "part3",
+      "difficulty": 2,
+      "tags": [
+        "part3",
+        "finance"
+      ],
+      "question": "Comment distinguer *funding* et *budget* dans un contexte de projet ?",
+      "choices": [
+        {
+          "text": "Funding = les fonds obtenus ; budget = le plan de dépenses",
+          "correct": true,
+          "feedback": "Exact ! *funding* désigne le financement / l'argent mobilisé, et *budget* l'enveloppe prévue à respecter."
+        },
+        {
+          "text": "Funding = la facture finale ; budget = le devis initial",
+          "correct": false,
+          "feedback": "Faux : facture = *invoice* et devis = *price estimate / quote*."
+        },
+        {
+          "text": "Funding = le service comptable ; budget = l'entrepôt",
+          "correct": false,
+          "feedback": "Faux : service comptable = *accounting dept.* et entrepôt = *warehouse*."
+        },
+        {
+          "text": "Funding est toujours au pluriel ; budget ne s'emploie pas au bureau",
+          "correct": false,
+          "feedback": "Double erreur : *funding* est indénombrable (singulier) et *budget* est omniprésent en entreprise."
+        }
+      ],
+      "explanation": "Retenir les expressions clés : *secure funding* (obtenir un financement) et *stay within budget* (rester dans le budget).",
+      "source": "Part 3 — Conversations"
+    },
+    {
+      "id": "qcm-p3-06",
+      "chapter": "part3",
+      "difficulty": 2,
+      "tags": [
+        "part3",
+        "piège"
+      ],
+      "question": "Dans *\"I was relieved when my colleague found the missing file\"*, que ressent le locuteur ?",
+      "choices": [
+        {
+          "text": "Il est soulagé que le dossier soit retrouvé",
+          "correct": true,
+          "feedback": "Exact ! *relieved* signifie « soulagé » après une inquiétude."
+        },
+        {
+          "text": "Il est renvoyé de son poste à cause du dossier",
+          "correct": false,
+          "feedback": "Faux : *relieved* seul décrit un soulagement (sauf dans l'expression rare *relieved of duty*)."
+        },
+        {
+          "text": "Il publie officiellement le dossier auprès du public",
+          "correct": false,
+          "feedback": "Piège sonore avec *released* (« publié / sorti / libéré ») !"
+        },
+        {
+          "text": "Il est furieux contre son collègue",
+          "correct": false,
+          "feedback": "Contresens : *relieved* est une émotion positive de détente après un stress."
+        }
+      ],
+      "explanation": "Ne pas confondre à l'écoute *relieved* (soulagé) et *released* (publié / sorti).",
+      "source": "Part 3 — Conversations"
+    },
+    {
+      "id": "qcm-p3-07",
+      "chapter": "part3",
+      "difficulty": 2,
+      "tags": [
+        "part3",
+        "documents"
+      ],
+      "question": "Quelle est la traduction exacte de *a rough version* et *a draft* ?",
+      "choices": [
+        {
+          "text": "Une version préliminaire / ébauche et un brouillon",
+          "correct": true,
+          "feedback": "Exact ! Les deux renvoient à un document ou projet encore non finalisé."
+        },
+        {
+          "text": "Une version imprimée définitive et une brochure",
+          "correct": false,
+          "feedback": "Contresens : *rough* et *draft* indiquent précisément que le document n'est PAS encore finalisé."
+        },
+        {
+          "text": "Un échantillon défectueux et un devis révisé",
+          "correct": false,
+          "feedback": "Faux : échantillon = *product sample* et devis = *price estimate*."
+        },
+        {
+          "text": "Un texte difficile à lire et une annulation",
+          "correct": false,
+          "feedback": "Faux : ici *rough* signifie « approximatif / préliminaire » et *draft* signifie « brouillon »."
+        }
+      ],
+      "explanation": "Dans l'exercice du cours : *a preliminary draft of the presentation* = une première ébauche / un brouillon préliminaire de la présentation.",
+      "source": "Part 3 — Conversations"
+    },
+    {
+      "id": "qcm-p3-08",
+      "chapter": "part3",
+      "difficulty": 1,
+      "tags": [
+        "part3",
+        "marketing"
+      ],
+      "question": "Que distribue une entreprise lorsqu'elle donne des *pamphlets / brochures* sur un salon ?",
+      "choices": [
+        {
+          "text": "Des dépliants et prospectus promotionnels imprimés",
+          "correct": true,
+          "feedback": "Exact ! *pamphlets* et *brochures* sont des supports papier informatifs ou publicitaires."
+        },
+        {
+          "text": "Des échantillons gratuits de nourriture",
+          "correct": false,
+          "feedback": "Faux : des échantillons se disent *product samples*."
+        },
+        {
+          "text": "Des cartes de visite personnelles des vendeurs",
+          "correct": false,
+          "feedback": "Faux : des cartes de visite se disent *business cards*."
+        },
+        {
+          "text": "Des bons de livraison signés par l'entrepôt",
+          "correct": false,
+          "feedback": "Faux : un bon de livraison relève de *delivery*, pas des *pamphlets*."
+        }
+      ],
+      "explanation": "*pamphlets/brochures* reviennent très souvent dans les contextes de salons (*exhibitions*), musées et offices de tourisme.",
+      "source": "Part 3 — Conversations"
+    },
+    {
+      "id": "qcm-p3-09",
+      "chapter": "part3",
+      "difficulty": 2,
+      "tags": [
+        "part3",
+        "grammaire"
+      ],
+      "question": "Quelle phrase emploie correctement le verbe *to subscribe* ?",
+      "choices": [
+        {
+          "text": "We decided to subscribe to the monthly newsletter.",
+          "correct": true,
+          "feedback": "Exact ! *to subscribe* se construit systématiquement avec la préposition *to*."
+        },
+        {
+          "text": "We decided to subscribe at the monthly newsletter.",
+          "correct": false,
+          "feedback": "Erreur de préposition : en anglais on dit *subscribe to*, pas *subscribe at*."
+        },
+        {
+          "text": "We decided to subscribe for the monthly newsletter.",
+          "correct": false,
+          "feedback": "Erreur de préposition : *for* s'utilise après *apply for* ou *responsible for*, pas *subscribe*."
+        },
+        {
+          "text": "We decided to subscribe the monthly newsletter.",
+          "correct": false,
+          "feedback": "Erreur : contrairement à *attend*, le verbe *subscribe* exige toujours la préposition *to*."
+        }
+      ],
+      "explanation": "Comparer les deux constructions : *attend a meeting* (sans *to*) vs *subscribe to a newsletter* (avec *to*).",
+      "source": "Part 3 — Conversations"
+    },
+    {
+      "id": "qcm-p3-10",
+      "chapter": "part3",
+      "difficulty": 1,
+      "tags": [
+        "part3",
+        "logistique"
+      ],
+      "question": "Où sont stockées des marchandises en gros avant leur *delivery* ?",
+      "choices": [
+        {
+          "text": "Dans un warehouse (entrepôt)",
+          "correct": true,
+          "feedback": "Exact ! *warehouse* désigne l'entrepôt / dépôt logistique."
+        },
+        {
+          "text": "Dans un banquet (dîner officiel)",
+          "correct": false,
+          "feedback": "Faux : *banquet* désigne un repas formel, pas un lieu de stockage."
+        },
+        {
+          "text": "Dans un drawer (tiroir de bureau)",
+          "correct": false,
+          "feedback": "Faux : un tiroir ne sert qu'à ranger de petits objets de bureau."
+        },
+        {
+          "text": "Dans un photoshoot (séance photo)",
+          "correct": false,
+          "feedback": "Faux : *photoshoot* est un événement de prise de vues, pas un bâtiment."
+        }
+      ],
+      "explanation": "Retenir le trio logistique de la Part 3 : *warehouse* (entrepôt) → *expedite* (accélérer) → *delivery* (livraison).",
+      "source": "Part 3 — Conversations"
+    },
+    {
+      "id": "qcm-p3-11",
+      "chapter": "part3",
+      "difficulty": 1,
+      "tags": [
+        "part3",
+        "commercial"
+      ],
+      "question": "Pourquoi un acheteur demande-t-il un *product sample* avant une grosse commande ?",
+      "choices": [
+        {
+          "text": "Pour vérifier la qualité d'un échantillon du produit",
+          "correct": true,
+          "feedback": "Exact ! *product sample* = échantillon d'essai pour tester la matière ou la finition."
+        },
+        {
+          "text": "Pour obtenir un remboursement intégral immédiat",
+          "correct": false,
+          "feedback": "Faux : un remboursement se dit *refund*, pas *product sample*."
+        },
+        {
+          "text": "Pour signer un bail de location commerciale",
+          "correct": false,
+          "feedback": "Faux : signer un bail se dit *sign a lease*."
+        },
+        {
+          "text": "Pour réserver des sièges lors d'une conférence",
+          "correct": false,
+          "feedback": "Faux : réserver des sièges se dit *save seats*."
+        }
+      ],
+      "explanation": "Les fournisseurs envoient souvent un *product sample* (ex. tissu en *wool* ou *silk*) avant que le client ne valide le volume complet.",
+      "source": "Part 3 — Conversations"
+    },
+    {
+      "id": "qcm-p3-12",
+      "chapter": "part3",
+      "difficulty": 2,
+      "tags": [
+        "part3",
+        "bâtiment"
+      ],
+      "question": "Dans *\"The renovation of the east wing of the building is complete\"*, que désigne *wing* ?",
+      "choices": [
+        {
+          "text": "Une aile (partie latérale) du bâtiment",
+          "correct": true,
+          "feedback": "Exact ! *a wing of a building* désigne une aile d'un hôpital, musée, hôtel ou siège social."
+        },
+        {
+          "text": "La toiture extérieure du bâtiment",
+          "correct": false,
+          "feedback": "Faux : la toiture se dit *roof*, pas *wing*."
+        },
+        {
+          "text": "Le sous-sol de stationnement du bâtiment",
+          "correct": false,
+          "feedback": "Faux : un sous-sol se dit *basement*, pas *wing*."
+        },
+        {
+          "text": "L'escalier principal reliant les étages",
+          "correct": false,
+          "feedback": "Faux : un escalier se dit *staircase*."
+        }
+      ],
+      "explanation": "*a wing of a building* apparaît fréquemment dans les plans de musées, hôpitaux et campus en Part 3 et Part 4.",
+      "source": "Part 3 — Conversations"
+    },
+    {
+      "id": "qcm-p3-13",
+      "chapter": "part3",
+      "difficulty": 1,
+      "tags": [
+        "part3",
+        "matières"
+      ],
+      "question": "Une boutique vend des manteaux en *wool* et des foulards en *silk*. Quelles sont ces deux matières ?",
+      "choices": [
+        {
+          "text": "La laine et la soie",
+          "correct": true,
+          "feedback": "Exact ! *wool* = laine et *silk* = soie (deux noms de matières indénombrables)."
+        },
+        {
+          "text": "Le bois et l'acier",
+          "correct": false,
+          "feedback": "Faux : le bois se dit *wood* (attention à la confusion visuelle avec *wool* !) et l'acier *steel*."
+        },
+        {
+          "text": "Le coton et le cuir",
+          "correct": false,
+          "feedback": "Faux : coton = *cotton* et cuir = *leather*."
+        },
+        {
+          "text": "La soie et la laine (dans l'ordre inverse)",
+          "correct": false,
+          "feedback": "Attention à l'ordre : *wool* est la laine et *silk* est la soie."
+        }
+      ],
+      "explanation": "Ne pas confondre *wool* (laine) et *wood* (bois) à l'écoute ou en lecture rapide !",
+      "source": "Part 3 — Conversations"
+    },
+    {
+      "id": "qcm-p3-14",
+      "chapter": "part3",
+      "difficulty": 1,
+      "tags": [
+        "part3",
+        "événement"
+      ],
+      "question": "Un collègue vous écrit : *\"I'm already in the auditorium, I'll save seats for you.\"* Que fait-il ?",
+      "choices": [
+        {
+          "text": "Il vous garde des places assises",
+          "correct": true,
+          "feedback": "Exact ! *to save seats* signifie « garder / réserver des places »."
+        },
+        {
+          "text": "Il nettoie les sièges de la salle",
+          "correct": false,
+          "feedback": "Faux : *save* signifie ici « réserver / mettre de côté », pas nettoyer."
+        },
+        {
+          "text": "Il démonte les chaises après le discours",
+          "correct": false,
+          "feedback": "Faux : démonter se dit *to take apart*."
+        },
+        {
+          "text": "Il achète des billets moins chers",
+          "correct": false,
+          "feedback": "Faux : économiser de l'argent se dit *save money*, mais *save seats* veut dire garder des places."
+        }
+      ],
+      "explanation": "En contexte de conférence, spectacle ou restaurant, *save a seat / save seats* signifie toujours « garder une ou des places ».",
+      "source": "Part 3 — Conversations"
+    },
+    {
+      "id": "qcm-p3-15",
+      "chapter": "part3",
+      "difficulty": 1,
+      "tags": [
+        "part3",
+        "bâtiment"
+      ],
+      "question": "Quel duo associe correctement *accounting dept.* et *bathroom tiles* ?",
+      "choices": [
+        {
+          "text": "Service comptabilité et carrelage de salle de bain",
+          "correct": true,
+          "feedback": "Exact ! *accounting dept.* = comptabilité ; *bathroom tiles* = carrelage / carreaux de salle de bain."
+        },
+        {
+          "text": "Service RH et batterie de cuisine en inox",
+          "correct": false,
+          "feedback": "Faux : service RH = *human resources* et batterie de cuisine = *cookware*."
+        },
+        {
+          "text": "Direction générale et meubles de réception",
+          "correct": false,
+          "feedback": "Faux : conseil d'administration = *board* et meubles = *furniture*."
+        },
+        {
+          "text": "Service commercial et brochures publicitaires",
+          "correct": false,
+          "feedback": "Faux : brochures = *pamphlets/brochures* et service commercial = *sales dept.*"
+        }
+      ],
+      "explanation": "L'abréviation *dept.* signifie *department* (service/département), très utilisée sur les notes de service et mémos TOEIC.",
+      "source": "Part 3 — Conversations"
+    },
+    {
+      "id": "qcm-p4-01",
+      "chapter": "part4",
+      "difficulty": 3,
+      "tags": [
+        "part4",
+        "faux-ami"
+      ],
+      "question": "Dans *\"The agency is hosting an event for prospective clients\"*, que signifie *prospective* ?",
+      "choices": [
+        {
+          "text": "Potentiels / futurs (des prospects)",
+          "correct": true,
+          "feedback": "Exact ! *prospective* qualifie des clients, locataires ou candidats potentiels."
+        },
+        {
+          "text": "Ayant un point de vue critique",
+          "correct": false,
+          "feedback": "Piège visuel : « point de vue » se dit *perspective*, pas *prospective*."
+        },
+        {
+          "text": "Déjà abonnés depuis plusieurs années",
+          "correct": false,
+          "feedback": "Contresens : *prospective* désigne au contraire des personnes qui ne sont pas encore clientes."
+        },
+        {
+          "text": "Originaires de l'étranger uniquement",
+          "correct": false,
+          "feedback": "Faux : *prospective* ne comporte aucune notion géographique."
+        }
+      ],
+      "explanation": "Toujours distinguer *prospective* (potentiel, futur — comme « prospect ») de *perspective* (point de vue).",
+      "source": "Part 4 — Exposés & Annonces"
+    },
+    {
+      "id": "qcm-p4-02",
+      "chapter": "part4",
+      "difficulty": 2,
+      "tags": [
+        "part4",
+        "immobilier"
+      ],
+      "question": "Un message vocal commence par : *\"Attention all tenants: the parking lot will be repaved tomorrow.\"* À qui s'adresse-t-il ?",
+      "choices": [
+        {
+          "text": "À tous les locataires de l'immeuble",
+          "correct": true,
+          "feedback": "Exact ! *tenants* désigne les locataires (d'un immeuble résidentiel ou commercial)."
+        },
+        {
+          "text": "Aux propriétaires bailleurs uniquement",
+          "correct": false,
+          "feedback": "Contresens : le propriétaire bailleur se dit *landlord*, l'inverse de *tenant*."
+        },
+        {
+          "text": "Aux techniciens chargés des travaux",
+          "correct": false,
+          "feedback": "Faux : les entrepreneurs/techniciens se disent *contractors* ou *technicians*."
+        },
+        {
+          "text": "Aux fournisseurs venant livrer des colis",
+          "correct": false,
+          "feedback": "Faux : les fournisseurs se disent *suppliers* ou *vendors*."
+        }
+      ],
+      "explanation": "En Part 4, les annonces immobilières opposent souvent les *tenants* (locataires) au *landlord* ou au *property manager*.",
+      "source": "Part 4 — Exposés & Annonces"
+    },
+    {
+      "id": "qcm-p4-03",
+      "chapter": "part4",
+      "difficulty": 2,
+      "tags": [
+        "part4",
+        "immobilier"
+      ],
+      "question": "Que fait une entreprise lorsqu'elle décide de *sign a lease* ?",
+      "choices": [
+        {
+          "text": "Elle signe un bail de location",
+          "correct": true,
+          "feedback": "Exact ! *a lease* est un bail (contrat de location de locaux ou de matériel)."
+        },
+        {
+          "text": "Elle signe un chèque de donation",
+          "correct": false,
+          "feedback": "Faux : un don se dit *donation*, pas *lease*."
+        },
+        {
+          "text": "Elle valide une liste d'invités au banquet",
+          "correct": false,
+          "feedback": "Piège sonore : ne pas confondre *lease* (bail) et *list* (liste)."
+        },
+        {
+          "text": "Elle signe l'annulation d'une commande",
+          "correct": false,
+          "feedback": "Faux : une annulation se dit *cancellation*, pas *lease*."
+        }
+      ],
+      "explanation": "Vocabulaire immobilier récurrent : *prospective tenants* (locataires potentiels) → *sign a lease* (signer un bail).",
+      "source": "Part 4 — Exposés & Annonces"
+    },
+    {
+      "id": "qcm-p4-04",
+      "chapter": "part4",
+      "difficulty": 2,
+      "tags": [
+        "part4",
+        "nuance"
+      ],
+      "question": "Dans *\"I misplaced my access card this morning\"*, quelle est la nuance exacte de *to misplace* ?",
+      "choices": [
+        {
+          "text": "Égarer un objet sans savoir où on l'a posé",
+          "correct": true,
+          "feedback": "Exact ! *misplace* indique qu'on a mal posé un objet et qu'on ne le retrouve plus temporairement."
+        },
+        {
+          "text": "Casser définitivement un objet en le faisant tomber",
+          "correct": false,
+          "feedback": "Faux : *misplace* ne signifie pas casser (*break* ou *damage*), mais égarer."
+        },
+        {
+          "text": "Se faire voler un objet par quelqu'un d'autre",
+          "correct": false,
+          "feedback": "Faux : « être volé » se dit *be stolen* ; *misplace* implique sa propre distraction."
+        },
+        {
+          "text": "Remplacer un objet usé par un modèle neuf",
+          "correct": false,
+          "feedback": "Piège morphologique : remplacer = *replace*, alors que *misplace* = mal placer / égarer."
+        }
+      ],
+      "explanation": "Attention au préfixe : *re-place* (remplacer) vs *mis-place* (mal poser → égarer).",
+      "source": "Part 4 — Exposés & Annonces"
+    },
+    {
+      "id": "qcm-p4-05",
+      "chapter": "part4",
+      "difficulty": 2,
+      "tags": [
+        "part4",
+        "piège"
+      ],
+      "question": "Qu'est-ce qu'un *board meeting* dans une grande entreprise ?",
+      "choices": [
+        {
+          "text": "Une réunion du conseil d'administration",
+          "correct": true,
+          "feedback": "Exact ! *board* renvoie ici au *board of directors* (conseil d'administration)."
+        },
+        {
+          "text": "Une réunion debout devant un tableau noir",
+          "correct": false,
+          "feedback": "Piège sur *board* : le tableau noir est *chalkboard*, pas *board meeting*."
+        },
+        {
+          "text": "Une séance d'accueil pour nouveaux stagiaires",
+          "correct": false,
+          "feedback": "Faux : cela correspondrait à *orientation* ou *onboarding*, pas à un *board meeting*."
+        },
+        {
+          "text": "Un banquet informel ouvert à tous les clients",
+          "correct": false,
+          "feedback": "Faux : un *board meeting* est une réunion de direction stratégique réservée aux administrateurs."
+        }
+      ],
+      "explanation": "Bien distinguer les trois sens de *board* dans le vocabulaire du Test 2 : *chalkboard*, *cutting board* et *board meeting*.",
+      "source": "Part 4 — Exposés & Annonces"
+    },
+    {
+      "id": "qcm-p4-06",
+      "chapter": "part4",
+      "difficulty": 2,
+      "tags": [
+        "part4",
+        "médias"
+      ],
+      "question": "Quelle phrase utilise correctement *broadcast* au passif en anglais TOEIC standard ?",
+      "choices": [
+        {
+          "text": "The interview will be broadcast live at 8 p.m.",
+          "correct": true,
+          "feedback": "Exact ! *broadcast* signifie « diffuser » et son participe passé est invariable (*broadcast*)."
+        },
+        {
+          "text": "The interview will be broadcasted live at 8 p.m.",
+          "correct": false,
+          "feedback": "Forme déconseillée au TOEIC standard : *broadcast* est un verbe irrégulier invariable (*broadcast*)."
+        },
+        {
+          "text": "The interview will be broaded live at 8 p.m.",
+          "correct": false,
+          "feedback": "Forme inexistante : le verbe est *to broadcast*, composé de *broad* + *cast*."
+        },
+        {
+          "text": "The interview will be erased live at 8 p.m.",
+          "correct": false,
+          "feedback": "Faux : *erased* signifie « effacé », pas « diffusé »."
+        }
+      ],
+      "explanation": "*broadcast* est à la fois nom (une diffusion/émission) et verbe irrégulier invariable (*broadcast – broadcast – broadcast*).",
+      "source": "Part 4 — Exposés & Annonces"
+    },
+    {
+      "id": "qcm-p4-07",
+      "chapter": "part4",
+      "difficulty": 2,
+      "tags": [
+        "part4",
+        "objet"
+      ],
+      "question": "Un client laisse un message au service après-vente à propos d'une *scratched lens*. Quel est son problème ?",
+      "choices": [
+        {
+          "text": "Le verre ou l'objectif est rayé",
+          "correct": true,
+          "feedback": "Exact ! *scratched* = rayé et *lens* = verre de lunettes, lentille ou objectif photo."
+        },
+        {
+          "text": "Le câble d'alimentation est manquant",
+          "correct": false,
+          "feedback": "Faux : rien n'indique un câble (*power cord*), *lens* concerne une pièce optique."
+        },
+        {
+          "text": "Le colis a été livré à la mauvaise adresse",
+          "correct": false,
+          "feedback": "Faux : *scratched lens* décrit un défaut matériel précis sur l'optique du produit."
+        },
+        {
+          "text": "La facture comporte une erreur de tarif",
+          "correct": false,
+          "feedback": "Faux : une erreur de tarif relèverait de *price estimate* ou *invoice*, pas de *scratched lens*."
+        }
+      ],
+      "explanation": "Les appels au service client (Part 3 et Part 4) mentionnent souvent un produit reçu endommagé, comme une *scratched lens* (appareil photo, lunettes, projecteur).",
+      "source": "Part 4 — Exposés & Annonces"
+    },
+    {
+      "id": "qcm-p4-08",
+      "chapter": "part4",
+      "difficulty": 1,
+      "tags": [
+        "part4",
+        "entreprise"
+      ],
+      "question": "Dans *\"Securing funding is crucial for our European expansion\"*, que signifient *crucial* et *expansion* ?",
+      "choices": [
+        {
+          "text": "Essentiel / déterminant et développement / agrandissement",
+          "correct": true,
+          "feedback": "Exact ! Obtenir un financement est essentiel pour le développement en Europe."
+        },
+        {
+          "text": "Coûteux / cher et réduction des effectifs",
+          "correct": false,
+          "feedback": "Double confusion : cher = *expensive* et réduction = *cuts / downsizing*."
+        },
+        {
+          "text": "Optionnel / secondaire et déménagement local",
+          "correct": false,
+          "feedback": "Contresens : *crucial* signifie indispensable/capital, et *expansion* = croissance/agrandissement."
+        },
+        {
+          "text": "Urgent / accéléré et signature de bail",
+          "correct": false,
+          "feedback": "Faux : accélérer = *expedite* et signer un bail = *sign a lease*."
+        }
+      ],
+      "explanation": "Phrase de synthèse parfaite mêlant 3 mots de la banque : *funding* (financement), *crucial* (essentiel) et *expansion* (développement/agrandissement).",
+      "source": "Part 4 — Exposés & Annonces"
+    }
+  ]
+}
