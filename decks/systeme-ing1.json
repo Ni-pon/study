@@ -1,0 +1,2691 @@
+{
+  "schema_version": 1,
+  "id": "systeme-ing1",
+  "title": "Système d'Exploitation (ING1)",
+  "subtitle": "Introduction, Processus & ELF, Mémoire Virtuelle, Scheduling et Filesystems",
+  "language": "fr",
+  "updated_at": "2026-12-07",
+  "chapters": [
+    {
+      "id": "ch1",
+      "title": "1. Introduction & Noyau"
+    },
+    {
+      "id": "ch2",
+      "title": "2. Processus, ELF & IPC"
+    },
+    {
+      "id": "ch3",
+      "title": "3. Gestion de la Mémoire"
+    },
+    {
+      "id": "ch4",
+      "title": "4. Ordonnancement (Scheduling)"
+    },
+    {
+      "id": "ch5",
+      "title": "5. Systèmes de Fichiers & VFS"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "fc-ch1-01",
+      "chapter": "ch1",
+      "type": "basic",
+      "difficulty": 1,
+      "tags": [
+        "OS",
+        "rôles"
+      ],
+      "front": "Quels sont les **3 grands rôles** d'un système d'exploitation (OS) ?",
+      "back": "1. **Cacher la complexité du matériel** (*hide hardware complexity*).\n2. **Gérer les ressources matérielles** (CPU, mémoire, disque) entre les programmes.\n3. **Assurer l'isolation et la protection** entre processus.",
+      "hint": "Pense à : abstraction, partage, sécurité.",
+      "source": "Cours 1 — What is an Operating System?"
+    },
+    {
+      "id": "fc-ch1-02",
+      "chapter": "ch1",
+      "type": "cloze",
+      "difficulty": 1,
+      "tags": [
+        "privilèges",
+        "x86"
+      ],
+      "text": "Sur architecture x86, le noyau s'exécute en {{Ring 0::mode noyau}} (tout est autorisé) et les applications utilisateur en {{Ring 3::mode utilisateur}} (instructions et mémoire restreintes). Plus le numéro d'anneau est petit, plus les privilèges sont {{élevés}}.",
+      "explanation": "Ainsi, Ring 2 possède plus de privilèges que Ring 3, même si Linux n'utilise en pratique que Ring 0 et Ring 3. Sur ARM, on distingue les modes *supervisor* et *user*.",
+      "source": "Cours 1 — CPU and privilege"
+    },
+    {
+      "id": "fc-ch1-03",
+      "chapter": "ch1",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "root",
+        "piège"
+      ],
+      "front": "L'utilisateur `root` possède-t-il les mêmes privilèges que le noyau (*kernel*) ?",
+      "back": "**Non !** Un processus lancé en `root` reste un processus **userland (Ring 3)**.\n\nIl dispose de droits d'administration accordés *par* le noyau, mais il doit toujours passer par des **syscalls** et ne peut pas exécuter d'instructions privilégiées Ring 0.",
+      "hint": "Distinction entre droits administrateur logiciel et niveau de privilège matériel CPU.",
+      "source": "Cours 1 — CPU and privilege (piège annales)"
+    },
+    {
+      "id": "fc-ch1-04",
+      "chapter": "ch1",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "kernel",
+        "malloc"
+      ],
+      "front": "Quels services essentiels fournit le noyau (*kernel*), et `malloc(3)` en fait-il partie ?",
+      "back": "Le noyau fournit :\n- Pilotes matériels (*device drivers*) et abstraction matérielle\n- Gestion des interruptions, exceptions et *traps*\n- Gestion et allocation mémoire système + protection\n- Création/ordonnancement de processus, **syscalls** et systèmes de fichiers.\n\n**Non**, `malloc(3)` n'est pas un service du noyau : c'est une fonction `libc` en *userland*.",
+      "source": "Cours 1 — Kernel roles"
+    },
+    {
+      "id": "fc-ch1-05",
+      "chapter": "ch1",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "architecture",
+        "noyau"
+      ],
+      "front": "Quelle est la différence fondamentale entre un **noyau monolithique** et un **micro-noyau** ?",
+      "back": "- **Monolithique** : tous les services (FS, réseau, drivers, mémoire, processus) tournent en **Ring 0** dans le noyau → très **rapide**, mais un bug de driver peut faire planter tout le système.\n- **Micro-noyau** : seul le strict minimum (tâches, scheduling, threads, IPC, interruptions) reste en **Ring 0** ; drivers, FS et réseau tournent en **userland** → meilleure **isolation**, mais plus lent (coût IPC).",
+      "source": "Cours 1 — Kernel types"
+    },
+    {
+      "id": "fc-ch1-06",
+      "chapter": "ch1",
+      "type": "cloze",
+      "difficulty": 1,
+      "tags": [
+        "architecture",
+        "Linux"
+      ],
+      "text": "Un noyau permettant d'ajouter et retirer des modules à chaud pendant l'exécution est un noyau {{modulaire}} (exemple : {{Linux}}). Une combinaison des différentes architectures est un noyau {{hybride}} (exemples : Windows, macOS).",
+      "explanation": "Linux est à la base un noyau monolithique rendu modulaire grâce aux modules chargeables dynamiquement.",
+      "source": "Cours 1 — Other kernel types"
+    },
+    {
+      "id": "fc-ch1-07",
+      "chapter": "ch1",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "interruptions",
+        "exceptions"
+      ],
+      "front": "Comparez les **exceptions logicielles (*traps*)** et les **interruptions matérielles** (synchronisation, origine, exemples).",
+      "back": "- **Software Exceptions / Traps** : événements **synchrones**, causés par le logiciel en cours (division par zéro, *page fault*, instruction illégale, *syscall*).\n- **Hardware Interrupts** : événements **asynchrones**, émis par le matériel (horloge/timer, clavier, souris, périphériques d'E/S).",
+      "source": "Cours 1 — Software Exceptions and Hardware Interrupts"
+    },
+    {
+      "id": "fc-ch1-08",
+      "chapter": "ch1",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "PIT",
+        "timer"
+      ],
+      "text": "Le {{PIT::puce horloge}} (*Programmable Interval Timer*) envoie régulièrement des {{timer interrupts}} au CPU, forçant le passage dans le gestionnaire d'interruption du noyau : c'est ce mécanisme qui protège l'OS contre les {{boucles infinies}}.",
+      "explanation": "Sans interruption matérielle d'horloge, un processus exécutant `while (1) {}` monopoliserait le cœur CPU indéfiniment.",
+      "source": "Cours 1 — Timer Interrupt"
+    },
+    {
+      "id": "fc-ch1-09",
+      "chapter": "ch1",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "trap",
+        "syscall"
+      ],
+      "front": "Qu'est-ce qu'une instruction **trap** et quels sont ses deux principaux usages ?",
+      "back": "C'est une instruction assembleur qui déclenche volontairement une **exception logicielle**.\n\nSes 2 usages principaux :\n1. Poser un **point d'arrêt (*breakpoint*)** pour un débogueur.\n2. **Forcer le passage en mode noyau** pour exécuter un **syscall** (`SYSCALL` en x86-64, `INT $0x80` en i386, `SWI 0x0` en ARM, `ECALL` en RISC-V).",
+      "source": "Cours 1 — Trap Instruction & Syscalls"
+    },
+    {
+      "id": "fc-ch1-10",
+      "chapter": "ch1",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "syscall",
+        "x86-64"
+      ],
+      "text": "Pour appeler un syscall sous Linux x86-64, on place son numéro dans {{`%rax`}}, ses 3 premiers arguments dans {{`%rdi`, `%rsi`, `%rdx`}}, puis après le trap la valeur de retour se trouve dans {{`%rax`}}.",
+      "explanation": "Exemples de numéros x86-64 : `0` = `read`, `1` = `write`, `2` = `open`, `3` = `close`, `4` = `stat`.",
+      "source": "Cours 1 — How to Call a Syscall & Syscall Table"
+    },
+    {
+      "id": "fc-ch1-11",
+      "chapter": "ch1",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "syscall",
+        "noyau"
+      ],
+      "front": "Quelles sont les étapes exécutées par le noyau Linux lors d'un syscall (et l'équivalent Windows) ?",
+      "back": "**Linux** : Trap → saut au *kernel trap handler* → sauvegarde des registres → recherche dans la **System Call Table** (`syscall_64.tbl`) → appel de la fonction noyau (ex. `sys_read()`) → restauration des registres → retour (`iret`).\n\n**Windows** : Trap → **SSDT** (*System Service Descriptor Table*) → appel des **SSRs** (*System Service Routines*).",
+      "source": "Cours 1 — How the kernel is processing syscalls"
+    },
+    {
+      "id": "fc-ch1-12",
+      "chapter": "ch1",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "API",
+        "ABI"
+      ],
+      "text": "L'{{API}} définit les spécifications au niveau du **code source** (fonctions, signatures), tandis que l'{{ABI}} définit le niveau **binaire**, notamment les {{conventions d'appel}} (registres, pile) et les formats de fichiers (comme ELF).",
+      "explanation": "On consulte donc l'ABI pour connaître les conventions d'appel (*calling conventions*), et l'API / les pages `man` pour utiliser une fonction en C.",
+      "source": "Cours 1 — ABI and API"
+    },
+    {
+      "id": "fc-ch1-13",
+      "chapter": "ch1",
+      "type": "basic",
+      "difficulty": 1,
+      "tags": [
+        "POSIX",
+        "standards"
+      ],
+      "front": "Qu'est-ce que **POSIX** et quel est son objectif ?",
+      "back": "**POSIX** (*Portable Operating System Interface*) est une **API standardisée** pour les OS de type UNIX.\n\n**Objectif** : permettre à un même programme de fonctionner sur tout OS conforme.\n- Certifiés : macOS (Leopard à Sequoia).\n- Quasi-conformes : Linux, OpenBSD, FreeBSD, Darwin.\n- Compatibilité Windows : Cygwin.",
+      "source": "Cours 1 — Standards : POSIX"
+    },
+    {
+      "id": "fc-ch1-14",
+      "chapter": "ch1",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "FD",
+        "ioctl"
+      ],
+      "text": "Un **File Descriptor** est un indice dans la {{File Descriptor Table}} propre à chaque processus (`0` = `stdin`, `1` = `stdout`, `2` = `stderr`). Pour les opérations spécifiques à un périphérique hors `read`/`write`, son driver implémente l'appel {{`ioctl(2)`}}.",
+      "explanation": "Les entrées de la table de descripteurs d'un processus pointent vers la table globale des fichiers ouverts (*system-wide open-file table*).",
+      "source": "Cours 1 — File Descriptor & Standard operations on devices"
+    },
+    {
+      "id": "fc-ch2-01",
+      "chapter": "ch2",
+      "type": "basic",
+      "difficulty": 1,
+      "tags": [
+        "exécutable",
+        "shebang"
+      ],
+      "front": "Comment un système Unix/Linux identifie-t-il un fichier exécutable par rapport à Windows ?",
+      "back": "- **Windows** se fie à l'**extension** (`.exe`, `.bat`, `.txt`).\n- **Unix/Linux** ignore l'extension et lit les **premiers octets** :\n  - `#!` (*shebang*, ex. `#!/bin/sh`) → lance l'interpréteur indiqué.\n  - `0x7F 'E' 'L' 'F'` (*magic number*) → lance le chargeur ELF (*loader*).",
+      "source": "Cours 2 — What can be executed?"
+    },
+    {
+      "id": "fc-ch2-02",
+      "chapter": "ch2",
+      "type": "cloze",
+      "difficulty": 1,
+      "tags": [
+        "ELF",
+        "ABI"
+      ],
+      "text": "ELF signifie {{Executable and Linkable Format}}. Il fait partie de l'{{ABI}}, est spécifique à un OS, diffère entre 32 et 64 bits, et sert pour les exécutables, les {{fichiers objets (`.o`)}} et les {{bibliothèques partagées (`.so`)}}.",
+      "explanation": "Un fichier ELF n'est donc pas toujours directement exécutable (un `.o` ou un `.so` est aussi au format ELF).",
+      "source": "Cours 2 — ELF"
+    },
+    {
+      "id": "fc-ch2-03",
+      "chapter": "ch2",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "ELF",
+        "header"
+      ],
+      "front": "Que contient l'**ELF Header** (`ElfN_Ehdr`) et combien y en a-t-il par fichier ELF ?",
+      "back": "Il n'y a qu'**un seul ELF Header** au tout début du fichier. Il contient notamment :\n- `e_ident` : *magic number*, 32/64 bits, endianness\n- `e_type` et `e_machine` : type de fichier et architecture CPU\n- `e_entry` : adresse du point d'entrée\n- `e_phoff`/`e_phnum` et `e_shoff`/`e_shnum` : offsets et nombres d'entrées des tables de Program Headers et Section Headers.",
+      "source": "Cours 2 — ELF Header"
+    },
+    {
+      "id": "fc-ch2-04",
+      "chapter": "ch2",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "ELF",
+        "segments",
+        "sections"
+      ],
+      "text": "Dans un ELF, la {{Program Header Table}} décrit les {{Segments}} (utilisés au **chargement/exécution**, ex. `PT_LOAD`), tandis que la {{Section Header Table}} décrit les Sections (utilisées à l'**édition de liens**).",
+      "explanation": "Les Section Headers ne sont donc pas nécessaires pour créer un processus à partir d'un exécutable ; seuls les Program Headers (Segments) le sont.",
+      "source": "Cours 2 — ELF Segments vs Sections"
+    },
+    {
+      "id": "fc-ch2-05",
+      "chapter": "ch2",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "ELF",
+        "sections"
+      ],
+      "front": "Associez les 6 sections ELF principales à leur contenu : `.text`, `.data`, `.bss`, `.rodata`, `.symtab`, `.strtab`.",
+      "back": "- `.text` : code machine exécutable\n- `.data` : données globales/statiques **initialisées**\n- `.bss` : données **non initialisées**\n- `.rodata` : constantes en **lecture seule**\n- `.symtab` : table des symboles\n- `.strtab` : table des chaînes de caractères.",
+      "source": "Cours 2 — ELF Sections"
+    },
+    {
+      "id": "fc-ch2-06",
+      "chapter": "ch2",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "relocation",
+        "PIC"
+      ],
+      "front": "Quels sont les **3 moments** possibles pour fixer les adresses mémoire d'un programme ?",
+      "back": "1. **Compile time** (code absolu) : changer d'adresse impose de recompiler.\n2. **Load time** (code relogeable) : le loader décale toutes les adresses par l'adresse de départ.\n3. **Execution time** (PIC — *Position-Independent Code*) : adresses relatives dans le même segment et tables GOT/PLT entre segments.",
+      "source": "Cours 2 — Program Loading"
+    },
+    {
+      "id": "fc-ch2-07",
+      "chapter": "ch2",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "PIC",
+        "GOT",
+        "PLT"
+      ],
+      "text": "Le code indépendant de la position (`PIC`) utilise la {{GOT (`.got`)}} (*Global Offset Table*) et la {{PLT (`.plt`)}} (*Procedure Linkage Table*) pour accéder à d'autres segments, ce qui permet les bibliothèques dynamiques et l'{{ASLR::randomisation d'adresses}}.",
+      "explanation": "L'ASLR (*Address Space Layout Randomization*) renforce la sécurité en plaçant les segments à des adresses aléatoires à chaque exécution.",
+      "source": "Cours 2 — Program Loading"
+    },
+    {
+      "id": "fc-ch2-08",
+      "chapter": "ch2",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "crt0",
+        "démarrage"
+      ],
+      "front": "Quel est le rôle de **`crt0`** (*C runtime*) au lancement d'un programme C ?",
+      "back": "`crt0` est un petit fichier objet (souvent en assembleur) lié avant la fonction `main()`.\n\nIl est exécuté en premier (`_start` / `e_entry`), réalise l'**initialisation** du programme, appelle `main()`, puis assure le **nettoyage** final et l'appel à `exit`.",
+      "source": "Cours 2 — crt0"
+    },
+    {
+      "id": "fc-ch2-09",
+      "chapter": "ch2",
+      "type": "cloze",
+      "difficulty": 1,
+      "tags": [
+        "init",
+        "PID"
+      ],
+      "text": "Au démarrage de Linux, le noyau lance en premier le programme {{`init`}} qui porte le PID {{1}}. Il met en place l'espace utilisateur en montant les systèmes de fichiers et en lançant les {{daemons}}.",
+      "explanation": "Tous les autres processus sont issus (directement ou indirectement) de `init` via `fork(2)`, formant ainsi un arbre.",
+      "source": "Cours 2 — Process life cycle : init"
+    },
+    {
+      "id": "fc-ch2-10",
+      "chapter": "ch2",
+      "type": "basic",
+      "difficulty": 1,
+      "tags": [
+        "fork",
+        "execve"
+      ],
+      "front": "Que font respectivement `fork(2)` et `execve(2)`, et que retourne `fork(2)` dans le parent et le fils ?",
+      "back": "- **`fork(2)`** duplique le processus courant en un processus fils :\n  - Retourne **`0`** dans le **fils**.\n  - Retourne le **PID du fils** ($>0$) dans le **parent** (ou `-1` en cas d'erreur).\n- **`execve(2)`** remplace le programme en cours d'exécution dans le processus courant par un nouvel exécutable.",
+      "source": "Cours 2 — Process life cycle : fork(2)"
+    },
+    {
+      "id": "fc-ch2-11",
+      "chapter": "ch2",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "pipe",
+        "IPC"
+      ],
+      "text": "Après `int pipe(int pipefd[2])`, `pipefd[0]` est le bout de {{lecture}} et `pipefd[1]` est le bout d'{{écriture}}. Pour relier `stdout` d'un fils au pipe comme dans `cat | head`, on utilise l'appel système {{`dup2(2)`}}.",
+      "explanation": "Il est crucial de fermer les extrémités inutilisées dans chaque processus (notamment `pipefd[1]` côté lecteur pour qu'il puisse détecter la fin de fichier EOF).",
+      "source": "Cours 2 — IPC : Pipes"
+    },
+    {
+      "id": "fc-ch2-12",
+      "chapter": "ch2",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "mkfifo",
+        "IPC"
+      ],
+      "front": "Qu'est-ce qu'un **Named Pipe** (`mkfifo`) et quel est son comportement à l'ouverture (`open`) ?",
+      "back": "C'est un pipe qui **existe dans le système de fichiers** (permettant à deux processus sans lien de parenté de communiquer, ex. client/serveur local).\n\n**Comportement bloquant** : ouvrir un named pipe en lecture (`O_RDONLY`) **bloque** tant qu'un autre processus ne l'ouvre pas en écriture (`O_WRONLY`), et réciproquement.",
+      "source": "Cours 2 — IPC : Named Pipes"
+    },
+    {
+      "id": "fc-ch2-13",
+      "chapter": "ch2",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "socket",
+        "IPC"
+      ],
+      "front": "Comparez les deux types de **Unix Sockets** : *Stream* vs *Datagram*.",
+      "back": "- **Stream socket** : connecté, **fiable**, bidirectionnel, orienté **flux d'octets** (*byte-stream*).\n- **Datagram socket** : **sans connexion** (*connectionless*), **non fiable**, mais **préserve les frontières des messages** (1 `sendto()` = 1 `recvfrom()`).",
+      "source": "Cours 2 — IPC : Unix Socket"
+    },
+    {
+      "id": "fc-ch2-14",
+      "chapter": "ch2",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "socket",
+        "protocole"
+      ],
+      "text": "Pour un **Stream socket**, le serveur exécute dans l'ordre `socket()` → `bind()` → {{`listen()`}} → {{`accept()`}} (qui bloque jusqu'à la connexion d'un client), tandis que le client appelle `socket()` → {{`connect()`}}.",
+      "explanation": "Pour un Datagram socket (sans connexion), le serveur appelle seulement `socket()` → `bind()` → `recvfrom()`, et le client `socket()` → `sendto()`.",
+      "source": "Cours 2 — IPC : Unix Socket"
+    },
+    {
+      "id": "fc-ch3-01",
+      "chapter": "ch3",
+      "type": "basic",
+      "difficulty": 1,
+      "tags": [
+        "mémoire",
+        "hiérarchie"
+      ],
+      "front": "À quel type de stockage le CPU peut-il accéder **directement**, et comment évoluent capacité et vitesse dans la hiérarchie mémoire ?",
+      "back": "Le CPU ne peut accéder directement qu'au **stockage primaire** (mémoire volatile : registres, caches, RAM).\n\nEn descendant la pyramide (registres → cache → RAM → SSD → HDD → bandes), la **capacité augmente** mais le **temps d'accès ralentit**.",
+      "source": "Cours 3 — Different types of memory"
+    },
+    {
+      "id": "fc-ch3-02",
+      "chapter": "ch3",
+      "type": "basic",
+      "difficulty": 1,
+      "tags": [
+        "stack",
+        "heap"
+      ],
+      "front": "Quelles sont les différences entre la **pile (*stack*)** et le **tas (*heap*)** d'un processus ?",
+      "back": "- **Stack** : allocation et libération **automatiques**, variables locales aux fonctions, taille limitée (risque de *stack overflow*), grandit vers les adresses basses.\n- **Heap** : allocation et libération **manuelles** (`malloc`/`free`), données persistantes entre fonctions, grandit vers les adresses hautes.",
+      "source": "Cours 3 — Stack and malloc(3)"
+    },
+    {
+      "id": "fc-ch3-03",
+      "chapter": "ch3",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "segmentation",
+        "pagination",
+        "fragmentation"
+      ],
+      "text": "La {{segmentation}} (blocs contigus de taille variable) souffre de fragmentation {{externe}}, tandis que la {{pagination}} (pages et frames de même taille fixe) élimine la fragmentation externe mais peut induire de la fragmentation {{interne}}.",
+      "explanation": "La fragmentation interne correspond à l'espace inutilisé à la fin de la dernière page allouée à un processus.",
+      "source": "Cours 3 — Segmentation & Virtual Memory"
+    },
+    {
+      "id": "fc-ch3-04",
+      "chapter": "ch3",
+      "type": "basic",
+      "difficulty": 1,
+      "tags": [
+        "MMU",
+        "pagination"
+      ],
+      "front": "Quels sont les **3 rôles** de la **MMU** (*Memory Management Unit*) ?",
+      "back": "1. **Traduction d'adresses** virtuelles → physiques (en parcourant les structures de pagination/segmentation).\n2. **Mise en cache** des traductions (via le **TLB**).\n3. **Vérification des protections mémoire** (droits R/W/X, mode user/kernel).",
+      "source": "Cours 3 — Memory Management Unit"
+    },
+    {
+      "id": "fc-ch3-05",
+      "chapter": "ch3",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "mmap",
+        "syscall"
+      ],
+      "text": "L'appel système le plus direct permettant à un processus utilisateur de demander de la mémoire au noyau est {{`mmap(2)`}} ; en cas d'erreur, il retourne la constante {{`MAP_FAILED`}}.",
+      "explanation": "`malloc(3)` et `calloc(3)` sont des fonctions de la bibliothèque C en userland qui s'appuient en interne sur `mmap(2)` (ou `brk`) lorsque le tas manque de mémoire.",
+      "source": "Cours 3 — mmap(2)"
+    },
+    {
+      "id": "fc-ch3-06",
+      "chapter": "ch3",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "x86",
+        "pagination"
+      ],
+      "text": "En pagination x86 32 bits à 2 niveaux (sans PAE, pages de 4 KiB), une adresse virtuelle se découpe en {{10}} bits de *Page Directory*, {{10}} bits de *Page Table* et {{12}} bits d'*Offset*.",
+      "explanation": "$2^{12} = 4096$ octets = 4 KiB. En hexadécimal, les 3 derniers chiffres correspondent toujours exactement aux 12 bits d'offset.",
+      "source": "Cours 3 — 2-level pagination (x86)"
+    },
+    {
+      "id": "fc-ch3-07",
+      "chapter": "ch3",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "CR3",
+        "pagination"
+      ],
+      "front": "Quel est le rôle du registre **`CR3`** et quand est-il modifié ?",
+      "back": "- `CR3` pointe vers la **racine des structures de pagination** (*Page Directory* / PML4) du processus actif.\n- Il est configuré **exclusivement par le noyau** (jamais par un processus userland).\n- Il est **modifié à chaque *context switch*** vers un autre processus, ce qui vide automatiquement le TLB.",
+      "source": "Cours 3 — 2-level pagination & Cours 4"
+    },
+    {
+      "id": "fc-ch3-08",
+      "chapter": "ch3",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "pagination",
+        "performance"
+      ],
+      "front": "Pourquoi la traduction d'une adresse virtuelle est-elle **coûteuse** sans cache (en x86 et x86-64) ?",
+      "back": "Parce que **chaque niveau de pagination ajoute un accès complet à la RAM** :\n- En **x86** (2 niveaux) : **3 accès RAM** (PD + PT + donnée).\n- En **x86-64** (4 niveaux de 9 bits) : **5 accès RAM** (PML4 + PDPT + PD + PT + donnée).\n\nDe plus, réduire la taille des pages augmente la mémoire requise pour stocker les tables de pages.",
+      "source": "Cours 3 — TLB"
+    },
+    {
+      "id": "fc-ch3-09",
+      "chapter": "ch3",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "TLB",
+        "cache"
+      ],
+      "text": "Le {{TLB}} (*Translation Lookaside Buffer*) est un {{cache CPU}} qui mémorise les traductions récentes page → frame ; il est rempli par le matériel et totalement vidé (*flushed*) lors d'une écriture dans {{`CR3`}}.",
+      "explanation": "Le TLB n'est ni une structure de pagination en RAM, ni rempli manuellement par le noyau, et il n'est pas vidé lors d'une simple écriture mémoire.",
+      "source": "Cours 3 — Translation Lookaside Buffer (TLB)"
+    },
+    {
+      "id": "fc-ch3-10",
+      "chapter": "ch3",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "Linux",
+        "proc"
+      ],
+      "front": "Comment le noyau Linux suit-il les zones mémoire d'un processus et comment les inspecter en ligne de commande ?",
+      "back": "Le noyau maintient une liste de structures **`struct vm_area_struct`** (permissions, fichier associé, validité, promesses d'allocation).\n\nOn peut les afficher via **`cat /proc/<pid>/maps`** (ex. `/proc/1/maps`).",
+      "source": "Cours 3 — Memory tracking in Kernel"
+    },
+    {
+      "id": "fc-ch3-11",
+      "chapter": "ch3",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "page-fault",
+        "SIGSEGV"
+      ],
+      "text": "Lors d'un accès mémoire invalide, le registre {{`CR2`}} stocke l'adresse fautive et le {{CPU}} lève une *Page Fault* vers le noyau ; si l'accès est illégal, le {{noyau}} envoie le signal {{`SIGSEGV`}} au processus.",
+      "explanation": "Attention à ne pas inverser les acteurs : le CPU ne génère jamais de signal POSIX, et le noyau ne génère pas la Page Fault.",
+      "source": "Cours 3 — Page Fault"
+    },
+    {
+      "id": "fc-ch3-12",
+      "chapter": "ch3",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "swapping",
+        "on-demand",
+        "zero-page"
+      ],
+      "front": "Comment fonctionnent **Swapping**, **On-Demand Paging** et **Zero-Page** grâce aux *Page Faults* ?",
+      "back": "- **Swapping** : la frame est copiée sur disque (*backing store*) et marquée invalide ; au prochain accès, une Page Fault la recharge en RAM et relance l'instruction.\n- **On-Demand Paging** : `mmap` ne mappe pas de frame tout de suite ; le mapping physique a lieu au **premier accès** (lecture ou écriture).\n- **Zero-Page** : les nouvelles pages pointent vers une unique page de zéros en lecture seule ; une vraie frame n'est allouée qu'à la **première écriture**.",
+      "source": "Cours 3 — Page Fault Magic"
+    },
+    {
+      "id": "fc-ch3-13",
+      "chapter": "ch3",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "CoW",
+        "fork",
+        "OOM"
+      ],
+      "front": "Comment fonctionne le **Copy-on-Write (CoW)** avec `fork(2)`, et quand intervient l'**OOM Killer** ?",
+      "back": "- **CoW** : après `fork(2)`, parent et fils partagent les mêmes frames physiques en **lecture seule**. Dès que l'un écrit dans une page, une Page Fault déclenche la copie de *cette seule page* vers une nouvelle frame (d'où la même adresse virtuelle `&x` contenant deux valeurs différentes !).\n- **OOM Killer** : l'allocation paresseuse pouvant promettre plus que la RAM disponible, si RAM **et** swap sont saturés, l'OOM Killer tue un processus (souvent le plus gourmand) pour libérer de la mémoire.",
+      "source": "Cours 3 — CoW & OOM Killer"
+    },
+    {
+      "id": "fc-ch3-14",
+      "chapter": "ch3",
+      "type": "cloze",
+      "difficulty": 3,
+      "tags": [
+        "PAE",
+        "x86"
+      ],
+      "text": "Avec **PAE** (*Page Address Extension*) sur x86 32 bits, l'espace virtuel par processus reste de {{$4\\text{ GiB}$ ($2^{32}$)}}, mais l'espace physique atteint {{$64\\text{ GiB}$ ($2^{36}$)}} grâce à des entrées de 64 bits et un découpage à 3 niveaux : {{`2 + 9 + 9 + 12`}} bits.",
+      "explanation": "Limites de PAE : chaque processus individuel reste bloqué à 4 GiB de mémoire virtuelle, et le niveau supplémentaire (PDPTE) ajoute un accès mémoire sans TLB.",
+      "source": "Cours 3 — PAE on x86"
+    },
+    {
+      "id": "fc-ch4-01",
+      "chapter": "ch4",
+      "type": "basic",
+      "difficulty": 1,
+      "tags": [
+        "vocabulaire",
+        "scheduling"
+      ],
+      "front": "Quelle différence y a-t-il entre **Program**, **Process**, **Task** et **CPU** dans le contexte de l'ordonnancement ?",
+      "back": "- **Program** : objet statique et **passif** (code + données sur disque).\n- **Process** : programme en cours d'exécution (**actif**), pouvant aussi être vu comme un groupe de threads.\n- **Task** : unité ordonnancée par le scheduler (processus ou thread).\n- **CPU** : synonyme de processeur / cœur (*core*) dans ce cours.",
+      "source": "Cours 4 — Vocabulary"
+    },
+    {
+      "id": "fc-ch4-02",
+      "chapter": "ch4",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "task_struct",
+        "PCB"
+      ],
+      "text": "Le noyau Linux représente chaque tâche par une structure {{`task_struct`}} (`PEB` sous Windows, `struct task` sous Darwin). Elle stocke son état, son PID, ses mappings mémoire, ses {{registres CPU}} et son pointeur {{`CR3`::Page Directory Base Pointer}}.",
+      "explanation": "Toutes ces informations permettent au noyau de suspendre une tâche et de la reprendre intacte plus tard.",
+      "source": "Cours 4 — Kernel representation"
+    },
+    {
+      "id": "fc-ch4-03",
+      "chapter": "ch4",
+      "type": "basic",
+      "difficulty": 1,
+      "tags": [
+        "context-switch",
+        "PCB"
+      ],
+      "front": "Que fait exactement le noyau lors d'un **Context Switch** entre un processus `P0` et un processus `P1` ?",
+      "back": "1. Une interruption ou un trap met `P0` en pause.\n2. Le noyau **sauvegarde l'état** (registres, compteur ordinal) de `P0` dans `PCB[0]`.\n3. Le noyau **charge l'état** de `P1` depuis `PCB[1]` (y compris `CR3`, ce qui vide le TLB).\n4. Le CPU reprend l'exécution de `P1`.\n\n*Attention* : le context switch consomme du temps CPU sans faire avancer les programmes (*overhead*).",
+      "source": "Cours 4 — Context Switch"
+    },
+    {
+      "id": "fc-ch4-04",
+      "chapter": "ch4",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "critères",
+        "scheduler"
+      ],
+      "text": "Un bon algorithme d'ordonnancement cherche à **maximiser** {{CPU utilization et throughput}} et à **minimiser** {{turnaround time, waiting time et response time}}.",
+      "explanation": "Ces critères étant souvent contradictoires, il n'existe pas d'algorithme universellement optimal : chaque cas d'usage a son algorithme.",
+      "source": "Cours 4 — Scheduling Algorithms : Constraints"
+    },
+    {
+      "id": "fc-ch4-05",
+      "chapter": "ch4",
+      "type": "basic",
+      "difficulty": 1,
+      "tags": [
+        "préemption",
+        "quantum"
+      ],
+      "front": "Quelle différence y a-t-il entre ordonnancement **non-préemptif** et **préemptif**, et qu'est-ce qu'un **quantum** ?",
+      "back": "- **Non-préemptif** : le processus doit céder volontairement le CPU (*yield*) ou se terminer.\n- **Préemptif** : le noyau interrompt de force la tâche à la fin de son **quantum** (*time-slice*, tranche de temps allouée avant préemption).\n\nEn préemptif, chaque processus ignore le multitâche et croit tourner seul.",
+      "source": "Cours 4 — Nonpreemptive vs Preemptive"
+    },
+    {
+      "id": "fc-ch4-06",
+      "chapter": "ch4",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "IO-bound",
+        "CPU-bound"
+      ],
+      "text": "Une tâche {{I/O-bound}} possède de {{courts}} bursts CPU et de longues opérations d'E/S, tandis qu'une tâche {{CPU-bound}} possède de longs bursts CPU. En interactif, on donne une priorité plus élevée aux tâches {{I/O-bound}}.",
+      "explanation": "Lorsqu'une tâche attend une I/O, le noyau la préempte immédiatement pour ne pas gaspiller le CPU.",
+      "source": "Cours 4 — Types of Tasks"
+    },
+    {
+      "id": "fc-ch4-07",
+      "chapter": "ch4",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "états",
+        "transitions"
+      ],
+      "front": "Quels sont les **5 états** de la *Task State Machine* et les **6 transitions** qui les relient ?",
+      "back": "États : **New**, **Ready**, **Running**, **Waiting (Blocked)**, **Terminated**.\n\nTransitions :\n- `New` → `Ready` : *admitted*\n- `Ready` → `Running` : *dispatch*\n- `Running` → `Ready` : *interrupt*\n- `Running` → `Waiting` : *I/O or event wait*\n- `Waiting` → `Ready` : *I/O or event completion*\n- `Running` → `Terminated` : *exit*.",
+      "source": "Cours 4 — Task State Machine"
+    },
+    {
+      "id": "fc-ch4-08",
+      "chapter": "ch4",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "queues",
+        "I/O",
+        "piège"
+      ],
+      "text": "Lorsqu'une tâche bloquée sur une I/O voit son événement se terminer, elle quitte la *wait queue* pour rejoindre la {{Ready queue}} (elle ne passe **jamais** directement en {{Running}}).",
+      "explanation": "Elle attend ensuite son tour pour être sélectionnée (*dispatched*) par le scheduler.",
+      "source": "Cours 4 — Less naive approach"
+    },
+    {
+      "id": "fc-ch4-09",
+      "chapter": "ch4",
+      "type": "basic",
+      "difficulty": 1,
+      "tags": [
+        "FCFS",
+        "SCHED_FIFO"
+      ],
+      "front": "Comment fonctionne **FCFS** (*First Come First Served*, `SCHED_FIFO`) et quel est son principal défaut ?",
+      "back": "C'est un algorithme **non-préemptif** : une tâche garde le CPU jusqu'à sa fin, un `yield` volontaire ou une attente d'I/O.\n\n- **Adapté** aux traitements par lots (*batch*).\n- **Mauvais pour l'interactif** : une tâche courte/I/O qui se réveille reste bloquée derrière de longs calculs CPU.",
+      "source": "Cours 4 — FCFS"
+    },
+    {
+      "id": "fc-ch4-10",
+      "chapter": "ch4",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "Round-Robin",
+        "quantum"
+      ],
+      "front": "Comment fonctionne **Round-Robin (RR)** et quel compromis pose le choix de la taille du **quantum** ?",
+      "back": "C'est un FCFS **préemptif** : chaque tâche reçoit un quantum, puis retourne en fin de *ready queue* (meilleur *response time* que FCFS).\n\n- **Quantum trop petit** → trop de *context switches*, le surcoût (*overhead*) explose.\n- **Quantum trop grand** → on retombe dans les défauts de **FCFS**.",
+      "source": "Cours 4 — Round-Robin"
+    },
+    {
+      "id": "fc-ch4-11",
+      "chapter": "ch4",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "priorités",
+        "Linux"
+      ],
+      "front": "Comment fonctionnent les **Multiple Priority Queues** ?",
+      "back": "On maintient **plusieurs *ready queues*** distinctes par niveau de priorité (ex. *real time*, *system*, *interactive*, *batch*).\n\nChaque file peut appliquer sa propre politique d'ordonnancement, et un arbitrage s'effectue entre les files. **Linux utilise des files multi-priorités.**",
+      "source": "Cours 4 — Multiple Priority Queue"
+    },
+    {
+      "id": "fc-ch4-12",
+      "chapter": "ch4",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "CFS",
+        "Linux"
+      ],
+      "text": "L'ordonnanceur par défaut de Linux (**CFS**, `{{SCHED_NORMAL}}`) suit le temps virtuel (`{{vruntime}}`) dans un {{arbre rouge-noir}} et choisit la tâche au plus petit `vruntime`. Plus une tâche est prioritaire, plus son `vruntime` avance {{lentement}}.",
+      "explanation": "Les tâches I/O-bound dorment souvent, gardent un `vruntime` très faible et sont donc naturellement privilégiées dès leur réveil.",
+      "source": "Cours 4 — Completely Fair Scheduling (CFS)"
+    },
+    {
+      "id": "fc-ch4-13",
+      "chapter": "ch4",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "temps-réel",
+        "FreeRTOS"
+      ],
+      "front": "Comment fonctionne l'ordonnanceur par défaut de **FreeRTOS** et quel risque entraîne-t-il ?",
+      "back": "Il utilise du **Round-Robin avec files de priorités** et exécute **toujours** la tâche de plus haute priorité (pour respecter des *deadlines* critiques, ex. capteur ABS).\n\n**Risque** : la **famine (*starvation*)** — si une tâche haute priorité tourne sans cesse, les tâches moins prioritaires ne tournent jamais. Elles doivent donc être courtes et *event-driven*.",
+      "source": "Cours 4 — Real-time scheduling"
+    },
+    {
+      "id": "fc-ch4-14",
+      "chapter": "ch4",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "SMP",
+        "load-balancing"
+      ],
+      "text": "En {{SMP}} (*Symmetric Multiprocessing*), chaque cœur possède sa propre *run queue* privée, ce qui évite les {{goulots d'étranglement}} et optimise le {{cache CPU}}. Le {{Load Balancing}} migre les tâches d'un cœur surchargé vers les autres.",
+      "explanation": "Chaque CPU s'auto-ordonnance (contrairement au multiprocessing asymétrique à file unique centrale).",
+      "source": "Cours 4 — Multi-processor Scheduling"
+    },
+    {
+      "id": "fc-ch5-01",
+      "chapter": "ch5",
+      "type": "basic",
+      "difficulty": 1,
+      "tags": [
+        "HDD",
+        "seek-time"
+      ],
+      "front": "Qu'est-ce que le **seek time** sur un disque dur mécanique (HDD) et quelle en est la conséquence sur les accès ?",
+      "back": "Le **seek time** est le temps nécessaire au bras mécanique pour déplacer la tête de lecture/écriture jusqu'au cylindre voulu.\n\nÉtant très lent (électromécanique), l'**accès séquentiel** est largement préféré à l'**accès aléatoire**.",
+      "source": "Cours 5 — Hard Disk Drive"
+    },
+    {
+      "id": "fc-ch5-02",
+      "chapter": "ch5",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "SSD",
+        "NVM"
+      ],
+      "text": "Sur une mémoire non volatile électronique ({{NVM / SSD}}), les données ne peuvent pas être {{écrasées sur place}} : la modification est copiée dans une nouvelle cellule libre et le {{garbage collection}} efface ensuite de grands blocs inutilisés.",
+      "explanation": "L'accès électronique est beaucoup plus rapide que l'électromécanique d'un HDD, mais impose cette gestion spécifique des cellules NAND.",
+      "source": "Cours 5 — Non-Volatile Memory (NVM)"
+    },
+    {
+      "id": "fc-ch5-03",
+      "chapter": "ch5",
+      "type": "basic",
+      "difficulty": 1,
+      "tags": [
+        "block-layer",
+        "LBA"
+      ],
+      "front": "Que désignent **Block Device**, **LBA**, **Controller** et **Block Layer** ?",
+      "back": "- **Block Device** : périphérique découpé en blocs de taille fixe.\n- **LBA** (*Logical Block Address*) : adresse logique du bloc fournie à chaque opération.\n- **Controller** : composant matériel qui reçoit les ordres du noyau (le noyau ne parle jamais directement aux disques).\n- **Block Layer** : couche noyau offrant une abstraction générique pour tous les block devices.",
+      "source": "Cours 5 — Some Similarities & Block Layer"
+    },
+    {
+      "id": "fc-ch5-04",
+      "chapter": "ch5",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "MBR",
+        "GPT",
+        "partitions"
+      ],
+      "text": "**MBR** (BIOS, premier secteur de 512 octets) limite à {{4 partitions primaires}} et {{$2\\text{ TiB}$}} max, tandis que **GPT** (EFI, tables dupliquées + ESP) gère jusqu'à {{128 entrées et $8\\text{ ZiB}$}}.",
+      "explanation": "Dans MBR, pour dépasser 4 partitions on utilise une *extended partition* qui pointe vers une table secondaire.",
+      "source": "Cours 5 — Partition layouts : MBR & GPT"
+    },
+    {
+      "id": "fc-ch5-05",
+      "chapter": "ch5",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "superblock",
+        "FS"
+      ],
+      "front": "Que contient le **Superblock** d'un système de fichiers et pourquoi est-il dupliqué ?",
+      "back": "Il contient les **métadonnées globales du système de fichiers** : taille totale, taille des blocs, nombre de blocs libres, état du FS et entrée du répertoire racine (`/`).\n\nS'il est corrompu, **tout le système de fichiers devient illisible** : il est donc dupliqué plusieurs fois sur le disque.",
+      "source": "Cours 5 — Filesystem : Superblock"
+    },
+    {
+      "id": "fc-ch5-06",
+      "chapter": "ch5",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "inode",
+        "piège"
+      ],
+      "front": "Que contient un **Inode** (*file-control block*) sous Linux, et quelle information fondamentale n'y figure **jamais** ?",
+      "back": "Un inode (préalloué à la création du FS) contient :\n- Dates (accès, écriture, création), ACLs, propriétaire, groupe, taille du fichier.\n- Pointeurs vers les blocs de données (directs + indirects simples, doubles, triples).\n\n**Il ne contient JAMAIS le nom du fichier !**",
+      "source": "Cours 5 — Filesystem : Inodes"
+    },
+    {
+      "id": "fc-ch5-07",
+      "chapter": "ch5",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "directory",
+        "inode"
+      ],
+      "text": "Sous Unix, un {{répertoire}} est lui-même un {{fichier}} (il possède son propre inode) dont le contenu associe chaque {{nom de fichier}} à un numéro d'inode (ainsi que son type).",
+      "explanation": "C'est cette séparation nom (dans le répertoire) / métadonnées (dans l'inode) qui rend possibles les *hard links*.",
+      "source": "Cours 5 — Filesystem : Directories"
+    },
+    {
+      "id": "fc-ch5-08",
+      "chapter": "ch5",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "directory",
+        "structures"
+      ],
+      "front": "Comparez les deux structures classiques pour stocker les entrées d'un répertoire : **liste linéaire** vs **table de hachage**.",
+      "back": "- **Liste linéaire** : simple et peu gourmande en espace, mais **recherche linéaire lente** quand le dossier contient beaucoup de fichiers.\n- **Table de hachage** : **recherche rapide**, mais s'adapte difficilement aux augmentations de taille.",
+      "source": "Cours 5 — Filesystem : Directories"
+    },
+    {
+      "id": "fc-ch5-09",
+      "chapter": "ch5",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "hardlink",
+        "symlink",
+        "piège"
+      ],
+      "front": "Quelle différence précise existe entre un **Hard link** et un **Soft link (symlink)** ?",
+      "back": "- **Hard link** : plusieurs entrées de répertoire pointent vers le **même numéro d'inode** (nom → inode). Impossible de traverser deux systèmes de fichiers différents.\n- **Soft link (symlink)** : associe un nom à un **autre nom/chemin** (nom → chemin). Peut pointer vers un autre système de fichiers, mais casse si la cible disparaît.",
+      "source": "Cours 5 — Directories & Filesystem Summary"
+    },
+    {
+      "id": "fc-ch5-10",
+      "chapter": "ch5",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "free-space",
+        "optimisations"
+      ],
+      "text": "Pour suivre les blocs libres, le {{bit vector}} est lent sur grands disques ; la {{liste chaînée}} donne vite le premier bloc libre et s'accélère pour de grosses allocations via le {{grouping}} (lien vers $n$ blocs libres) ou le {{counting}} (compteur de blocs contigus).",
+      "explanation": "Le *counting* est particulièrement efficace quand des blocs libres contigus sont alloués et libérés ensemble.",
+      "source": "Cours 5 — Optimizations : Free-Space List"
+    },
+    {
+      "id": "fc-ch5-11",
+      "chapter": "ch5",
+      "type": "basic",
+      "difficulty": 1,
+      "tags": [
+        "caching",
+        "optimisations"
+      ],
+      "front": "Quels éléments un système de fichiers met-il en **cache** en RAM pour accélérer les accès ?",
+      "back": "1. Les **répertoires** en cours d'utilisation.\n2. La **free-space list**.\n3. Les **blocs utilisés** récemment.\n4. Pour un accès séquentiel, les **blocs suivants** (*read-ahead*).",
+      "source": "Cours 5 — Optimizations : Caching"
+    },
+    {
+      "id": "fc-ch5-12",
+      "chapter": "ch5",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "journaling",
+        "crash"
+      ],
+      "front": "Quelles sont les **4 étapes** du **Journaling** pour accélérer la reprise après un crash ?",
+      "back": "1. Écrire toutes les modifications de métadonnées dans un **journal (*log*)**.\n2. Rejouer les modifications dans les vraies structures du système de fichiers.\n3. Marquer les modifications comme terminées dans le journal.\n4. Après un crash : il suffit de **compléter les transactions inachevées** du journal.",
+      "source": "Cours 5 — Optimizations : Journaling"
+    },
+    {
+      "id": "fc-ch5-13",
+      "chapter": "ch5",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "ZFS",
+        "btrfs"
+      ],
+      "text": "Les systèmes de fichiers avancés comme {{ZFS}} et {{btrfs}} intègrent la gestion de volumes logiques, le {{checksumming}}, le *Copy-on-Write* (snapshots) et le RAID logiciel.",
+      "explanation": "Ils fusionnent le rôle traditionnel du système de fichiers et celui d'un gestionnaire de volumes.",
+      "source": "Cours 5 — Advanced Features"
+    },
+    {
+      "id": "fc-ch5-14",
+      "chapter": "ch5",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "VFS",
+        "procfs"
+      ],
+      "front": "Que signifie vraiment « *Everything is a file* » avec le **VFS**, et comment fonctionne `/proc/` (`procfs`) ?",
+      "back": "Cela signifie que de nombreux objets (vrais fichiers, sockets Unix, named pipes, périphériques, partitions, `sysfs`, `procfs`) sont **abstraits en objets *file-like*** manipulables via des descripteurs de fichiers.\n\nDans **`/proc/`**, rien n'est stocké sur disque : lors d'un `read()` (ex. `/proc/cpuinfo`, `/proc/33/maps`), le noyau **génère le contenu à la volée**.",
+      "source": "Cours 5 — Virtual File System & procfs"
+    }
+  ],
+  "qcm": [
+    {
+      "id": "qcm-ch1-01",
+      "chapter": "ch1",
+      "difficulty": 2,
+      "tags": [
+        "privilèges",
+        "rings",
+        "piège"
+      ],
+      "question": "Parmi les affirmations suivantes sur les privilèges CPU et les noyaux, laquelle est exacte ?",
+      "choices": [
+        {
+          "text": "Sur architecture x86, Ring 2 dispose de plus de privilèges que Ring 3.",
+          "correct": true,
+          "feedback": "Exact ! Sur x86, les privilèges décroissent de Ring 0 (noyau) à Ring 3 (applications) : Ring 0 > Ring 1 > Ring 2 > Ring 3."
+        },
+        {
+          "text": "L'utilisateur `root` dispose des mêmes privilèges matériels que le noyau.",
+          "correct": false,
+          "feedback": "Piège classique : un processus lancé par `root` tourne toujours en mode utilisateur (Ring 3) et doit passer par des syscalls."
+        },
+        {
+          "text": "Les noyaux monolithiques sont plus lents que les micro-noyaux car ils sont plus lourds.",
+          "correct": false,
+          "feedback": "Faux : c'est l'inverse ! Un noyau monolithique est généralement plus rapide car il évite de nombreux échanges IPC et changements de contexte."
+        },
+        {
+          "text": "La séparation user/kernel empêche techniquement toute infection possible du noyau.",
+          "correct": false,
+          "feedback": "Faux : elle réduit la surface d'attaque, mais une faille noyau ou un pilote malveillant chargé en Ring 0 peut compromettre le noyau."
+        }
+      ],
+      "explanation": "Retenir les 3 règles clés : ordre des anneaux (`Ring 0 > Ring 1 > Ring 2 > Ring 3`), `root` reste en Ring 3, et le noyau monolithique privilégie la performance.",
+      "source": "Cours 1 — CPU and privilege & Kernel types"
+    },
+    {
+      "id": "qcm-ch1-02",
+      "chapter": "ch1",
+      "difficulty": 2,
+      "tags": [
+        "kernel",
+        "services",
+        "malloc"
+      ],
+      "question": "Quels services sont directement fournis par le noyau (*kernel*) ?",
+      "choices": [
+        {
+          "text": "La gestion de la mémoire et l'allocation mémoire système",
+          "correct": true,
+          "feedback": "Exact : le noyau alloue des pages physiques, gère les tables de pages et assure la protection mémoire."
+        },
+        {
+          "text": "Les pilotes matériels (*device drivers*) et les appels système (*syscalls*)",
+          "correct": true,
+          "feedback": "Exact : les drivers abstraient le matériel et les syscalls constituent les points d'entrée du noyau."
+        },
+        {
+          "text": "La fonction d'allocation dynamique `malloc(3)` de la bibliothèque C",
+          "correct": false,
+          "feedback": "Piège classique : `malloc(3)` est une fonction *userland* (dans la `libc`) qui appelle des syscalls comme `mmap(2)` en coulisses."
+        },
+        {
+          "text": "L'exécution directe de chacune des instructions machine des processus utilisateur",
+          "correct": false,
+          "feedback": "Faux : c'est le processeur (CPU) qui exécute directement les instructions des processus utilisateur en Ring 3, pas le noyau."
+        }
+      ],
+      "explanation": "Le noyau gère la mémoire, les drivers, les processus, le FS et les syscalls, mais `malloc(3)` est en userland et le CPU exécute les instructions.",
+      "source": "Cours 1 — Kernel roles"
+    },
+    {
+      "id": "qcm-ch1-03",
+      "chapter": "ch1",
+      "difficulty": 2,
+      "tags": [
+        "monolithique",
+        "microkernel"
+      ],
+      "question": "Quelle description correspond exactement à l'architecture d'un **noyau monolithique** ?",
+      "choices": [
+        {
+          "text": "Les services système et drivers tournent tous en mode noyau ; user et kernel partagent le même espace mémoire avec des droits d'accès distincts.",
+          "correct": true,
+          "feedback": "Exact ! Dans un noyau monolithique, FS, réseau, drivers et gestion mémoire font tous partie du noyau en Ring 0."
+        },
+        {
+          "text": "Seuls IPC, scheduling et interruptions restent dans le noyau ; réseau, drivers et systèmes de fichiers tournent en serveurs userland.",
+          "correct": false,
+          "feedback": "Faux : c'est la définition exacte d'un **micro-noyau** (*microkernel*), pas d'un noyau monolithique."
+        },
+        {
+          "text": "Les services noyau tournent en userland avec des privilèges spéciaux leur permettant de piloter le matériel sans passer en Ring 0.",
+          "correct": false,
+          "feedback": "Faux : en mode utilisateur (Ring 3), l'accès direct au matériel est bloqué par le CPU."
+        },
+        {
+          "text": "Chaque composant du noyau tourne dans sa propre machine virtuelle matérielle isolée afin d'éviter tout partage de mémoire.",
+          "correct": false,
+          "feedback": "Faux : un noyau monolithique regroupe au contraire tous les services noyau dans un même espace privilégié."
+        }
+      ],
+      "explanation": "Ne pas confondre monolithique (tout en Ring 0, rapide) et micro-noyau (services déportés en userland, plus isolé).",
+      "source": "Cours 1 — Kernel types"
+    },
+    {
+      "id": "qcm-ch1-04",
+      "chapter": "ch1",
+      "difficulty": 2,
+      "tags": [
+        "kernel",
+        "erreur",
+        "crash"
+      ],
+      "question": "Une erreur survenant dans un composant noyau provoque-t-elle une panne totale du système ?",
+      "choices": [
+        {
+          "text": "Cela dépend du type d'architecture du noyau (monolithique vs micro-noyau).",
+          "correct": true,
+          "feedback": "Exact : dans un micro-noyau, un driver défaillant tourne en userland et peut être redémarré sans planter tout l'OS."
+        },
+        {
+          "text": "Cela dépend de la gravité et de la nature de l'erreur rencontrée.",
+          "correct": true,
+          "feedback": "Exact : certaines erreurs non fatales peuvent être gérées ou contenues, tandis qu'une corruption critique provoque un *kernel panic*."
+        },
+        {
+          "text": "Oui, absolument toute erreur noyau entraîne systématiquement un arrêt immédiat.",
+          "correct": false,
+          "feedback": "Trop absolu : tout dépend à la fois de la gravité de l'erreur et du type de noyau."
+        },
+        {
+          "text": "Non, une erreur noyau se limite toujours à tuer uniquement le processus courant.",
+          "correct": false,
+          "feedback": "Faux : une erreur critique en Ring 0 dans un noyau monolithique peut bel et bien faire planter toute la machine."
+        }
+      ],
+      "explanation": "L'impact d'une erreur dépend à la fois de la nature de l'erreur et de l'architecture du noyau (monolithique vs micro-noyau).",
+      "source": "Cours 1 — What is a Kernel?"
+    },
+    {
+      "id": "qcm-ch1-05",
+      "chapter": "ch1",
+      "difficulty": 2,
+      "tags": [
+        "concurrence",
+        "parallélisme"
+      ],
+      "question": "Sur une machine équipée d'un **seul cœur CPU**, comment un processus utilisateur et le noyau peuvent-ils s'exécuter ?",
+      "choices": [
+        {
+          "text": "En concurrence sur le même cœur, car le CPU bascule sans cesse entre mode utilisateur et mode noyau.",
+          "correct": true,
+          "feedback": "Exact ! La concurrence (*concurrency*) s'obtient sur un seul cœur par alternance rapide (interruptions, syscalls)."
+        },
+        {
+          "text": "En parallélisme vrai sur le même cœur, en exécutant simultanément deux flux d'instructions indépendants.",
+          "correct": false,
+          "feedback": "Piège classique : le parallélisme vrai (*in parallel*) au même instant t nécessite au moins deux cœurs CPU."
+        },
+        {
+          "text": "Uniquement si l'ordinateur possède au moins deux cœurs, un cœur étant bloqué définitivement par le noyau.",
+          "correct": false,
+          "feedback": "Faux : un seul cœur suffit parfaitement pour faire tourner un OS complet et des dizaines de processus en concurrence."
+        },
+        {
+          "text": "Séquentiellement sans retour, le noyau ne reprenant la main qu'une fois le processus utilisateur terminé.",
+          "correct": false,
+          "feedback": "Faux : le noyau reprend constamment la main via les interruptions matérielles (PIT, E/S) et les syscalls."
+        }
+      ],
+      "explanation": "Distinction fondamentale : sur 1 cœur, l'exécution est **concurrente** (*concurrently*), jamais **parallèle** (*in parallel*).",
+      "source": "Cours 1 — Timer Interrupt & Syscalls"
+    },
+    {
+      "id": "qcm-ch1-06",
+      "chapter": "ch1",
+      "difficulty": 1,
+      "tags": [
+        "interruptions",
+        "clavier"
+      ],
+      "question": "Que se passe-t-il lorsqu'on appuie sur une touche du clavier pendant qu'un processus utilisateur s'exécute ?",
+      "choices": [
+        {
+          "text": "Une interruption matérielle est émise, le processus est mis en pause et le noyau traite l'événement en mode noyau.",
+          "correct": true,
+          "feedback": "Exact ! Le clavier déclenche une *hardware interrupt* asynchrone qui suspend le processus et exécute l'*interrupt handler* en Ring 0."
+        },
+        {
+          "text": "Une exception logicielle synchrone est levée et traitée après la fin du prochain quantum d'horloge.",
+          "correct": false,
+          "feedback": "Faux : le clavier est un périphérique externe (interruption matérielle asynchrone), traitée immédiatement sans attendre le timer."
+        },
+        {
+          "text": "Le clavier envoie directement un signal POSIX au processus pour lui demander de céder le CPU.",
+          "correct": false,
+          "feedback": "Faux : le matériel ne connaît pas les signaux POSIX ; il envoie des interruptions électriques au CPU."
+        },
+        {
+          "text": "Toutes les autres interruptions matérielles sont définitivement masquées jusqu'à la fin du programme utilisateur.",
+          "correct": false,
+          "feedback": "Faux : le gestionnaire d'interruption rend rapidement la main et ne masque pas les interruptions pendant tout le programme."
+        }
+      ],
+      "explanation": "Touche clavier = *hardware interrupt* asynchrone → pause du processus userland → traitement par le *handler* en Ring 0.",
+      "source": "Cours 1 — Interrupt Handler"
+    },
+    {
+      "id": "qcm-ch1-07",
+      "chapter": "ch1",
+      "difficulty": 1,
+      "tags": [
+        "PIT",
+        "boucle-infinie"
+      ],
+      "question": "Quel mécanisme empêche un programme bloqué dans une boucle infinie (`while(1)`) de geler tout le système ?",
+      "choices": [
+        {
+          "text": "L'interruption horloge matérielle (*Timer Interrupt* du PIT)",
+          "correct": true,
+          "feedback": "Exact ! À chaque tick du PIT, le CPU interrompt de force le processus et redonne la main au noyau."
+        },
+        {
+          "text": "L'envoi automatique du signal `SIGKILL` par le processeur",
+          "correct": false,
+          "feedback": "Faux : le CPU n'envoie pas de signaux POSIX et ne devine pas qu'une boucle est infinie."
+        },
+        {
+          "text": "Une exception logicielle déclenchée après un million d'itérations",
+          "correct": false,
+          "feedback": "Faux : une boucle infinie ne contient aucune instruction illégale, donc aucune exception logicielle n'est levée."
+        },
+        {
+          "text": "L'envoi périodique du signal `SIGTERM` par la bibliothèque standard C",
+          "correct": false,
+          "feedback": "Faux : la `libc` tourne dans le processus lui-même ; si le processus boucle à l'infini, elle ne reprend jamais la main."
+        }
+      ],
+      "explanation": "Seule une **interruption matérielle d'horloge** (*Timer Interrupt*) garantit que le noyau reprend périodiquement le contrôle du CPU.",
+      "source": "Cours 1 — Timer Interrupt"
+    },
+    {
+      "id": "qcm-ch1-08",
+      "chapter": "ch1",
+      "difficulty": 2,
+      "tags": [
+        "exceptions",
+        "interruptions"
+      ],
+      "question": "Quels événements déclenchent une **exception / interruption logicielle** (*software interrupt*) ?",
+      "choices": [
+        {
+          "text": "Une division par zéro exécutée par le programme",
+          "correct": true,
+          "feedback": "Exact : c'est une exception synchrone causée directement par l'instruction de division."
+        },
+        {
+          "text": "Un accès à une page mémoire inexistante (*page fault*)",
+          "correct": true,
+          "feedback": "Exact : une *page fault* est une exception logicielle synchrone liée à l'instruction d'accès mémoire."
+        },
+        {
+          "text": "L'exécution d'une instruction CPU illégale ou privilégiée en Ring 3",
+          "correct": true,
+          "feedback": "Exact : le CPU lève immédiatement une exception logicielle d'instruction illégale."
+        },
+        {
+          "text": "Un événement d'entrée/sortie provenant d'un périphérique disque ou réseau",
+          "correct": false,
+          "feedback": "Faux : un événement d'E/S matériel est une **interruption matérielle** (*hardware interrupt*) asynchrone."
+        },
+        {
+          "text": "Le chargement transparent d'une donnée depuis la RAM vers le cache L1",
+          "correct": false,
+          "feedback": "Faux : le cache L1 est entièrement géré par le matériel sans aucune interruption ni intervention du noyau."
+        }
+      ],
+      "explanation": "Exception logicielle = synchrone et causée par une instruction (div/0, page fault, instruction illégale, syscall). E/S = hardware interrupt ; cache L1 = transparent.",
+      "source": "Cours 1 — Software Exceptions and Hardware Interrupts"
+    },
+    {
+      "id": "qcm-ch1-09",
+      "chapter": "ch1",
+      "difficulty": 2,
+      "tags": [
+        "syscalls",
+        "API"
+      ],
+      "question": "Quelles affirmations concernant les **appels système (*syscalls*)** sont exactes ?",
+      "choices": [
+        {
+          "text": "Les syscalls constituent les points d'entrée de l'API du noyau depuis le userland.",
+          "correct": true,
+          "feedback": "Exact : c'est le seul moyen contrôlé pour un programme userland de demander une action privilégiée au noyau."
+        },
+        {
+          "text": "La liste et les numéros des syscalls varient selon le noyau (ex. Linux vs Windows).",
+          "correct": true,
+          "feedback": "Exact : chaque noyau définit sa propre table de syscalls (`syscall_64.tbl` sous Linux, SSDT sous Windows)."
+        },
+        {
+          "text": "Les syscalls ne peuvent jamais échouer car ils s'exécutent avec les privilèges Ring 0.",
+          "correct": false,
+          "feedback": "Faux : un syscall échoue très souvent (fichier inexistant, permission refusée) et renvoie alors `-1` avec `errno`."
+        },
+        {
+          "text": "Le noyau utilise des syscalls pour appeler des fonctions dans les processus utilisateur.",
+          "correct": false,
+          "feedback": "Faux : c'est le sens inverse ! Seul le userland appelle des syscalls pour solliciter le noyau."
+        }
+      ],
+      "explanation": "Les syscalls vont du userland vers le noyau, dépendent du noyau, et peuvent échouer (d'où la vérification de `errno`).",
+      "source": "Cours 1 — Syscalls"
+    },
+    {
+      "id": "qcm-ch1-10",
+      "chapter": "ch1",
+      "difficulty": 2,
+      "tags": [
+        "ABI",
+        "FD",
+        "code"
+      ],
+      "question": "Dans quel cas précis devez-vous consulter l'**ABI** (*Application Binary Interface*) plutôt que l'API ?",
+      "choices": [
+        {
+          "text": "Pour vérifier les conventions d'appel binaires (registres utilisés pour les arguments et retours).",
+          "correct": true,
+          "feedback": "Exact ! L'ABI spécifie les *calling conventions* et les formats de fichiers binaires (comme ELF)."
+        },
+        {
+          "text": "Pour connaître les prototypes C et les constantes à passer à un syscall dans son code source.",
+          "correct": false,
+          "feedback": "Faux : les signatures et constantes au niveau du code source relèvent de l'**API** (pages `man 2`)."
+        },
+        {
+          "text": "Pour savoir quelle bibliothèque C standard installer afin de compiler un programme portable.",
+          "correct": false,
+          "feedback": "Faux : la portabilité au niveau source est encadrée par les standards d'API comme POSIX."
+        },
+        {
+          "text": "Pour vérifier quels numéros de descripteurs sont réservés par défaut à `stdin`, `stdout` et `stderr`.",
+          "correct": false,
+          "feedback": "Faux : les constantes `0, 1, 2` relèvent de la convention POSIX / API système standard."
+        }
+      ],
+      "explanation": "Moyen mnémotechnique : **API** = niveau code source ; **ABI** = niveau binaire (*calling conventions* + format ELF).",
+      "source": "Cours 1 — ABI and API"
+    },
+    {
+      "id": "qcm-ch2-01",
+      "chapter": "ch2",
+      "difficulty": 1,
+      "tags": [
+        "exécutable",
+        "extension",
+        "piège"
+      ],
+      "question": "Vous trouvez un fichier nommé `hello_world.exe` sans connaître son contenu. Sur quel OS va-t-il s'exécuter ?",
+      "choices": [
+        {
+          "text": "On ne peut pas le savoir sans inspecter les premiers octets réels du fichier.",
+          "correct": true,
+          "feedback": "Exact ! Sous Unix, l'extension ne veut rien dire : ce fichier pourrait être un ELF Linux, un script `#!` ou même du texte."
+        },
+        {
+          "text": "Uniquement sur Windows, car l'extension `.exe` garantit un exécutable binaire PE.",
+          "correct": false,
+          "feedback": "Piège classique : renommer n'importe quel fichier en `.exe` ne change pas son format binaire interne."
+        },
+        {
+          "text": "Sur Linux et Windows à la fois, car `.exe` est reconnu par le chargeur ELF.",
+          "correct": false,
+          "feedback": "Faux : le chargeur ELF vérifie le *magic number* `0x7F ELF`, pas l'extension `.exe`."
+        },
+        {
+          "text": "Uniquement sur Linux via un interpréteur shell, car Windows bloque les fichiers sans shebang.",
+          "correct": false,
+          "feedback": "Faux : c'est Unix/Linux qui utilise le *shebang* `#!`, et Windows qui utilise l'extension."
+        }
+      ],
+      "explanation": "Sous Unix, seule l'inspection des premiers octets (`#!` ou `0x7F ELF`) détermine la nature exécutable d'un fichier.",
+      "source": "Cours 2 — What can be executed?"
+    },
+    {
+      "id": "qcm-ch2-02",
+      "chapter": "ch2",
+      "difficulty": 2,
+      "tags": [
+        "ELF",
+        "ABI"
+      ],
+      "question": "Quelles affirmations sont exactes à propos du format **ELF** ?",
+      "choices": [
+        {
+          "text": "ELF fait partie de l'ABI (*Application Binary Interface*).",
+          "correct": true,
+          "feedback": "Exact : l'ABI définit à la fois les conventions d'appel et le format binaire des exécutables (ELF sous Linux)."
+        },
+        {
+          "text": "ELF est spécifique à une famille d'OS (ex. Linux/Unix, contrairement à PE sous Windows).",
+          "correct": true,
+          "feedback": "Exact : chaque OS adopte son format binaire (ELF sur Linux/BSD, PE sur Windows, Mach-O sur macOS)."
+        },
+        {
+          "text": "La structure interne d'un fichier ELF diffère entre architectures 32 bits et 64 bits.",
+          "correct": true,
+          "feedback": "Exact : les tailles d'adresses et d'offsets changent (`Elf32_Ehdr` vs `Elf64_Ehdr`)."
+        },
+        {
+          "text": "Tout fichier au format ELF peut être directement exécuté par le noyau.",
+          "correct": false,
+          "feedback": "Faux : ELF sert aussi pour les fichiers objets `.o` et les bibliothèques partagées `.so`, qui ne sont pas des exécutables autonomes."
+        }
+      ],
+      "explanation": "ELF = format binaire de l'ABI, propre à un OS, différent en 32/64 bits, et utilisé pour exécutables, `.o` et `.so`.",
+      "source": "Cours 2 — ELF & ELF Header"
+    },
+    {
+      "id": "qcm-ch2-03",
+      "chapter": "ch2",
+      "difficulty": 1,
+      "tags": [
+        "ELF",
+        "segments"
+      ],
+      "question": "Dans un fichier ELF, que désigne précisément une entrée de la **Program Header Table** ?",
+      "choices": [
+        {
+          "text": "Un segment ELF (utilisé par le loader pour charger le programme en mémoire)",
+          "correct": true,
+          "feedback": "Exact ! Les Program Headers décrivent les **Segments** (`PT_LOAD`, `PT_DYNAMIC`), leurs adresses, tailles et droits."
+        },
+        {
+          "text": "Une section ELF (utilisée par le linker pour regrouper `.text`, `.data` ou `.bss`)",
+          "correct": false,
+          "feedback": "Piège classique : ce sont les **Section Headers** qui pointent vers les Sections, pas les Program Headers."
+        },
+        {
+          "text": "Un descripteur de fichier ouvert automatiquement par le noyau au lancement",
+          "correct": false,
+          "feedback": "Faux : les descripteurs de fichiers appartiennent au processus en cours d'exécution, pas au format ELF."
+        },
+        {
+          "text": "Un symbole de la bibliothèque standard résolu lors de la compilation C",
+          "correct": false,
+          "feedback": "Faux : les symboles sont stockés dans la section `.symtab`, pas dans les Program Headers."
+        }
+      ],
+      "explanation": "Règle d'or ELF : **Program Header → Segment (chargement/exécution)** ; **Section Header → Section (linking)**.",
+      "source": "Cours 2 — ELF Segments"
+    },
+    {
+      "id": "qcm-ch2-04",
+      "chapter": "ch2",
+      "difficulty": 2,
+      "tags": [
+        "ELF",
+        "sections",
+        "piège"
+      ],
+      "question": "Concernant l'organisation interne d'un fichier ELF, quelle affirmation est exacte ?",
+      "choices": [
+        {
+          "text": "Il n'existe qu'un seul ELF Header au début du fichier, et les Section Headers servent uniquement au linking.",
+          "correct": true,
+          "feedback": "Exact ! Le noyau utilise uniquement les Program Headers (segments) pour créer un processus, pas les Section Headers."
+        },
+        {
+          "text": "Un exécutable contient plusieurs ELF Headers afin de décrire individuellement chaque section.",
+          "correct": false,
+          "feedback": "Faux : il n'y a qu'un seul ELF Header (`ElfN_Ehdr`) par fichier ; les sections sont décrites dans la Section Header Table."
+        },
+        {
+          "text": "Les Section Headers sont indispensables au noyau pour charger et créer un processus en mémoire.",
+          "correct": false,
+          "feedback": "Faux : un binaire ELF dépourvu de Section Headers peut parfaitement être exécuté tant que sa Program Header Table est intacte."
+        },
+        {
+          "text": "La section `.bss` stocke le code machine exécutable et les constantes en lecture seule.",
+          "correct": false,
+          "feedback": "Faux : `.bss` stocke les données **non initialisées** ; le code est dans `.text` et les constantes dans `.rodata`."
+        }
+      ],
+      "explanation": "Un seul ELF Header par fichier ; les Sections (`.text`, `.data`, `.bss`, `.rodata`) servent au *linker*, pas au *loader*.",
+      "source": "Cours 2 — Format ELF & ELF Sections"
+    },
+    {
+      "id": "qcm-ch2-05",
+      "chapter": "ch2",
+      "difficulty": 2,
+      "tags": [
+        "linking",
+        "statique",
+        "dynamique"
+      ],
+      "question": "Quelles affirmations sont exactes concernant l'édition de liens **statique** et **dynamique** ?",
+      "choices": [
+        {
+          "text": "Un exécutable ELF lié statiquement est plus portable qu'un exécutable lié dynamiquement.",
+          "correct": true,
+          "feedback": "Exact : il embarque ses bibliothèques et ne dépend pas des versions `.so` installées sur la machine cible."
+        },
+        {
+          "text": "La liaison dynamique (*dynamic linking*) a lieu au moment du lancement / de l'exécution (*run time*).",
+          "correct": true,
+          "feedback": "Exact : c'est le *dynamic loader* qui charge et relie les `.so` au moment où le programme est lancé."
+        },
+        {
+          "text": "Les exécutables statiques sont systématiquement plus sécurisés face aux failles de bibliothèques.",
+          "correct": false,
+          "feedback": "Faux : si une faille est corrigée dans une bibliothèque système `.so`, un binaire statique garde l'ancienne version vulnérable !"
+        },
+        {
+          "text": "Un exécutable lié dynamiquement ne peut pas bénéficier de la randomisation d'adresses (ASLR).",
+          "correct": false,
+          "feedback": "Faux : au contraire, le code PIC utilisé pour la liaison dynamique facilite justement l'ASLR."
+        }
+      ],
+      "explanation": "Statique = plus gros mais plus portable ; dynamique = lié au *run time*, mémoire partagée et mises à jour de sécurité facilitées.",
+      "source": "Cours 2 — Program Loading"
+    },
+    {
+      "id": "qcm-ch2-06",
+      "chapter": "ch2",
+      "difficulty": 2,
+      "tags": [
+        "PIC",
+        "GOT",
+        "PLT"
+      ],
+      "question": "Comment le code indépendant de la position (**PIC**) accède-t-il aux fonctions et données situées dans d'autres segments (ex. `libc.so`) ?",
+      "choices": [
+        {
+          "text": "En passant par deux tables d'indirection : la GOT (`.got`) et la PLT (`.plt`).",
+          "correct": true,
+          "feedback": "Exact ! Dans le même segment les adresses sont relatives, et pour les autres segments on passe par la GOT et la PLT."
+        },
+        {
+          "text": "En demandant au compilateur de figer les adresses physiques définitives dès la compilation.",
+          "correct": false,
+          "feedback": "Faux : c'est le code absolu (*compile time*), qui oblige à recompiler en cas de déplacement."
+        },
+        {
+          "text": "En décalant toutes les adresses absolues du binaire une seule fois via le chargeur statique.",
+          "correct": false,
+          "feedback": "Faux : cela correspond à la relocation au *load time* (code relogeable), pas au PIC à l'exécution."
+        },
+        {
+          "text": "En exécutant un appel système `execve(2)` à chaque appel d'une fonction de bibliothèque.",
+          "correct": false,
+          "feedback": "Faux : `execve(2)` remplace entièrement le programme du processus courant."
+        }
+      ],
+      "explanation": "PIC : adresses relatives intra-segment + GOT (`.got`) / PLT (`.plt`) inter-segments → bibliothèques dynamiques + ASLR.",
+      "source": "Cours 2 — Program Loading"
+    },
+    {
+      "id": "qcm-ch2-07",
+      "chapter": "ch2",
+      "difficulty": 1,
+      "tags": [
+        "crt0",
+        "main"
+      ],
+      "question": "Lorsqu'un programme C est lancé sous Linux, quel code s'exécute en tout premier ?",
+      "choices": [
+        {
+          "text": "Le code de démarrage `crt0` (C runtime), qui initialise l'environnement puis appelle `main()`.",
+          "correct": true,
+          "feedback": "Exact ! `crt0` est lié avant `main()`, effectue l'initialisation, appelle `main()` puis le nettoyage final."
+        },
+        {
+          "text": "Directement la première instruction de la fonction `main()` définie par le programmeur.",
+          "correct": false,
+          "feedback": "Faux : `e_entry` pointe vers `_start` dans `crt0`, qui prépare notamment `argc`/`argv` avant d'appeler `main()`."
+        },
+        {
+          "text": "Le processus `init` qui interprète ligne par ligne le code source C du programme.",
+          "correct": false,
+          "feedback": "Faux : un programme C est compilé en binaire ELF, et `init` ne l'interprète pas."
+        },
+        {
+          "text": "La fonction `fork(2)` du noyau qui initialise automatiquement les variables globales `.data`.",
+          "correct": false,
+          "feedback": "Faux : `fork(2)` duplique un processus existant ; l'initialisation C avant `main()` est le rôle de `crt0`."
+        }
+      ],
+      "explanation": "Le vrai point d'entrée d'un binaire C est `crt0` (`_start`), pas `main()`.",
+      "source": "Cours 2 — crt0"
+    },
+    {
+      "id": "qcm-ch2-08",
+      "chapter": "ch2",
+      "difficulty": 2,
+      "tags": [
+        "fork",
+        "init",
+        "arbre"
+      ],
+      "question": "Quelles affirmations sur le cycle de vie des processus sous Linux sont exactes ?",
+      "choices": [
+        {
+          "text": "Les processus sont organisés sous forme d'un arbre dont la racine est `init` (PID 1).",
+          "correct": true,
+          "feedback": "Exact : tout processus provient d'un `fork()` depuis `init` ou l'un de ses descendants."
+        },
+        {
+          "text": "Tout processus possède un processus parent, à l'exception du processus `init` de PID 1.",
+          "correct": true,
+          "feedback": "Exact : seul `init` (PID 1) est lancé directement par le noyau au démarrage sans parent."
+        },
+        {
+          "text": "L'appel `fork(2)` retourne le PID du parent dans le processus fils et `0` dans le parent.",
+          "correct": false,
+          "feedback": "Piège classique d'inversion : `fork(2)` renvoie `0` dans le **fils** et le **PID du fils** dans le **parent**."
+        },
+        {
+          "text": "Après un `fork(2)`, toute modification d'une variable par le fils modifie immédiatement celle du parent.",
+          "correct": false,
+          "feedback": "Faux : par défaut, la mémoire n'est pas partagée en écriture entre parent et fils (isolation via Copy-on-Write)."
+        }
+      ],
+      "explanation": "Arbre enraciné en `init` (PID 1) ; `fork()` retourne `0` au fils et `child_pid` au parent ; espaces mémoire isolés par défaut.",
+      "source": "Cours 2 — init & fork(2)"
+    },
+    {
+      "id": "qcm-ch2-09",
+      "chapter": "ch2",
+      "difficulty": 3,
+      "tags": [
+        "pipe",
+        "dup2",
+        "code"
+      ],
+      "question": "Dans cet extrait implémentant `cat myfile | head`, pourquoi le parent appelle-t-il `close(pipefd[1])` avant d'exécuter `head` ?",
+      "code": {
+        "language": "c",
+        "content": "int pipefd[2];\npipe(pipefd);\nif (fork() == 0) {\n    close(pipefd[0]);\n    dup2(pipefd[1], STDOUT_FILENO);\n    close(pipefd[1]);\n    execlp(\"cat\", \"cat\", \"myfile\", NULL);\n} else {\n    close(pipefd[1]);\n    dup2(pipefd[0], STDIN_FILENO);\n    close(pipefd[0]);\n    execlp(\"head\", \"head\", NULL);\n}"
+      },
+      "choices": [
+        {
+          "text": "Pour fermer le bout d'écriture inutilisé, sinon `head` attendrait indéfiniment sans jamais recevoir EOF.",
+          "correct": true,
+          "feedback": "Exact ! Tant qu'un descripteur reste ouvert sur le bout écriture (`pipefd[1]`), un lecteur ne voit jamais la fin de flux (EOF) même quand `cat` a fini."
+        },
+        {
+          "text": "Pour libérer le descripteur `1` (`STDOUT_FILENO`) afin que `head` puisse afficher sur le terminal.",
+          "correct": false,
+          "feedback": "Faux : `pipefd[1]` n'est pas `STDOUT_FILENO` (c'est typiquement le FD 4) ; fermer `pipefd[1]` ne touche pas à `stdout`."
+        },
+        {
+          "text": "Pour empêcher le fils (`cat`) d'écrire dans le pipe avant que le parent n'ait appelé `execlp`.",
+          "correct": false,
+          "feedback": "Faux : chaque processus a sa propre table de FD ; fermer `pipefd[1]` dans le parent ne ferme pas celui du fils."
+        },
+        {
+          "text": "Pour transformer le pipe anonyme en named pipe accessible depuis un autre terminal.",
+          "correct": false,
+          "feedback": "Faux : un pipe anonyme ne devient jamais un named pipe (`mkfifo` crée un named pipe dans le FS)."
+        }
+      ],
+      "explanation": "Règle d'or des pipes : toujours fermer les extrémités inutilisées après `fork()`, sinon le lecteur ne reçoit jamais EOF.",
+      "source": "Cours 2 — IPC : Pipes"
+    },
+    {
+      "id": "qcm-ch2-10",
+      "chapter": "ch2",
+      "difficulty": 2,
+      "tags": [
+        "IPC",
+        "socket",
+        "mkfifo"
+      ],
+      "question": "Quel mécanisme IPC local garantit une communication **bidirectionnelle**, **fiable** et orientée **flux d'octets** entre un client et un serveur ?",
+      "choices": [
+        {
+          "text": "Un Unix Socket de type Stream (connecté via `listen`/`accept`/`connect`)",
+          "correct": true,
+          "feedback": "Exact ! Le Stream socket est fiable, bidirectionnel et transporte un flux continu d'octets (*byte-stream*)."
+        },
+        {
+          "text": "Un Unix Socket de type Datagram (utilisant `sendto` et `recvfrom`)",
+          "correct": false,
+          "feedback": "Faux : un Datagram socket est sans connexion, non fiable, et orienté messages (frontières préservées), pas flux d'octets."
+        },
+        {
+          "text": "Un pipe anonyme créé par `pipe(2)` entre deux processus sans parenté",
+          "correct": false,
+          "feedback": "Faux : un pipe anonyme est unidirectionnel et réservé aux processus apparentés (via `fork`)."
+        },
+        {
+          "text": "Un Named Pipe créé avec `mkfifo`, qui est nativement bidirectionnel",
+          "correct": false,
+          "feedback": "Faux : un named pipe permet de relier des processus non apparentés mais reste un canal unidirectionnel (flux lecteur/écrivain)."
+        }
+      ],
+      "explanation": "Stream socket = fiable + bidirectionnel + flux d'octets ; Datagram = sans connexion + frontières de messages ; Pipes = unidirectionnels.",
+      "source": "Cours 2 — IPC : Named Pipes & Unix Socket"
+    },
+    {
+      "id": "qcm-ch3-01",
+      "chapter": "ch3",
+      "difficulty": 2,
+      "tags": [
+        "pagination",
+        "fragmentation"
+      ],
+      "question": "Quelles affirmations concernant la **pagination** (*paging*) sont exactes ?",
+      "choices": [
+        {
+          "text": "Les pages ont une taille fixe égale à la taille des frames physiques.",
+          "correct": true,
+          "feedback": "Exact : la correspondance page virtuelle ↔ frame physique repose sur une taille fixe identique (ex. 4 KiB)."
+        },
+        {
+          "text": "La pagination peut entraîner de la fragmentation interne.",
+          "correct": true,
+          "feedback": "Exact : la dernière page allouée à un processus n'est souvent que partiellement remplie."
+        },
+        {
+          "text": "La mémoire nécessaire aux tables de pages augmente si l'on réduit la taille des pages.",
+          "correct": true,
+          "feedback": "Exact : des pages plus petites impliquent beaucoup plus de pages à indexer, donc des tables de pages plus volumineuses."
+        },
+        {
+          "text": "La pagination provoque une forte fragmentation externe de la RAM physique.",
+          "correct": false,
+          "feedback": "Faux : c'est la **segmentation** qui crée de la fragmentation externe ; la pagination résout précisément ce problème."
+        },
+        {
+          "text": "Réduire la taille des pages diminue la taille des structures de pagination en mémoire.",
+          "correct": false,
+          "feedback": "Piège inverse : diviser par 2 la taille des pages double le nombre d'entrées nécessaires dans les tables."
+        }
+      ],
+      "explanation": "Pagination : taille page = taille frame, fragmentation **interne** (pas externe), et pages plus petites ⇒ tables plus grosses.",
+      "source": "Cours 3 — Virtual Memory & Page Table"
+    },
+    {
+      "id": "qcm-ch3-02",
+      "chapter": "ch3",
+      "difficulty": 2,
+      "tags": [
+        "adresse-virtuelle",
+        "MMU"
+      ],
+      "question": "Quelles affirmations sur les **adresses virtuelles** sont exactes ?",
+      "choices": [
+        {
+          "text": "Elles sont utilisées par la MMU pour parcourir les structures de pagination.",
+          "correct": true,
+          "feedback": "Exact : la MMU découpe l'adresse virtuelle (PD, PT, offset) pour trouver la frame physique correspondante."
+        },
+        {
+          "text": "Traduire une adresse virtuelle en adresse physique est une opération coûteuse sans cache.",
+          "correct": true,
+          "feedback": "Exact : 3 accès mémoire en x86 et 5 en x86-64 sans TLB, d'où l'importance critique du TLB."
+        },
+        {
+          "text": "Une adresse virtuelle est simplement une adresse physique additionnée d'un décalage constant.",
+          "correct": false,
+          "feedback": "Faux : cette translation par simple base+offset correspond à la vieille segmentation, pas à la pagination."
+        },
+        {
+          "text": "Toute adresse virtuelle manipulée par un processus est toujours valide et mappée en RAM.",
+          "correct": false,
+          "feedback": "Faux : beaucoup d'adresses virtuelles ne sont pas mappées (accès → Page Fault / `SIGSEGV`)."
+        }
+      ],
+      "explanation": "Un processus ne manipule que des adresses virtuelles ; leur traduction par la MMU via les tables de pages est coûteuse (d'où le TLB).",
+      "source": "Cours 3 — MMU & TLB"
+    },
+    {
+      "id": "qcm-ch3-03",
+      "chapter": "ch3",
+      "difficulty": 3,
+      "tags": [
+        "traduction",
+        "x86",
+        "calcul"
+      ],
+      "question": "En x86 32 bits (sans PAE, pages de 4 KiB), on traduit l'adresse virtuelle `0x00543210`. Dans le *Page Directory*, l'entrée `0x1` vaut `0xCAFE` et l'entrée `0x5` vaut `0xFADED`. Dans la *Page Table* à la frame `0xCAFE`, l'entrée `0x143` vaut `0x0206` et l'entrée `0x43` vaut `0x0204`. Quelle est l'**adresse physique** finale ?",
+      "choices": [
+        {
+          "text": "`0x0206210`",
+          "correct": true,
+          "feedback": "Exact ! `0x00543210` → PD = `0x1` (frame `0xCAFE`), PT = `0x143` (frame `0x0206`), offset = `0x210` → `(0x0206 << 12) | 0x210 = 0x0206210`."
+        },
+        {
+          "text": "`0x0204210`",
+          "correct": false,
+          "feedback": "Erreur de découpage binaire : `0x00543` en binaire donne `0000000001 | 0101000011`, donc PT = `0x143`, et non `0x43`."
+        },
+        {
+          "text": "`0x0206`",
+          "correct": false,
+          "feedback": "Piège classique : `0x0206` est uniquement le numéro de **frame physique** ; il faut recoller l'offset de 12 bits (`0x210`) pour obtenir l'adresse physique !"
+        },
+        {
+          "text": "`0xCAFE210`",
+          "correct": false,
+          "feedback": "Faux : `0xCAFE` est la frame contenant la *Page Table* (niveau 1), pas la frame finale des données (niveau 2)."
+        }
+      ],
+      "explanation": "Méthode : 3 derniers chiffres hex = offset (`0x210`). Les 20 bits restants (`0x00543`) se coupent en 10 bits PD (`0x1` → `0xCAFE`) + 10 bits PT (`0x143` → `0x0206`). Adresse physique = `0x0206210`.",
+      "source": "Cours 3 — 2-level pagination (exercice annales)"
+    },
+    {
+      "id": "qcm-ch3-04",
+      "chapter": "ch3",
+      "difficulty": 2,
+      "tags": [
+        "CR3",
+        "context-switch"
+      ],
+      "question": "Quelles affirmations concernant le registre **`CR3`** sont exactes ?",
+      "choices": [
+        {
+          "text": "Il pointe vers la racine des structures de pagination utilisées par le CPU.",
+          "correct": true,
+          "feedback": "Exact : en x86, `CR3` contient l'adresse physique du *Page Directory* (ou de la PML4 en x86-64)."
+        },
+        {
+          "text": "Il est modifié par le noyau à chaque changement de contexte vers un autre processus.",
+          "correct": true,
+          "feedback": "Exact : chaque processus ayant sa propre table des pages, le noyau recharge `CR3` à chaque *context switch*."
+        },
+        {
+          "text": "Il stocke directement l'ensemble des correspondances page → frame du processus.",
+          "correct": false,
+          "feedback": "Faux : un registre ne fait que 32/64 bits ; il contient uniquement l'**adresse de base** de la table racine en RAM."
+        },
+        {
+          "text": "Un processus utilisateur peut le modifier directement pour agrandir sa mémoire.",
+          "correct": false,
+          "feedback": "Faux : modifier `CR3` est une instruction privilégiée réservée au noyau (Ring 0) pour garantir l'isolation."
+        }
+      ],
+      "explanation": "`CR3` est géré exclusivement par le noyau, pointe vers la racine des tables de pages, et change à chaque *context switch* entre processus.",
+      "source": "Cours 3 — 2-level pagination & Cours 4"
+    },
+    {
+      "id": "qcm-ch3-05",
+      "chapter": "ch3",
+      "difficulty": 2,
+      "tags": [
+        "TLB",
+        "CR3",
+        "piège"
+      ],
+      "question": "Quelles affirmations concernant le **TLB** (*Translation Lookaside Buffer*) sont exactes ?",
+      "choices": [
+        {
+          "text": "C'est un cache intégré au CPU/MMU qui accélère la traduction d'adresses.",
+          "correct": true,
+          "feedback": "Exact : il stocke les couples récents (page virtuelle → frame physique) pour éviter de parcourir la RAM."
+        },
+        {
+          "text": "Il est entièrement vidé (*flushed*) lors d'une écriture dans le registre `CR3`.",
+          "correct": true,
+          "feedback": "Exact : changer `CR3` signifie changer d'espace d'adressage, rendant les anciennes entrées du TLB caduques."
+        },
+        {
+          "text": "C'est une structure de pagination en RAM remplie manuellement par le noyau.",
+          "correct": false,
+          "feedback": "Faux : le TLB est un **cache matériel CPU**, rempli automatiquement par la MMU lors des accès."
+        },
+        {
+          "text": "Il est intégralement vidé à chaque écriture mémoire effectuée par le programme.",
+          "correct": false,
+          "feedback": "Faux : une écriture dans une variable en RAM ne modifie pas la correspondance page → frame et ne vide pas le TLB."
+        }
+      ],
+      "explanation": "TLB = cache CPU matériel, vidé automatiquement lors d'une écriture dans `CR3`.",
+      "source": "Cours 3 — TLB"
+    },
+    {
+      "id": "qcm-ch3-06",
+      "chapter": "ch3",
+      "difficulty": 1,
+      "tags": [
+        "mmap",
+        "malloc"
+      ],
+      "question": "Quel est le moyen le plus direct pour un processus utilisateur de demander de la mémoire supplémentaire au noyau ?",
+      "choices": [
+        {
+          "text": "L'appel système `mmap(2)`",
+          "correct": true,
+          "feedback": "Exact ! `mmap(2)` est un vrai syscall (section 2 du manuel) qui demande directement un mapping au noyau."
+        },
+        {
+          "text": "La fonction standard `malloc(3)`",
+          "correct": false,
+          "feedback": "Piège classique : `malloc(3)` est une fonction de la bibliothèque C en userland qui gère le tas par-dessus le noyau."
+        },
+        {
+          "text": "La fonction standard `calloc(3)`",
+          "correct": false,
+          "feedback": "Faux : comme `malloc(3)`, `calloc(3)` est une fonction `libc` en userland (section 3 du manuel)."
+        },
+        {
+          "text": "L'appel système `fork(2)`",
+          "correct": false,
+          "feedback": "Faux : `fork(2)` crée un nouveau processus enfant, il n'alloue pas de mémoire supplémentaire au processus appelant."
+        }
+      ],
+      "explanation": "Repère utile : section `(2)` du manuel = syscall noyau (`mmap(2)`), section `(3)` = fonction de bibliothèque userland (`malloc(3)`).",
+      "source": "Cours 3 — mmap(2)"
+    },
+    {
+      "id": "qcm-ch3-07",
+      "chapter": "ch3",
+      "difficulty": 2,
+      "tags": [
+        "page-fault",
+        "SIGSEGV",
+        "piège"
+      ],
+      "question": "Lorsqu'un processus utilisateur tente d'accéder à une adresse mémoire illégale, quels événements se produisent exactement ?",
+      "choices": [
+        {
+          "text": "Le CPU lève une *Page Fault* vers le noyau.",
+          "correct": true,
+          "feedback": "Exact : la MMU/CPU détecte l'accès impossible et déclenche l'exception matérielle *Page Fault* (avec l'adresse dans `CR2`)."
+        },
+        {
+          "text": "Le noyau analyse la faute puis envoie le signal `SIGSEGV` au processus.",
+          "correct": true,
+          "feedback": "Exact : constatant que l'accès est réellement illégal (ni swap, ni CoW, ni on-demand), le noyau envoie `SIGSEGV`."
+        },
+        {
+          "text": "Le CPU envoie directement le signal `SIGSEGV` au processus fautif.",
+          "correct": false,
+          "feedback": "Faux : le matériel (CPU) ne connaît pas les signaux POSIX ; il envoie uniquement une *Page Fault* au noyau."
+        },
+        {
+          "text": "Le noyau envoie une exception *Page Fault* au processus utilisateur.",
+          "correct": false,
+          "feedback": "Faux : les acteurs sont inversés ! La *Page Fault* va du CPU au noyau, et `SIGSEGV` va du noyau au processus."
+        }
+      ],
+      "explanation": "Séquence immuable : **Processus (accès illégal) → CPU lève Page Fault → Noyau intercepte → Noyau envoie `SIGSEGV` au processus**.",
+      "source": "Cours 3 — Page Fault"
+    },
+    {
+      "id": "qcm-ch3-08",
+      "chapter": "ch3",
+      "difficulty": 2,
+      "tags": [
+        "on-demand",
+        "mmap"
+      ],
+      "question": "Avec le mécanisme d'**On-Demand Paging**, à quels moments le mapping effectif de nouvelles pages physiques a-t-il lieu ?",
+      "choices": [
+        {
+          "text": "Lors du premier accès mémoire en lecture sur la zone promise",
+          "correct": true,
+          "feedback": "Exact : l'accès en lecture sur une page marquée invalide lève une Page Fault et amène le noyau à mapper la page (ou la Zero-Page)."
+        },
+        {
+          "text": "Lors du premier accès mémoire en écriture sur la zone promise",
+          "correct": true,
+          "feedback": "Exact : une écriture déclenche une Page Fault et le noyau alloue et mappe une vraie frame physique."
+        },
+        {
+          "text": "Immédiatement au moment de l'appel à `mmap(2)`",
+          "correct": false,
+          "feedback": "Piège classique : le noyau « ment » ! `mmap(2)` enregistre seulement la promesse dans `vm_area_struct` sans mapper de frame."
+        },
+        {
+          "text": "Immédiatement au moment de l'appel à `malloc(3)`",
+          "correct": false,
+          "feedback": "Faux : ni `malloc(3)` ni `mmap(2)` ne mappent immédiatement des frames physiques en *on-demand paging*."
+        }
+      ],
+      "explanation": "En *on-demand paging* (allocation paresseuse), un processus peut demander plus que la RAM physique : le mapping n'a lieu qu'au premier accès (lecture ou écriture).",
+      "source": "Cours 3 — On-Demand Paging & Zero-Page"
+    },
+    {
+      "id": "qcm-ch3-09",
+      "chapter": "ch3",
+      "difficulty": 2,
+      "tags": [
+        "swapping",
+        "page-fault"
+      ],
+      "question": "Que fait exactement le noyau lorsqu'une page mémoire est évincée vers le disque (**swapped out**) ?",
+      "choices": [
+        {
+          "text": "Le contenu de la page est copié sur le stockage secondaire (*backing store*).",
+          "correct": true,
+          "feedback": "Exact : la sauvegarde sur disque permet de libérer la frame physique sans perdre les données du processus."
+        },
+        {
+          "text": "L'entrée correspondante dans la *Page Table* est marquée comme invalide.",
+          "correct": true,
+          "feedback": "Exact : le bit invalide garantit qu'au prochain accès, le CPU lèvera une Page Fault pour avertir le noyau."
+        },
+        {
+          "text": "Au prochain accès par le processus, celui-ci reçoit immédiatement un signal `SIGSEGV`.",
+          "correct": false,
+          "feedback": "Piège classique : le processus ne crashe pas ! Le noyau intercepte la Page Fault, recharge la page depuis le disque et relance l'instruction."
+        },
+        {
+          "text": "L'entrée de la *Page Table* est remplacée directement par l'adresse LBA du disque pour que le CPU y lise.",
+          "correct": false,
+          "feedback": "Faux : le CPU ne peut pas accéder directement au disque dur (stockage secondaire) ; la MMU ne lit que la RAM."
+        }
+      ],
+      "explanation": "Swap out = copie sur le *backing store* + entrée marquée invalide. Au prochain accès : Page Fault transparente → rechargement en RAM.",
+      "source": "Cours 3 — Page Fault Magic : Swapping"
+    },
+    {
+      "id": "qcm-ch3-10",
+      "chapter": "ch3",
+      "difficulty": 3,
+      "tags": [
+        "PAE",
+        "x86",
+        "limites"
+      ],
+      "question": "Sur une machine x86 32 bits avec **PAE** activé, quelle affirmation décrit correctement ses capacités et ses limites ?",
+      "choices": [
+        {
+          "text": "La RAM physique adressable dépasse 4 GiB (jusqu'à 64 GiB), mais chaque processus reste limité à 4 GiB d'espace virtuel.",
+          "correct": true,
+          "feedback": "Exact ! Les adresses virtuelles restent sur 32 bits ($2^{32} = 4\\text{ GiB}$), tandis que les entrées de 64 bits étendent l'adressage physique ($2^{36} = 64\\text{ GiB}$)."
+        },
+        {
+          "text": "Chaque processus peut désormais manipuler des pointeurs de 64 bits et adresser 64 GiB de mémoire virtuelle.",
+          "correct": false,
+          "feedback": "Faux : PAE fonctionne sur un CPU 32 bits ; les pointeurs et l'espace virtuel d'un processus restent sur 32 bits (4 GiB)."
+        },
+        {
+          "text": "La pagination reste exactement à 2 niveaux (10 + 10 + 12 bits) sans aucun surcoût de traduction.",
+          "correct": false,
+          "feedback": "Faux : les entrées doublant de taille (64 bits), les tables passent à 512 entrées (9 bits) et l'on passe à **3 niveaux** (`2 + 9 + 9 + 12` bits)."
+        },
+        {
+          "text": "PAE supprime complètement le besoin d'un TLB grâce aux registres PDPTE intégrés.",
+          "correct": false,
+          "feedback": "Faux : au contraire, le niveau supplémentaire rend la traduction encore plus coûteuse sans TLB."
+        }
+      ],
+      "explanation": "PAE : virtuel = $4\\text{ GiB}$ ($2^{32}$) par processus ; physique = $64\\text{ GiB}$ ($2^{36}$) ; 3 niveaux (`2 + 9 + 9 + 12` bits) ; plus complexe et lent.",
+      "source": "Cours 3 — PAE on x86"
+    },
+    {
+      "id": "qcm-ch4-01",
+      "chapter": "ch4",
+      "difficulty": 2,
+      "tags": [
+        "processus",
+        "threads",
+        "registres"
+      ],
+      "question": "Quelles affirmations sur les processus, threads et registres sous Linux sont exactes ?",
+      "choices": [
+        {
+          "text": "Un processus peut être vu comme un groupe de threads partageant un espace mémoire.",
+          "correct": true,
+          "feedback": "Exact : dans la `task_struct`, Linux stocke à la fois le PID et le *thread group ID*."
+        },
+        {
+          "text": "Les processus sont organisés en arbre et ont tous un parent sauf `init` (PID 1).",
+          "correct": true,
+          "feedback": "Exact : chaque nouveau processus naît d'un `fork()` depuis un parent existant, en partant de PID 1."
+        },
+        {
+          "text": "Deux processus distincts peuvent partager directement les mêmes registres CPU au même moment.",
+          "correct": false,
+          "feedback": "Faux : chaque tâche possède sa propre sauvegarde de registres dans son PCB ; ils ne sont jamais partagés."
+        },
+        {
+          "text": "Un processus ne peut contenir strictement qu'un seul fil d'exécution (*thread*).",
+          "correct": false,
+          "feedback": "Faux : un processus peut comporter un ou plusieurs threads (*multithreading*)."
+        }
+      ],
+      "explanation": "Un processus = arbre issu de `init` (PID 1), peut avoir plusieurs threads, et possède ses propres registres sauvegardés dans sa `task_struct`.",
+      "source": "Cours 4 — Vocabulary & Kernel representation"
+    },
+    {
+      "id": "qcm-ch4-02",
+      "chapter": "ch4",
+      "difficulty": 2,
+      "tags": [
+        "context-switch",
+        "PCB"
+      ],
+      "question": "Lors d'un **Context Switch** sur un cœur CPU, quel champ de la `task_struct` (PCB) est crucial pour basculer vers l'espace d'adressage virtuel du nouveau processus ?",
+      "choices": [
+        {
+          "text": "Le *Page Directory Base Pointer* (rechargé dans le registre `CR3`)",
+          "correct": true,
+          "feedback": "Exact ! Charger la valeur `CR3` du nouveau processus bascule immédiatement les tables de pages utilisées par la MMU."
+        },
+        {
+          "text": "L'adresse de la table des sections ELF (`.symtab`) du nouveau binaire",
+          "correct": false,
+          "feedback": "Faux : la table des sections ELF ne sert qu'au linking et n'intervient pas dans un *context switch*."
+        },
+        {
+          "text": "Le numéro d'inode du répertoire racine stocké dans le Superblock",
+          "correct": false,
+          "feedback": "Faux : le Superblock appartient au système de fichiers sur disque, pas à l'espace d'adressage virtuel du processus."
+        },
+        {
+          "text": "Le registre `CR2` contenant l'adresse de la dernière division par zéro",
+          "correct": false,
+          "feedback": "Faux : `CR2` mémorise l'adresse fautive d'une *Page Fault*, pas la racine de la pagination."
+        }
+      ],
+      "explanation": "Un *context switch* sauvegarde/restaure les registres généraux, le compteur ordinal et `CR3` (*Page Directory Base Pointer*).",
+      "source": "Cours 4 — Kernel representation & Context Switch"
+    },
+    {
+      "id": "qcm-ch4-03",
+      "chapter": "ch4",
+      "difficulty": 1,
+      "tags": [
+        "métriques",
+        "scheduler"
+      ],
+      "question": "Quel critère d'ordonnancement mesure le temps entre la soumission d'une requête et la **toute première réaction** du système (essentiel en interactif) ?",
+      "choices": [
+        {
+          "text": "Le *Response time* (temps de réponse), que le scheduler cherche à minimiser",
+          "correct": true,
+          "feedback": "Exact ! Un faible *response time* garantit une interface fluide (clavier, souris, terminal)."
+        },
+        {
+          "text": "Le *Turnaround time* (temps de rotation), qui mesure la durée jusqu'à la fin complète",
+          "correct": false,
+          "feedback": "Faux : le *turnaround time* va de la soumission jusqu'à la **terminaison complète** de la tâche, pas la première réaction."
+        },
+        {
+          "text": "Le *Throughput* (débit), qui compte le nombre de tâches terminées par seconde",
+          "correct": false,
+          "feedback": "Faux : le *throughput* est un débit global que l'on cherche à **maximiser**."
+        },
+        {
+          "text": "Le *Waiting time* (temps d'attente), qui cumule toutes les pauses jusqu'à la fin",
+          "correct": false,
+          "feedback": "Faux : le *waiting time* additionne tout le temps passé à attendre dans la *ready queue* sur toute la vie de la tâche."
+        }
+      ],
+      "explanation": "À maximiser : *CPU utilization*, *Throughput*. À minimiser : *Turnaround time*, *Waiting time*, *Response time*.",
+      "source": "Cours 4 — What's a scheduler?"
+    },
+    {
+      "id": "qcm-ch4-04",
+      "chapter": "ch4",
+      "difficulty": 2,
+      "tags": [
+        "IO-bound",
+        "CPU-bound"
+      ],
+      "question": "Dans un système interactif, comment caractériser les tâches **I/O-bound** et **CPU-bound**, et quelles priorités leur attribuer ?",
+      "choices": [
+        {
+          "text": "Les tâches I/O-bound ont de courts bursts CPU et de longues I/O ; elles doivent recevoir une priorité plus élevée que les CPU-bound.",
+          "correct": true,
+          "feedback": "Exact ! Les tâches I/O-bound relâchent vite le CPU et ont besoin de réagir instantanément dès qu'une I/O arrive."
+        },
+        {
+          "text": "Les tâches I/O-bound ont de longs bursts CPU et de courtes I/O ; elles doivent recevoir une priorité plus basse que les CPU-bound.",
+          "correct": false,
+          "feedback": "Piège d'inversion complet : c'est le profil **CPU-bound** qui a de longs bursts CPU et une priorité plus basse en interactif."
+        },
+        {
+          "text": "Les tâches CPU-bound ont de longs bursts CPU et de courtes I/O ; elles doivent recevoir la priorité maximale en interactif.",
+          "correct": false,
+          "feedback": "Faux : donner la priorité maximale aux calculs lourds CPU-bound rendrait l'interface totalement figée."
+        },
+        {
+          "text": "Les tâches I/O-bound ne doivent jamais être préemptées lorsqu'elles attendent une entrée/sortie lente.",
+          "correct": false,
+          "feedback": "Faux : au contraire, le noyau les préempte dès qu'elles bloquent sur une I/O afin d'utiliser le CPU pour d'autres tâches."
+        }
+      ],
+      "explanation": "I/O-bound = courts bursts CPU + longues I/O → **haute priorité** en interactif. CPU-bound = longs bursts CPU + courtes I/O → **basse priorité**.",
+      "source": "Cours 4 — Types of Tasks"
+    },
+    {
+      "id": "qcm-ch4-05",
+      "chapter": "ch4",
+      "difficulty": 2,
+      "tags": [
+        "state-machine",
+        "transitions"
+      ],
+      "question": "Dans la *Task State Machine*, quelle transition fait passer une tâche de l'état **Running** à l'état **Ready** ?",
+      "choices": [
+        {
+          "text": "`interrupt` (préemption lorsque son quantum est écoulé)",
+          "correct": true,
+          "feedback": "Exact ! La tâche est toujours prête à exécuter du code, elle retourne donc dans la *ready queue* en attendant le prochain tour."
+        },
+        {
+          "text": "`I/O or event wait` (attente d'une lecture disque ou réseau)",
+          "correct": false,
+          "feedback": "Faux : cette transition fait passer la tâche de `Running` vers `Waiting` (*Blocked*), pas vers `Ready`."
+        },
+        {
+          "text": "`dispatch` (sélection de la tâche par le scheduler)",
+          "correct": false,
+          "feedback": "Faux : `dispatch` est la transition inverse, de `Ready` vers `Running`."
+        },
+        {
+          "text": "`admitted` (admission d'un processus nouvellement créé)",
+          "correct": false,
+          "feedback": "Faux : `admitted` fait passer une tâche de `New` vers `Ready`."
+        }
+      ],
+      "explanation": "`Running` → `Ready` = `interrupt` ; `Ready` → `Running` = `dispatch` ; `Running` → `Waiting` = `I/O or event wait`.",
+      "source": "Cours 4 — Task State Machine"
+    },
+    {
+      "id": "qcm-ch4-06",
+      "chapter": "ch4",
+      "difficulty": 1,
+      "tags": [
+        "ready-queue",
+        "wait-queue"
+      ],
+      "question": "Lorsqu'une tâche bloquée en attente d'une opération d'I/O voit cette opération se terminer, dans quelle file est-elle placée ?",
+      "choices": [
+        {
+          "text": "Dans la *ready queue* (file des tâches prêtes)",
+          "correct": true,
+          "feedback": "Exact ! Une fois l'I/O terminée, la tâche passe de `Waiting` à `Ready` et attend que le scheduler la sélectionne."
+        },
+        {
+          "text": "Directement dans la *running queue* sur le CPU actif",
+          "correct": false,
+          "feedback": "Piège classique : une tâche qui se réveille n'interrompt pas directement pour passer en `Running` ; elle passe par `Ready`."
+        },
+        {
+          "text": "Elle reste dans la *wait queue* jusqu'à son prochain quantum",
+          "correct": false,
+          "feedback": "Faux : la *wait queue* ne contient que les tâches bloquées sur une I/O ou un événement non encore terminé."
+        },
+        {
+          "text": "Dans la *completion queue* pour être terminée par `exit`",
+          "correct": false,
+          "feedback": "Faux : finir une lecture disque ne termine pas le processus ; il reprend son exécution après passage en *ready queue*."
+        }
+      ],
+      "explanation": "Transition fondamentale : `Waiting` $\\xrightarrow{\\text{I/O or event completion}}$ **`Ready`** (*ready queue*).",
+      "source": "Cours 4 — Task State Machine & Less naive approach"
+    },
+    {
+      "id": "qcm-ch4-07",
+      "chapter": "ch4",
+      "difficulty": 2,
+      "tags": [
+        "FCFS",
+        "Round-Robin",
+        "CFS"
+      ],
+      "question": "Quelles affirmations sur les algorithmes d'ordonnancement sont exactes ?",
+      "choices": [
+        {
+          "text": "Le temps de réponse de Round-Robin (RR) est plus court que celui de FCFS.",
+          "correct": true,
+          "feedback": "Exact : la préemption par quantum empêche une tâche longue de monopoliser le CPU au détriment des autres."
+        },
+        {
+          "text": "Linux utilise un système de files d'attente à priorités multiples (*multiple priority queues*).",
+          "correct": true,
+          "feedback": "Exact : Linux combine plusieurs classes/files de priorités (temps réel, normal/CFS, batch, idle)."
+        },
+        {
+          "text": "Un algorithme Round-Robin avec un très petit quantum réduit le surcoût (*overhead*) des context switches.",
+          "correct": false,
+          "feedback": "Piège inverse : un quantum trop petit multiplie les *context switches*, ce qui **augmente** fortement l'*overhead* !"
+        },
+        {
+          "text": "Le *Completely Fair Scheduling* (CFS) provoque systématiquement des temps de réponse très élevés.",
+          "correct": false,
+          "feedback": "Faux : CFS favorise au contraire les tâches I/O-bound (faible `vruntime`) et garantit de faibles temps de réponse."
+        }
+      ],
+      "explanation": "RR a un meilleur temps de réponse que FCFS, un petit quantum augmente l'*overhead*, Linux utilise des files multi-priorités, et CFS privilégie l'interactivité.",
+      "source": "Cours 4 — FCFS, RR, Multiple Priority Queues & CFS"
+    },
+    {
+      "id": "qcm-ch4-08",
+      "chapter": "ch4",
+      "difficulty": 2,
+      "tags": [
+        "CFS",
+        "vruntime",
+        "RB-tree"
+      ],
+      "question": "Dans l'ordonnanceur **CFS** (*Completely Fair Scheduling*) de Linux, comment sont choisies les tâches à exécuter ?",
+      "choices": [
+        {
+          "text": "Les tâches sont triées par `vruntime` dans un arbre rouge-noir ; CFS choisit celle au plus petit `vruntime` (qui avance plus lentement à haute priorité).",
+          "correct": true,
+          "feedback": "Exact ! La tâche la plus à gauche de l'arbre rouge-noir a reçu le moins de temps virtuel et obtient donc le CPU."
+        },
+        {
+          "text": "Les tâches sont rangées dans une simple file FIFO ; CFS privilégie toujours la tâche CPU-bound ayant le plus grand `vruntime`.",
+          "correct": false,
+          "feedback": "Faux : CFS utilise un arbre rouge-noir, choisit le plus **petit** `vruntime`, et privilégie les tâches I/O-bound."
+        },
+        {
+          "text": "Plus la priorité d'une tâche est élevée, plus son `vruntime` s'écoule rapidement afin qu'elle libère vite le CPU.",
+          "correct": false,
+          "feedback": "Piège inverse : haute priorité = `vruntime` s'écoule **plus lentement** (elle garde donc le CPU plus longtemps)."
+        },
+        {
+          "text": "CFS attribue le même quantum fixe non-préemptif à toutes les tâches sans tenir compte des priorités.",
+          "correct": false,
+          "feedback": "Faux : CFS est préemptif, vise une latence cible et pondère l'horloge virtuelle selon les priorités."
+        }
+      ],
+      "explanation": "CFS = arbre rouge-noir trié par `vruntime` ; haute priorité ⇒ temps virtuel plus lent ; choisit toujours le nœud le plus à gauche.",
+      "source": "Cours 4 — Completely Fair Scheduling"
+    },
+    {
+      "id": "qcm-ch4-09",
+      "chapter": "ch4",
+      "difficulty": 2,
+      "tags": [
+        "temps-réel",
+        "starvation"
+      ],
+      "question": "Dans un OS temps réel comme **FreeRTOS** (Round-Robin à priorités strictes), pourquoi les tâches haute priorité doivent-elles être courtes et *event-driven* ?",
+      "choices": [
+        {
+          "text": "Parce que si une tâche haute priorité reste toujours active, toutes les tâches moins prioritaires subissent une famine (*starvation*).",
+          "correct": true,
+          "feedback": "Exact ! Comme l'ordonnanceur exécute systématiquement la plus haute priorité prête, les autres ne tourneraient jamais."
+        },
+        {
+          "text": "Parce que FreeRTOS ne supporte pas la préemption entre tâches de même niveau de priorité.",
+          "correct": false,
+          "feedback": "Faux : FreeRTOS utilise précisément du Round-Robin à l'intérieur d'une même file de priorité."
+        },
+        {
+          "text": "Parce qu'une tâche longue provoquerait immédiatement un *OOM Killer* faute de mémoire virtuelle.",
+          "correct": false,
+          "feedback": "Faux : le problème évoqué ici est un problème d'accès au CPU (famine), pas d'épuisement de la RAM."
+        },
+        {
+          "text": "Parce que les systèmes temps réel exécutent leurs tâches uniquement selon une file FCFS sans priorités.",
+          "correct": false,
+          "feedback": "Faux : FreeRTOS repose justement sur des files de priorités strictes pour garantir les *deadlines* critiques."
+        }
+      ],
+      "explanation": "En temps réel strict (FreeRTOS), priorité absolue aux tâches critiques ⇒ risque de *starvation* si elles ne relâchent pas vite le CPU.",
+      "source": "Cours 4 — Real-time scheduling"
+    },
+    {
+      "id": "qcm-ch4-10",
+      "chapter": "ch4",
+      "difficulty": 2,
+      "tags": [
+        "SMP",
+        "load-balancing",
+        "Linux"
+      ],
+      "question": "Quels sont les avantages du **Symmetric Multiprocessing (SMP)** avec files privées par cœur par rapport à une file centrale unique ?",
+      "choices": [
+        {
+          "text": "Les files privées évitent les goulots d'étranglement (*bottlenecks*) d'accès concurrent entre cœurs.",
+          "correct": true,
+          "feedback": "Exact : chaque cœur s'ordonnance lui-même sans se battre sur un verrou global de file unique."
+        },
+        {
+          "text": "Garder une tâche sur le même cœur améliore l'efficacité de sa mémoire cache locale.",
+          "correct": true,
+          "feedback": "Exact : les données déjà chargées dans les caches L1/L2 du cœur restent chaudes."
+        },
+        {
+          "text": "Le SMP rend inutile tout mécanisme d'équilibrage de charge (*Load Balancing*) entre les cœurs.",
+          "correct": false,
+          "feedback": "Faux : un cœur peut devenir surchargé pendant qu'un autre est inactif, d'où la nécessité du *Load Balancing*."
+        },
+        {
+          "text": "Le SMP réserve un cœur entier exclusivement au noyau pendant que les autres cœurs exécutent le userland.",
+          "correct": false,
+          "feedback": "Faux : cette séparation rigide décrit le multiprocessing **asymétrique**, pas le SMP (*Symmetric*)."
+        }
+      ],
+      "explanation": "SMP = chaque cœur a sa file privée (moins de contention + meilleur cache) + *Load Balancing* pour migrer les tâches en cas de déséquilibre.",
+      "source": "Cours 4 — Multi-processor Scheduling"
+    },
+    {
+      "id": "qcm-ch5-01",
+      "chapter": "ch5",
+      "difficulty": 1,
+      "tags": [
+        "HDD",
+        "SSD",
+        "NVM"
+      ],
+      "question": "Quelle contrainte matérielle spécifique caractérise les mémoires flash (**NVM / SSD**) par rapport aux disques durs mécaniques (HDD) ?",
+      "choices": [
+        {
+          "text": "Une donnée ne peut pas être écrasée directement sur place : elle est copiée dans une nouvelle cellule et le *garbage collection* efface les anciens blocs.",
+          "correct": true,
+          "feedback": "Exact ! Contrairement au HDD magnétique, une cellule NAND flash doit être effacée par grands blocs avant réutilisation."
+        },
+        {
+          "text": "Un SSD souffre d'un *seek time* mécanique élevé imposant de privilégier strictement les accès séquentiels.",
+          "correct": false,
+          "feedback": "Faux : le *seek time* du bras mécanique concerne uniquement les disques durs **HDD**, pas les SSD électroniques."
+        },
+        {
+          "text": "Les SSD sont des mémoires volatiles qui perdent leurs données dès la coupure de courant.",
+          "correct": false,
+          "feedback": "Faux : NVM signifie *Non-Volatile Memory* ; les données persistent hors tension."
+        },
+        {
+          "text": "Le noyau communique directement avec les cellules NAND sans passer par un contrôleur ni la Block Layer.",
+          "correct": false,
+          "feedback": "Faux : comme pour les HDD, le noyau passe par la *Block Layer* (LBA) et donne ses ordres au contrôleur du disque."
+        }
+      ],
+      "explanation": "HDD = électromécanique, *seek time* → séquentiel préféré. SSD/NVM = électronique, pas d'écrasement sur place → copie + *garbage collection*.",
+      "source": "Cours 5 — HDD, NVM & Block Layer"
+    },
+    {
+      "id": "qcm-ch5-02",
+      "chapter": "ch5",
+      "difficulty": 2,
+      "tags": [
+        "block-layer",
+        "architecture"
+      ],
+      "question": "Dans la pile de stockage Linux, quel est le rôle exact de la **Block Layer** et des adresses **LBA** ?",
+      "choices": [
+        {
+          "text": "Fournir une abstraction générique des périphériques en blocs de taille fixe identifiés par leur *Logical Block Address*.",
+          "correct": true,
+          "feedback": "Exact ! La Block Layer masque les différences entre disques et adresse chaque bloc par son LBA."
+        },
+        {
+          "text": "Traduire les adresses virtuelles d'un processus en frames physiques de RAM via le registre `CR3`.",
+          "correct": false,
+          "feedback": "Faux : c'est le rôle de la MMU et de la pagination (Cours 3), pas de la Block Layer."
+        },
+        {
+          "text": "Remplacer le VFS afin que les processus utilisateur accèdent directement aux secteurs physiques sans driver.",
+          "correct": false,
+          "feedback": "Faux : le processus parle au VFS, qui descend via le Page Cache, le Mapping Layer, la Block Layer puis le Driver."
+        },
+        {
+          "text": "Associer chaque nom de fichier texte à son numéro d'inode dans un répertoire.",
+          "correct": false,
+          "feedback": "Faux : la traduction nom → inode est gérée au niveau du système de fichiers (couche supérieure), pas de la Block Layer."
+        }
+      ],
+      "explanation": "Pile Linux : Processus → VFS → Page Cache → Mapping Layer (FS) → Block I/O Layer → Block Device Driver → Contrôleur/Disque.",
+      "source": "Cours 5 — Block Devices & Block Layer"
+    },
+    {
+      "id": "qcm-ch5-03",
+      "chapter": "ch5",
+      "difficulty": 2,
+      "tags": [
+        "MBR",
+        "GPT",
+        "partitions"
+      ],
+      "question": "Quelles affirmations distinguent correctement le partitionnement **GPT** du partitionnement **MBR** ?",
+      "choices": [
+        {
+          "text": "GPT est utilisé avec les firmwares EFI et gère jusqu'à 128 partitions de 8 ZiB maximum.",
+          "correct": true,
+          "feedback": "Exact : contre seulement 4 partitions primaires et 2 TiB maximum pour le format MBR hérité du BIOS."
+        },
+        {
+          "text": "GPT duplique sa table de partitions en fin de disque pour améliorer la robustesse.",
+          "correct": true,
+          "feedback": "Exact : la *Secondary GPT* en fin de disque sert de sauvegarde si la *Primary GPT* est corrompue."
+        },
+        {
+          "text": "MBR permet de démarrer directement des binaires complets dans une partition ESP.",
+          "correct": false,
+          "feedback": "Faux : l'ESP (*EFI System Partition*) est une caractéristique de **GPT/EFI** ; MBR ne dispose que d'un secteur de 512 octets."
+        },
+        {
+          "text": "MBR supporte nativement jusqu'à 128 partitions primaires sans partition étendue.",
+          "correct": false,
+          "feedback": "Faux : MBR est limité à **4 entrées** de partitions primaires (d'où l'astuce des *extended partitions*)."
+        }
+      ],
+      "explanation": "MBR = BIOS, 512 o, 4 primaires, 2 TiB max. GPT = EFI, 128 entrées, 8 ZiB max, tables dupliquées + ESP.",
+      "source": "Cours 5 — MBR & GPT"
+    },
+    {
+      "id": "qcm-ch5-04",
+      "chapter": "ch5",
+      "difficulty": 1,
+      "tags": [
+        "superblock",
+        "métadonnées"
+      ],
+      "question": "Que contient le **Superblock** et que se passe-t-il s'il est corrompu sans sauvegarde ?",
+      "choices": [
+        {
+          "text": "Il stocke les métadonnées globales du FS (taille, taille de bloc, blocs libres, racine) ; sa corruption rend tout le FS illisible.",
+          "correct": true,
+          "feedback": "Exact ! C'est pourquoi les systèmes de fichiers dupliquent généralement le Superblock à plusieurs endroits du disque."
+        },
+        {
+          "text": "Il stocke le nom de chaque fichier du disque ; sa corruption efface uniquement les noms des sous-dossiers.",
+          "correct": false,
+          "feedback": "Faux : les noms de fichiers sont stockés dans les **répertoires**, pas dans le Superblock."
+        },
+        {
+          "text": "Il stocke le journal des transactions récentes ; sa corruption ralentit simplement le prochain démarrage.",
+          "correct": false,
+          "feedback": "Faux : le journal (*log*) est une structure séparée dédiée au *journaling*."
+        },
+        {
+          "text": "Il stocke la table des partitions BIOS ; sa corruption empêche uniquement le chargement de GRUB.",
+          "correct": false,
+          "feedback": "Faux : la table des partitions (MBR/GPT) est au niveau du disque entier ; chaque partition/FS possède son propre Superblock."
+        }
+      ],
+      "explanation": "Superblock = carte d'identité vitale du système de fichiers (dupliquée pour tolérer une corruption).",
+      "source": "Cours 5 — Filesystem : Superblock"
+    },
+    {
+      "id": "qcm-ch5-05",
+      "chapter": "ch5",
+      "difficulty": 1,
+      "tags": [
+        "inode",
+        "piège"
+      ],
+      "question": "Parmi les informations suivantes, laquelle n'est **JAMAIS** stockée dans l'**inode** d'un fichier Unix/Linux ?",
+      "choices": [
+        {
+          "text": "Le nom du fichier",
+          "correct": true,
+          "feedback": "Exact ! Le nom du fichier est stocké dans le **répertoire** (qui associe nom → numéro d'inode), jamais dans l'inode lui-même."
+        },
+        {
+          "text": "Les permissions (ACLs), le propriétaire et le groupe du fichier",
+          "correct": false,
+          "feedback": "Faux : les ACLs, le propriétaire (*owner*) et le groupe font bien partie des métadonnées de l'inode."
+        },
+        {
+          "text": "Les dates d'accès, d'écriture et de création ainsi que la taille",
+          "correct": false,
+          "feedback": "Faux : les horodatages et la taille du fichier sont bien stockés dans l'inode."
+        },
+        {
+          "text": "Les pointeurs vers les blocs de données directs et indirects",
+          "correct": false,
+          "feedback": "Faux : l'inode référence les blocs de données du fichier (directs, simples, doubles et triples indirects)."
+        }
+      ],
+      "explanation": "Piège classique d'annales : **l'inode ne contient PAS le nom du fichier** (un même inode peut d'ailleurs avoir plusieurs noms via des *hard links* !).",
+      "source": "Cours 5 — Filesystem : Inodes"
+    },
+    {
+      "id": "qcm-ch5-06",
+      "chapter": "ch5",
+      "difficulty": 2,
+      "tags": [
+        "directory",
+        "inode"
+      ],
+      "question": "Quelles affirmations décrivent correctement un **répertoire** (*directory*) sur un système de fichiers Unix ?",
+      "choices": [
+        {
+          "text": "Il traduit des noms de fichiers en numéros d'inodes.",
+          "correct": true,
+          "feedback": "Exact : c'est la fonction principale d'un répertoire (en stockant également le type de l'entrée sous Unix)."
+        },
+        {
+          "text": "C'est un fichier comme un autre, possédant son propre inode et ses blocs de données.",
+          "correct": true,
+          "feedback": "Exact : ses entrées (paires nom → inode) sont simplement enregistrées dans ses données de fichier."
+        },
+        {
+          "text": "Il fait partie des métadonnées internes stockées à l'intérieur de l'inode de chaque fichier.",
+          "correct": false,
+          "feedback": "Faux : c'est l'inverse ! Le répertoire référence les numéros d'inodes, il n'est pas contenu dans l'inode d'un fichier."
+        },
+        {
+          "text": "Il stocke directement le contenu binaire complet de tous les fichiers qu'il regroupe.",
+          "correct": false,
+          "feedback": "Faux : le répertoire ne stocke que les entrées (nom + numéro d'inode) ; les données de chaque fichier sont pointées par son inode."
+        }
+      ],
+      "explanation": "Un répertoire Unix = un fichier avec son propre inode, dont les données mappent `nom → numéro d'inode`.",
+      "source": "Cours 5 — Filesystem : Directories"
+    },
+    {
+      "id": "qcm-ch5-07",
+      "chapter": "ch5",
+      "difficulty": 2,
+      "tags": [
+        "hardlink",
+        "symlink",
+        "piège"
+      ],
+      "question": "Laquelle de ces affirmations distingue correctement les **hard links** et les **soft links (symlinks)** ?",
+      "choices": [
+        {
+          "text": "Un hard link associe un nom de fichier à un numéro d'inode sur le même FS ; un soft link associe un nom à un autre nom/chemin.",
+          "correct": true,
+          "feedback": "Exact ! Plusieurs hard links partagent un même inode (local au FS), alors qu'un symlink pointe vers un chemin (pouvant traverser les FS)."
+        },
+        {
+          "text": "Un soft link associe directement un nom de fichier à un numéro d'inode sans passer par un chemin.",
+          "correct": false,
+          "feedback": "Piège d'inversion : associer un nom à un inode est la définition d'un **hard link**, pas d'un soft link."
+        },
+        {
+          "text": "Un hard link associe un nom de fichier à un autre nom de fichier et peut traverser deux FS différents.",
+          "correct": false,
+          "feedback": "Piège d'inversion : c'est le **soft link (symlink)** qui pointe vers un autre nom/chemin et peut franchir les FS."
+        },
+        {
+          "text": "Un hard link peut pointer vers des fichiers situés sur des systèmes de fichiers différents.",
+          "correct": false,
+          "feedback": "Faux : les numéros d'inodes ne sont uniques qu'à l'intérieur d'un même système de fichiers."
+        }
+      ],
+      "explanation": "Hard link = `nom → inode` (même FS uniquement). Soft link / symlink = `nom → chemin/nom` (peut traverser les FS).",
+      "source": "Cours 5 — Directories & Filesystem Summary"
+    },
+    {
+      "id": "qcm-ch5-08",
+      "chapter": "ch5",
+      "difficulty": 2,
+      "tags": [
+        "journaling",
+        "free-space"
+      ],
+      "question": "Quel est le principe du **Journaling** dans un système de fichiers moderne ?",
+      "choices": [
+        {
+          "text": "Écrire d'abord les changements de métadonnées dans un *log*, les appliquer au FS, puis les marquer terminés pour rejouer uniquement les transactions inachevées après un crash.",
+          "correct": true,
+          "feedback": "Exact ! Cela évite de devoir vérifier l'intégralité du disque en cas de coupure brutale."
+        },
+        {
+          "text": "Conserver l'historique complet de toutes les anciennes versions des fichiers afin de remplacer le RAID logiciel.",
+          "correct": false,
+          "feedback": "Faux : les instantanés (*snapshots*) et le RAID logiciel sont des fonctions avancées (ZFS/btrfs), pas le *journaling*."
+        },
+        {
+          "text": "Remplacer la liste chaînée des blocs libres par un vecteur de bits afin d'accélérer les gros disques.",
+          "correct": false,
+          "feedback": "Faux : le *bit vector* est lent sur gros disques et concerne la *free-space list*, pas la reprise après crash."
+        },
+        {
+          "text": "Maintenir tous les répertoires uniquement en RAM sans jamais les écrire sur le disque secondaire.",
+          "correct": false,
+          "feedback": "Faux : le *caching* accélère les accès, mais le *journaling* écrit bien sur le disque (dans le log) pour garantir la cohérence."
+        }
+      ],
+      "explanation": "Journaling = écriture dans le log → replay dans le FS → marquage *done* → reprise ultra-rapide après crash.",
+      "source": "Cours 5 — Optimizations : Journaling"
+    },
+    {
+      "id": "qcm-ch5-09",
+      "chapter": "ch5",
+      "difficulty": 2,
+      "tags": [
+        "VFS",
+        "everything-is-a-file"
+      ],
+      "question": "Quelles affirmations concernant le **Virtual File System (VFS)** sous Linux sont exactes ?",
+      "choices": [
+        {
+          "text": "« Everything is a file » signifie que les ressources sont abstraites sous forme d'objets *file-like*.",
+          "correct": true,
+          "feedback": "Exact : tout n'est pas réellement un fichier sur disque, mais tout expose une interface de type fichier."
+        },
+        {
+          "text": "Les *named pipes* et les partitions de disque sont abstraits en objets *file-like* sous Linux.",
+          "correct": true,
+          "feedback": "Exact : tout comme les sockets Unix, les périphériques (`char`/`block`) et `procfs`/`sysfs`."
+        },
+        {
+          "text": "Le comportement concret des syscalls `read` et `write` dépend du type de fichier manipulé.",
+          "correct": true,
+          "feedback": "Exact : lire un fichier disque, un named pipe ou `/proc/cpuinfo` déclenche des comportements différents dans le noyau."
+        },
+        {
+          "text": "Les appels système (*syscalls*) eux-mêmes sont abstraits comme des fichiers dans le VFS.",
+          "correct": false,
+          "feedback": "Faux : les syscalls sont les opérations/points d'entrée du noyau utilisés *sur* les fichiers, pas des objets fichiers."
+        }
+      ],
+      "explanation": "VFS abstrait fichiers, pipes nommés, sockets, périphériques, partitions et `/proc/` ; le comportement de `read`/`write` s'adapte à chaque type.",
+      "source": "Cours 5 — Virtual File System"
+    },
+    {
+      "id": "qcm-ch5-10",
+      "chapter": "ch5",
+      "difficulty": 2,
+      "tags": [
+        "FD",
+        "procfs",
+        "VFS"
+      ],
+      "question": "Quelles affirmations sur les **File Descriptors** et **`/proc/` (`procfs`)** sont exactes ?",
+      "choices": [
+        {
+          "text": "Un file descriptor est un indice dans la table de descripteurs du processus, dont les entrées pointent vers la table globale des fichiers ouverts.",
+          "correct": true,
+          "feedback": "Exact : table par processus (*per-process FD table*) → table globale (*system-wide open-file table*)."
+        },
+        {
+          "text": "Un file descriptor représente un objet sur lequel on peut appliquer des opérations *file-like* (ex. lire `/proc/cpuinfo` généré à la volée).",
+          "correct": true,
+          "feedback": "Exact : `/proc/cpuinfo` n'existe pas sur disque, mais se lit exactement comme un fichier via un FD."
+        },
+        {
+          "text": "Un file descriptor représente obligatoirement un fichier stocké sur un *block device*.",
+          "correct": false,
+          "feedback": "Faux : un FD peut aussi représenter un pipe, un socket, un terminal ou un fichier virtuel `/proc/`."
+        },
+        {
+          "text": "Les fichiers dans `/proc/` sont mis à jour toutes les secondes sur le disque dur par le processus `init`.",
+          "correct": false,
+          "feedback": "Faux : `/proc/` est entièrement virtuel en mémoire ; le noyau génère le contenu à la volée uniquement lors d'un `read()`."
+        }
+      ],
+      "explanation": "FD = indice par processus pointant vers la *system-wide open-file table*, utilisable sur tout objet *file-like* dont `procfs` généré à la volée.",
+      "source": "Cours 5 — procfs & File Descriptors"
+    }
+  ]
+}
