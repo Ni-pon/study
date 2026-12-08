@@ -16,4 +16,4 @@ Hub de révision centralisant nos **cours condensés PDF**, **guides de TPs / TD
 | **Système d'Exploitation (ING1)** | [Cours complet (Ch. 1 à 5)](cours/systeme-ing1/Cours_Complet_Systeme.pdf), [Ch. 1 — Introduction](cours/systeme-ing1/Cours_1_Introduction.pdf), [Ch. 2 — Processus & ELF](cours/systeme-ing1/Cours_2_Process.pdf), [Ch. 3 — Mémoire Virtuelle](cours/systeme-ing1/Cours_3_Memory_Management.pdf), [Ch. 4 — Scheduling](cours/systeme-ing1/Cours_4_Scheduling.pdf), [Ch. 5 — Filesystems](cours/systeme-ing1/Cours_5_Filesystems.pdf) | — | 50 QCM · 70 cartes | 2026-12-07 |
 | **Théorie des Langages — THL (ING1)** | [Cours complet expliqué](cours/thl-ing1/Condense_Cours_THL.pdf) | — | 56 QCM · 67 cartes | 2026-12-07 |
 
-*Dernière mise à jour automatique : 2026-12-07.*
+*Dernière mise à jour automatique : 2026-12-08.*

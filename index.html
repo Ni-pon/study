@@ -22,7 +22,7 @@
       --amber: #d97706;
       --amber-soft: #fffbeb;
       --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
-      --radius: 14px;
+      --radius: 16px;
       --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
       --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     }
@@ -42,22 +42,22 @@
       --green-soft: rgba(16, 185, 129, 0.14);
       --amber: #fbbf24;
       --amber-soft: rgba(245, 158, 11, 0.14);
-      --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+      --shadow: 0 6px 24px rgba(0, 0, 0, 0.38);
     }
     * { box-sizing: border-box; }
     body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); line-height: 1.5; }
-    .container { max-width: 1040px; margin: 0 auto; padding: 24px 16px 64px; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 24px 16px 64px; }
     .header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
     .header h1 { margin: 0; font-size: 1.75rem; font-weight: 900; letter-spacing: -0.02em; }
     .header p { margin: 4px 0 0; color: var(--text-muted); font-size: 0.94rem; }
     .actions { display: flex; gap: 8px; }
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 9px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-weight: 700; font-size: 0.88rem; cursor: pointer; transition: 0.15s; text-decoration: none; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 9px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-weight: 700; font-size: 0.87rem; cursor: pointer; transition: 0.15s; text-decoration: none; }
     .btn:hover { border-color: var(--primary); color: var(--primary); }
-    .btn-primary { background: var(--primary); color: #fff; border-color: transparent; }
-    .btn-primary:hover { background: var(--primary-hover); color: #fff; }
+    .btn-primary { background: var(--accent, var(--primary)); color: #fff; border-color: transparent; }
+    .btn-primary:hover { filter: brightness(0.92); color: #fff; }
     .btn-block { width: 100%; }
 
-    .controls { display: flex; flex-direction: column; gap: 12px; margin-bottom: 22px; }
+    .controls { display: flex; flex-direction: column; gap: 12px; margin-bottom: 26px; }
     .search-bar { width: 100%; padding: 12px 16px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 0.95rem; }
     .search-bar:focus { outline: 2px solid var(--primary-soft); border-color: var(--primary); }
     .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -67,48 +67,146 @@
     .filter-count { font-size: 0.74rem; padding: 1px 7px; border-radius: 999px; background: var(--surface-2); color: var(--text-muted); }
     .filter-btn.active .filter-count { background: rgba(255, 255, 255, 0.22); color: #fff; }
 
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(305px, 1fr)); gap: 16px; }
-    .subject-card { display: flex; flex-direction: column; justify-content: space-between; gap: 14px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); transition: transform 0.15s, border-color 0.15s; }
-    .subject-card:hover { transform: translateY(-2px); border-color: var(--primary); }
-    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 6px; }
-    .card-title { margin: 0; font-size: 1.12rem; font-weight: 800; line-height: 1.3; }
-    .card-sub { margin: 0; font-size: 0.86rem; color: var(--text-muted); }
-    .pill { font-size: 0.73rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; white-space: nowrap; flex-shrink: 0; }
-    .pill.due { background: var(--amber-soft); color: var(--amber); }
-    .pill.ok { background: var(--green-soft); color: var(--green); }
-    .pill.pdf { background: var(--primary-soft); color: var(--primary); }
+    /* Pole sections */
+    .pole-section { margin-bottom: 30px; }
+    .pole-section:last-child { margin-bottom: 0; }
+    .pole-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 9px;
+      border-bottom: 2px solid var(--border);
+    }
+    .pole-title-wrap { display: flex; align-items: center; gap: 10px; }
+    .pole-bar { width: 10px; height: 24px; border-radius: 6px; background: var(--pole-color, var(--primary)); flex-shrink: 0; }
+    .pole-title { margin: 0; font-size: 1.06rem; font-weight: 900; letter-spacing: -0.01em; }
+    .pole-count { font-size: 0.76rem; font-weight: 700; color: var(--text-muted); background: var(--surface); border: 1px solid var(--border); padding: 2px 10px; border-radius: 999px; white-space: nowrap; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 18px; }
+    .subject-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transition: transform 0.16s, border-color 0.16s, box-shadow 0.16s;
+    }
+    .subject-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent, var(--primary));
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.11);
+    }
+
+    /* Thematic SVG Banner */
+    .card-banner {
+      position: relative;
+      padding: 16px 20px 15px;
+      background: linear-gradient(135deg, var(--grad-1), var(--grad-2));
+      color: #fff;
+      min-height: 104px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+    .banner-pattern {
+      position: absolute;
+      right: -6px;
+      bottom: -8px;
+      width: 156px;
+      height: 104px;
+      opacity: 0.22;
+      pointer-events: none;
+    }
+    .banner-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; position: relative; z-index: 1; }
+    .banner-code {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--mono);
+      font-size: 0.73rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      background: rgba(255, 255, 255, 0.19);
+      padding: 3px 9px;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+    }
+    .banner-code svg { width: 14px; height: 14px; flex-shrink: 0; }
+    .banner-title { position: relative; z-index: 1; margin: 10px 0 0; font-size: 1.13rem; font-weight: 900; line-height: 1.25; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.18); }
+
+    .pill { font-size: 0.72rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; white-space: nowrap; flex-shrink: 0; }
+    .pill.on-banner { background: rgba(15, 23, 42, 0.34); color: #fff; backdrop-filter: blur(6px); border: 1px solid rgba(255, 255, 255, 0.22); }
+    .pill.on-banner-ok { background: rgba(5, 150, 105, 0.72); color: #fff; border: 1px solid rgba(255, 255, 255, 0.32); }
+
+    .card-body { padding: 16px 20px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+    .card-footer { padding: 0 20px 18px; }
+    .card-sub { margin: 0; font-size: 0.85rem; color: var(--text-muted); }
 
     .section-block { display: flex; flex-direction: column; gap: 8px; padding-top: 12px; border-top: 1px solid var(--border); }
-    .section-label { font-size: 0.74rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); }
+    .section-label { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); }
     .doc-list { display: flex; flex-direction: column; gap: 6px; }
-    .doc-link { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 11px; border-radius: 10px; background: var(--surface-2); border: 1px solid transparent; color: var(--text); text-decoration: none; font-size: 0.86rem; font-weight: 600; transition: 0.15s; }
-    .doc-link:hover { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
+    .doc-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 11px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid transparent;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: 0.15s;
+    }
+    .doc-link:hover { border-color: var(--accent, var(--primary)); background: var(--accent-soft, var(--primary-soft)); color: var(--accent, var(--primary)); }
     .doc-name { display: flex; align-items: center; gap: 7px; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-    .doc-badge { font-size: 0.7rem; font-weight: 800; padding: 2px 6px; border-radius: 5px; background: var(--primary-soft); color: var(--primary); flex-shrink: 0; }
+    .doc-badge { font-size: 0.69rem; font-weight: 800; padding: 2px 6px; border-radius: 5px; background: var(--accent-soft, var(--primary-soft)); color: var(--accent, var(--primary)); flex-shrink: 0; }
     .doc-badge.guide { background: var(--teal-soft); color: var(--teal); }
-    .doc-meta { font-size: 0.75rem; color: var(--text-muted); white-space: nowrap; flex-shrink: 0; }
+    .doc-meta { font-size: 0.74rem; color: var(--text-muted); white-space: nowrap; flex-shrink: 0; }
 
     .chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
-    .chip-link { display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 8px; background: var(--surface-2); border: 1px solid var(--border); color: var(--text); text-decoration: none; font-size: 0.8rem; font-weight: 700; transition: 0.15s; }
-    .chip-link:hover { border-color: var(--teal); background: var(--teal-soft); color: var(--teal); }
+    .chip-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.79rem;
+      font-weight: 700;
+      transition: 0.15s;
+    }
+    .chip-link:hover { border-color: var(--accent, var(--primary)); background: var(--accent-soft, var(--primary-soft)); color: var(--accent, var(--primary)); }
 
     details.sub-docs { margin-top: 2px; }
-    details.sub-docs summary { cursor: pointer; font-size: 0.8rem; font-weight: 700; color: var(--text-muted); user-select: none; padding: 4px 2px; }
-    details.sub-docs summary:hover { color: var(--primary); }
-    details.sub-docs[open] summary { margin-bottom: 6px; color: var(--primary); }
+    details.sub-docs summary { cursor: pointer; font-size: 0.79rem; font-weight: 700; color: var(--text-muted); user-select: none; padding: 3px 2px; }
+    details.sub-docs summary:hover { color: var(--accent, var(--primary)); }
+    details.sub-docs[open] summary { margin-bottom: 6px; color: var(--accent, var(--primary)); }
 
     .meta-row { display: flex; gap: 6px; flex-wrap: wrap; }
-    .tag { font-size: 0.76rem; font-weight: 600; padding: 3px 8px; border-radius: 7px; background: var(--surface-2); color: var(--text-muted); }
-    .bar-head { display: flex; justify-content: space-between; font-size: 0.8rem; font-weight: 700; color: var(--text-muted); margin-bottom: 5px; }
+    .tag { font-size: 0.75rem; font-weight: 600; padding: 3px 8px; border-radius: 7px; background: var(--surface-2); color: var(--text-muted); }
+    .bar-head { display: flex; justify-content: space-between; font-size: 0.79rem; font-weight: 700; color: var(--text-muted); margin-bottom: 5px; }
     .track { height: 7px; background: var(--border); border-radius: 999px; overflow: hidden; margin-bottom: 10px; }
-    .fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--teal)); border-radius: 999px; }
+    .fill { height: 100%; background: var(--accent, var(--primary)); border-radius: 999px; }
 
-    .empty-state { grid-column: 1 / -1; text-align: center; padding: 36px 16px; color: var(--text-muted); background: var(--surface); border: 1px dashed var(--border); border-radius: var(--radius); }
-    .footer-note { margin-top: 28px; text-align: center; font-size: 0.84rem; color: var(--text-muted); }
+    .empty-state { text-align: center; padding: 36px 16px; color: var(--text-muted); background: var(--surface); border: 1px dashed var(--border); border-radius: var(--radius); }
+    .footer-note { margin-top: 32px; text-align: center; font-size: 0.84rem; color: var(--text-muted); }
 
     .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.58); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100; }
     .modal-backdrop.open { display: flex; }
-    .modal { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); width: 100%; max-width: 560px; padding: 22px; box-shadow: 0 20px 50px rgba(0,0,0,0.3); }
+    .modal { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); width: 100%; max-width: 560px; padding: 22px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3); }
     .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
     .modal-head h2 { margin: 0; font-size: 1.15rem; }
     textarea { width: 100%; min-height: 82px; padding: 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-family: var(--mono); font-size: 0.78rem; }
@@ -131,7 +229,7 @@
     </header>
 
     <div class="controls">
-      <input type="search" id="search" class="search-bar" placeholder="Rechercher une matière, un cours, un TP…" />
+      <input type="search" id="search" class="search-bar" placeholder="Rechercher une matière, un pôle, un cours, un TP…" />
       <div class="filter-bar" id="filter-bar" role="tablist" aria-label="Filtrer par type de ressource">
         <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">Tout <span class="filter-count" id="cnt-all">0</span></button>
         <button class="filter-btn" data-filter="cours" role="tab" aria-selected="false">Cours PDF <span class="filter-count" id="cnt-cours">0</span></button>
@@ -140,7 +238,7 @@
       </div>
     </div>
 
-    <main id="subject-grid" class="grid"></main>
+    <main id="subject-grid"></main>
 
     <div class="footer-note">
       Chacun conserve sa propre progression localement dans son navigateur. Utilise « Synchro globale » pour transférer ta progression entre ton PC et ton téléphone.
@@ -170,10 +268,121 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    let HUB = {"title":"Mes Révisions","decks":[{"id":"anglais-toeic-test2-listening","title":"Anglais TOEIC — Vocabulaire Test 2","subtitle":"Official Test 2 Vocabulary Bank — Listening (Parts 1 à 4, 60 expressions)","path":"app.html?deck=anglais-toeic-test2-listening","chapters_count":4,"flashcards_count":72,"qcm_count":45,"total_items":117,"item_ids":["fc-p1-01","fc-p1-02","fc-p1-03","fc-p1-04","fc-p1-05","fc-p1-06","fc-p1-07","fc-p1-08","fc-p1-09","fc-p1-10","fc-p1-11","fc-p1-12","fc-p1-13","fc-p1-14","fc-p1-15","fc-p1-16","fc-p1-17","fc-p2-01","fc-p2-02","fc-p2-03","fc-p2-04","fc-p2-05","fc-p2-06","fc-p2-07","fc-p2-08","fc-p2-09","fc-p2-10","fc-p2-11","fc-p2-12","fc-p2-13","fc-p2-14","fc-p2-15","fc-p2-16","fc-p2-17","fc-p2-18","fc-p3-01","fc-p3-02","fc-p3-03","fc-p3-04","fc-p3-05","fc-p3-06","fc-p3-07","fc-p3-08","fc-p3-09","fc-p3-10","fc-p3-11","fc-p3-12","fc-p3-13","fc-p3-14","fc-p3-15","fc-p3-16","fc-p3-17","fc-p3-18","fc-p3-19","fc-p3-20","fc-p3-21","fc-p3-22","fc-p3-23","fc-p3-24","fc-p3-25","fc-p4-01","fc-p4-02","fc-p4-03","fc-p4-04","fc-p4-05","fc-p4-06","fc-p4-07","fc-p4-08","fc-p4-09","fc-p4-10","fc-p4-11","fc-p4-12","qcm-p1-01","qcm-p1-02","qcm-p1-03","qcm-p1-04","qcm-p1-05","qcm-p1-06","qcm-p1-07","qcm-p1-08","qcm-p1-09","qcm-p1-10","qcm-p2-01","qcm-p2-02","qcm-p2-03","qcm-p2-04","qcm-p2-05","qcm-p2-06","qcm-p2-07","qcm-p2-08","qcm-p2-09","qcm-p2-10","qcm-p2-11","qcm-p2-12","qcm-p3-01","qcm-p3-02","qcm-p3-03","qcm-p3-04","qcm-p3-05","qcm-p3-06","qcm-p3-07","qcm-p3-08","qcm-p3-09","qcm-p3-10","qcm-p3-11","qcm-p3-12","qcm-p3-13","qcm-p3-14","qcm-p3-15","qcm-p4-01","qcm-p4-02","qcm-p4-03","qcm-p4-04","qcm-p4-05","qcm-p4-06","qcm-p4-07","qcm-p4-08"],"updated_at":"2026-11-26"},{"id":"asm-ing1","title":"Assembleur x86-64 (ING1)","subtitle":"Architecture AT&T, Lecture GCC/Waldo, ABI System V, Pile, Syscalls & Chasse à la doc","path":"app.html?deck=asm-ing1","chapters_count":6,"flashcards_count":65,"qcm_count":55,"total_items":120,"item_ids":["fc-ch1-01","fc-ch1-02","fc-ch1-03","fc-ch1-04","fc-ch1-05","fc-ch1-06","fc-ch1-07","fc-ch1-08","fc-ch1-09","fc-ch1-10","fc-ch1-11","fc-ch1-12","fc-ch1-13","fc-ch1-14","fc-ch2-01","fc-ch2-02","fc-ch2-03","fc-ch2-04","fc-ch2-05","fc-ch2-06","fc-ch2-07","fc-ch2-08","fc-ch3-01","fc-ch3-02","fc-ch3-03","fc-ch3-04","fc-ch3-05","fc-ch3-06","fc-ch3-07","fc-ch3-08","fc-ch3-09","fc-ch3-10","fc-ch3-11","fc-ch3-12","fc-ch3-13","fc-ch3-14","fc-ch4-01","fc-ch4-02","fc-ch4-03","fc-ch4-04","fc-ch4-05","fc-ch4-06","fc-ch4-07","fc-ch4-08","fc-ch4-09","fc-ch4-10","fc-ch5-01","fc-ch5-02","fc-ch5-03","fc-ch5-04","fc-ch5-05","fc-ch5-06","fc-ch5-07","fc-ch5-08","fc-ch6-01","fc-ch6-02","fc-ch6-03","fc-ch6-04","fc-ch6-05","fc-ch6-06","fc-ch6-07","fc-ch6-08","fc-ch6-09","fc-ch6-10","fc-ch6-11","qcm-ch1-01","qcm-ch1-02","qcm-ch1-03","qcm-ch1-04","qcm-ch1-05","qcm-ch1-06","qcm-ch1-07","qcm-ch1-08","qcm-ch1-09","qcm-ch1-10","qcm-ch1-11","qcm-ch2-01","qcm-ch2-02","qcm-ch2-03","qcm-ch2-04","qcm-ch2-05","qcm-ch2-06","qcm-ch2-07","qcm-ch2-08","qcm-ch2-09","qcm-ch3-01","qcm-ch3-02","qcm-ch3-03","qcm-ch3-04","qcm-ch3-05","qcm-ch3-06","qcm-ch3-07","qcm-ch3-08","qcm-ch3-09","qcm-ch3-10","qcm-ch4-01","qcm-ch4-02","qcm-ch4-03","qcm-ch4-04","qcm-ch4-05","qcm-ch4-06","qcm-ch4-07","qcm-ch4-08","qcm-ch5-01","qcm-ch5-02","qcm-ch5-03","qcm-ch5-04","qcm-ch5-05","qcm-ch5-06","qcm-ch6-01","qcm-ch6-02","qcm-ch6-03","qcm-ch6-04","qcm-ch6-05","qcm-ch6-06","qcm-ch6-07","qcm-ch6-08","qcm-ch6-09","qcm-ch6-10","qcm-ch6-11"],"updated_at":"2026-12-07"},{"id":"cpxa-ing1","title":"CPXA — Complexité des Algorithmes (ING1)","subtitle":"Préparation Examen 1 (14 déc.) — Semaines 1 à 7 (hors preuves par récurrence), 4 TDs & TP1","path":"app.html?deck=cpxa-ing1","chapters_count":8,"flashcards_count":65,"qcm_count":55,"total_items":120,"item_ids":["fc-ch1-01","fc-ch1-02","fc-ch1-03","fc-ch1-04","fc-ch1-05","fc-ch1-06","fc-ch1-07","fc-ch1-08","fc-ch1-09","fc-ch1-10","fc-ch2-01","fc-ch2-02","fc-ch2-03","fc-ch2-04","fc-ch2-05","fc-ch2-06","fc-ch2-07","fc-ch2-08","fc-ch3-01","fc-ch3-02","fc-ch3-03","fc-ch3-04","fc-ch3-05","fc-ch3-06","fc-ch3-07","fc-ch3-08","fc-ch4-01","fc-ch4-02","fc-ch4-03","fc-ch4-04","fc-ch4-05","fc-ch4-06","fc-ch4-07","fc-ch4-08","fc-ch5-01","fc-ch5-02","fc-ch5-03","fc-ch5-04","fc-ch5-05","fc-ch5-06","fc-ch5-07","fc-ch5-08","fc-ch6-01","fc-ch6-02","fc-ch6-03","fc-ch6-04","fc-ch6-05","fc-ch6-06","fc-ch6-07","fc-ch6-08","fc-ch7-01","fc-ch7-02","fc-ch7-03","fc-ch7-04","fc-ch7-05","fc-ch7-06","fc-ch7-07","fc-ch7-08","fc-ch8-01","fc-ch8-02","fc-ch8-03","fc-ch8-04","fc-ch8-05","fc-ch8-06","fc-ch8-07","qcm-ch1-01","qcm-ch1-02","qcm-ch1-03","qcm-ch1-04","qcm-ch1-05","qcm-ch1-06","qcm-ch1-07","qcm-ch1-08","qcm-ch1-09","qcm-ch2-01","qcm-ch2-02","qcm-ch2-03","qcm-ch2-04","qcm-ch2-05","qcm-ch2-06","qcm-ch3-01","qcm-ch3-02","qcm-ch3-03","qcm-ch3-04","qcm-ch3-05","qcm-ch3-06","qcm-ch3-07","qcm-ch4-01","qcm-ch4-02","qcm-ch4-03","qcm-ch4-04","qcm-ch4-05","qcm-ch4-06","qcm-ch4-07","qcm-ch5-01","qcm-ch5-02","qcm-ch5-03","qcm-ch5-04","qcm-ch5-05","qcm-ch5-06","qcm-ch5-07","qcm-ch5-08","qcm-ch6-01","qcm-ch6-02","qcm-ch6-03","qcm-ch6-04","qcm-ch6-05","qcm-ch6-06","qcm-ch7-01","qcm-ch7-02","qcm-ch7-03","qcm-ch7-04","qcm-ch7-05","qcm-ch7-06","qcm-ch8-01","qcm-ch8-02","qcm-ch8-03","qcm-ch8-04","qcm-ch8-05","qcm-ch8-06"],"updated_at":"2026-12-07"},{"id":"mana-ing1","title":"MANA — Algèbre Matricielle & Analyse Numérique (ING1)","subtitle":"Révision ES2 : CM1 à CM4, TD1–TD2, TP1–TP4, EF1/EF2 & Annales ES1/ES2 (Ex 1–2)","path":"app.html?deck=mana-ing1","chapters_count":5,"flashcards_count":65,"qcm_count":50,"total_items":115,"item_ids":["fc-cm1-01","fc-cm1-02","fc-cm1-03","fc-cm1-04","fc-cm1-05","fc-cm1-06","fc-cm1-07","fc-cm1-08","fc-cm1-09","fc-cm1-10","fc-cm1-11","fc-cm1-12","fc-cm1-13","fc-cm2-01","fc-cm2-02","fc-cm2-03","fc-cm2-04","fc-cm2-05","fc-cm2-06","fc-cm2-07","fc-cm2-08","fc-cm2-09","fc-cm2-10","fc-cm2-11","fc-cm2-12","fc-cm2-13","fc-cm3-01","fc-cm3-02","fc-cm3-03","fc-cm3-04","fc-cm3-05","fc-cm3-06","fc-cm3-07","fc-cm3-08","fc-cm3-09","fc-cm3-10","fc-cm3-11","fc-cm3-12","fc-cm3-13","fc-cm4-01","fc-cm4-02","fc-cm4-03","fc-cm4-04","fc-cm4-05","fc-cm4-06","fc-cm4-07","fc-cm4-08","fc-cm4-09","fc-cm4-10","fc-cm4-11","fc-cm4-12","fc-cm4-13","fc-cm4-14","fc-es2-01","fc-es2-02","fc-es2-03","fc-es2-04","fc-es2-05","fc-es2-06","fc-es2-07","fc-es2-08","fc-es2-09","fc-es2-10","fc-es2-11","fc-es2-12","qcm-cm1-01","qcm-cm1-02","qcm-cm1-03","qcm-cm1-04","qcm-cm1-05","qcm-cm1-06","qcm-cm1-07","qcm-cm1-08","qcm-cm1-09","qcm-cm1-10","qcm-cm2-01","qcm-cm2-02","qcm-cm2-03","qcm-cm2-04","qcm-cm2-05","qcm-cm2-06","qcm-cm2-07","qcm-cm2-08","qcm-cm2-09","qcm-cm2-10","qcm-cm3-01","qcm-cm3-02","qcm-cm3-03","qcm-cm3-04","qcm-cm3-05","qcm-cm3-06","qcm-cm3-07","qcm-cm3-08","qcm-cm3-09","qcm-cm3-10","qcm-cm4-01","qcm-cm4-02","qcm-cm4-03","qcm-cm4-04","qcm-cm4-05","qcm-cm4-06","qcm-cm4-07","qcm-cm4-08","qcm-cm4-09","qcm-cm4-10","qcm-es2-01","qcm-es2-02","qcm-es2-03","qcm-es2-04","qcm-es2-05","qcm-es2-06","qcm-es2-07","qcm-es2-08","qcm-es2-09","qcm-es2-10"],"updated_at":"2026-12-07"},{"id":"systeme-ing1","title":"Système d'Exploitation (ING1)","subtitle":"Introduction, Processus & ELF, Mémoire Virtuelle, Scheduling et Filesystems","path":"app.html?deck=systeme-ing1","chapters_count":5,"flashcards_count":70,"qcm_count":50,"total_items":120,"item_ids":["fc-ch1-01","fc-ch1-02","fc-ch1-03","fc-ch1-04","fc-ch1-05","fc-ch1-06","fc-ch1-07","fc-ch1-08","fc-ch1-09","fc-ch1-10","fc-ch1-11","fc-ch1-12","fc-ch1-13","fc-ch1-14","fc-ch2-01","fc-ch2-02","fc-ch2-03","fc-ch2-04","fc-ch2-05","fc-ch2-06","fc-ch2-07","fc-ch2-08","fc-ch2-09","fc-ch2-10","fc-ch2-11","fc-ch2-12","fc-ch2-13","fc-ch2-14","fc-ch3-01","fc-ch3-02","fc-ch3-03","fc-ch3-04","fc-ch3-05","fc-ch3-06","fc-ch3-07","fc-ch3-08","fc-ch3-09","fc-ch3-10","fc-ch3-11","fc-ch3-12","fc-ch3-13","fc-ch3-14","fc-ch4-01","fc-ch4-02","fc-ch4-03","fc-ch4-04","fc-ch4-05","fc-ch4-06","fc-ch4-07","fc-ch4-08","fc-ch4-09","fc-ch4-10","fc-ch4-11","fc-ch4-12","fc-ch4-13","fc-ch4-14","fc-ch5-01","fc-ch5-02","fc-ch5-03","fc-ch5-04","fc-ch5-05","fc-ch5-06","fc-ch5-07","fc-ch5-08","fc-ch5-09","fc-ch5-10","fc-ch5-11","fc-ch5-12","fc-ch5-13","fc-ch5-14","qcm-ch1-01","qcm-ch1-02","qcm-ch1-03","qcm-ch1-04","qcm-ch1-05","qcm-ch1-06","qcm-ch1-07","qcm-ch1-08","qcm-ch1-09","qcm-ch1-10","qcm-ch2-01","qcm-ch2-02","qcm-ch2-03","qcm-ch2-04","qcm-ch2-05","qcm-ch2-06","qcm-ch2-07","qcm-ch2-08","qcm-ch2-09","qcm-ch2-10","qcm-ch3-01","qcm-ch3-02","qcm-ch3-03","qcm-ch3-04","qcm-ch3-05","qcm-ch3-06","qcm-ch3-07","qcm-ch3-08","qcm-ch3-09","qcm-ch3-10","qcm-ch4-01","qcm-ch4-02","qcm-ch4-03","qcm-ch4-04","qcm-ch4-05","qcm-ch4-06","qcm-ch4-07","qcm-ch4-08","qcm-ch4-09","qcm-ch4-10","qcm-ch5-01","qcm-ch5-02","qcm-ch5-03","qcm-ch5-04","qcm-ch5-05","qcm-ch5-06","qcm-ch5-07","qcm-ch5-08","qcm-ch5-09","qcm-ch5-10"],"updated_at":"2026-12-07"},{"id":"thl-ing1","title":"Théorie des Langages — THL (ING1)","subtitle":"Révision Examen 2 (Sections 1 à 6) : Mots, Regex, Automates/Flex, Chomsky/PDA & Analyse LL(1)","path":"app.html?deck=thl-ing1","chapters_count":5,"flashcards_count":67,"qcm_count":56,"total_items":123,"item_ids":["fc-ch1-01","fc-ch1-02","fc-ch1-03","fc-ch1-04","fc-ch1-05","fc-ch1-06","fc-ch1-07","fc-ch1-08","fc-ch1-09","fc-ch1-10","fc-ch1-11","fc-ch2-01","fc-ch2-02","fc-ch2-03","fc-ch2-04","fc-ch2-05","fc-ch2-06","fc-ch2-07","fc-ch2-08","fc-ch2-09","fc-ch2-10","fc-ch2-11","fc-ch3-01","fc-ch3-02","fc-ch3-03","fc-ch3-04","fc-ch3-05","fc-ch3-06","fc-ch3-07","fc-ch3-08","fc-ch3-09","fc-ch3-10","fc-ch3-11","fc-ch3-12","fc-ch4-01","fc-ch4-02","fc-ch4-03","fc-ch4-04","fc-ch4-05","fc-ch4-06","fc-ch4-07","fc-ch4-08","fc-ch4-09","fc-ch4-10","fc-ch4-11","fc-ch4-12","fc-ch4-13","fc-ch4-14","fc-ch4-15","fc-ch4-16","fc-ch5-01","fc-ch5-02","fc-ch5-03","fc-ch5-04","fc-ch5-05","fc-ch5-06","fc-ch5-07","fc-ch5-08","fc-ch5-09","fc-ch5-10","fc-ch5-11","fc-ch5-12","fc-ch5-13","fc-ch5-14","fc-ch5-15","fc-ch5-16","fc-ch5-17","qcm-ch1-01","qcm-ch1-02","qcm-ch1-03","qcm-ch1-04","qcm-ch1-05","qcm-ch1-06","qcm-ch1-07","qcm-ch1-08","qcm-ch1-09","qcm-ch1-10","qcm-ch2-01","qcm-ch2-02","qcm-ch2-03","qcm-ch2-04","qcm-ch2-05","qcm-ch2-06","qcm-ch2-07","qcm-ch2-08","qcm-ch2-09","qcm-ch2-10","qcm-ch3-01","qcm-ch3-02","qcm-ch3-03","qcm-ch3-04","qcm-ch3-05","qcm-ch3-06","qcm-ch3-07","qcm-ch3-08","qcm-ch3-09","qcm-ch3-10","qcm-ch4-01","qcm-ch4-02","qcm-ch4-03","qcm-ch4-04","qcm-ch4-05","qcm-ch4-06","qcm-ch4-07","qcm-ch4-08","qcm-ch4-09","qcm-ch4-10","qcm-ch4-11","qcm-ch4-12","qcm-ch5-01","qcm-ch5-02","qcm-ch5-03","qcm-ch5-04","qcm-ch5-05","qcm-ch5-06","qcm-ch5-07","qcm-ch5-08","qcm-ch5-09","qcm-ch5-10","qcm-ch5-11","qcm-ch5-12","qcm-ch5-13","qcm-ch5-14"],"updated_at":"2026-12-07"}],"updated_at":"2026-12-07"};
+    let HUB = {"title":"Mes Révisions","decks":[{"id":"anglais-toeic-test2-listening","title":"Anglais TOEIC — Vocabulaire Test 2","subtitle":"Official Test 2 Vocabulary Bank — Listening (Parts 1 à 4, 60 expressions)","path":"app.html?deck=anglais-toeic-test2-listening","chapters_count":4,"flashcards_count":72,"qcm_count":45,"total_items":117,"item_ids":["fc-p1-01","fc-p1-02","fc-p1-03","fc-p1-04","fc-p1-05","fc-p1-06","fc-p1-07","fc-p1-08","fc-p1-09","fc-p1-10","fc-p1-11","fc-p1-12","fc-p1-13","fc-p1-14","fc-p1-15","fc-p1-16","fc-p1-17","fc-p2-01","fc-p2-02","fc-p2-03","fc-p2-04","fc-p2-05","fc-p2-06","fc-p2-07","fc-p2-08","fc-p2-09","fc-p2-10","fc-p2-11","fc-p2-12","fc-p2-13","fc-p2-14","fc-p2-15","fc-p2-16","fc-p2-17","fc-p2-18","fc-p3-01","fc-p3-02","fc-p3-03","fc-p3-04","fc-p3-05","fc-p3-06","fc-p3-07","fc-p3-08","fc-p3-09","fc-p3-10","fc-p3-11","fc-p3-12","fc-p3-13","fc-p3-14","fc-p3-15","fc-p3-16","fc-p3-17","fc-p3-18","fc-p3-19","fc-p3-20","fc-p3-21","fc-p3-22","fc-p3-23","fc-p3-24","fc-p3-25","fc-p4-01","fc-p4-02","fc-p4-03","fc-p4-04","fc-p4-05","fc-p4-06","fc-p4-07","fc-p4-08","fc-p4-09","fc-p4-10","fc-p4-11","fc-p4-12","qcm-p1-01","qcm-p1-02","qcm-p1-03","qcm-p1-04","qcm-p1-05","qcm-p1-06","qcm-p1-07","qcm-p1-08","qcm-p1-09","qcm-p1-10","qcm-p2-01","qcm-p2-02","qcm-p2-03","qcm-p2-04","qcm-p2-05","qcm-p2-06","qcm-p2-07","qcm-p2-08","qcm-p2-09","qcm-p2-10","qcm-p2-11","qcm-p2-12","qcm-p3-01","qcm-p3-02","qcm-p3-03","qcm-p3-04","qcm-p3-05","qcm-p3-06","qcm-p3-07","qcm-p3-08","qcm-p3-09","qcm-p3-10","qcm-p3-11","qcm-p3-12","qcm-p3-13","qcm-p3-14","qcm-p3-15","qcm-p4-01","qcm-p4-02","qcm-p4-03","qcm-p4-04","qcm-p4-05","qcm-p4-06","qcm-p4-07","qcm-p4-08"],"updated_at":"2026-11-26"},{"id":"asm-ing1","title":"Assembleur x86-64 (ING1)","subtitle":"Architecture AT&T, Lecture GCC/Waldo, ABI System V, Pile, Syscalls & Chasse à la doc","path":"app.html?deck=asm-ing1","chapters_count":6,"flashcards_count":65,"qcm_count":55,"total_items":120,"item_ids":["fc-ch1-01","fc-ch1-02","fc-ch1-03","fc-ch1-04","fc-ch1-05","fc-ch1-06","fc-ch1-07","fc-ch1-08","fc-ch1-09","fc-ch1-10","fc-ch1-11","fc-ch1-12","fc-ch1-13","fc-ch1-14","fc-ch2-01","fc-ch2-02","fc-ch2-03","fc-ch2-04","fc-ch2-05","fc-ch2-06","fc-ch2-07","fc-ch2-08","fc-ch3-01","fc-ch3-02","fc-ch3-03","fc-ch3-04","fc-ch3-05","fc-ch3-06","fc-ch3-07","fc-ch3-08","fc-ch3-09","fc-ch3-10","fc-ch3-11","fc-ch3-12","fc-ch3-13","fc-ch3-14","fc-ch4-01","fc-ch4-02","fc-ch4-03","fc-ch4-04","fc-ch4-05","fc-ch4-06","fc-ch4-07","fc-ch4-08","fc-ch4-09","fc-ch4-10","fc-ch5-01","fc-ch5-02","fc-ch5-03","fc-ch5-04","fc-ch5-05","fc-ch5-06","fc-ch5-07","fc-ch5-08","fc-ch6-01","fc-ch6-02","fc-ch6-03","fc-ch6-04","fc-ch6-05","fc-ch6-06","fc-ch6-07","fc-ch6-08","fc-ch6-09","fc-ch6-10","fc-ch6-11","qcm-ch1-01","qcm-ch1-02","qcm-ch1-03","qcm-ch1-04","qcm-ch1-05","qcm-ch1-06","qcm-ch1-07","qcm-ch1-08","qcm-ch1-09","qcm-ch1-10","qcm-ch1-11","qcm-ch2-01","qcm-ch2-02","qcm-ch2-03","qcm-ch2-04","qcm-ch2-05","qcm-ch2-06","qcm-ch2-07","qcm-ch2-08","qcm-ch2-09","qcm-ch3-01","qcm-ch3-02","qcm-ch3-03","qcm-ch3-04","qcm-ch3-05","qcm-ch3-06","qcm-ch3-07","qcm-ch3-08","qcm-ch3-09","qcm-ch3-10","qcm-ch4-01","qcm-ch4-02","qcm-ch4-03","qcm-ch4-04","qcm-ch4-05","qcm-ch4-06","qcm-ch4-07","qcm-ch4-08","qcm-ch5-01","qcm-ch5-02","qcm-ch5-03","qcm-ch5-04","qcm-ch5-05","qcm-ch5-06","qcm-ch6-01","qcm-ch6-02","qcm-ch6-03","qcm-ch6-04","qcm-ch6-05","qcm-ch6-06","qcm-ch6-07","qcm-ch6-08","qcm-ch6-09","qcm-ch6-10","qcm-ch6-11"],"updated_at":"2026-12-07"},{"id":"cpxa-ing1","title":"CPXA — Complexité des Algorithmes (ING1)","subtitle":"Préparation Examen 1 (14 déc.) — Semaines 1 à 7 (hors preuves par récurrence), 4 TDs & TP1","path":"app.html?deck=cpxa-ing1","chapters_count":8,"flashcards_count":65,"qcm_count":55,"total_items":120,"item_ids":["fc-ch1-01","fc-ch1-02","fc-ch1-03","fc-ch1-04","fc-ch1-05","fc-ch1-06","fc-ch1-07","fc-ch1-08","fc-ch1-09","fc-ch1-10","fc-ch2-01","fc-ch2-02","fc-ch2-03","fc-ch2-04","fc-ch2-05","fc-ch2-06","fc-ch2-07","fc-ch2-08","fc-ch3-01","fc-ch3-02","fc-ch3-03","fc-ch3-04","fc-ch3-05","fc-ch3-06","fc-ch3-07","fc-ch3-08","fc-ch4-01","fc-ch4-02","fc-ch4-03","fc-ch4-04","fc-ch4-05","fc-ch4-06","fc-ch4-07","fc-ch4-08","fc-ch5-01","fc-ch5-02","fc-ch5-03","fc-ch5-04","fc-ch5-05","fc-ch5-06","fc-ch5-07","fc-ch5-08","fc-ch6-01","fc-ch6-02","fc-ch6-03","fc-ch6-04","fc-ch6-05","fc-ch6-06","fc-ch6-07","fc-ch6-08","fc-ch7-01","fc-ch7-02","fc-ch7-03","fc-ch7-04","fc-ch7-05","fc-ch7-06","fc-ch7-07","fc-ch7-08","fc-ch8-01","fc-ch8-02","fc-ch8-03","fc-ch8-04","fc-ch8-05","fc-ch8-06","fc-ch8-07","qcm-ch1-01","qcm-ch1-02","qcm-ch1-03","qcm-ch1-04","qcm-ch1-05","qcm-ch1-06","qcm-ch1-07","qcm-ch1-08","qcm-ch1-09","qcm-ch2-01","qcm-ch2-02","qcm-ch2-03","qcm-ch2-04","qcm-ch2-05","qcm-ch2-06","qcm-ch3-01","qcm-ch3-02","qcm-ch3-03","qcm-ch3-04","qcm-ch3-05","qcm-ch3-06","qcm-ch3-07","qcm-ch4-01","qcm-ch4-02","qcm-ch4-03","qcm-ch4-04","qcm-ch4-05","qcm-ch4-06","qcm-ch4-07","qcm-ch5-01","qcm-ch5-02","qcm-ch5-03","qcm-ch5-04","qcm-ch5-05","qcm-ch5-06","qcm-ch5-07","qcm-ch5-08","qcm-ch6-01","qcm-ch6-02","qcm-ch6-03","qcm-ch6-04","qcm-ch6-05","qcm-ch6-06","qcm-ch7-01","qcm-ch7-02","qcm-ch7-03","qcm-ch7-04","qcm-ch7-05","qcm-ch7-06","qcm-ch8-01","qcm-ch8-02","qcm-ch8-03","qcm-ch8-04","qcm-ch8-05","qcm-ch8-06"],"updated_at":"2026-12-07"},{"id":"mana-ing1","title":"MANA — Algèbre Matricielle & Analyse Numérique (ING1)","subtitle":"Révision ES2 : CM1 à CM4, TD1–TD2, TP1–TP4, EF1/EF2 & Annales ES1/ES2 (Ex 1–2)","path":"app.html?deck=mana-ing1","chapters_count":5,"flashcards_count":65,"qcm_count":50,"total_items":115,"item_ids":["fc-cm1-01","fc-cm1-02","fc-cm1-03","fc-cm1-04","fc-cm1-05","fc-cm1-06","fc-cm1-07","fc-cm1-08","fc-cm1-09","fc-cm1-10","fc-cm1-11","fc-cm1-12","fc-cm1-13","fc-cm2-01","fc-cm2-02","fc-cm2-03","fc-cm2-04","fc-cm2-05","fc-cm2-06","fc-cm2-07","fc-cm2-08","fc-cm2-09","fc-cm2-10","fc-cm2-11","fc-cm2-12","fc-cm2-13","fc-cm3-01","fc-cm3-02","fc-cm3-03","fc-cm3-04","fc-cm3-05","fc-cm3-06","fc-cm3-07","fc-cm3-08","fc-cm3-09","fc-cm3-10","fc-cm3-11","fc-cm3-12","fc-cm3-13","fc-cm4-01","fc-cm4-02","fc-cm4-03","fc-cm4-04","fc-cm4-05","fc-cm4-06","fc-cm4-07","fc-cm4-08","fc-cm4-09","fc-cm4-10","fc-cm4-11","fc-cm4-12","fc-cm4-13","fc-cm4-14","fc-es2-01","fc-es2-02","fc-es2-03","fc-es2-04","fc-es2-05","fc-es2-06","fc-es2-07","fc-es2-08","fc-es2-09","fc-es2-10","fc-es2-11","fc-es2-12","qcm-cm1-01","qcm-cm1-02","qcm-cm1-03","qcm-cm1-04","qcm-cm1-05","qcm-cm1-06","qcm-cm1-07","qcm-cm1-08","qcm-cm1-09","qcm-cm1-10","qcm-cm2-01","qcm-cm2-02","qcm-cm2-03","qcm-cm2-04","qcm-cm2-05","qcm-cm2-06","qcm-cm2-07","qcm-cm2-08","qcm-cm2-09","qcm-cm2-10","qcm-cm3-01","qcm-cm3-02","qcm-cm3-03","qcm-cm3-04","qcm-cm3-05","qcm-cm3-06","qcm-cm3-07","qcm-cm3-08","qcm-cm3-09","qcm-cm3-10","qcm-cm4-01","qcm-cm4-02","qcm-cm4-03","qcm-cm4-04","qcm-cm4-05","qcm-cm4-06","qcm-cm4-07","qcm-cm4-08","qcm-cm4-09","qcm-cm4-10","qcm-es2-01","qcm-es2-02","qcm-es2-03","qcm-es2-04","qcm-es2-05","qcm-es2-06","qcm-es2-07","qcm-es2-08","qcm-es2-09","qcm-es2-10"],"updated_at":"2026-12-07"},{"id":"systeme-ing1","title":"Système d'Exploitation (ING1)","subtitle":"Introduction, Processus & ELF, Mémoire Virtuelle, Scheduling et Filesystems","path":"app.html?deck=systeme-ing1","chapters_count":5,"flashcards_count":70,"qcm_count":50,"total_items":120,"item_ids":["fc-ch1-01","fc-ch1-02","fc-ch1-03","fc-ch1-04","fc-ch1-05","fc-ch1-06","fc-ch1-07","fc-ch1-08","fc-ch1-09","fc-ch1-10","fc-ch1-11","fc-ch1-12","fc-ch1-13","fc-ch1-14","fc-ch2-01","fc-ch2-02","fc-ch2-03","fc-ch2-04","fc-ch2-05","fc-ch2-06","fc-ch2-07","fc-ch2-08","fc-ch2-09","fc-ch2-10","fc-ch2-11","fc-ch2-12","fc-ch2-13","fc-ch2-14","fc-ch3-01","fc-ch3-02","fc-ch3-03","fc-ch3-04","fc-ch3-05","fc-ch3-06","fc-ch3-07","fc-ch3-08","fc-ch3-09","fc-ch3-10","fc-ch3-11","fc-ch3-12","fc-ch3-13","fc-ch3-14","fc-ch4-01","fc-ch4-02","fc-ch4-03","fc-ch4-04","fc-ch4-05","fc-ch4-06","fc-ch4-07","fc-ch4-08","fc-ch4-09","fc-ch4-10","fc-ch4-11","fc-ch4-12","fc-ch4-13","fc-ch4-14","fc-ch5-01","fc-ch5-02","fc-ch5-03","fc-ch5-04","fc-ch5-05","fc-ch5-06","fc-ch5-07","fc-ch5-08","fc-ch5-09","fc-ch5-10","fc-ch5-11","fc-ch5-12","fc-ch5-13","fc-ch5-14","qcm-ch1-01","qcm-ch1-02","qcm-ch1-03","qcm-ch1-04","qcm-ch1-05","qcm-ch1-06","qcm-ch1-07","qcm-ch1-08","qcm-ch1-09","qcm-ch1-10","qcm-ch2-01","qcm-ch2-02","qcm-ch2-03","qcm-ch2-04","qcm-ch2-05","qcm-ch2-06","qcm-ch2-07","qcm-ch2-08","qcm-ch2-09","qcm-ch2-10","qcm-ch3-01","qcm-ch3-02","qcm-ch3-03","qcm-ch3-04","qcm-ch3-05","qcm-ch3-06","qcm-ch3-07","qcm-ch3-08","qcm-ch3-09","qcm-ch3-10","qcm-ch4-01","qcm-ch4-02","qcm-ch4-03","qcm-ch4-04","qcm-ch4-05","qcm-ch4-06","qcm-ch4-07","qcm-ch4-08","qcm-ch4-09","qcm-ch4-10","qcm-ch5-01","qcm-ch5-02","qcm-ch5-03","qcm-ch5-04","qcm-ch5-05","qcm-ch5-06","qcm-ch5-07","qcm-ch5-08","qcm-ch5-09","qcm-ch5-10"],"updated_at":"2026-12-07"},{"id":"thl-ing1","title":"Théorie des Langages — THL (ING1)","subtitle":"Révision Examen 2 (Sections 1 à 6) : Mots, Regex, Automates/Flex, Chomsky/PDA & Analyse LL(1)","path":"app.html?deck=thl-ing1","chapters_count":5,"flashcards_count":67,"qcm_count":56,"total_items":123,"item_ids":["fc-ch1-01","fc-ch1-02","fc-ch1-03","fc-ch1-04","fc-ch1-05","fc-ch1-06","fc-ch1-07","fc-ch1-08","fc-ch1-09","fc-ch1-10","fc-ch1-11","fc-ch2-01","fc-ch2-02","fc-ch2-03","fc-ch2-04","fc-ch2-05","fc-ch2-06","fc-ch2-07","fc-ch2-08","fc-ch2-09","fc-ch2-10","fc-ch2-11","fc-ch3-01","fc-ch3-02","fc-ch3-03","fc-ch3-04","fc-ch3-05","fc-ch3-06","fc-ch3-07","fc-ch3-08","fc-ch3-09","fc-ch3-10","fc-ch3-11","fc-ch3-12","fc-ch4-01","fc-ch4-02","fc-ch4-03","fc-ch4-04","fc-ch4-05","fc-ch4-06","fc-ch4-07","fc-ch4-08","fc-ch4-09","fc-ch4-10","fc-ch4-11","fc-ch4-12","fc-ch4-13","fc-ch4-14","fc-ch4-15","fc-ch4-16","fc-ch5-01","fc-ch5-02","fc-ch5-03","fc-ch5-04","fc-ch5-05","fc-ch5-06","fc-ch5-07","fc-ch5-08","fc-ch5-09","fc-ch5-10","fc-ch5-11","fc-ch5-12","fc-ch5-13","fc-ch5-14","fc-ch5-15","fc-ch5-16","fc-ch5-17","qcm-ch1-01","qcm-ch1-02","qcm-ch1-03","qcm-ch1-04","qcm-ch1-05","qcm-ch1-06","qcm-ch1-07","qcm-ch1-08","qcm-ch1-09","qcm-ch1-10","qcm-ch2-01","qcm-ch2-02","qcm-ch2-03","qcm-ch2-04","qcm-ch2-05","qcm-ch2-06","qcm-ch2-07","qcm-ch2-08","qcm-ch2-09","qcm-ch2-10","qcm-ch3-01","qcm-ch3-02","qcm-ch3-03","qcm-ch3-04","qcm-ch3-05","qcm-ch3-06","qcm-ch3-07","qcm-ch3-08","qcm-ch3-09","qcm-ch3-10","qcm-ch4-01","qcm-ch4-02","qcm-ch4-03","qcm-ch4-04","qcm-ch4-05","qcm-ch4-06","qcm-ch4-07","qcm-ch4-08","qcm-ch4-09","qcm-ch4-10","qcm-ch4-11","qcm-ch4-12","qcm-ch5-01","qcm-ch5-02","qcm-ch5-03","qcm-ch5-04","qcm-ch5-05","qcm-ch5-06","qcm-ch5-07","qcm-ch5-08","qcm-ch5-09","qcm-ch5-10","qcm-ch5-11","qcm-ch5-12","qcm-ch5-13","qcm-ch5-14"],"updated_at":"2026-12-07"}],"updated_at":"2026-12-08"};
     let COURSES = {"courses":[{"id":"anglais-toeic-test2-listening","title":"Anglais TOEIC — Vocabulaire Test 2","subtitle":"Official Test 2 Vocabulary Bank — Listening (Parts 1 à 4, 60 expressions)","updated_at":"2026-11-26","docs":[{"id":"vocabulaire-toeic-test2-listening","label":"Vocabulaire Officiel Test 2 (Listening)","category":"cours","filename":"Vocabulaire_TOEIC_Test2_Listening.pdf","path":"cours/anglais-toeic-test2-listening/Vocabulaire_TOEIC_Test2_Listening.pdf","size_kb":397,"updated_at":"2026-11-26"}]},{"id":"asm-ing1","title":"Assembleur x86-64 (ING1)","subtitle":"Architecture AT&T, Lecture GCC/Waldo, ABI System V, Pile, Syscalls & Chasse à la doc","updated_at":"2026-12-07","docs":[{"id":"condense-cours-asm","label":"Cours complet expliqué","category":"cours","filename":"Condense_Cours_ASM.pdf","path":"cours/asm-ing1/Condense_Cours_ASM.pdf","size_kb":776,"updated_at":"2026-12-07"}]},{"id":"cpxa-ing1","title":"CPXA — Complexité des Algorithmes (ING1)","subtitle":"Cours guidé Partie 1 (Semaines 1 à 7) & Corrections TDs 1, 2, 3, 5","updated_at":"2026-12-07","docs":[{"id":"cours-cpxa-partie1","label":"Cours complet guidé (Partie 1)","category":"cours","filename":"Cours_CPXA_Partie1.pdf","path":"cours/cpxa-ing1/Cours_CPXA_Partie1.pdf","size_kb":889,"updated_at":"2026-12-07"},{"id":"corrections-tds-cpxa-td1-2-3-5","label":"Corrections TDs 1, 2, 3 & 5","category":"guide","filename":"Corrections_TDs_CPXA_TD1_2_3_5.pdf","path":"cours/cpxa-ing1/Corrections_TDs_CPXA_TD1_2_3_5.pdf","size_kb":606,"updated_at":"2026-11-24"}]},{"id":"mana-ing1","title":"MANA — Algèbre Matricielle & Analyse Numérique (ING1)","subtitle":"CM1 à CM4, TD1–TD2, Notebooks, Guide ES2 & TPs Python","updated_at":"2026-12-07","docs":[{"id":"condense-cours-mana","label":"Cours complet expliqué","category":"cours","filename":"Condense_Cours_MANA.pdf","path":"cours/mana-ing1/Condense_Cours_MANA.pdf","size_kb":768,"updated_at":"2026-11-25"},{"id":"guide-revision-es2-mana","label":"Guide Révision ES2","category":"guide","filename":"Guide_Revision_ES2_MANA.pdf","path":"cours/mana-ing1/Guide_Revision_ES2_MANA.pdf","size_kb":803,"updated_at":"2026-12-07"},{"id":"tp1-guide-corrige","label":"TP1","category":"tp","filename":"TP1_Guide_Corrige.pdf","path":"cours/mana-ing1/tps/TP1_Guide_Corrige.pdf","size_kb":676,"updated_at":"2026-11-25"},{"id":"tp2-guide-corrige","label":"TP2","category":"tp","filename":"TP2_Guide_Corrige.pdf","path":"cours/mana-ing1/tps/TP2_Guide_Corrige.pdf","size_kb":909,"updated_at":"2026-11-25"},{"id":"tp3-guide-corrige","label":"TP3","category":"tp","filename":"TP3_Guide_Corrige.pdf","path":"cours/mana-ing1/tps/TP3_Guide_Corrige.pdf","size_kb":737,"updated_at":"2026-11-25"},{"id":"tp4-guide-corrige","label":"TP4","category":"tp","filename":"TP4_Guide_Corrige.pdf","path":"cours/mana-ing1/tps/TP4_Guide_Corrige.pdf","size_kb":896,"updated_at":"2026-11-25"}]},{"id":"stats-ing1","title":"Statistiques (ING1)","subtitle":"Chapitres 1 à 5 — Lois usuelles, estimateurs, tests d'hypothèses & TPs Python","updated_at":"2026-11-25","docs":[{"id":"condense-cours-statistiques","label":"Cours complet (Ch. 1 à 5)","category":"cours","filename":"Condense_Cours_Statistiques.pdf","path":"cours/stats-ing1/Condense_Cours_Statistiques.pdf","size_kb":863,"updated_at":"2026-11-25"},{"id":"fiche-complete-de-statistiques-chapitres-1-a-4","label":"Fiche complète (Ch. 1 à 4)","category":"guide","filename":"Fiche_Complete_de_Statistiques_Chapitres_1_a_4.pdf","path":"cours/stats-ing1/Fiche_Complete_de_Statistiques_Chapitres_1_a_4.pdf","size_kb":419,"updated_at":"2026-11-22"},{"id":"tp1-guide-corrige","label":"TP1","category":"tp","filename":"TP1_Guide_Corrige.pdf","path":"cours/stats-ing1/tps/TP1_Guide_Corrige.pdf","size_kb":659,"updated_at":"2026-11-25"},{"id":"tp2-guide-corrige","label":"TP2","category":"tp","filename":"TP2_Guide_Corrige.pdf","path":"cours/stats-ing1/tps/TP2_Guide_Corrige.pdf","size_kb":814,"updated_at":"2026-11-25"},{"id":"tp3-guide-corrige","label":"TP3","category":"tp","filename":"TP3_Guide_Corrige.pdf","path":"cours/stats-ing1/tps/TP3_Guide_Corrige.pdf","size_kb":697,"updated_at":"2026-11-25"},{"id":"tp4-guide-corrige","label":"TP4","category":"tp","filename":"TP4_Guide_Corrige.pdf","path":"cours/stats-ing1/tps/TP4_Guide_Corrige.pdf","size_kb":628,"updated_at":"2026-11-25"},{"id":"tp5-guide-corrige","label":"TP5","category":"tp","filename":"TP5_Guide_Corrige.pdf","path":"cours/stats-ing1/tps/TP5_Guide_Corrige.pdf","size_kb":1035,"updated_at":"2026-11-25"}]},{"id":"systeme-ing1","title":"Système d'Exploitation (ING1)","subtitle":"Introduction, Processus & ELF, Mémoire Virtuelle, Scheduling et Filesystems","updated_at":"2026-12-07","docs":[{"id":"cours-complet-systeme","label":"Cours complet (Ch. 1 à 5)","category":"cours","filename":"Cours_Complet_Systeme.pdf","path":"cours/systeme-ing1/Cours_Complet_Systeme.pdf","size_kb":2886,"updated_at":"2026-12-07"},{"id":"cours-1-introduction","label":"Ch. 1 — Introduction","category":"cours","filename":"Cours_1_Introduction.pdf","path":"cours/systeme-ing1/Cours_1_Introduction.pdf","size_kb":548,"updated_at":"2026-11-24"},{"id":"cours-2-process","label":"Ch. 2 — Processus & ELF","category":"cours","filename":"Cours_2_Process.pdf","path":"cours/systeme-ing1/Cours_2_Process.pdf","size_kb":534,"updated_at":"2026-11-24"},{"id":"cours-3-memory-management","label":"Ch. 3 — Mémoire Virtuelle","category":"cours","filename":"Cours_3_Memory_Management.pdf","path":"cours/systeme-ing1/Cours_3_Memory_Management.pdf","size_kb":666,"updated_at":"2026-11-24"},{"id":"cours-4-scheduling","label":"Ch. 4 — Scheduling","category":"cours","filename":"Cours_4_Scheduling.pdf","path":"cours/systeme-ing1/Cours_4_Scheduling.pdf","size_kb":466,"updated_at":"2026-11-24"},{"id":"cours-5-filesystems","label":"Ch. 5 — Filesystems","category":"cours","filename":"Cours_5_Filesystems.pdf","path":"cours/systeme-ing1/Cours_5_Filesystems.pdf","size_kb":536,"updated_at":"2026-11-24"}]},{"id":"thl-ing1","title":"Théorie des Langages — THL (ING1)","subtitle":"Mots, expressions régulières, automates finis (DFA/NFA), Flex & grammaires","updated_at":"2026-11-25","docs":[{"id":"condense-cours-thl","label":"Cours complet expliqué","category":"cours","filename":"Condense_Cours_THL.pdf","path":"cours/thl-ing1/Condense_Cours_THL.pdf","size_kb":809,"updated_at":"2026-11-25"}]}],"updated_at":"2026-12-07"};
     let ACTIVE_FILTER = "all";
     const THEME_KEY = "study_trainer_theme";
+
+    const ICONS = {
+      cpu: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v5M15 1v5M9 18v5M15 18v5M1 9h5M1 15h5M18 9h5M18 15h5"/></svg>`,
+      layers: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 12 12 17 22 12"/><polyline points="2 17 12 22 22 17"/></svg>`,
+      bell: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M4 19c3 0 4.5-13 8-13s5 13 8 13"/><line x1="12" y1="6" x2="12" y2="20" stroke-dasharray="2 2"/></svg>`,
+      matrix: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4H4v16h3M17 4h3v16h-3"/><circle cx="9.5" cy="9" r="1.2" fill="currentColor"/><circle cx="14.5" cy="9" r="1.2" fill="currentColor"/><circle cx="9.5" cy="15" r="1.2" fill="currentColor"/><circle cx="14.5" cy="15" r="1.2" fill="currentColor"/></svg>`,
+      growth: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M4 20V4"/><path d="M5 18c4-.5 8-3 14-12"/><path d="M5 18c5-4 10-6 14-7" opacity="0.55"/></svg>`,
+      automaton: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="12" r="3.5"/><circle cx="18" cy="12" r="1.7"/><path d="M9 12h5.5M12.5 9.5L15 12l-2.5 2.5"/></svg>`,
+      audio: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="2" y="13" width="4" height="7" rx="2"/><rect x="18" y="13" width="4" height="7" rx="2"/></svg>`,
+      network: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M10.7 7.2L6.3 15.8M13.3 7.2l4.4 8.6M7.5 18h9"/></svg>`,
+      code: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>`,
+      book: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>`
+    };
+
+    const PATTERNS = {
+      cpu: `<svg class="banner-pattern" viewBox="0 0 160 100" fill="none" stroke="white" stroke-width="2"><rect x="42" y="18" width="76" height="64" rx="10"/><rect x="58" y="34" width="44" height="32" rx="4"/><path d="M60 4v14M80 4v14M100 4v14M60 82v14M80 82v14M100 82v14M20 35h22M20 50h22M20 65h22M118 35h22M118 50h22M118 65h22"/><text x="64" y="54" fill="white" stroke="none" font-family="monospace" font-size="11" font-weight="700">%rax</text></svg>`,
+      layers: `<svg class="banner-pattern" viewBox="0 0 160 100" fill="none" stroke="white" stroke-width="2"><polygon points="80,8 148,32 80,56 12,32"/><polyline points="12,50 80,74 148,50"/><polyline points="12,68 80,92 148,68"/></svg>`,
+      bell: `<svg class="banner-pattern" viewBox="0 0 160 100" fill="none" stroke="white" stroke-width="2.2"><path d="M10 88 H150"/><path d="M16 86 C48 86 58 14 80 14 C102 14 112 86 144 86"/><line x1="80" y1="14" x2="80" y2="88" stroke-dasharray="4 4"/><rect x="48" y="58" width="12" height="30" rx="2"/><rect x="64" y="34" width="12" height="54" rx="2"/><rect x="84" y="34" width="12" height="54" rx="2"/><rect x="100" y="58" width="12" height="30" rx="2"/></svg>`,
+      matrix: `<svg class="banner-pattern" viewBox="0 0 160 100" fill="none" stroke="white" stroke-width="2.4"><path d="M38 14 H24 V86 H38 M122 14 H136 V86 H122"/><text x="48" y="42" fill="white" stroke="none" font-family="monospace" font-size="16" font-weight="700">λ₁  0  a</text><text x="48" y="64" fill="white" stroke="none" font-family="monospace" font-size="16" font-weight="700">0  λ₂  b</text><text x="48" y="82" fill="white" stroke="none" font-family="monospace" font-size="16" font-weight="700">0   0 λ₃</text></svg>`,
+      growth: `<svg class="banner-pattern" viewBox="0 0 160 100" fill="none" stroke="white" stroke-width="2.2"><path d="M18 86 H148 M18 86 V12"/><path d="M20 84 Q78 80 140 16"/><path d="M20 84 Q80 56 142 46" stroke-dasharray="5 4"/><text x="90" y="29" fill="white" stroke="none" font-family="monospace" font-size="12" font-weight="700">O(n log n)</text></svg>`,
+      automaton: `<svg class="banner-pattern" viewBox="0 0 160 100" fill="none" stroke="white" stroke-width="2.2"><circle cx="34" cy="54" r="16"/><circle cx="118" cy="54" r="19"/><circle cx="118" cy="54" r="13"/><path d="M50 54 H96 M88 46 L98 54 L88 62"/><path d="M28 38 C22 12 46 12 40 38"/><text x="27" y="58" fill="white" stroke="none" font-family="monospace" font-size="12" font-weight="700">q0</text><text x="111" y="58" fill="white" stroke="none" font-family="monospace" font-size="12" font-weight="700">q1</text></svg>`,
+      audio: `<svg class="banner-pattern" viewBox="0 0 160 100" fill="none" stroke="white" stroke-width="3.5" stroke-linecap="round"><line x1="24" y1="42" x2="24" y2="62"/><line x1="40" y1="28" x2="40" y2="76"/><line x1="56" y1="18" x2="56" y2="86"/><line x1="72" y1="34" x2="72" y2="70"/><line x1="88" y1="14" x2="88" y2="90"/><line x1="104" y1="30" x2="104" y2="74"/><line x1="120" y1="22" x2="120" y2="82"/><line x1="136" y1="40" x2="136" y2="64"/></svg>`,
+      network: `<svg class="banner-pattern" viewBox="0 0 160 100" fill="none" stroke="white" stroke-width="2.2"><circle cx="80" cy="22" r="10"/><circle cx="34" cy="76" r="10"/><circle cx="126" cy="76" r="10"/><path d="M73 30 L41 68 M87 30 L119 68 M44 76 H116" stroke-dasharray="4 3"/></svg>`,
+      code: `<svg class="banner-pattern" viewBox="0 0 160 100" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="52 24 22 50 52 76"/><polyline points="108 24 138 50 108 76"/><line x1="92" y1="18" x2="68" y2="82"/></svg>`,
+      book: `<svg class="banner-pattern" viewBox="0 0 160 100" fill="none" stroke="white" stroke-width="2"><rect x="28" y="14" width="104" height="72" rx="8"/><line x1="80" y1="14" x2="80" y2="86"/><line x1="42" y1="34" x2="68" y2="34"/><line x1="42" y1="48" x2="68" y2="48"/><line x1="92" y1="34" x2="118" y2="34"/><line x1="92" y1="48" x2="118" y2="48"/></svg>`
+    };
+
+    const PALETTES = {
+      orange:  { accent: "#ea580c", accentDark: "#fb923c", grad1: "#c2410c", grad2: "#f97316" },
+      indigo:  { accent: "#4f46e5", accentDark: "#818cf8", grad1: "#3730a3", grad2: "#6366f1" },
+      emerald: { accent: "#059669", accentDark: "#34d399", grad1: "#047857", grad2: "#10b981" },
+      sky:     { accent: "#0284c7", accentDark: "#38bdf8", grad1: "#0369a1", grad2: "#0ea5e9" },
+      violet:  { accent: "#7c3aed", accentDark: "#a78bfa", grad1: "#5b21b6", grad2: "#8b5cf6" },
+      pink:    { accent: "#db2777", accentDark: "#f472b6", grad1: "#9d174d", grad2: "#ec4899" },
+      amber:   { accent: "#d97706", accentDark: "#fbbf24", grad1: "#b45309", grad2: "#f59e0b" },
+      teal:    { accent: "#0d9488", accentDark: "#2dd4bf", grad1: "#115e59", grad2: "#14b8a6" },
+      rose:    { accent: "#e11d48", accentDark: "#fb7185", grad1: "#9f1239", grad2: "#f43f5e" },
+      slate:   { accent: "#475569", accentDark: "#94a3b8", grad1: "#334155", grad2: "#64748b" }
+    };
+
+    const POLE_COLORS = {
+      "Système & Bas niveau": "#4f46e5",
+      "Maths & Modélisation": "#059669",
+      "Algorithmique & Théorie": "#7c3aed",
+      "Réseau & Sécurité": "#0d9488",
+      "Développement & Données": "#0284c7",
+      "Langues & Transversal": "#d97706",
+      "Autres matières": "#64748b"
+    };
+
+    const POLE_PRIORITY = [
+      "Système & Bas niveau",
+      "Maths & Modélisation",
+      "Algorithmique & Théorie",
+      "Réseau & Sécurité",
+      "Développement & Données",
+      "Langues & Transversal",
+      "Autres matières"
+    ];
+
+    function inferVisualMeta(subj) {
+      const hay = ((subj.id || "") + " " + (subj.title || "")).toLowerCase();
+      let def = { code: "", pole: "Autres matières", icon: "book", color: "indigo" };
+
+      if (/\b(asm|assembleur|x86|archi|microproc)/.test(hay)) {
+        def = { code: "ASM", pole: "Système & Bas niveau", icon: "cpu", color: "orange" };
+      } else if (/\b(sys|system|système|os\b|kernel|posix)/.test(hay)) {
+        def = { code: "SYS", pole: "Système & Bas niveau", icon: "layers", color: "indigo" };
+      } else if (/\b(stat|proba|pbs)/.test(hay)) {
+        def = { code: "STATS", pole: "Maths & Modélisation", icon: "bell", color: "emerald" };
+      } else if (/\b(mana|algebr|algèbr|matric|analyse|math)/.test(hay)) {
+        def = { code: "MANA", pole: "Maths & Modélisation", icon: "matrix", color: "sky" };
+      } else if (/\b(cpxa|complex|algo)/.test(hay)) {
+        def = { code: "CPXA", pole: "Algorithmique & Théorie", icon: "growth", color: "violet" };
+      } else if (/\b(thl|langage|automat|grammair|compil|logique)/.test(hay)) {
+        def = { code: "THL", pole: "Algorithmique & Théorie", icon: "automaton", color: "pink" };
+      } else if (/\b(toeic|anglais|english|langue)/.test(hay)) {
+        def = { code: "TOEIC", pole: "Langues & Transversal", icon: "audio", color: "amber" };
+      } else if (/\b(reseau|réseau|net\b|tcp|secu|sécu|crypto)/.test(hay)) {
+        def = { code: "NET", pole: "Réseau & Sécurité", icon: "network", color: "teal" };
+      } else if (/\b(cpp|c\+\+|java|python|sql|bdd|prog|dev|web)/.test(hay)) {
+        def = { code: "DEV", pole: "Développement & Données", icon: "code", color: "rose" };
+      } else {
+        const keys = Object.keys(PALETTES);
+        let h = 0;
+        for (let i = 0; i < hay.length; i++) h = (h * 31 + hay.charCodeAt(i)) >>> 0;
+        def.color = keys[h % keys.length];
+        def.code = (subj.id || "MAT").split("-")[0].slice(0, 5).toUpperCase();
+      }
+
+      const code = subj.code || def.code;
+      const pole = subj.pole || def.pole;
+      const icon = ICONS[subj.icon] ? subj.icon : def.icon;
+      const palette = PALETTES[subj.color] || PALETTES[def.color] || PALETTES.indigo;
+      return { code, pole, icon, palette };
+    }
+
+    function hexToRgba(hex, alpha) {
+      const h = hex.replace("#", "");
+      const r = parseInt(h.slice(0, 2), 16);
+      const g = parseInt(h.slice(2, 4), 16);
+      const b = parseInt(h.slice(4, 6), 16);
+      return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+    }
+
+    function subjectStyleVars(palette) {
+      const dark = document.documentElement.getAttribute("data-theme") === "dark";
+      const acc = dark ? palette.accentDark : palette.accent;
+      const soft = hexToRgba(acc, dark ? 0.16 : 0.11);
+      return `--accent:${acc};--accent-soft:${soft};--grad-1:${palette.grad1};--grad-2:${palette.grad2};`;
+    }
 
     function toast(msg) {
       const el = document.getElementById("toast");
@@ -238,6 +447,10 @@
           title: deck.title || deck.id,
           subtitle: deck.subtitle || "",
           updated_at: deck.updated_at || "",
+          pole: deck.pole || "",
+          code: deck.code || "",
+          icon: deck.icon || "",
+          color: deck.color || "",
           deck,
           docs: []
         });
@@ -248,6 +461,10 @@
         if (existing) {
           existing.docs = docs;
           if (!existing.subtitle && course.subtitle) existing.subtitle = course.subtitle;
+          if (course.pole) existing.pole = course.pole;
+          if (course.code) existing.code = course.code;
+          if (course.icon) existing.icon = course.icon;
+          if (course.color) existing.color = course.color;
           if (course.updated_at && course.updated_at > (existing.updated_at || "")) {
             existing.updated_at = course.updated_at;
           }
@@ -257,6 +474,10 @@
             title: course.title || course.id,
             subtitle: course.subtitle || "",
             updated_at: course.updated_at || "",
+            pole: course.pole || "",
+            code: course.code || "",
+            icon: course.icon || "",
+            color: course.color || "",
             deck: null,
             docs
           });
@@ -338,24 +559,58 @@
       return html;
     }
 
-    function renderQuizSection(subj, filter) {
+    function renderQuizFooter(subj, filter) {
       if (!subj.deck || (filter !== "all" && filter !== "quiz")) return "";
       const d = subj.deck;
       const st = readDeckProgress(d);
       const pct = st.total ? Math.round((st.mastered / st.total) * 100) : 0;
       return `
-        <div class="section-block">
-          <div class="meta-row">
-            <span class="tag">${d.qcm_count} QCM</span>
-            <span class="tag">${d.flashcards_count} Flashcards</span>
-            <span class="tag">${d.chapters_count} chap.</span>
-          </div>
-          <div>
-            <div class="bar-head"><span>Maîtrise</span><span>${pct}%</span></div>
-            <div class="track"><div class="fill" style="width:${pct}%;"></div></div>
-            <a class="btn btn-primary btn-block" href="${escapeHtml(d.path)}">S'entraîner (QCM & Flashcards) →</a>
+        <div class="card-footer">
+          <div class="section-block">
+            <div class="meta-row">
+              <span class="tag">${d.qcm_count} QCM</span>
+              <span class="tag">${d.flashcards_count} Flashcards</span>
+              <span class="tag">${d.chapters_count} chap.</span>
+            </div>
+            <div>
+              <div class="bar-head"><span>Maîtrise</span><span>${pct}%</span></div>
+              <div class="track"><div class="fill" style="width:${pct}%;"></div></div>
+              <a class="btn btn-primary btn-block" href="${escapeHtml(d.path)}">S'entraîner (QCM & Flashcards) →</a>
+            </div>
           </div>
         </div>`;
+    }
+
+    function renderCard(s, meta) {
+      const vars = subjectStyleVars(meta.palette);
+      let badge = "";
+      if (s.deck && (ACTIVE_FILTER === "all" || ACTIVE_FILTER === "quiz")) {
+        const st = readDeckProgress(s.deck);
+        badge = st.due > 0
+          ? `<span class="pill on-banner">${st.due} à réviser</span>`
+          : `<span class="pill on-banner-ok">À jour ✓</span>`;
+      } else if (s.updated_at) {
+        badge = `<span class="pill on-banner">MAJ ${escapeHtml(formatShortDate(s.updated_at))}</span>`;
+      }
+
+      const docsHtml = renderDocsSection(s, ACTIVE_FILTER);
+      const quizHtml = renderQuizFooter(s, ACTIVE_FILTER);
+      return `
+        <article class="subject-card" style="${vars}">
+          <div class="card-banner">
+            ${PATTERNS[meta.icon] || PATTERNS.book}
+            <div class="banner-top">
+              <span class="banner-code">${ICONS[meta.icon] || ICONS.book}${escapeHtml(meta.code)}</span>
+              ${badge}
+            </div>
+            <h2 class="banner-title">${escapeHtml(s.title)}</h2>
+          </div>
+          <div class="card-body">
+            ${s.subtitle ? `<p class="card-sub">${escapeHtml(s.subtitle)}</p>` : ""}
+            ${docsHtml}
+          </div>
+          ${quizHtml}
+        </article>`;
     }
 
     function updateFilterCounts(subjects) {
@@ -374,46 +629,54 @@
       const allSubjects = buildUnifiedSubjects();
       updateFilterCounts(allSubjects);
 
-      const filtered = allSubjects.filter(s => {
+      const enriched = allSubjects.map(s => ({ subj: s, meta: inferVisualMeta(s) }));
+      const filtered = enriched.filter(({ subj: s, meta }) => {
         if (ACTIVE_FILTER === "cours" && !(s.docs || []).some(d => (d.category || "cours") === "cours" || d.category === "guide")) return false;
         if (ACTIVE_FILTER === "tps" && !(s.docs || []).some(d => d.category === "tp" || d.category === "guide")) return false;
         if (ACTIVE_FILTER === "quiz" && !s.deck) return false;
         if (!q) return true;
         const docText = (s.docs || []).map(d => (d.label || "") + " " + (d.filename || "")).join(" ");
-        return (s.title + " " + s.subtitle + " " + docText).toLowerCase().includes(q);
+        return (s.title + " " + s.subtitle + " " + meta.code + " " + meta.pole + " " + docText).toLowerCase().includes(q);
       });
 
-      const grid = document.getElementById("subject-grid");
+      const root = document.getElementById("subject-grid");
       if (!filtered.length) {
-        grid.innerHTML = `<div class="empty-state">Aucune ressource ne correspond à ce filtre ou cette recherche.</div>`;
+        root.innerHTML = `<div class="empty-state">Aucune ressource ne correspond à ce filtre ou cette recherche.</div>`;
         return;
       }
 
-      grid.innerHTML = filtered.map(s => {
-        let badge = "";
-        if (s.deck && (ACTIVE_FILTER === "all" || ACTIVE_FILTER === "quiz")) {
-          const st = readDeckProgress(s.deck);
-          badge = st.due > 0
-            ? `<span class="pill due">${st.due} à réviser</span>`
-            : `<span class="pill ok">À jour ✓</span>`;
-        } else if (s.updated_at) {
-          badge = `<span class="pill pdf">MAJ ${escapeHtml(formatShortDate(s.updated_at))}</span>`;
-        }
+      const byPole = new Map();
+      filtered.forEach(item => {
+        const p = item.meta.pole;
+        if (!byPole.has(p)) byPole.set(p, []);
+        byPole.get(p).push(item);
+      });
 
-        const docsHtml = renderDocsSection(s, ACTIVE_FILTER);
-        const quizHtml = renderQuizSection(s, ACTIVE_FILTER);
+      const poleNames = Array.from(byPole.keys()).sort((a, b) => {
+        const ia = POLE_PRIORITY.indexOf(a);
+        const ib = POLE_PRIORITY.indexOf(b);
+        if (ia !== -1 && ib !== -1) return ia - ib;
+        if (ia !== -1) return -1;
+        if (ib !== -1) return 1;
+        return a.localeCompare(b, "fr", { sensitivity: "base" });
+      });
+
+      root.innerHTML = poleNames.map(poleName => {
+        const items = byPole.get(poleName);
+        const poleColor = POLE_COLORS[poleName] || items[0].meta.palette.accent;
         return `
-          <article class="subject-card">
-            <div>
-              <div class="card-top">
-                <h2 class="card-title">${escapeHtml(s.title)}</h2>
-                ${badge}
+          <section class="pole-section" style="--pole-color:${poleColor};">
+            <div class="pole-header">
+              <div class="pole-title-wrap">
+                <span class="pole-bar"></span>
+                <h2 class="pole-title">${escapeHtml(poleName)}</h2>
               </div>
-              ${s.subtitle ? `<p class="card-sub">${escapeHtml(s.subtitle)}</p>` : ""}
-              ${docsHtml}
+              <span class="pole-count">${items.length} matière${items.length > 1 ? "s" : ""}</span>
             </div>
-            ${quizHtml}
-          </article>`;
+            <div class="grid">
+              ${items.map(({ subj, meta }) => renderCard(subj, meta)).join("")}
+            </div>
+          </section>`;
       }).join("");
     }
 
@@ -485,6 +748,7 @@
 
       document.getElementById("btn-theme").addEventListener("click", () => {
         applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
+        renderGrid(document.getElementById("search").value);
       });
       document.getElementById("search").addEventListener("input", (e) => renderGrid(e.target.value));
       document.getElementById("filter-bar").addEventListener("click", (e) => {
