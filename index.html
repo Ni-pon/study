@@ -4,112 +4,167 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Mes Révisions — Hub de Révision</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f6f8fc;
-      --surface: #ffffff;
-      --surface-2: #f1f5f9;
-      --border: #e2e8f0;
-      --text: #0f172a;
-      --text-muted: #64748b;
-      --primary: #4f46e5;
-      --primary-hover: #4338ca;
-      --primary-soft: #eef2ff;
-      --teal: #0d9488;
-      --teal-soft: #f0fdfa;
-      --green: #059669;
-      --green-soft: #ecfdf5;
-      --amber: #d97706;
-      --amber-soft: #fffbeb;
-      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
-      --radius: 16px;
-      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
+      --bg: #f7f4ee;
+      --surface: #fdfbf7;
+      --raised: #efe9df;
+      --hairline: rgba(31, 27, 22, 0.09);
+      --hairline-strong: rgba(31, 27, 22, 0.17);
+      --text: #1f1b16;
+      --text-2: #5e554a;
+      --muted: #7b7266;
+      --accent: #b45309;
+      --accent-soft: rgba(180, 83, 9, 0.11);
+      --btn-bg: #1f1b16;
+      --btn-fg: #fdfbf7;
+      --green: #16a34a;
+      --green-soft: rgba(22, 163, 74, 0.12);
+      --red: #dc2626;
+      --red-soft: rgba(220, 38, 38, 0.11);
+      --shadow: 0 2px 10px rgba(31, 27, 22, 0.05);
+      --radius: 12px;
+      --font: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --serif: "Newsreader", Georgia, "Times New Roman", serif;
       --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     }
     [data-theme="dark"] {
-      --bg: #0b1120;
-      --surface: #131c31;
-      --surface-2: #1e293b;
-      --border: #283548;
-      --text: #f1f5f9;
-      --text-muted: #94a3b8;
-      --primary: #818cf8;
-      --primary-hover: #6366f1;
-      --primary-soft: rgba(99, 102, 241, 0.16);
-      --teal: #2dd4bf;
-      --teal-soft: rgba(45, 212, 191, 0.12);
-      --green: #34d399;
-      --green-soft: rgba(16, 185, 129, 0.14);
-      --amber: #fbbf24;
-      --amber-soft: rgba(245, 158, 11, 0.14);
-      --shadow: 0 6px 24px rgba(0, 0, 0, 0.38);
+      --bg: #161513;
+      --surface: #1c1a18;
+      --raised: #262421;
+      --hairline: rgba(239, 233, 222, 0.09);
+      --hairline-strong: rgba(239, 233, 222, 0.18);
+      --text: #efe9de;
+      --text-2: #aaa398;
+      --muted: #8a847a;
+      --accent: #d97706;
+      --accent-soft: rgba(217, 119, 6, 0.16);
+      --btn-bg: #efe9de;
+      --btn-fg: #161513;
+      --green: #4cc38a;
+      --green-soft: rgba(76, 195, 138, 0.14);
+      --red: #e5484d;
+      --red-soft: rgba(229, 72, 77, 0.14);
+      --shadow: none;
     }
     * { box-sizing: border-box; }
-    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); line-height: 1.5; }
-    .container { max-width: 1100px; margin: 0 auto; padding: 24px 16px 64px; }
-    .header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
-    .header h1 { margin: 0; font-size: 1.75rem; font-weight: 900; letter-spacing: -0.02em; }
-    .header p { margin: 4px 0 0; color: var(--text-muted); font-size: 0.94rem; }
-    .actions { display: flex; gap: 8px; }
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 9px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-weight: 700; font-size: 0.87rem; cursor: pointer; transition: 0.15s; text-decoration: none; }
-    .btn:hover { border-color: var(--primary); color: var(--primary); }
-    .btn-primary { background: var(--accent, var(--primary)); color: #fff; border-color: transparent; }
-    .btn-primary:hover { filter: brightness(0.92); color: #fff; }
-    .btn-block { width: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    button, input, select, textarea { font-family: inherit; }
 
-    .controls { display: flex; flex-direction: column; gap: 12px; margin-bottom: 26px; }
-    .search-bar { width: 100%; padding: 12px 16px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 0.95rem; }
-    .search-bar:focus { outline: 2px solid var(--primary-soft); border-color: var(--primary); }
-    .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; }
-    .filter-btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text-muted); font-weight: 700; font-size: 0.84rem; cursor: pointer; transition: 0.15s; }
-    .filter-btn:hover { border-color: var(--primary); color: var(--text); }
-    .filter-btn.active { background: var(--primary); color: #fff; border-color: transparent; }
-    .filter-count { font-size: 0.74rem; padding: 1px 7px; border-radius: 999px; background: var(--surface-2); color: var(--text-muted); }
-    .filter-btn.active .filter-count { background: rgba(255, 255, 255, 0.22); color: #fff; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 32px 24px 72px; }
+
+    /* Header */
+    .header { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; padding-bottom: 24px; border-bottom: 1px solid var(--hairline); margin-bottom: 24px; }
+    .kicker { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+    .header h1 { margin: 0; font-family: var(--serif); font-size: 36px; line-height: 1.12; font-weight: 400; letter-spacing: -0.02em; }
+    .header p { margin: 8px 0 0; color: var(--text-2); font-size: 15px; max-width: 560px; }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 8px;
+      border: 1px solid var(--hairline-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 500;
+      font-size: 14px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.14s, border-color 0.14s, opacity 0.14s;
+    }
+    .btn:hover { background: var(--raised); }
+    .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .btn svg { width: 16px; height: 16px; color: var(--muted); flex-shrink: 0; }
+    .btn-primary { background: var(--btn-bg); color: var(--btn-fg); border-color: transparent; }
+    .btn-primary:hover { background: var(--btn-bg); opacity: 0.9; }
+    .btn-primary svg { color: var(--btn-fg); }
+    .btn-block { width: 100%; justify-content: space-between; }
+    .local-pill { font-family: var(--mono); font-size: 12px; font-variant-numeric: tabular-nums; padding: 1px 6px; border-radius: 4px; background: var(--raised); color: var(--text-2); }
+
+    /* Toolbar: Search + Filters */
+    .controls { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 32px; }
+    .search-wrap { position: relative; flex: 1; min-width: 240px; max-width: 400px; }
+    .search-wrap svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; color: var(--muted); pointer-events: none; }
+    .search-bar {
+      width: 100%;
+      height: 36px;
+      padding: 0 12px 0 36px;
+      border-radius: 8px;
+      border: 1px solid var(--hairline-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+    }
+    .search-bar:focus { outline: none; border-color: var(--text-2); }
+
+    .filter-bar { display: flex; gap: 4px; background: var(--raised); padding: 4px; border-radius: 10px; border: 1px solid var(--hairline); flex-wrap: wrap; }
+    .filter-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 28px;
+      padding: 0 12px;
+      border-radius: 6px;
+      border: none;
+      background: transparent;
+      color: var(--text-2);
+      font-weight: 500;
+      font-size: 13px;
+      cursor: pointer;
+      transition: background 0.14s, color 0.14s;
+    }
+    .filter-btn:hover { color: var(--text); }
+    .filter-btn.active { background: var(--surface); color: var(--text); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06); }
+    .filter-count { font-family: var(--mono); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
 
     /* Pole sections */
-    .pole-section { margin-bottom: 30px; }
+    .pole-section { margin-bottom: 40px; }
     .pole-section:last-child { margin-bottom: 0; }
     .pole-header {
       display: flex;
-      align-items: center;
+      align-items: baseline;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 14px;
-      padding-bottom: 9px;
-      border-bottom: 2px solid var(--border);
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--hairline);
     }
-    .pole-title-wrap { display: flex; align-items: center; gap: 10px; }
-    .pole-bar { width: 10px; height: 24px; border-radius: 6px; background: var(--pole-color, var(--primary)); flex-shrink: 0; }
-    .pole-title { margin: 0; font-size: 1.06rem; font-weight: 900; letter-spacing: -0.01em; }
-    .pole-count { font-size: 0.76rem; font-weight: 700; color: var(--text-muted); background: var(--surface); border: 1px solid var(--border); padding: 2px 10px; border-radius: 999px; white-space: nowrap; }
+    .pole-title-wrap { display: flex; align-items: baseline; gap: 12px; }
+    .pole-num { font-family: var(--mono); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .pole-title { margin: 0; font-family: var(--serif); font-size: 22px; font-weight: 400; color: var(--text); }
+    .pole-count { font-family: var(--mono); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 18px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+
+    /* Subject Card (Mix A+: Editorial chrome + Colored SVG Banner) */
     .subject-card {
       position: relative;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1px solid var(--hairline);
       border-radius: var(--radius);
       box-shadow: var(--shadow);
       overflow: hidden;
-      transition: transform 0.16s, border-color 0.16s, box-shadow 0.16s;
+      transition: border-color 0.14s;
     }
-    .subject-card:hover {
-      transform: translateY(-3px);
-      border-color: var(--accent, var(--primary));
-      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.11);
-    }
+    .subject-card:hover { border-color: var(--hairline-strong); }
 
-    /* Thematic SVG Banner */
     .card-banner {
       position: relative;
-      padding: 16px 20px 15px;
+      padding: 16px 20px;
       background: linear-gradient(135deg, var(--grad-1), var(--grad-2));
-      color: #fff;
-      min-height: 104px;
+      color: #fdfbf7;
+      min-height: 100px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -117,10 +172,10 @@
     }
     .banner-pattern {
       position: absolute;
-      right: -6px;
+      right: -4px;
       bottom: -8px;
-      width: 156px;
-      height: 104px;
+      width: 152px;
+      height: 100px;
       opacity: 0.22;
       pointer-events: none;
     }
@@ -130,177 +185,207 @@
       align-items: center;
       gap: 6px;
       font-family: var(--mono);
-      font-size: 0.73rem;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      background: rgba(255, 255, 255, 0.19);
-      padding: 3px 9px;
-      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.18);
       backdrop-filter: blur(4px);
     }
     .banner-code svg { width: 14px; height: 14px; flex-shrink: 0; }
-    .banner-title { position: relative; z-index: 1; margin: 10px 0 0; font-size: 1.13rem; font-weight: 900; line-height: 1.25; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.18); }
+    .banner-title { position: relative; z-index: 1; margin: 12px 0 0; font-size: 17px; font-weight: 600; line-height: 1.28; letter-spacing: -0.01em; color: #ffffff; }
 
-    .pill { font-size: 0.72rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; white-space: nowrap; flex-shrink: 0; }
-    .pill.on-banner { background: rgba(15, 23, 42, 0.34); color: #fff; backdrop-filter: blur(6px); border: 1px solid rgba(255, 255, 255, 0.22); }
-    .pill.on-banner-ok { background: rgba(5, 150, 105, 0.72); color: #fff; border: 1px solid rgba(255, 255, 255, 0.32); }
+    .banner-meta {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(18, 16, 14, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #fdfbf7;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .banner-meta.ok { background: rgba(22, 163, 74, 0.58); border-color: rgba(255, 255, 255, 0.28); }
 
-    .card-body { padding: 16px 20px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
-    .card-footer { padding: 0 20px 18px; }
-    .card-sub { margin: 0; font-size: 0.85rem; color: var(--text-muted); }
+    .card-body { padding: 16px 20px; display: flex; flex-direction: column; gap: 14px; flex: 1; }
+    .card-sub { margin: 0; font-size: 13px; color: var(--text-2); line-height: 1.45; }
 
-    .section-block { display: flex; flex-direction: column; gap: 8px; padding-top: 12px; border-top: 1px solid var(--border); }
-    .section-label { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); }
-    .doc-list { display: flex; flex-direction: column; gap: 6px; }
+    .section-block { display: flex; flex-direction: column; gap: 6px; }
+    .section-label { font-size: 12px; font-weight: 500; color: var(--muted); }
+    .doc-list { display: flex; flex-direction: column; gap: 2px; }
     .doc-link {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 8px 11px;
-      border-radius: 10px;
-      background: var(--surface-2);
-      border: 1px solid transparent;
+      min-height: 34px;
+      padding: 4px 8px;
+      margin: 0 -8px;
+      border-radius: 6px;
       color: var(--text);
       text-decoration: none;
-      font-size: 0.85rem;
-      font-weight: 600;
-      transition: 0.15s;
+      font-size: 14px;
+      font-weight: 400;
+      transition: background 0.12s;
     }
-    .doc-link:hover { border-color: var(--accent, var(--primary)); background: var(--accent-soft, var(--primary-soft)); color: var(--accent, var(--primary)); }
-    .doc-name { display: flex; align-items: center; gap: 7px; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-    .doc-badge { font-size: 0.69rem; font-weight: 800; padding: 2px 6px; border-radius: 5px; background: var(--accent-soft, var(--primary-soft)); color: var(--accent, var(--primary)); flex-shrink: 0; }
-    .doc-badge.guide { background: var(--teal-soft); color: var(--teal); }
-    .doc-meta { font-size: 0.74rem; color: var(--text-muted); white-space: nowrap; flex-shrink: 0; }
+    .doc-link:hover { background: var(--raised); }
+    .doc-name { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .doc-name svg { width: 16px; height: 16px; color: var(--muted); flex-shrink: 0; }
+    .doc-name span.doc-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .doc-tag { font-family: var(--mono); font-size: 11px; padding: 1px 5px; border-radius: 4px; background: var(--raised); color: var(--text-2); flex-shrink: 0; }
+    .doc-meta { font-family: var(--mono); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; flex-shrink: 0; }
 
     .chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
     .chip-link {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      padding: 5px 10px;
-      border-radius: 8px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--text);
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 6px;
+      background: var(--bg);
+      border: 1px solid var(--hairline-strong);
+      color: var(--text-2);
       text-decoration: none;
-      font-size: 0.79rem;
-      font-weight: 700;
-      transition: 0.15s;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 500;
+      transition: background 0.12s, color 0.12s;
     }
-    .chip-link:hover { border-color: var(--accent, var(--primary)); background: var(--accent-soft, var(--primary-soft)); color: var(--accent, var(--primary)); }
+    .chip-link:hover { background: var(--raised); color: var(--text); }
 
     details.sub-docs { margin-top: 2px; }
-    details.sub-docs summary { cursor: pointer; font-size: 0.79rem; font-weight: 700; color: var(--text-muted); user-select: none; padding: 3px 2px; }
-    details.sub-docs summary:hover { color: var(--accent, var(--primary)); }
-    details.sub-docs[open] summary { margin-bottom: 6px; color: var(--accent, var(--primary)); }
+    details.sub-docs summary { cursor: pointer; font-size: 13px; font-weight: 500; color: var(--muted); user-select: none; padding: 4px 0; list-style-position: inside; }
+    details.sub-docs summary:hover { color: var(--text); }
+    details.sub-docs[open] summary { margin-bottom: 4px; color: var(--text); }
 
-    .meta-row { display: flex; gap: 6px; flex-wrap: wrap; }
-    .tag { font-size: 0.75rem; font-weight: 600; padding: 3px 8px; border-radius: 7px; background: var(--surface-2); color: var(--text-muted); }
-    .bar-head { display: flex; justify-content: space-between; font-size: 0.79rem; font-weight: 700; color: var(--text-muted); margin-bottom: 5px; }
-    .track { height: 7px; background: var(--border); border-radius: 999px; overflow: hidden; margin-bottom: 10px; }
-    .fill { height: 100%; background: var(--accent, var(--primary)); border-radius: 999px; }
+    .card-footer { padding: 14px 20px 18px; border-top: 1px solid var(--hairline); display: flex; flex-direction: column; gap: 10px; }
+    .quiz-meta { display: flex; justify-content: space-between; align-items: center; font-family: var(--mono); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .track { height: 4px; background: var(--raised); border-radius: 2px; overflow: hidden; }
+    .fill { height: 100%; background: var(--subj-ink, var(--accent)); border-radius: 2px; }
 
-    .empty-state { text-align: center; padding: 36px 16px; color: var(--text-muted); background: var(--surface); border: 1px dashed var(--border); border-radius: var(--radius); }
-    .footer-note { margin-top: 32px; text-align: center; font-size: 0.84rem; color: var(--text-muted); }
+    .empty-state { text-align: center; padding: 40px 20px; color: var(--muted); background: var(--surface); border: 1px dashed var(--hairline-strong); border-radius: var(--radius); font-size: 14px; }
+    .footer-note { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--hairline); text-align: center; font-size: 13px; color: var(--muted); }
 
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.58); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100; }
+    /* Modals */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 13, 10, 0.56); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100; backdrop-filter: blur(2px); }
     .modal-backdrop.open { display: flex; }
-    .modal { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); width: 100%; max-width: 600px; max-height: 88vh; overflow-y: auto; padding: 22px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3); }
-    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-    .modal-head h2 { margin: 0; font-size: 1.15rem; }
-    textarea { width: 100%; min-height: 82px; padding: 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-family: var(--mono); font-size: 0.78rem; }
-    .select-input { padding: 8px 11px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-weight: 600; font-size: 0.85rem; flex: 1; min-width: 180px; }
+    .modal { background: var(--surface); border: 1px solid var(--hairline-strong); border-radius: 16px; width: 100%; max-width: 600px; max-height: 88vh; overflow-y: auto; padding: 24px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28); }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 12px; }
+    .modal-head h2 { margin: 0; font-family: var(--serif); font-size: 22px; font-weight: 400; }
+    textarea { width: 100%; min-height: 84px; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--hairline-strong); background: var(--bg); color: var(--text); font-family: var(--mono); font-size: 12px; }
+    .select-input { height: 36px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--hairline-strong); background: var(--bg); color: var(--text); font-size: 14px; flex: 1; min-width: 180px; }
     .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; align-items: center; }
-    .local-pill { font-size: 0.72rem; font-weight: 800; padding: 1px 7px; border-radius: 999px; background: var(--primary-soft); color: var(--primary); }
-    .dropzone { border: 2px dashed var(--border); border-radius: 12px; padding: 20px 16px; text-align: center; background: var(--surface-2); transition: 0.15s; margin-bottom: 14px; }
-    .dropzone.drag-over { border-color: var(--primary); background: var(--primary-soft); }
-    .dropzone p { margin: 4px 0 12px; font-size: 0.84rem; color: var(--text-muted); }
-    .local-group { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); }
-    .local-group-title { font-size: 0.82rem; font-weight: 800; margin: 0 0 6px; display: flex; justify-content: space-between; align-items: center; }
-    .local-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 9px; border-radius: 8px; background: var(--surface-2); margin-bottom: 5px; font-size: 0.81rem; }
-    .local-item-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
-    .local-del { border: none; background: transparent; color: var(--text-muted); font-weight: 800; cursor: pointer; padding: 2px 6px; border-radius: 6px; }
-    .local-del:hover { color: #e11d48; background: rgba(225,29,72,0.12); }
-    .doc-badge.local { background: var(--amber-soft); color: var(--amber); }
-    .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 0.88rem; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 200; }
+
+    .dropzone { border: 1.5px dashed var(--hairline-strong); border-radius: 12px; padding: 20px 16px; text-align: center; background: var(--bg); transition: border-color 0.14s, background 0.14s; margin-bottom: 16px; }
+    .dropzone.drag-over { border-color: var(--accent); background: var(--accent-soft); }
+    .dropzone p { margin: 6px 0 12px; font-size: 13px; color: var(--muted); }
+    .local-group { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--hairline); }
+    .local-group-title { font-size: 13px; font-weight: 500; margin: 0 0 8px; display: flex; justify-content: space-between; align-items: center; }
+    .local-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; height: 34px; padding: 0 10px; border-radius: 6px; background: var(--bg); border: 1px solid var(--hairline); margin-bottom: 4px; font-size: 13px; }
+    .local-item-name { display: flex; align-items: center; gap: 8px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .local-item-name svg { width: 15px; height: 15px; color: var(--muted); flex-shrink: 0; }
+    .local-del { border: none; background: transparent; color: var(--muted); font-size: 14px; cursor: pointer; padding: 2px 6px; border-radius: 4px; }
+    .local-del:hover { color: var(--red); background: var(--red-soft); }
+
+    .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--btn-bg); color: var(--btn-fg); padding: 10px 18px; border-radius: 8px; font-size: 13px; font-weight: 500; opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 200; }
     .toast.show { opacity: 1; }
+
+    @media (max-width: 640px) {
+      .container { padding: 20px 16px 56px; }
+      .header h1 { font-size: 30px; }
+      .grid { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
   <div class="container">
     <header class="header">
       <div>
+        <div class="kicker">EPITA · ING1</div>
         <h1 id="hub-title">Mes Révisions</h1>
-        <p id="hub-subtitle">Cours PDF, TPs corrigés, QCM diagnostiques & Flashcards à répétition espacée — progression locale privée par appareil.</p>
+        <p id="hub-subtitle">Cours synthétiques, guides de TPs corrigés et entraînement par répétition espacée, regroupés par pôle</p>
       </div>
       <div class="actions">
-        <button class="btn" id="btn-local-docs" title="Importer un dossier privé de slides PDF & notebooks .ipynb (100 % local)">📁 Cours locaux <span class="local-pill" id="local-docs-count" style="display:none;">0</span></button>
-        <button class="btn" id="btn-global-sync">Synchro globale</button>
+        <button class="btn" id="btn-local-docs" title="Importer un dossier privé de slides PDF et notebooks .ipynb (100 % local)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+          <span>Cours locaux</span>
+          <span class="local-pill" id="local-docs-count" style="display:none;">0</span>
+        </button>
+        <button class="btn" id="btn-global-sync">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+          <span>Synchro</span>
+        </button>
         <button class="btn" id="btn-theme">Sombre</button>
       </div>
     </header>
 
     <div class="controls">
-      <input type="search" id="search" class="search-bar" placeholder="Rechercher une matière, un pôle, un cours, un TP…" />
+      <div class="search-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="search" id="search" class="search-bar" placeholder="Rechercher une matière ou un document" />
+      </div>
       <div class="filter-bar" id="filter-bar" role="tablist" aria-label="Filtrer par type de ressource">
         <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">Tout <span class="filter-count" id="cnt-all">0</span></button>
         <button class="filter-btn" data-filter="cours" role="tab" aria-selected="false">Cours PDF <span class="filter-count" id="cnt-cours">0</span></button>
-        <button class="filter-btn" data-filter="tps" role="tab" aria-selected="false">TPs & Guides <span class="filter-count" id="cnt-tps">0</span></button>
-        <button class="filter-btn" data-filter="quiz" role="tab" aria-selected="false">QCM & Flashcards <span class="filter-count" id="cnt-quiz">0</span></button>
+        <button class="filter-btn" data-filter="tps" role="tab" aria-selected="false">TPs et guides <span class="filter-count" id="cnt-tps">0</span></button>
+        <button class="filter-btn" data-filter="quiz" role="tab" aria-selected="false">QCM et cartes <span class="filter-count" id="cnt-quiz">0</span></button>
       </div>
     </div>
 
     <main id="subject-grid"></main>
 
     <div class="footer-note">
-      Chacun conserve sa propre progression localement dans son navigateur. Utilise « Synchro globale » pour transférer ta progression entre ton PC et ton téléphone.
+      Chacun conserve sa progression localement dans son navigateur. Utilise Synchro pour transférer ton avancement entre ton PC et ton téléphone.
     </div>
   </div>
 
+  <!-- Local Private Docs Modal -->
   <div class="modal-backdrop" id="modal-local-docs">
     <div class="modal">
       <div class="modal-head">
-        <h2>📁 Mes supports locaux privés</h2>
-        <button class="btn" id="btn-close-local">✕</button>
+        <h2>Supports locaux privés</h2>
+        <button class="btn" id="btn-close-local" style="padding:0 10px;">Fermer</button>
       </div>
-      <p style="margin-top:0; font-size:0.86rem; color:var(--text-muted);">
-        Glisse-dépose un dossier de cours (ex. <code>Pack_Cours_ING1/</code> contenant des sous-dossiers <code>MANA/</code>, <code>ASM/</code>, <code>System/</code>…) : chaque <code>.pdf</code> et <code>.ipynb</code> est rangé automatiquement dans la bonne matière et reste <strong>100 % privé dans ton navigateur</strong> (rien n'est envoyé sur GitHub). Ils seront accessibles en 1 clic avec la touche <code>D</code> pendant les QCM !
+      <p style="margin-top:0; font-size:14px; color:var(--text-2);">
+        Glisse-dépose un dossier de cours (ex. <code>Pack_Cours_ING1/</code> contenant <code>MANA/</code>, <code>ASM/</code>, <code>System/</code>). Chaque <code>.pdf</code> et <code>.ipynb</code> est rangé automatiquement dans la bonne matière et reste stocké dans ton navigateur, sans jamais être envoyé sur GitHub.
       </p>
       <div class="dropzone" id="local-dropzone">
-        <strong>Glisse un dossier complet (ou des fichiers .pdf / .ipynb) ici</strong>
-        <p>Auto-classement par nom de dossier (<code>MANA</code>, <code>ASM</code>, <code>System</code>, <code>CPXA</code>, <code>THL</code>, <code>Stats/Pbs</code>, <code>Anglais</code>…)</p>
-        <div class="row" style="justify-content:center; margin-top:6px;">
-          <label class="btn btn-primary" style="cursor:pointer;">📂 Importer un dossier<input type="file" id="local-folder-in" webkitdirectory multiple style="display:none;"></label>
+        <div style="font-weight:500; font-size:14px;">Glisser un dossier complet ou des fichiers .pdf / .ipynb</div>
+        <p>Auto-classement par nom de dossier (<code>MANA</code>, <code>ASM</code>, <code>System</code>, <code>CPXA</code>, <code>THL</code>, <code>Stats</code>, <code>Anglais</code>)</p>
+        <div class="row" style="justify-content:center; margin-top:4px;">
+          <label class="btn btn-primary" style="cursor:pointer;">Importer un dossier<input type="file" id="local-folder-in" webkitdirectory multiple style="display:none;"></label>
         </div>
       </div>
-      <div style="padding-top:10px; border-top:1px solid var(--border);">
-        <strong style="font-size:0.84rem;">Ou ajouter librement des fichiers dans une matière précise :</strong>
+      <div style="padding-top:12px; border-top:1px solid var(--hairline);">
+        <div style="font-size:13px; font-weight:500; color:var(--text-2);">Ou ajouter des fichiers dans une matière précise</div>
         <div class="row">
           <select id="local-subject-select" class="select-input" aria-label="Choisir une matière"></select>
-          <label class="btn" style="cursor:pointer;">+ Ajouter .pdf / .ipynb<input type="file" id="local-files-in" accept=".pdf,.ipynb" multiple style="display:none;"></label>
+          <label class="btn" style="cursor:pointer;">Ajouter .pdf / .ipynb<input type="file" id="local-files-in" accept=".pdf,.ipynb" multiple style="display:none;"></label>
         </div>
       </div>
-      <div id="local-docs-list" style="margin-top:14px;"></div>
+      <div id="local-docs-list" style="margin-top:16px;"></div>
       <div class="row" style="justify-content:flex-end; margin-top:14px;">
-        <button class="btn" id="btn-clear-local" style="color:#e11d48;">Tout vider</button>
+        <button class="btn" id="btn-clear-local" style="color:var(--red);">Tout vider</button>
       </div>
     </div>
   </div>
 
+  <!-- Global Sync Modal -->
   <div class="modal-backdrop" id="modal-sync">
     <div class="modal">
       <div class="modal-head">
-        <h2>Synchro globale (toutes les matières)</h2>
-        <button class="btn" id="btn-close-sync">✕</button>
+        <h2>Synchro globale</h2>
+        <button class="btn" id="btn-close-sync" style="padding:0 10px;">Fermer</button>
       </div>
-      <p style="margin-top:0; font-size:0.88rem; color:var(--text-muted);">Exporte ou importe ta progression pour toutes les matières du Hub en une seule fois.</p>
+      <p style="margin-top:0; font-size:14px; color:var(--text-2);">Exporte ou importe ta progression pour toutes les matières du Hub en une seule fois.</p>
       <textarea id="sync-out" readonly></textarea>
       <div class="row" style="margin-bottom:16px;">
         <button class="btn btn-primary" id="btn-copy">Copier</button>
         <button class="btn" id="btn-dl">Télécharger .json</button>
       </div>
-      <textarea id="sync-in" placeholder="Colle ici un code de synchro global…"></textarea>
+      <textarea id="sync-in" placeholder="Coller un code de synchro global"></textarea>
       <div class="row">
         <button class="btn btn-primary" id="btn-imp">Fusionner</button>
         <label class="btn" style="cursor:pointer;">Fichier .json<input type="file" id="file-in" accept=".json" style="display:none;"></label>
@@ -316,17 +401,21 @@
     let ACTIVE_FILTER = "all";
     const THEME_KEY = "study_trainer_theme";
 
+    const ICON_DOC = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>`;
+    const ICON_NB = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>`;
+    const ICON_ARROW = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>`;
+
     const ICONS = {
-      cpu: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v5M15 1v5M9 18v5M15 18v5M1 9h5M1 15h5M18 9h5M18 15h5"/></svg>`,
-      layers: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 12 12 17 22 12"/><polyline points="2 17 12 22 22 17"/></svg>`,
-      bell: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M4 19c3 0 4.5-13 8-13s5 13 8 13"/><line x1="12" y1="6" x2="12" y2="20" stroke-dasharray="2 2"/></svg>`,
-      matrix: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4H4v16h3M17 4h3v16h-3"/><circle cx="9.5" cy="9" r="1.2" fill="currentColor"/><circle cx="14.5" cy="9" r="1.2" fill="currentColor"/><circle cx="9.5" cy="15" r="1.2" fill="currentColor"/><circle cx="14.5" cy="15" r="1.2" fill="currentColor"/></svg>`,
-      growth: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M4 20V4"/><path d="M5 18c4-.5 8-3 14-12"/><path d="M5 18c5-4 10-6 14-7" opacity="0.55"/></svg>`,
-      automaton: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="12" r="3.5"/><circle cx="18" cy="12" r="1.7"/><path d="M9 12h5.5M12.5 9.5L15 12l-2.5 2.5"/></svg>`,
-      audio: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="2" y="13" width="4" height="7" rx="2"/><rect x="18" y="13" width="4" height="7" rx="2"/></svg>`,
-      network: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M10.7 7.2L6.3 15.8M13.3 7.2l4.4 8.6M7.5 18h9"/></svg>`,
-      code: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>`,
-      book: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>`
+      cpu: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v5M15 1v5M9 18v5M15 18v5M1 9h5M1 15h5M18 9h5M18 15h5"/></svg>`,
+      layers: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 12 12 17 22 12"/><polyline points="2 17 12 22 22 17"/></svg>`,
+      bell: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M4 19c3 0 4.5-13 8-13s5 13 8 13"/><line x1="12" y1="6" x2="12" y2="20" stroke-dasharray="2 2"/></svg>`,
+      matrix: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4H4v16h3M17 4h3v16h-3"/><circle cx="9.5" cy="9" r="1.2" fill="currentColor"/><circle cx="14.5" cy="9" r="1.2" fill="currentColor"/><circle cx="9.5" cy="15" r="1.2" fill="currentColor"/><circle cx="14.5" cy="15" r="1.2" fill="currentColor"/></svg>`,
+      growth: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M4 20V4"/><path d="M5 18c4-.5 8-3 14-12"/><path d="M5 18c5-4 10-6 14-7" opacity="0.55"/></svg>`,
+      automaton: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="12" r="3.5"/><circle cx="18" cy="12" r="1.7"/><path d="M9 12h5.5M12.5 9.5L15 12l-2.5 2.5"/></svg>`,
+      audio: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="2" y="13" width="4" height="7" rx="2"/><rect x="18" y="13" width="4" height="7" rx="2"/></svg>`,
+      network: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M10.7 7.2L6.3 15.8M13.3 7.2l4.4 8.6M7.5 18h9"/></svg>`,
+      code: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>`,
+      book: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>`
     };
 
     const PATTERNS = {
@@ -342,36 +431,27 @@
       book: `<svg class="banner-pattern" viewBox="0 0 160 100" fill="none" stroke="white" stroke-width="2"><rect x="28" y="14" width="104" height="72" rx="8"/><line x1="80" y1="14" x2="80" y2="86"/><line x1="42" y1="34" x2="68" y2="34"/><line x1="42" y1="48" x2="68" y2="48"/><line x1="92" y1="34" x2="118" y2="34"/><line x1="92" y1="48" x2="118" y2="48"/></svg>`
     };
 
+    /* Editorial-harmonized palettes for Mix A+ */
     const PALETTES = {
-      orange:  { accent: "#ea580c", accentDark: "#fb923c", grad1: "#c2410c", grad2: "#f97316" },
-      indigo:  { accent: "#4f46e5", accentDark: "#818cf8", grad1: "#3730a3", grad2: "#6366f1" },
-      emerald: { accent: "#059669", accentDark: "#34d399", grad1: "#047857", grad2: "#10b981" },
-      sky:     { accent: "#0284c7", accentDark: "#38bdf8", grad1: "#0369a1", grad2: "#0ea5e9" },
-      violet:  { accent: "#7c3aed", accentDark: "#a78bfa", grad1: "#5b21b6", grad2: "#8b5cf6" },
-      pink:    { accent: "#db2777", accentDark: "#f472b6", grad1: "#9d174d", grad2: "#ec4899" },
-      amber:   { accent: "#d97706", accentDark: "#fbbf24", grad1: "#b45309", grad2: "#f59e0b" },
-      teal:    { accent: "#0d9488", accentDark: "#2dd4bf", grad1: "#115e59", grad2: "#14b8a6" },
-      rose:    { accent: "#e11d48", accentDark: "#fb7185", grad1: "#9f1239", grad2: "#f43f5e" },
-      slate:   { accent: "#475569", accentDark: "#94a3b8", grad1: "#334155", grad2: "#64748b" }
-    };
-
-    const POLE_COLORS = {
-      "Système & Bas niveau": "#4f46e5",
-      "Maths & Modélisation": "#059669",
-      "Algorithmique & Théorie": "#7c3aed",
-      "Réseau & Sécurité": "#0d9488",
-      "Développement & Données": "#0284c7",
-      "Langues & Transversal": "#d97706",
-      "Autres matières": "#64748b"
+      orange:  { ink: "#b84214", inkDark: "#fb923c", grad1: "#b84214", grad2: "#df6324" },
+      indigo:  { ink: "#34318e", inkDark: "#818cf8", grad1: "#34318e", grad2: "#504bc0" },
+      emerald: { ink: "#0e6b4f", inkDark: "#34d399", grad1: "#0e6b4f", grad2: "#188f6b" },
+      sky:     { ink: "#0a5c8a", inkDark: "#38bdf8", grad1: "#0a5c8a", grad2: "#1480b8" },
+      violet:  { ink: "#5b2896", inkDark: "#a78bfa", grad1: "#5b2896", grad2: "#7a42be" },
+      pink:    { ink: "#9e1c57", inkDark: "#f472b6", grad1: "#9e1c57", grad2: "#c63374" },
+      amber:   { ink: "#a4550d", inkDark: "#fbbf24", grad1: "#a4550d", grad2: "#cf751c" },
+      teal:    { ink: "#115e59", inkDark: "#2dd4bf", grad1: "#115e59", grad2: "#198079" },
+      rose:    { ink: "#9f1239", inkDark: "#fb7185", grad1: "#9f1239", grad2: "#cc2b55" },
+      slate:   { ink: "#334155", inkDark: "#94a3b8", grad1: "#334155", grad2: "#52637a" }
     };
 
     const POLE_PRIORITY = [
-      "Système & Bas niveau",
-      "Maths & Modélisation",
-      "Algorithmique & Théorie",
-      "Réseau & Sécurité",
-      "Développement & Données",
-      "Langues & Transversal",
+      "Système et bas niveau",
+      "Maths et modélisation",
+      "Algorithmique et théorie",
+      "Réseau et sécurité",
+      "Développement et données",
+      "Langues",
       "Autres matières"
     ];
 
@@ -380,23 +460,23 @@
       let def = { code: "", pole: "Autres matières", icon: "book", color: "indigo" };
 
       if (/\b(asm|assembleur|x86|archi|microproc)/.test(hay)) {
-        def = { code: "ASM", pole: "Système & Bas niveau", icon: "cpu", color: "orange" };
+        def = { code: "ASM", pole: "Système et bas niveau", icon: "cpu", color: "orange" };
       } else if (/\b(sys|system|système|os\b|kernel|posix)/.test(hay)) {
-        def = { code: "SYS", pole: "Système & Bas niveau", icon: "layers", color: "indigo" };
+        def = { code: "SYS", pole: "Système et bas niveau", icon: "layers", color: "indigo" };
       } else if (/\b(stat|proba|pbs)/.test(hay)) {
-        def = { code: "STATS", pole: "Maths & Modélisation", icon: "bell", color: "emerald" };
+        def = { code: "STATS", pole: "Maths et modélisation", icon: "bell", color: "emerald" };
       } else if (/\b(mana|algebr|algèbr|matric|analyse|math)/.test(hay)) {
-        def = { code: "MANA", pole: "Maths & Modélisation", icon: "matrix", color: "sky" };
+        def = { code: "MANA", pole: "Maths et modélisation", icon: "matrix", color: "sky" };
       } else if (/\b(cpxa|complex|algo)/.test(hay)) {
-        def = { code: "CPXA", pole: "Algorithmique & Théorie", icon: "growth", color: "violet" };
+        def = { code: "CPXA", pole: "Algorithmique et théorie", icon: "growth", color: "violet" };
       } else if (/\b(thl|langage|automat|grammair|compil|logique)/.test(hay)) {
-        def = { code: "THL", pole: "Algorithmique & Théorie", icon: "automaton", color: "pink" };
+        def = { code: "THL", pole: "Algorithmique et théorie", icon: "automaton", color: "pink" };
       } else if (/\b(toeic|anglais|english|langue)/.test(hay)) {
-        def = { code: "TOEIC", pole: "Langues & Transversal", icon: "audio", color: "amber" };
+        def = { code: "TOEIC", pole: "Langues", icon: "audio", color: "amber" };
       } else if (/\b(reseau|réseau|net\b|tcp|secu|sécu|crypto)/.test(hay)) {
-        def = { code: "NET", pole: "Réseau & Sécurité", icon: "network", color: "teal" };
+        def = { code: "NET", pole: "Réseau et sécurité", icon: "network", color: "teal" };
       } else if (/\b(cpp|c\+\+|java|python|sql|bdd|prog|dev|web)/.test(hay)) {
-        def = { code: "DEV", pole: "Développement & Données", icon: "code", color: "rose" };
+        def = { code: "DEV", pole: "Développement et données", icon: "code", color: "rose" };
       } else {
         const keys = Object.keys(PALETTES);
         let h = 0;
@@ -412,19 +492,10 @@
       return { code, pole, icon, palette };
     }
 
-    function hexToRgba(hex, alpha) {
-      const h = hex.replace("#", "");
-      const r = parseInt(h.slice(0, 2), 16);
-      const g = parseInt(h.slice(2, 4), 16);
-      const b = parseInt(h.slice(4, 6), 16);
-      return `rgba(${r}, ${g}, ${b}, ${alpha})`;
-    }
-
     function subjectStyleVars(palette) {
       const dark = document.documentElement.getAttribute("data-theme") === "dark";
-      const acc = dark ? palette.accentDark : palette.accent;
-      const soft = hexToRgba(acc, dark ? 0.16 : 0.11);
-      return `--accent:${acc};--accent-soft:${soft};--grad-1:${palette.grad1};--grad-2:${palette.grad2};`;
+      const ink = dark ? palette.inkDark : palette.ink;
+      return `--subj-ink:${ink};--grad-1:${palette.grad1};--grad-2:${palette.grad2};`;
     }
 
     function toast(msg) {
@@ -538,12 +609,11 @@
 
     function renderDocRow(doc) {
       const cat = doc.category || "cours";
-      const badgeText = cat === "guide" ? "Guide" : "PDF";
-      const badgeCls = cat === "guide" ? "doc-badge guide" : "doc-badge";
+      const tag = cat === "guide" ? `<span class="doc-tag">Guide</span>` : "";
       const metaParts = [formatSize(doc.size_kb), formatShortDate(doc.updated_at)].filter(Boolean);
       return `
         <a class="doc-link" href="${safeHref(doc.path)}" target="_blank" rel="noopener">
-          <span class="doc-name"><span class="${badgeCls}">${badgeText}</span><span>${escapeHtml(doc.label || doc.filename)}</span></span>
+          <span class="doc-name">${ICON_DOC}<span class="doc-text">${escapeHtml(doc.label || doc.filename)}</span>${tag}</span>
           <span class="doc-meta">${escapeHtml(metaParts.join(" · "))}</span>
         </a>`;
     }
@@ -567,14 +637,14 @@
         if (showCours && extraCours.length > 0) {
           extraHtml = `
             <details class="sub-docs">
-              <summary>Autres chapitres / fichiers (${extraCours.length})</summary>
+              <summary>Autres chapitres (${extraCours.length})</summary>
               <div class="doc-list">${extraCours.map(renderDocRow).join("")}</div>
             </details>`;
         }
         if (rows.length || extraHtml) {
           html += `
             <div class="section-block">
-              <span class="section-label">Cours & Fiches PDF</span>
+              <span class="section-label">Supports</span>
               <div class="doc-list">${rows.join("")}</div>
               ${extraHtml}
             </div>`;
@@ -584,7 +654,7 @@
       if (filter === "tps" && showGuides) {
         html += `
           <div class="section-block">
-            <span class="section-label">Guides & Corrections</span>
+            <span class="section-label">Guides et corrections</span>
             <div class="doc-list">${guides.map(renderDocRow).join("")}</div>
           </div>`;
       }
@@ -603,18 +673,19 @@
       if (locDocs.length && filter !== "quiz") {
         const itemsHtml = locDocs.map(rec => {
           const isNb = rec.type === "ipynb";
-          const ico = isNb ? "📓" : "📄";
+          const ico = isNb ? ICON_NB : ICON_DOC;
           const sz = formatSize(Math.max(1, Math.round((rec.size || 0) / 1024)));
+          const tag = `<span class="doc-tag">${isNb ? "ipynb" : "local"}</span>`;
           if (subj.deck) {
             const href = `${subj.deck.path}&docs=1&doc=${encodeURIComponent(rec.id)}`;
-            return `<a class="doc-link" href="${escapeHtml(href)}"><span class="doc-name"><span class="doc-badge local">${isNb ? "NB" : "Local"}</span><span>${ico} ${escapeHtml(rec.name)}</span></span><span class="doc-meta">${escapeHtml(sz)}</span></a>`;
+            return `<a class="doc-link" href="${escapeHtml(href)}"><span class="doc-name">${ico}<span class="doc-text">${escapeHtml(rec.name)}</span>${tag}</span><span class="doc-meta">${escapeHtml(sz)}</span></a>`;
           }
-          return `<a class="doc-link local-pdf-open" href="#" data-localid="${escapeHtml(rec.id)}"><span class="doc-name"><span class="doc-badge local">${isNb ? "NB" : "Local"}</span><span>${ico} ${escapeHtml(rec.name)}</span></span><span class="doc-meta">${escapeHtml(sz)}</span></a>`;
+          return `<a class="doc-link local-pdf-open" href="#" data-localid="${escapeHtml(rec.id)}"><span class="doc-name">${ico}<span class="doc-text">${escapeHtml(rec.name)}</span>${tag}</span><span class="doc-meta">${escapeHtml(sz)}</span></a>`;
         }).join("");
         html += `
           <div class="section-block">
             <details class="sub-docs">
-              <summary>📁 Supports locaux privés (${locDocs.length})</summary>
+              <summary>Supports locaux privés (${locDocs.length})</summary>
               <div class="doc-list">${itemsHtml}</div>
             </details>
           </div>`;
@@ -630,18 +701,12 @@
       const pct = st.total ? Math.round((st.mastered / st.total) * 100) : 0;
       return `
         <div class="card-footer">
-          <div class="section-block">
-            <div class="meta-row">
-              <span class="tag">${d.qcm_count} QCM</span>
-              <span class="tag">${d.flashcards_count} Flashcards</span>
-              <span class="tag">${d.chapters_count} chap.</span>
-            </div>
-            <div>
-              <div class="bar-head"><span>Maîtrise</span><span>${pct}%</span></div>
-              <div class="track"><div class="fill" style="width:${pct}%;"></div></div>
-              <a class="btn btn-primary btn-block" href="${escapeHtml(d.path)}">S'entraîner (QCM & Flashcards) →</a>
-            </div>
+          <div class="quiz-meta">
+            <span>${d.qcm_count} QCM · ${d.flashcards_count} cartes · ${d.chapters_count} chap.</span>
+            <span>${pct}%</span>
           </div>
+          <div class="track"><div class="fill" style="width:${pct}%;"></div></div>
+          <a class="btn btn-primary btn-block" href="${escapeHtml(d.path)}"><span>S'entraîner</span>${ICON_ARROW}</a>
         </div>`;
     }
 
@@ -651,27 +716,29 @@
       if (s.deck && (ACTIVE_FILTER === "all" || ACTIVE_FILTER === "quiz")) {
         const st = readDeckProgress(s.deck);
         badge = st.due > 0
-          ? `<span class="pill on-banner">${st.due} à réviser</span>`
-          : `<span class="pill on-banner-ok">À jour ✓</span>`;
+          ? `<span class="banner-meta">${st.due} à réviser</span>`
+          : `<span class="banner-meta ok">À jour</span>`;
       } else if (s.updated_at) {
-        badge = `<span class="pill on-banner">MAJ ${escapeHtml(formatShortDate(s.updated_at))}</span>`;
+        badge = `<span class="banner-meta">MAJ ${escapeHtml(formatShortDate(s.updated_at))}</span>`;
       }
 
       const docsHtml = renderDocsSection(s, ACTIVE_FILTER);
       const quizHtml = renderQuizFooter(s, ACTIVE_FILTER);
       return `
         <article class="subject-card" style="${vars}">
-          <div class="card-banner">
-            ${PATTERNS[meta.icon] || PATTERNS.book}
-            <div class="banner-top">
-              <span class="banner-code">${ICONS[meta.icon] || ICONS.book}${escapeHtml(meta.code)}</span>
-              ${badge}
+          <div>
+            <div class="card-banner">
+              ${PATTERNS[meta.icon] || PATTERNS.book}
+              <div class="banner-top">
+                <span class="banner-code">${ICONS[meta.icon] || ICONS.book}${escapeHtml(meta.code)}</span>
+                ${badge}
+              </div>
+              <h3 class="banner-title">${escapeHtml(s.title)}</h3>
             </div>
-            <h2 class="banner-title">${escapeHtml(s.title)}</h2>
-          </div>
-          <div class="card-body">
-            ${s.subtitle ? `<p class="card-sub">${escapeHtml(s.subtitle)}</p>` : ""}
-            ${docsHtml}
+            <div class="card-body">
+              ${s.subtitle ? `<p class="card-sub">${escapeHtml(s.subtitle)}</p>` : ""}
+              ${docsHtml}
+            </div>
           </div>
           ${quizHtml}
         </article>`;
@@ -705,7 +772,7 @@
 
       const root = document.getElementById("subject-grid");
       if (!filtered.length) {
-        root.innerHTML = `<div class="empty-state">Aucune ressource ne correspond à ce filtre ou cette recherche.</div>`;
+        root.innerHTML = `<div class="empty-state">Aucune ressource ne correspond à ce filtre ou cette recherche</div>`;
         return;
       }
 
@@ -725,14 +792,14 @@
         return a.localeCompare(b, "fr", { sensitivity: "base" });
       });
 
-      root.innerHTML = poleNames.map(poleName => {
+      root.innerHTML = poleNames.map((poleName, idx) => {
         const items = byPole.get(poleName);
-        const poleColor = POLE_COLORS[poleName] || items[0].meta.palette.accent;
+        const num = String(idx + 1).padStart(2, "0");
         return `
-          <section class="pole-section" style="--pole-color:${poleColor};">
+          <section class="pole-section">
             <div class="pole-header">
               <div class="pole-title-wrap">
-                <span class="pole-bar"></span>
+                <span class="pole-num">${num}</span>
                 <h2 class="pole-title">${escapeHtml(poleName)}</h2>
               </div>
               <span class="pole-count">${items.length} matière${items.length > 1 ? "s" : ""}</span>
@@ -789,7 +856,7 @@
         updatedDecks += 1;
       });
       renderGrid(document.getElementById("search").value);
-      toast(`Progression fusionnée sur ${updatedDecks} matière(s) !`);
+      toast(`Progression fusionnée sur ${updatedDecks} matière(s)`);
     }
 
     // --- Shared Local Private Docs Store (IndexedDB) ---
@@ -901,7 +968,6 @@
         if (tokenMatch) return tokenMatch.id;
       }
 
-      // Fallback on filename prefixes if dropped flat
       const fname = segments[segments.length - 1] || "";
       for (const [segRe, subjRe] of aliasRules) {
         if (segRe.test(fname)) {
@@ -980,7 +1046,7 @@
       }
 
       if (!toSave.length) {
-        toast("Aucun fichier .pdf ou .ipynb trouvé.");
+        toast("Aucun fichier .pdf ou .ipynb trouvé");
         return;
       }
 
@@ -990,7 +1056,7 @@
         renderLocalDocsModal();
         renderGrid(document.getElementById("search").value);
         const summary = Object.entries(counts).map(([k, v]) => `${k}: ${v}`).join(", ");
-        toast(`${toSave.length} support(s) rangé(s) (${summary}) !`);
+        toast(`${toSave.length} support(s) rangé(s) (${summary})`);
       } catch (e) {
         alert("Erreur lors de la sauvegarde locale : " + e.message);
       }
@@ -1008,7 +1074,7 @@
       clearBtn.style.display = LOCAL_DOCS_ALL.length ? "inline-flex" : "none";
 
       if (!LOCAL_DOCS_ALL.length) {
-        listEl.innerHTML = `<p style="font-size:0.84rem; color:var(--text-muted); text-align:center; margin:8px 0;">Aucun support local importé pour le moment.</p>`;
+        listEl.innerHTML = `<p style="font-size:13px; color:var(--muted); text-align:center; margin:8px 0;">Aucun support local importé pour le moment</p>`;
         return;
       }
 
@@ -1018,14 +1084,14 @@
         <div class="local-group">
           <div class="local-group-title">
             <span>${escapeHtml(titleById.get(subjId) || subjId)}</span>
-            <span class="tag">${docs.length} fichier${docs.length > 1 ? "s" : ""}</span>
+            <span class="doc-meta">${docs.length} fichier${docs.length > 1 ? "s" : ""}</span>
           </div>
           ${docs.map(rec => `
             <div class="local-item">
-              <span class="local-item-name" title="${escapeHtml(rec.relPath || rec.name)}">${rec.type === "ipynb" ? "📓" : "📄"} ${escapeHtml(rec.name)}</span>
+              <span class="local-item-name" title="${escapeHtml(rec.relPath || rec.name)}">${rec.type === "ipynb" ? ICON_NB : ICON_DOC}<span>${escapeHtml(rec.name)}</span></span>
               <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
                 <span class="doc-meta">${escapeHtml(formatSize(Math.max(1, Math.round((rec.size || 0) / 1024))))}</span>
-                <button class="local-del" data-delid="${escapeHtml(rec.id)}" title="Retirer">✕</button>
+                <button class="local-del" data-delid="${escapeHtml(rec.id)}" title="Retirer">×</button>
               </div>
             </div>`).join("")}
         </div>`).join("");
@@ -1036,7 +1102,7 @@
           await loadAllLocalDocs();
           renderLocalDocsModal();
           renderGrid(document.getElementById("search").value);
-          toast("Fichier local retiré.");
+          toast("Fichier local retiré");
         });
       });
     }
@@ -1061,7 +1127,6 @@
       applyTheme(t);
       renderGrid();
 
-      // Open local PDFs directly when subject has no deck yet
       document.getElementById("subject-grid").addEventListener("click", (e) => {
         const link = e.target.closest(".local-pdf-open");
         if (!link) return;
@@ -1072,11 +1137,10 @@
           const url = URL.createObjectURL(rec.blob);
           window.open(url, "_blank", "noopener");
         } else {
-          toast("Ajoute un deck QCM sur cette matière pour lire le notebook dans l'app.");
+          toast("Ajoute un deck QCM sur cette matière pour lire le notebook dans l'app");
         }
       });
 
-      // Local Docs Modal wiring
       document.getElementById("btn-local-docs").addEventListener("click", () => {
         renderLocalDocsModal();
         document.getElementById("modal-local-docs").classList.add("open");
@@ -1110,7 +1174,7 @@
         await loadAllLocalDocs();
         renderLocalDocsModal();
         renderGrid(document.getElementById("search").value);
-        toast("Supports locaux vidés.");
+        toast("Supports locaux vidés");
       });
 
       document.getElementById("btn-theme").addEventListener("click", () => {
@@ -1137,7 +1201,7 @@
       document.getElementById("btn-close-sync").addEventListener("click", () => document.getElementById("modal-sync").classList.remove("open"));
       document.getElementById("modal-sync").addEventListener("click", (e) => { if (e.target.id === "modal-sync") e.target.classList.remove("open"); });
       document.getElementById("btn-copy").addEventListener("click", async () => {
-        try { await navigator.clipboard.writeText(document.getElementById("sync-out").value); toast("Code global copié !"); } catch (e) {}
+        try { await navigator.clipboard.writeText(document.getElementById("sync-out").value); toast("Code global copié"); } catch (e) {}
       });
       document.getElementById("btn-dl").addEventListener("click", () => {
         const blob = new Blob([JSON.stringify(exportAll(), null, 2)], { type: "application/json" });
