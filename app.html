@@ -224,6 +224,73 @@
 
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
+    /* Split-Screen Docs & Notebook Panel (Fusion 1 + 2) */
+    .app-shell { display: flex; min-height: 100vh; width: 100%; }
+    .main-pane { flex: 1; min-width: 0; }
+    .docs-toggle-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .docs-toggle-btn.active:hover { color: #fff; filter: brightness(0.95); }
+    .docs-count-pill { font-size: 0.72rem; font-weight: 800; padding: 1px 6px; border-radius: 999px; background: var(--primary-soft); color: var(--primary); }
+    .docs-toggle-btn.active .docs-count-pill { background: rgba(255,255,255,0.24); color: #fff; }
+
+    .split-resizer { display: none; width: 7px; cursor: col-resize; background: var(--border); flex-shrink: 0; transition: background 0.15s; }
+    .split-resizer:hover, .split-resizer.dragging { background: var(--primary); }
+    .docs-panel { display: none; flex-direction: column; width: 48%; min-width: 320px; position: sticky; top: 0; height: 100vh; background: var(--surface); border-left: 1px solid var(--border); z-index: 40; }
+    .app-shell.docs-open .split-resizer { display: block; }
+    .app-shell.docs-open .docs-panel { display: flex; }
+    .app-shell.docs-open .container { max-width: 100%; padding-left: 18px; padding-right: 18px; }
+
+    .docs-topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 14px; background: var(--surface-2); border-bottom: 1px solid var(--border); flex-wrap: wrap; flex-shrink: 0; }
+    .docs-title { font-size: 0.86rem; font-weight: 800; display: flex; align-items: center; gap: 7px; }
+    .docs-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+    .mini-btn { border: 1px solid var(--border); background: var(--surface); color: var(--text); padding: 5px 10px; border-radius: 8px; font-size: 0.78rem; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 5px; }
+    .mini-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .mini-btn.upload { background: var(--primary-soft); color: var(--primary); border-color: transparent; }
+    .mini-btn.danger:hover { border-color: var(--red); color: var(--red); }
+
+    .doc-tabs { display: flex; gap: 6px; padding: 8px 12px; background: var(--surface); border-bottom: 1px solid var(--border); overflow-x: auto; flex-shrink: 0; }
+    .doc-tab { display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text-muted); font-size: 0.79rem; font-weight: 700; white-space: nowrap; cursor: pointer; transition: 0.15s; }
+    .doc-tab:hover { border-color: var(--primary); color: var(--text); }
+    .doc-tab.active { background: var(--primary); color: #fff; border-color: transparent; }
+    .doc-tab-tag { font-size: 0.66rem; padding: 1px 5px; border-radius: 4px; background: rgba(15,23,42,0.12); }
+    .doc-tab.active .doc-tab-tag { background: rgba(255,255,255,0.22); }
+
+    .docs-body { flex: 1; min-height: 0; display: flex; flex-direction: column; position: relative; background: var(--bg); }
+    .docs-body.drag-over::after { content: "Dépose ici tes slides (.pdf) ou notebooks (.ipynb)"; position: absolute; inset: 12px; border-radius: 12px; border: 2px dashed var(--primary); background: rgba(79, 70, 229, 0.12); color: var(--primary); font-weight: 800; display: flex; align-items: center; justify-content: center; text-align: center; padding: 16px; z-index: 20; }
+    .docs-empty { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 28px 20px; color: var(--text-muted); gap: 10px; }
+    .docs-empty h3 { margin: 0; color: var(--text); font-size: 1.04rem; }
+    .docs-empty p { margin: 0; font-size: 0.86rem; max-width: 380px; }
+
+    .pdf-wrap { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+    .doc-info-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 7px 12px; font-size: 0.78rem; color: var(--text-muted); background: var(--surface); border-bottom: 1px solid var(--border); flex-wrap: wrap; flex-shrink: 0; }
+    .pdf-frame { flex: 1; width: 100%; border: none; background: #525659; min-height: 360px; }
+
+    .nb-wrap { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+    .nb-toolbar { display: flex; gap: 8px; align-items: center; padding: 8px 12px; background: var(--surface); border-bottom: 1px solid var(--border); flex-shrink: 0; }
+    .nb-search { flex: 1; padding: 7px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-size: 0.83rem; }
+    .nb-search:focus { outline: 2px solid var(--primary-soft); border-color: var(--primary); }
+    .nb-count { font-size: 0.76rem; font-weight: 700; color: var(--text-muted); white-space: nowrap; }
+    .nb-cells { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+    .nb-cell { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .nb-cell.match { border-color: var(--primary); box-shadow: 0 0 0 2px var(--primary-soft); }
+    .nb-md { padding: 12px 15px; font-size: 0.9rem; overflow-wrap: break-word; }
+    .nb-md h1 { font-size: 1.15rem; margin: 0 0 8px; }
+    .nb-md h2 { font-size: 1.02rem; margin: 4px 0 6px; color: var(--primary); }
+    .nb-md h3 { font-size: 0.94rem; margin: 4px 0 6px; }
+    .nb-md p { margin: 0 0 8px; }
+    .nb-md p:last-child { margin-bottom: 0; }
+    .nb-md code { font-family: var(--mono); font-size: 0.85em; background: var(--surface-2); padding: 1px 5px; border-radius: 5px; }
+    .nb-code-head { display: flex; justify-content: space-between; padding: 4px 12px; background: #161b22; color: #94a3b8; font-family: var(--mono); font-size: 0.73rem; border-bottom: 1px solid #30363d; }
+    .nb-code pre { margin: 0; padding: 10px 13px; background: #0d1117; color: #e6edf3; overflow-x: auto; font-size: 0.82rem; line-height: 1.45; }
+    .nb-code code { font-family: var(--mono); background: transparent; padding: 0; }
+    .nb-out { padding: 9px 13px; background: var(--surface-2); border-top: 1px solid var(--border); font-family: var(--mono); font-size: 0.79rem; white-space: pre-wrap; overflow-x: auto; }
+    .nb-out img { max-width: 100%; height: auto; border-radius: 6px; background: #fff; margin-top: 4px; display: block; }
+    mark.hl { background: #fde047; color: #0f172a; padding: 0 2px; border-radius: 3px; }
+
+    @media (max-width: 900px) {
+      .app-shell.docs-open .split-resizer { display: none; }
+      .app-shell.docs-open .docs-panel { position: fixed; inset: 0; width: 100% !important; min-width: 0; height: 100vh; z-index: 95; border-left: none; }
+    }
+
     @media (max-width: 640px) {
       .container { padding: 12px 10px 48px; }
       .card { padding: 16px; }
@@ -236,19 +303,22 @@
   </style>
 </head>
 <body>
-  <div class="container">
-    <header class="topbar">
-      <div class="brand">
-        <a id="hub-back-link" class="hub-back" href="#" style="display:none;">← Retour au Hub</a>
-        <h1 id="deck-title">Chargement…</h1>
-        <p id="deck-subtitle" class="subtitle"></p>
-      </div>
-      <div class="top-actions">
-        <button class="icon-btn" id="btn-stats" title="Statistiques">Stats</button>
-        <button class="icon-btn" id="btn-sync" title="Synchroniser / Sauvegarder">Synchro</button>
-        <button class="icon-btn" id="btn-theme" title="Changer de thème">Sombre</button>
-      </div>
-    </header>
+  <div class="app-shell" id="app-shell">
+    <div class="main-pane">
+      <div class="container">
+        <header class="topbar">
+          <div class="brand">
+            <a id="hub-back-link" class="hub-back" href="#" style="display:none;">← Retour au Hub</a>
+            <h1 id="deck-title">Chargement…</h1>
+            <p id="deck-subtitle" class="subtitle"></p>
+          </div>
+          <div class="top-actions">
+            <button class="icon-btn docs-toggle-btn" id="btn-docs" title="Afficher/Masquer les supports de cours (touche D)">📖 Docs <span class="docs-count-pill" id="docs-count-pill" style="display:none;">0</span></button>
+            <button class="icon-btn" id="btn-stats" title="Statistiques">Stats</button>
+            <button class="icon-btn" id="btn-sync" title="Synchroniser / Sauvegarder">Synchro</button>
+            <button class="icon-btn" id="btn-theme" title="Changer de thème">Sombre</button>
+          </div>
+        </header>
 
     <nav class="tabs" role="tablist">
       <button class="tab-btn active" data-tab="qcm">QCM <span class="tab-badge" id="badge-qcm">0</span></button>
@@ -278,8 +348,24 @@
       <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
     </div>
 
-    <main id="app-root"></main>
-    <div class="kbd-hint" id="kbd-hint"></div>
+        <main id="app-root"></main>
+        <div class="kbd-hint" id="kbd-hint"></div>
+      </div>
+    </div>
+
+    <div class="split-resizer" id="split-resizer" title="Glisser pour redimensionner"></div>
+
+    <aside class="docs-panel" id="docs-panel" aria-label="Supports de cours et notebooks">
+      <div class="docs-topbar">
+        <span class="docs-title">📚 Supports & Notebooks</span>
+        <div class="docs-actions">
+          <label class="mini-btn upload" style="cursor:pointer;" title="Ajouter des slides PDF ou notebooks Jupyter à cette matière (stockés localement dans ton navigateur)">+ Ajouter .pdf / .ipynb<input type="file" id="docs-file-input" accept=".pdf,.ipynb" multiple style="display:none;" /></label>
+          <button class="mini-btn" id="btn-close-docs" title="Fermer le panneau (touche D ou Échap)">✕ Fermer</button>
+        </div>
+      </div>
+      <div class="doc-tabs" id="doc-tabs"></div>
+      <div class="docs-body" id="docs-body"></div>
+    </aside>
   </div>
 
   <!-- Stats Modal -->
@@ -773,13 +859,13 @@
       if (activeTab === "qcm") {
         renderQCM(cur);
         kbdHint.innerHTML = session.answered
-          ? `Raccourcis clavier : <span class="kbd">Espace</span> / <span class="kbd">Entrée</span> question suivante`
-          : `Raccourcis clavier : <span class="kbd">1</span>–<span class="kbd">4</span> sélectionner · <span class="kbd">Entrée</span> / <span class="kbd">Espace</span> valider`;
+          ? `Raccourcis clavier : <span class="kbd">Espace</span> / <span class="kbd">Entrée</span> question suivante · <span class="kbd">D</span> Docs`
+          : `Raccourcis clavier : <span class="kbd">1</span>–<span class="kbd">4</span> sélectionner · <span class="kbd">Entrée</span> / <span class="kbd">Espace</span> valider · <span class="kbd">D</span> Docs`;
       } else {
         renderFlashcard(cur);
         kbdHint.innerHTML = session.revealed
-          ? `Raccourcis : <span class="kbd">1</span> À revoir · <span class="kbd">2</span> Difficile · <span class="kbd">3</span> Bien · <span class="kbd">4</span> Facile`
-          : `Raccourcis : <span class="kbd">Espace</span> retourner la carte · <span class="kbd">H</span> afficher l'indice`;
+          ? `Raccourcis : <span class="kbd">1</span> À revoir · <span class="kbd">2</span> Difficile · <span class="kbd">3</span> Bien · <span class="kbd">4</span> Facile · <span class="kbd">D</span> Docs`
+          : `Raccourcis : <span class="kbd">Espace</span> retourner la carte · <span class="kbd">H</span> indice · <span class="kbd">D</span> Docs`;
       }
     }
 
@@ -1508,11 +1594,430 @@
         reader.readAsText(file);
       });
 
+      // --- Split-Screen Docs & Local IndexedDB Store (Fusion 1 + 2) ---
+      const LOCAL_DOCS_DB = "study_trainer_local_docs_v1";
+      const LOCAL_DOCS_STORE = "docs";
+      let docsOpen = false;
+      let hubDocs = [];
+      let localDocs = [];
+      let activeDocKey = null;
+      let nbSearchQuery = "";
+      const docBlobUrls = new Map();
+
+      function openLocalDocsDB() {
+        return new Promise((resolve, reject) => {
+          if (!window.indexedDB) return reject(new Error("IndexedDB indisponible"));
+          const req = indexedDB.open(LOCAL_DOCS_DB, 1);
+          req.onupgradeneeded = () => {
+            const db = req.result;
+            if (!db.objectStoreNames.contains(LOCAL_DOCS_STORE)) {
+              const store = db.createObjectStore(LOCAL_DOCS_STORE, { keyPath: "id" });
+              store.createIndex("subjectId", "subjectId", { unique: false });
+            }
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      async function idbGetSubjectDocs(subjectId) {
+        try {
+          const db = await openLocalDocsDB();
+          return await new Promise((resolve, reject) => {
+            const tx = db.transaction(LOCAL_DOCS_STORE, "readonly");
+            const idx = tx.objectStore(LOCAL_DOCS_STORE).index("subjectId");
+            const req = idx.getAll(subjectId);
+            req.onsuccess = () => resolve(req.result || []);
+            req.onerror = () => reject(req.error);
+          });
+        } catch (e) { return []; }
+      }
+
+      async function idbPutDoc(record) {
+        try {
+          const db = await openLocalDocsDB();
+          await new Promise((resolve, reject) => {
+            const tx = db.transaction(LOCAL_DOCS_STORE, "readwrite");
+            tx.objectStore(LOCAL_DOCS_STORE).put(record);
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => reject(tx.error);
+          });
+          return true;
+        } catch (e) { return false; }
+      }
+
+      async function idbDeleteDoc(docId) {
+        try {
+          const db = await openLocalDocsDB();
+          await new Promise((resolve, reject) => {
+            const tx = db.transaction(LOCAL_DOCS_STORE, "readwrite");
+            tx.objectStore(LOCAL_DOCS_STORE).delete(docId);
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => reject(tx.error);
+          });
+        } catch (e) {}
+      }
+
+      function allDocsList() {
+        return [...localDocs, ...hubDocs];
+      }
+
+      function updateDocsBadge() {
+        const total = allDocsList().length;
+        const pill = document.getElementById("docs-count-pill");
+        if (!pill) return;
+        pill.textContent = String(total);
+        pill.style.display = total > 0 ? "inline-block" : "none";
+      }
+
+      function setDocsOpen(open) {
+        docsOpen = !!open;
+        document.getElementById("app-shell").classList.toggle("docs-open", docsOpen);
+        document.getElementById("btn-docs").classList.toggle("active", docsOpen);
+        if (docsOpen) {
+          if (!activeDocKey) {
+            const all = allDocsList();
+            if (all.length) activeDocKey = all[0].key;
+          }
+          renderDocTabs();
+          renderActiveDoc();
+        }
+      }
+
+      function highlightMatches(htmlStr, query) {
+        if (!query) return htmlStr;
+        try {
+          const re = new RegExp("(" + query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "gi");
+          return htmlStr.replace(/>([^<]+)</g, (m, txt) => ">" + txt.replace(re, '<mark class="hl">$1</mark>') + "<");
+        } catch (e) { return htmlStr; }
+      }
+
+      function renderNbMarkdown(src) {
+        if (!src) return "";
+        const lines = String(src).split("\n");
+        const out = [];
+        let buf = [];
+        const flush = () => {
+          if (!buf.length) return;
+          out.push(renderRichText(buf.join("\n")));
+          buf = [];
+        };
+        lines.forEach(line => {
+          const m = line.match(/^(#{1,3})\s+(.+)$/);
+          if (m) {
+            flush();
+            const lvl = m[1].length;
+            out.push(`<h${lvl}>${renderRichText(m[2], { inline: true })}</h${lvl}>`);
+          } else {
+            buf.push(line);
+          }
+        });
+        flush();
+        return out.join("");
+      }
+
+      function renderNotebookView(doc) {
+        const nb = doc.nb || { cells: [] };
+        const cells = Array.isArray(nb.cells) ? nb.cells : [];
+        const q = nbSearchQuery.trim().toLowerCase();
+        let matchCount = 0;
+
+        const cellsHtml = cells.map(cell => {
+          const src = Array.isArray(cell.source) ? cell.source.join("") : String(cell.source || "");
+          const matched = q && src.toLowerCase().includes(q);
+          if (matched) matchCount++;
+          if (q && !matched) return "";
+
+          if (cell.cell_type === "markdown") {
+            let mdHtml = renderNbMarkdown(src);
+            if (q) mdHtml = highlightMatches(mdHtml, q);
+            return `<div class="nb-cell ${matched ? "match" : ""}"><div class="nb-md">${mdHtml}</div></div>`;
+          }
+          if (cell.cell_type === "code") {
+            let codeHtml = escapeHtml(src);
+            if (window.hljs && typeof window.hljs.highlight === "function") {
+              try { codeHtml = window.hljs.highlight(src, { language: "python" }).value; } catch (e) {}
+            }
+            if (q) codeHtml = highlightMatches(codeHtml, q);
+
+            const outs = (cell.outputs || []).map(out => {
+              if (out.text) {
+                const t = Array.isArray(out.text) ? out.text.join("") : String(out.text);
+                return `<div class="nb-out">${escapeHtml(t)}</div>`;
+              }
+              if (out.data) {
+                const parts = [];
+                if (out.data["image/png"]) {
+                  const b64 = Array.isArray(out.data["image/png"]) ? out.data["image/png"].join("") : out.data["image/png"];
+                  parts.push(`<div class="nb-out"><img src="data:image/png;base64,${b64.replace(/\s+/g, "")}" alt="Graphique notebook" /></div>`);
+                } else if (out.data["image/svg+xml"]) {
+                  const svg = Array.isArray(out.data["image/svg+xml"]) ? out.data["image/svg+xml"].join("") : out.data["image/svg+xml"];
+                  parts.push(`<div class="nb-out">${svg}</div>`);
+                } else if (out.data["text/plain"]) {
+                  const tp = Array.isArray(out.data["text/plain"]) ? out.data["text/plain"].join("") : String(out.data["text/plain"]);
+                  parts.push(`<div class="nb-out">${escapeHtml(tp)}</div>`);
+                }
+                return parts.join("");
+              }
+              return "";
+            }).join("");
+
+            return `
+              <div class="nb-cell nb-code ${matched ? "match" : ""}">
+                <div class="nb-code-head"><span>In [${cell.execution_count ?? " "}]</span><span>Python</span></div>
+                <pre><code>${codeHtml}</code></pre>
+                ${outs}
+              </div>`;
+          }
+          return "";
+        }).filter(Boolean).join("");
+
+        const body = document.getElementById("docs-body");
+        body.innerHTML = `
+          <div class="nb-wrap">
+            <div class="doc-info-bar">
+              <span>📓 ${escapeHtml(doc.relPath || doc.label)} <strong>(Local privé)</strong></span>
+              <button class="mini-btn danger" id="btn-del-active-doc" title="Retirer ce support local">Retirer ✕</button>
+            </div>
+            <div class="nb-toolbar">
+              <input type="search" class="nb-search" id="nb-search-input" value="${escapeHtml(nbSearchQuery)}" placeholder="Rechercher dans le notebook (fonction, formule, mot-clé)…" />
+              <span class="nb-count">${q ? `${matchCount} cellule(s)` : `${cells.length} cellules`}</span>
+            </div>
+            <div class="nb-cells">${cellsHtml || '<p style="color:var(--text-muted); text-align:center; padding:24px;">Aucune cellule ne correspond à cette recherche.</p>'}</div>
+          </div>`;
+
+        const inp = document.getElementById("nb-search-input");
+        if (inp) {
+          inp.focus();
+          inp.setSelectionRange(inp.value.length, inp.value.length);
+          inp.addEventListener("input", (e) => {
+            nbSearchQuery = e.target.value;
+            renderNotebookView(doc);
+          });
+        }
+        const delBtn = document.getElementById("btn-del-active-doc");
+        if (delBtn) delBtn.addEventListener("click", () => removeLocalDoc(doc));
+      }
+
+      async function removeLocalDoc(doc) {
+        if (!doc || !doc.isLocal) return;
+        await idbDeleteDoc(doc.id);
+        if (docBlobUrls.has(doc.key)) {
+          URL.revokeObjectURL(docBlobUrls.get(doc.key));
+          docBlobUrls.delete(doc.key);
+        }
+        localDocs = localDocs.filter(d => d.key !== doc.key);
+        const all = allDocsList();
+        activeDocKey = all.length ? all[0].key : null;
+        updateDocsBadge();
+        renderDocTabs();
+        renderActiveDoc();
+        showToast("Support local retiré.");
+      }
+
+      function renderDocTabs() {
+        const bar = document.getElementById("doc-tabs");
+        const all = allDocsList();
+        if (!all.length) {
+          bar.innerHTML = "";
+          bar.style.display = "none";
+          return;
+        }
+        bar.style.display = "flex";
+        bar.innerHTML = all.map(d => {
+          const ico = d.type === "ipynb" ? "📓" : "📄";
+          const tag = d.isLocal ? `<span class="doc-tab-tag">Local</span>` : "";
+          return `<button class="doc-tab ${d.key === activeDocKey ? "active" : ""}" data-dockey="${escapeHtml(d.key)}" title="${escapeHtml(d.relPath || d.label)}">${ico} ${escapeHtml(d.label)} ${tag}</button>`;
+        }).join("");
+        bar.querySelectorAll(".doc-tab").forEach(btn => {
+          btn.addEventListener("click", () => {
+            activeDocKey = btn.dataset.dockey;
+            nbSearchQuery = "";
+            renderDocTabs();
+            renderActiveDoc();
+          });
+        });
+      }
+
+      async function renderActiveDoc() {
+        const body = document.getElementById("docs-body");
+        const all = allDocsList();
+        if (!all.length) {
+          body.innerHTML = `
+            <div class="docs-empty">
+              <div style="font-size:2.2rem;">📚</div>
+              <h3>Aucun support chargé pour cette matière</h3>
+              <p>Glisse-dépose tes slides <code>.pdf</code> ou notebooks <code>.ipynb</code> ici (ou clique sur <strong>+ Ajouter</strong>) pour les consulter côte à côte pendant les QCM. Tout reste 100 % privé dans ton navigateur.</p>
+              ${HUB_URL ? `<p>Astuce : tu peux aussi importer tout ton dossier privé de cours d'un seul coup depuis <strong>« 📁 Mes cours locaux »</strong> sur le Hub !</p>` : ""}
+            </div>`;
+          return;
+        }
+        let doc = all.find(d => d.key === activeDocKey) || all[0];
+        activeDocKey = doc.key;
+
+        if (doc.type === "ipynb") {
+          if (!doc.nb && doc.blob) {
+            try { doc.nb = JSON.parse(await doc.blob.text()); } catch (e) { doc.nb = { cells: [] }; }
+          }
+          renderNotebookView(doc);
+          return;
+        }
+
+        let pdfUrl = doc.url;
+        if (doc.isLocal && doc.blob) {
+          if (!docBlobUrls.has(doc.key)) {
+            docBlobUrls.set(doc.key, URL.createObjectURL(doc.blob));
+          }
+          pdfUrl = docBlobUrls.get(doc.key);
+        }
+        const safeUrl = doc.isLocal ? pdfUrl : String(pdfUrl || "").split("/").map(s => encodeURIComponent(s)).join("/");
+        body.innerHTML = `
+          <div class="pdf-wrap">
+            <div class="doc-info-bar">
+              <span>📄 ${escapeHtml(doc.relPath || doc.label)} ${doc.isLocal ? "<strong>(Local privé)</strong>" : "(Hub)"}</span>
+              <div style="display:flex; gap:6px; align-items:center;">
+                <a class="mini-btn" href="${safeUrl}" target="_blank" rel="noopener">Nouvel onglet ↗</a>
+                ${doc.isLocal ? `<button class="mini-btn danger" id="btn-del-active-doc" title="Retirer ce support local">Retirer ✕</button>` : ""}
+              </div>
+            </div>
+            <iframe class="pdf-frame" src="${safeUrl}#toolbar=1&navpanes=0" title="${escapeHtml(doc.label)}"></iframe>
+          </div>`;
+        const delBtn = document.getElementById("btn-del-active-doc");
+        if (delBtn) delBtn.addEventListener("click", () => removeLocalDoc(doc));
+      }
+
+      async function addLocalFilesToCurrentSubject(fileList) {
+        const files = Array.from(fileList || []);
+        let added = 0;
+        for (const file of files) {
+          const low = file.name.toLowerCase();
+          if (!low.endsWith(".pdf") && !low.endsWith(".ipynb")) continue;
+          const type = low.endsWith(".ipynb") ? "ipynb" : "pdf";
+          let parsedNb = null;
+          if (type === "ipynb") {
+            try { parsedNb = JSON.parse(await file.text()); } catch (e) { showToast("Notebook invalide : " + file.name); continue; }
+          }
+          const recId = `${DECK.id}::${file.name}`;
+          const rec = {
+            id: recId,
+            subjectId: DECK.id,
+            name: file.name,
+            relPath: file.webkitRelativePath || file.name,
+            type,
+            size: file.size,
+            updatedAt: Date.now(),
+            blob: file
+          };
+          await idbPutDoc(rec);
+          const docObj = { key: "local::" + recId, id: recId, isLocal: true, type, label: file.name, relPath: rec.relPath, blob: file, nb: parsedNb };
+          localDocs = [docObj, ...localDocs.filter(d => d.id !== recId)];
+          activeDocKey = docObj.key;
+          added++;
+        }
+        if (added > 0) {
+          updateDocsBadge();
+          setDocsOpen(true);
+          showToast(`${added} support(s) ajouté(s) localement pour cette matière !`);
+        } else {
+          showToast("Choisis des fichiers .pdf ou .ipynb.");
+        }
+      }
+
+      async function loadDocsForSubject() {
+        hubDocs = [];
+        localDocs = [];
+        // 1. Load Hub PDFs from cours/manifest.json (when hosted on Hub)
+        if (HUB_URL && location.protocol !== "file:") {
+          try {
+            const resp = await fetch("cours/manifest.json", { cache: "no-cache" });
+            if (resp.ok) {
+              const cm = await resp.json();
+              const entry = (cm.courses || []).find(c => c.id === DECK.id);
+              if (entry && Array.isArray(entry.docs)) {
+                hubDocs = entry.docs.map(d => ({
+                  key: "hub::" + d.id,
+                  id: d.id,
+                  isLocal: false,
+                  type: "pdf",
+                  label: d.label || d.filename,
+                  relPath: d.filename,
+                  url: d.path
+                }));
+              }
+            }
+          } catch (e) {}
+        }
+        // 2. Load private local docs from IndexedDB
+        const stored = await idbGetSubjectDocs(DECK.id);
+        stored.sort((a, b) => (a.name || "").localeCompare(b.name || "", "fr", { numeric: true, sensitivity: "base" }));
+        localDocs = stored.map(rec => ({
+          key: "local::" + rec.id,
+          id: rec.id,
+          isLocal: true,
+          type: rec.type,
+          label: rec.name,
+          relPath: rec.relPath || rec.name,
+          blob: rec.blob,
+          nb: null
+        }));
+        updateDocsBadge();
+
+        const params = new URLSearchParams(window.location.search);
+        const reqDoc = params.get("doc");
+        if (reqDoc) {
+          const match = allDocsList().find(d => d.id === reqDoc || d.key === reqDoc);
+          if (match) activeDocKey = match.key;
+        }
+        if (params.get("docs") === "1" || reqDoc) {
+          setDocsOpen(true);
+        }
+      }
+
+      // Wire Docs Panel UI & Split Resizer
+      document.getElementById("btn-docs").addEventListener("click", () => setDocsOpen(!docsOpen));
+      document.getElementById("btn-close-docs").addEventListener("click", () => setDocsOpen(false));
+      document.getElementById("docs-file-input").addEventListener("change", (e) => {
+        addLocalFilesToCurrentSubject(e.target.files);
+        e.target.value = "";
+      });
+
+      const docsBodyEl = document.getElementById("docs-body");
+      ["dragenter", "dragover"].forEach(ev => docsBodyEl.addEventListener(ev, (e) => { e.preventDefault(); docsBodyEl.classList.add("drag-over"); }));
+      ["dragleave", "drop"].forEach(ev => docsBodyEl.addEventListener(ev, (e) => { e.preventDefault(); docsBodyEl.classList.remove("drag-over"); }));
+      docsBodyEl.addEventListener("drop", (e) => addLocalFilesToCurrentSubject(e.dataTransfer.files));
+
+      const resizerEl = document.getElementById("split-resizer");
+      const docsPanelEl = document.getElementById("docs-panel");
+      let isResizing = false;
+      resizerEl.addEventListener("mousedown", (e) => {
+        isResizing = true;
+        resizerEl.classList.add("dragging");
+        e.preventDefault();
+      });
+      window.addEventListener("mousemove", (e) => {
+        if (!isResizing) return;
+        const w = Math.min(Math.max(window.innerWidth - e.clientX, 320), window.innerWidth - 360);
+        docsPanelEl.style.width = w + "px";
+      });
+      window.addEventListener("mouseup", () => {
+        isResizing = false;
+        resizerEl.classList.remove("dragging");
+      });
+
       // Keyboard shortcuts (desktop)
       document.addEventListener("keydown", (e) => {
         if (e.target.tagName === "TEXTAREA" || e.target.tagName === "INPUT" || e.target.tagName === "SELECT") return;
         if (document.querySelector(".modal-backdrop.open")) {
           if (e.key === "Escape") document.querySelectorAll(".modal-backdrop.open").forEach(m => m.classList.remove("open"));
+          return;
+        }
+        if ((e.key === "d" || e.key === "D") && !e.ctrlKey && !e.metaKey && !e.altKey) {
+          e.preventDefault();
+          setDocsOpen(!docsOpen);
+          return;
+        }
+        if (e.key === "Escape" && docsOpen) {
+          setDocsOpen(false);
           return;
         }
         const cur = session.queue[session.index];
@@ -1540,6 +2045,7 @@
       updateTabBadges();
       populateChapterFilter();
       startSession();
+      loadDocsForSubject();
     }
 
     window.addEventListener("DOMContentLoaded", init);

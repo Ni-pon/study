@@ -206,11 +206,23 @@
 
     .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.58); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100; }
     .modal-backdrop.open { display: flex; }
-    .modal { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); width: 100%; max-width: 560px; padding: 22px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3); }
+    .modal { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); width: 100%; max-width: 600px; max-height: 88vh; overflow-y: auto; padding: 22px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3); }
     .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
     .modal-head h2 { margin: 0; font-size: 1.15rem; }
     textarea { width: 100%; min-height: 82px; padding: 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-family: var(--mono); font-size: 0.78rem; }
-    .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .select-input { padding: 8px 11px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-weight: 600; font-size: 0.85rem; flex: 1; min-width: 180px; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; align-items: center; }
+    .local-pill { font-size: 0.72rem; font-weight: 800; padding: 1px 7px; border-radius: 999px; background: var(--primary-soft); color: var(--primary); }
+    .dropzone { border: 2px dashed var(--border); border-radius: 12px; padding: 20px 16px; text-align: center; background: var(--surface-2); transition: 0.15s; margin-bottom: 14px; }
+    .dropzone.drag-over { border-color: var(--primary); background: var(--primary-soft); }
+    .dropzone p { margin: 4px 0 12px; font-size: 0.84rem; color: var(--text-muted); }
+    .local-group { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); }
+    .local-group-title { font-size: 0.82rem; font-weight: 800; margin: 0 0 6px; display: flex; justify-content: space-between; align-items: center; }
+    .local-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 9px; border-radius: 8px; background: var(--surface-2); margin-bottom: 5px; font-size: 0.81rem; }
+    .local-item-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+    .local-del { border: none; background: transparent; color: var(--text-muted); font-weight: 800; cursor: pointer; padding: 2px 6px; border-radius: 6px; }
+    .local-del:hover { color: #e11d48; background: rgba(225,29,72,0.12); }
+    .doc-badge.local { background: var(--amber-soft); color: var(--amber); }
     .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 0.88rem; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 200; }
     .toast.show { opacity: 1; }
   </style>
@@ -223,6 +235,7 @@
         <p id="hub-subtitle">Cours PDF, TPs corrigés, QCM diagnostiques & Flashcards à répétition espacée — progression locale privée par appareil.</p>
       </div>
       <div class="actions">
+        <button class="btn" id="btn-local-docs" title="Importer un dossier privé de slides PDF & notebooks .ipynb (100 % local)">📁 Cours locaux <span class="local-pill" id="local-docs-count" style="display:none;">0</span></button>
         <button class="btn" id="btn-global-sync">Synchro globale</button>
         <button class="btn" id="btn-theme">Sombre</button>
       </div>
@@ -242,6 +255,36 @@
 
     <div class="footer-note">
       Chacun conserve sa propre progression localement dans son navigateur. Utilise « Synchro globale » pour transférer ta progression entre ton PC et ton téléphone.
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="modal-local-docs">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>📁 Mes supports locaux privés</h2>
+        <button class="btn" id="btn-close-local">✕</button>
+      </div>
+      <p style="margin-top:0; font-size:0.86rem; color:var(--text-muted);">
+        Glisse-dépose un dossier de cours (ex. <code>Pack_Cours_ING1/</code> contenant des sous-dossiers <code>MANA/</code>, <code>ASM/</code>, <code>System/</code>…) : chaque <code>.pdf</code> et <code>.ipynb</code> est rangé automatiquement dans la bonne matière et reste <strong>100 % privé dans ton navigateur</strong> (rien n'est envoyé sur GitHub). Ils seront accessibles en 1 clic avec la touche <code>D</code> pendant les QCM !
+      </p>
+      <div class="dropzone" id="local-dropzone">
+        <strong>Glisse un dossier complet (ou des fichiers .pdf / .ipynb) ici</strong>
+        <p>Auto-classement par nom de dossier (<code>MANA</code>, <code>ASM</code>, <code>System</code>, <code>CPXA</code>, <code>THL</code>, <code>Stats/Pbs</code>, <code>Anglais</code>…)</p>
+        <div class="row" style="justify-content:center; margin-top:6px;">
+          <label class="btn btn-primary" style="cursor:pointer;">📂 Importer un dossier<input type="file" id="local-folder-in" webkitdirectory multiple style="display:none;"></label>
+        </div>
+      </div>
+      <div style="padding-top:10px; border-top:1px solid var(--border);">
+        <strong style="font-size:0.84rem;">Ou ajouter librement des fichiers dans une matière précise :</strong>
+        <div class="row">
+          <select id="local-subject-select" class="select-input" aria-label="Choisir une matière"></select>
+          <label class="btn" style="cursor:pointer;">+ Ajouter .pdf / .ipynb<input type="file" id="local-files-in" accept=".pdf,.ipynb" multiple style="display:none;"></label>
+        </div>
+      </div>
+      <div id="local-docs-list" style="margin-top:14px;"></div>
+      <div class="row" style="justify-content:flex-end; margin-top:14px;">
+        <button class="btn" id="btn-clear-local" style="color:#e11d48;">Tout vider</button>
+      </div>
     </div>
   </div>
 
@@ -556,6 +599,27 @@
           </div>`;
       }
 
+      const locDocs = LOCAL_DOCS_BY_SUBJECT.get(subj.id) || [];
+      if (locDocs.length && filter !== "quiz") {
+        const itemsHtml = locDocs.map(rec => {
+          const isNb = rec.type === "ipynb";
+          const ico = isNb ? "📓" : "📄";
+          const sz = formatSize(Math.max(1, Math.round((rec.size || 0) / 1024)));
+          if (subj.deck) {
+            const href = `${subj.deck.path}&docs=1&doc=${encodeURIComponent(rec.id)}`;
+            return `<a class="doc-link" href="${escapeHtml(href)}"><span class="doc-name"><span class="doc-badge local">${isNb ? "NB" : "Local"}</span><span>${ico} ${escapeHtml(rec.name)}</span></span><span class="doc-meta">${escapeHtml(sz)}</span></a>`;
+          }
+          return `<a class="doc-link local-pdf-open" href="#" data-localid="${escapeHtml(rec.id)}"><span class="doc-name"><span class="doc-badge local">${isNb ? "NB" : "Local"}</span><span>${ico} ${escapeHtml(rec.name)}</span></span><span class="doc-meta">${escapeHtml(sz)}</span></a>`;
+        }).join("");
+        html += `
+          <div class="section-block">
+            <details class="sub-docs">
+              <summary>📁 Supports locaux privés (${locDocs.length})</summary>
+              <div class="doc-list">${itemsHtml}</div>
+            </details>
+          </div>`;
+      }
+
       return html;
     }
 
@@ -728,6 +792,255 @@
       toast(`Progression fusionnée sur ${updatedDecks} matière(s) !`);
     }
 
+    // --- Shared Local Private Docs Store (IndexedDB) ---
+    const LOCAL_DOCS_DB = "study_trainer_local_docs_v1";
+    const LOCAL_DOCS_STORE = "docs";
+    let LOCAL_DOCS_ALL = [];
+    let LOCAL_DOCS_BY_SUBJECT = new Map();
+
+    function openLocalDocsDB() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) return reject(new Error("IndexedDB indisponible"));
+        const req = indexedDB.open(LOCAL_DOCS_DB, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(LOCAL_DOCS_STORE)) {
+            const store = db.createObjectStore(LOCAL_DOCS_STORE, { keyPath: "id" });
+            store.createIndex("subjectId", "subjectId", { unique: false });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function loadAllLocalDocs() {
+      try {
+        const db = await openLocalDocsDB();
+        LOCAL_DOCS_ALL = await new Promise((resolve, reject) => {
+          const tx = db.transaction(LOCAL_DOCS_STORE, "readonly");
+          const req = tx.objectStore(LOCAL_DOCS_STORE).getAll();
+          req.onsuccess = () => resolve(req.result || []);
+          req.onerror = () => reject(req.error);
+        });
+      } catch (e) {
+        LOCAL_DOCS_ALL = [];
+      }
+      LOCAL_DOCS_BY_SUBJECT = new Map();
+      LOCAL_DOCS_ALL.sort((a, b) => (a.name || "").localeCompare(b.name || "", "fr", { numeric: true, sensitivity: "base" }));
+      LOCAL_DOCS_ALL.forEach(rec => {
+        if (!LOCAL_DOCS_BY_SUBJECT.has(rec.subjectId)) LOCAL_DOCS_BY_SUBJECT.set(rec.subjectId, []);
+        LOCAL_DOCS_BY_SUBJECT.get(rec.subjectId).push(rec);
+      });
+      const badge = document.getElementById("local-docs-count");
+      if (badge) {
+        badge.textContent = String(LOCAL_DOCS_ALL.length);
+        badge.style.display = LOCAL_DOCS_ALL.length > 0 ? "inline-block" : "none";
+      }
+    }
+
+    async function saveLocalDocRecords(records) {
+      const db = await openLocalDocsDB();
+      await new Promise((resolve, reject) => {
+        const tx = db.transaction(LOCAL_DOCS_STORE, "readwrite");
+        const store = tx.objectStore(LOCAL_DOCS_STORE);
+        records.forEach(r => store.put(r));
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    async function deleteLocalDocById(docId) {
+      const db = await openLocalDocsDB();
+      await new Promise((resolve, reject) => {
+        const tx = db.transaction(LOCAL_DOCS_STORE, "readwrite");
+        tx.objectStore(LOCAL_DOCS_STORE).delete(docId);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    async function clearAllLocalDocs() {
+      const db = await openLocalDocsDB();
+      await new Promise((resolve, reject) => {
+        const tx = db.transaction(LOCAL_DOCS_STORE, "readwrite");
+        tx.objectStore(LOCAL_DOCS_STORE).clear();
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    function routeFileToSubject(relPath, subjects, fallbackId) {
+      const segments = String(relPath || "").toLowerCase().split(/[\\/]+/).filter(Boolean);
+      const dirSegments = segments.slice(0, -1);
+      const subjIds = new Set(subjects.map(s => s.id));
+
+      for (const seg of dirSegments) {
+        if (subjIds.has(seg)) return seg;
+      }
+
+      const aliasRules = [
+        [/^(mana|algebr|algèbr|matric|analyse)/, /\b(mana|algebr|algèbr)/],
+        [/^(asm|assembleur|x86)/, /\b(asm|assembleur)/],
+        [/^(sys|system|système|os)$/, /\b(sys|system|système)/],
+        [/^(cpxa|complex)/, /\b(cpxa|complex)/],
+        [/^(thl|langage|automat)/, /\b(thl|langage)/],
+        [/^(pbs|stat|proba)/, /\b(stat|proba|pbs)/],
+        [/^(anglais|english|toeic)/, /\b(anglais|toeic)/],
+        [/^(reseau|réseau|net|secu|sécu)/, /\b(reseau|réseau|net|secu)/]
+      ];
+
+      for (const seg of [...dirSegments].reverse()) {
+        for (const [segRe, subjRe] of aliasRules) {
+          if (segRe.test(seg)) {
+            const found = subjects.find(s => subjRe.test((s.id + " " + s.title).toLowerCase()));
+            if (found) return found.id;
+          }
+        }
+        const tokenMatch = subjects.find(s => s.id.split("-")[0] === seg);
+        if (tokenMatch) return tokenMatch.id;
+      }
+
+      // Fallback on filename prefixes if dropped flat
+      const fname = segments[segments.length - 1] || "";
+      for (const [segRe, subjRe] of aliasRules) {
+        if (segRe.test(fname)) {
+          const found = subjects.find(s => subjRe.test((s.id + " " + s.title).toLowerCase()));
+          if (found) return found.id;
+        }
+      }
+      return fallbackId || (subjects[0] && subjects[0].id) || "general";
+    }
+
+    async function collectFilesFromDataTransfer(dataTransfer) {
+      const collected = [];
+      const readEntry = (entry, prefix) => new Promise(resolve => {
+        if (!entry) return resolve();
+        if (entry.isFile) {
+          entry.file(f => {
+            collected.push({ file: f, relPath: prefix + f.name });
+            resolve();
+          }, () => resolve());
+        } else if (entry.isDirectory) {
+          const reader = entry.createReader();
+          const readBatch = () => {
+            reader.readEntries(async entries => {
+              if (!entries.length) return resolve();
+              for (const child of entries) {
+                await readEntry(child, prefix + entry.name + "/");
+              }
+              readBatch();
+            }, () => resolve());
+          };
+          readBatch();
+        } else {
+          resolve();
+        }
+      });
+
+      const items = Array.from(dataTransfer.items || []);
+      const hasEntries = items.some(it => typeof it.webkitGetAsEntry === "function");
+      if (hasEntries) {
+        for (const it of items) {
+          const entry = it.webkitGetAsEntry();
+          if (entry) await readEntry(entry, "");
+        }
+      } else {
+        Array.from(dataTransfer.files || []).forEach(f => {
+          collected.push({ file: f, relPath: f.webkitRelativePath || f.name });
+        });
+      }
+      return collected;
+    }
+
+    async function importLocalEntries(entries, forcedSubjectId = null) {
+      const subjects = buildUnifiedSubjects();
+      const fallbackId = forcedSubjectId || document.getElementById("local-subject-select").value;
+      const toSave = [];
+      const counts = {};
+
+      for (const { file, relPath } of entries) {
+        const cleanPath = String(relPath || file.name);
+        if (/(^|[\\/])(\.git|\.ipynb_checkpoints|__MACOSX|\.DS_Store)([\\/]|$)/i.test(cleanPath)) continue;
+        const low = file.name.toLowerCase();
+        if (!low.endsWith(".pdf") && !low.endsWith(".ipynb")) continue;
+        const type = low.endsWith(".ipynb") ? "ipynb" : "pdf";
+        const subjId = forcedSubjectId || routeFileToSubject(cleanPath, subjects, fallbackId);
+        toSave.push({
+          id: `${subjId}::${file.name}`,
+          subjectId: subjId,
+          name: file.name,
+          relPath: cleanPath,
+          type,
+          size: file.size,
+          updatedAt: Date.now(),
+          blob: file
+        });
+        counts[subjId] = (counts[subjId] || 0) + 1;
+      }
+
+      if (!toSave.length) {
+        toast("Aucun fichier .pdf ou .ipynb trouvé.");
+        return;
+      }
+
+      try {
+        await saveLocalDocRecords(toSave);
+        await loadAllLocalDocs();
+        renderLocalDocsModal();
+        renderGrid(document.getElementById("search").value);
+        const summary = Object.entries(counts).map(([k, v]) => `${k}: ${v}`).join(", ");
+        toast(`${toSave.length} support(s) rangé(s) (${summary}) !`);
+      } catch (e) {
+        alert("Erreur lors de la sauvegarde locale : " + e.message);
+      }
+    }
+
+    function renderLocalDocsModal() {
+      const subjects = buildUnifiedSubjects();
+      const sel = document.getElementById("local-subject-select");
+      const prevVal = sel.value;
+      sel.innerHTML = subjects.map(s => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.title)}</option>`).join("");
+      if (prevVal && subjects.some(s => s.id === prevVal)) sel.value = prevVal;
+
+      const listEl = document.getElementById("local-docs-list");
+      const clearBtn = document.getElementById("btn-clear-local");
+      clearBtn.style.display = LOCAL_DOCS_ALL.length ? "inline-flex" : "none";
+
+      if (!LOCAL_DOCS_ALL.length) {
+        listEl.innerHTML = `<p style="font-size:0.84rem; color:var(--text-muted); text-align:center; margin:8px 0;">Aucun support local importé pour le moment.</p>`;
+        return;
+      }
+
+      const titleById = new Map(subjects.map(s => [s.id, s.title]));
+      const groups = Array.from(LOCAL_DOCS_BY_SUBJECT.entries()).sort((a, b) => (titleById.get(a[0]) || a[0]).localeCompare(titleById.get(b[0]) || b[0], "fr"));
+      listEl.innerHTML = groups.map(([subjId, docs]) => `
+        <div class="local-group">
+          <div class="local-group-title">
+            <span>${escapeHtml(titleById.get(subjId) || subjId)}</span>
+            <span class="tag">${docs.length} fichier${docs.length > 1 ? "s" : ""}</span>
+          </div>
+          ${docs.map(rec => `
+            <div class="local-item">
+              <span class="local-item-name" title="${escapeHtml(rec.relPath || rec.name)}">${rec.type === "ipynb" ? "📓" : "📄"} ${escapeHtml(rec.name)}</span>
+              <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+                <span class="doc-meta">${escapeHtml(formatSize(Math.max(1, Math.round((rec.size || 0) / 1024))))}</span>
+                <button class="local-del" data-delid="${escapeHtml(rec.id)}" title="Retirer">✕</button>
+              </div>
+            </div>`).join("")}
+        </div>`).join("");
+
+      listEl.querySelectorAll(".local-del").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          await deleteLocalDocById(btn.dataset.delid);
+          await loadAllLocalDocs();
+          renderLocalDocsModal();
+          renderGrid(document.getElementById("search").value);
+          toast("Fichier local retiré.");
+        });
+      });
+    }
+
     window.addEventListener("DOMContentLoaded", async () => {
       try {
         if (location.protocol !== "file:") {
@@ -740,11 +1053,65 @@
         }
       } catch (e) {}
 
+      await loadAllLocalDocs();
+
       document.getElementById("hub-title").textContent = HUB.title || "Mes Révisions";
       document.title = (HUB.title || "Mes Révisions") + " — Hub de Révision";
       const t = localStorage.getItem(THEME_KEY) || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
       applyTheme(t);
       renderGrid();
+
+      // Open local PDFs directly when subject has no deck yet
+      document.getElementById("subject-grid").addEventListener("click", (e) => {
+        const link = e.target.closest(".local-pdf-open");
+        if (!link) return;
+        e.preventDefault();
+        const rec = LOCAL_DOCS_ALL.find(r => r.id === link.dataset.localid);
+        if (!rec || !rec.blob) return;
+        if (rec.type === "pdf") {
+          const url = URL.createObjectURL(rec.blob);
+          window.open(url, "_blank", "noopener");
+        } else {
+          toast("Ajoute un deck QCM sur cette matière pour lire le notebook dans l'app.");
+        }
+      });
+
+      // Local Docs Modal wiring
+      document.getElementById("btn-local-docs").addEventListener("click", () => {
+        renderLocalDocsModal();
+        document.getElementById("modal-local-docs").classList.add("open");
+      });
+      document.getElementById("btn-close-local").addEventListener("click", () => document.getElementById("modal-local-docs").classList.remove("open"));
+      document.getElementById("modal-local-docs").addEventListener("click", (e) => { if (e.target.id === "modal-local-docs") e.target.classList.remove("open"); });
+
+      document.getElementById("local-folder-in").addEventListener("change", (e) => {
+        const entries = Array.from(e.target.files || []).map(f => ({ file: f, relPath: f.webkitRelativePath || f.name }));
+        importLocalEntries(entries, null);
+        e.target.value = "";
+      });
+      document.getElementById("local-files-in").addEventListener("change", (e) => {
+        const subjId = document.getElementById("local-subject-select").value;
+        const entries = Array.from(e.target.files || []).map(f => ({ file: f, relPath: f.name }));
+        importLocalEntries(entries, subjId);
+        e.target.value = "";
+      });
+
+      const dz = document.getElementById("local-dropzone");
+      ["dragenter", "dragover"].forEach(ev => dz.addEventListener(ev, (e) => { e.preventDefault(); dz.classList.add("drag-over"); }));
+      ["dragleave", "drop"].forEach(ev => dz.addEventListener(ev, (e) => { e.preventDefault(); dz.classList.remove("drag-over"); }));
+      dz.addEventListener("drop", async (e) => {
+        const entries = await collectFilesFromDataTransfer(e.dataTransfer);
+        await importLocalEntries(entries, null);
+      });
+
+      document.getElementById("btn-clear-local").addEventListener("click", async () => {
+        if (!confirm("Retirer tous tes supports locaux privés du navigateur ? (Tes fichiers sur ton PC ne sont pas touchés.)")) return;
+        await clearAllLocalDocs();
+        await loadAllLocalDocs();
+        renderLocalDocsModal();
+        renderGrid(document.getElementById("search").value);
+        toast("Supports locaux vidés.");
+      });
 
       document.getElementById("btn-theme").addEventListener("click", () => {
         applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
