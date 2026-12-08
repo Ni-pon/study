@@ -37,7 +37,7 @@
     {
       "id": "cpxa-ing1",
       "title": "CPXA — Complexité des Algorithmes (ING1)",
-      "subtitle": "Cours guidé Partie 1 (Semaines 1 à 7), Corrections TDs 1, 2, 3, 5 & Lab interactif",
+      "subtitle": "Cours guidé Partie 1, Fiche Boucles, Corrections TDs 1, 2, 3, 5 & Lab interactif",
       "updated_at": "2026-12-08",
       "docs": [
         {
@@ -57,6 +57,15 @@
           "path": "cours/cpxa-ing1/Corrections_TDs_CPXA_TD1_2_3_5.pdf",
           "size_kb": 606,
           "updated_at": "2026-11-24"
+        },
+        {
+          "id": "fiche-methode-boucles-cpxa",
+          "label": "Fiche Méthode — Compter les boucles",
+          "category": "guide",
+          "filename": "Fiche_Methode_Boucles_CPXA.pdf",
+          "path": "cours/cpxa-ing1/Fiche_Methode_Boucles_CPXA.pdf",
+          "size_kb": 633,
+          "updated_at": "2026-12-08"
         },
         {
           "id": "lab-interactif-cpxa",
