@@ -62,7 +62,7 @@
     }
 
     * { box-sizing: border-box; }
-    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: var(--font); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: var(--font); line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: clip; }
     a { color: var(--primary); text-decoration: none; }
     button, select, textarea { font-family: inherit; }
 
@@ -234,9 +234,30 @@
 
     .split-resizer { display: none; width: 7px; cursor: col-resize; background: var(--border); flex-shrink: 0; transition: background 0.15s; }
     .split-resizer:hover, .split-resizer.dragging { background: var(--primary); }
-    .docs-panel { display: none; flex-direction: column; width: 48%; min-width: 320px; position: sticky; top: 0; height: 100vh; background: var(--surface); border-left: 1px solid var(--border); z-index: 40; }
+    .docs-panel {
+      display: flex;
+      flex-direction: column;
+      width: 48%;
+      min-width: 320px;
+      height: 100vh;
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      z-index: 40;
+      position: fixed;
+      top: 0;
+      right: 0;
+      transform: translateX(115vw);
+      visibility: hidden;
+      pointer-events: none;
+    }
     .app-shell.docs-open .split-resizer { display: block; }
-    .app-shell.docs-open .docs-panel { display: flex; }
+    .app-shell.docs-open .docs-panel {
+      position: sticky;
+      top: 0;
+      transform: none;
+      visibility: visible;
+      pointer-events: auto;
+    }
     .app-shell.docs-open .container { max-width: 100%; padding-left: 18px; padding-right: 18px; }
 
     .docs-topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 14px; background: var(--surface-2); border-bottom: 1px solid var(--border); flex-wrap: wrap; flex-shrink: 0; }
@@ -254,7 +275,9 @@
     .doc-tab-tag { font-size: 0.66rem; padding: 1px 5px; border-radius: 4px; background: rgba(15,23,42,0.12); }
     .doc-tab.active .doc-tab-tag { background: rgba(255,255,255,0.22); }
 
-    .docs-body { flex: 1; min-height: 0; display: flex; flex-direction: column; position: relative; background: var(--bg); }
+    .docs-body { flex: 1; min-height: 0; display: flex; flex-direction: column; position: relative; background: var(--bg); overflow: hidden; }
+    .doc-pane { position: absolute; inset: 0; display: flex; flex-direction: column; min-height: 0; transform: translateX(115vw); visibility: hidden; pointer-events: none; }
+    .doc-pane.active { position: relative; flex: 1; inset: auto; transform: none; visibility: visible; pointer-events: auto; }
     .docs-body.drag-over::after { content: "Dépose ici tes slides (.pdf) ou notebooks (.ipynb)"; position: absolute; inset: 12px; border-radius: 12px; border: 2px dashed var(--primary); background: rgba(79, 70, 229, 0.12); color: var(--primary); font-weight: 800; display: flex; align-items: center; justify-content: center; text-align: center; padding: 16px; z-index: 20; }
     .docs-empty { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 28px 20px; color: var(--text-muted); gap: 10px; }
     .docs-empty h3 { margin: 0; color: var(--text); font-size: 1.04rem; }
@@ -1681,6 +1704,13 @@
           }
           renderDocTabs();
           renderActiveDoc();
+          // Keep parent window focused so pressing D immediately closes the panel
+          setTimeout(() => {
+            if (document.activeElement && document.activeElement.tagName === "IFRAME") {
+              document.activeElement.blur();
+              window.focus();
+            }
+          }, 150);
         }
       }
 
@@ -1716,10 +1746,12 @@
         return out.join("");
       }
 
-      function renderNotebookView(doc) {
+      const docPaneCache = new Map();
+
+      function renderNotebookView(doc, paneEl, keepFocus = false) {
         const nb = doc.nb || { cells: [] };
         const cells = Array.isArray(nb.cells) ? nb.cells : [];
-        const q = nbSearchQuery.trim().toLowerCase();
+        const q = (doc.searchQuery || "").trim().toLowerCase();
         let matchCount = 0;
 
         const cellsHtml = cells.map(cell => {
@@ -1772,30 +1804,34 @@
           return "";
         }).filter(Boolean).join("");
 
-        const body = document.getElementById("docs-body");
-        body.innerHTML = `
+        paneEl.innerHTML = `
           <div class="nb-wrap">
             <div class="doc-info-bar">
               <span>📓 ${escapeHtml(doc.relPath || doc.label)} <strong>(Local privé)</strong></span>
-              <button class="mini-btn danger" id="btn-del-active-doc" title="Retirer ce support local">Retirer ✕</button>
+              <button class="mini-btn danger js-del-doc" title="Retirer ce support local">Retirer ✕</button>
             </div>
             <div class="nb-toolbar">
-              <input type="search" class="nb-search" id="nb-search-input" value="${escapeHtml(nbSearchQuery)}" placeholder="Rechercher dans le notebook (fonction, formule, mot-clé)…" />
+              <input type="search" class="nb-search js-nb-search" value="${escapeHtml(doc.searchQuery || "")}" placeholder="Rechercher dans le notebook (fonction, formule, mot-clé)…" />
               <span class="nb-count">${q ? `${matchCount} cellule(s)` : `${cells.length} cellules`}</span>
             </div>
             <div class="nb-cells">${cellsHtml || '<p style="color:var(--text-muted); text-align:center; padding:24px;">Aucune cellule ne correspond à cette recherche.</p>'}</div>
           </div>`;
 
-        const inp = document.getElementById("nb-search-input");
+        const inp = paneEl.querySelector(".js-nb-search");
         if (inp) {
-          inp.focus();
-          inp.setSelectionRange(inp.value.length, inp.value.length);
+          if (keepFocus) {
+            inp.focus();
+            inp.setSelectionRange(inp.value.length, inp.value.length);
+          }
           inp.addEventListener("input", (e) => {
-            nbSearchQuery = e.target.value;
-            renderNotebookView(doc);
+            doc.searchQuery = e.target.value;
+            renderNotebookView(doc, paneEl, true);
+          });
+          inp.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") { inp.blur(); setDocsOpen(false); }
           });
         }
-        const delBtn = document.getElementById("btn-del-active-doc");
+        const delBtn = paneEl.querySelector(".js-del-doc");
         if (delBtn) delBtn.addEventListener("click", () => removeLocalDoc(doc));
       }
 
@@ -1805,6 +1841,10 @@
         if (docBlobUrls.has(doc.key)) {
           URL.revokeObjectURL(docBlobUrls.get(doc.key));
           docBlobUrls.delete(doc.key);
+        }
+        if (docPaneCache.has(doc.key)) {
+          docPaneCache.get(doc.key).remove();
+          docPaneCache.delete(doc.key);
         }
         localDocs = localDocs.filter(d => d.key !== doc.key);
         const all = allDocsList();
@@ -1831,8 +1871,8 @@
         }).join("");
         bar.querySelectorAll(".doc-tab").forEach(btn => {
           btn.addEventListener("click", () => {
+            btn.blur();
             activeDocKey = btn.dataset.dockey;
-            nbSearchQuery = "";
             renderDocTabs();
             renderActiveDoc();
           });
@@ -1842,48 +1882,65 @@
       async function renderActiveDoc() {
         const body = document.getElementById("docs-body");
         const all = allDocsList();
+        const emptyEl = body.querySelector(".docs-empty");
         if (!all.length) {
-          body.innerHTML = `
-            <div class="docs-empty">
-              <div style="font-size:2.2rem;">📚</div>
-              <h3>Aucun support chargé pour cette matière</h3>
-              <p>Glisse-dépose tes slides <code>.pdf</code> ou notebooks <code>.ipynb</code> ici (ou clique sur <strong>+ Ajouter</strong>) pour les consulter côte à côte pendant les QCM. Tout reste 100 % privé dans ton navigateur.</p>
-              ${HUB_URL ? `<p>Astuce : tu peux aussi importer tout ton dossier privé de cours d'un seul coup depuis <strong>« 📁 Mes cours locaux »</strong> sur le Hub !</p>` : ""}
-            </div>`;
+          docPaneCache.forEach(p => p.classList.remove("active"));
+          if (!emptyEl) {
+            body.insertAdjacentHTML("beforeend", `
+              <div class="docs-empty">
+                <div style="font-size:2.2rem;">📚</div>
+                <h3>Aucun support chargé pour cette matière</h3>
+                <p>Glisse-dépose tes slides <code>.pdf</code> ou notebooks <code>.ipynb</code> ici (ou clique sur <strong>+ Ajouter</strong>) pour les consulter côte à côte pendant les QCM. Tout reste 100 % privé dans ton navigateur.</p>
+                ${HUB_URL ? `<p>Astuce : tu peux aussi importer tout ton dossier privé de cours d'un seul coup depuis <strong>« 📁 Mes cours locaux »</strong> sur le Hub !</p>` : ""}
+              </div>`);
+          }
           return;
         }
+        if (emptyEl) emptyEl.remove();
+
         let doc = all.find(d => d.key === activeDocKey) || all[0];
         activeDocKey = doc.key;
 
-        if (doc.type === "ipynb") {
-          if (!doc.nb && doc.blob) {
-            try { doc.nb = JSON.parse(await doc.blob.text()); } catch (e) { doc.nb = { cells: [] }; }
+        // Reuse cached DOM pane so PDFs never reload (preserves exact page & zoom!) and notebooks keep scroll!
+        let paneEl = docPaneCache.get(doc.key);
+        if (!paneEl) {
+          paneEl = document.createElement("div");
+          paneEl.className = "doc-pane";
+          paneEl.dataset.dockey = doc.key;
+          body.appendChild(paneEl);
+          docPaneCache.set(doc.key, paneEl);
+
+          if (doc.type === "ipynb") {
+            if (!doc.nb && doc.blob) {
+              try { doc.nb = JSON.parse(await doc.blob.text()); } catch (e) { doc.nb = { cells: [] }; }
+            }
+            renderNotebookView(doc, paneEl, false);
+          } else {
+            let pdfUrl = doc.url;
+            if (doc.isLocal && doc.blob) {
+              if (!docBlobUrls.has(doc.key)) {
+                docBlobUrls.set(doc.key, URL.createObjectURL(doc.blob));
+              }
+              pdfUrl = docBlobUrls.get(doc.key);
+            }
+            const safeUrl = doc.isLocal ? pdfUrl : String(pdfUrl || "").split("/").map(s => encodeURIComponent(s)).join("/");
+            paneEl.innerHTML = `
+              <div class="pdf-wrap">
+                <div class="doc-info-bar">
+                  <span>📄 ${escapeHtml(doc.relPath || doc.label)} ${doc.isLocal ? "<strong>(Local privé)</strong>" : "(Hub)"}</span>
+                  <div style="display:flex; gap:6px; align-items:center;">
+                    <a class="mini-btn" href="${safeUrl}" target="_blank" rel="noopener">Nouvel onglet ↗</a>
+                    ${doc.isLocal ? `<button class="mini-btn danger js-del-doc" title="Retirer ce support local">Retirer ✕</button>` : ""}
+                  </div>
+                </div>
+                <iframe class="pdf-frame" src="${safeUrl}#toolbar=1&navpanes=0" title="${escapeHtml(doc.label)}"></iframe>
+              </div>`;
+            const delBtn = paneEl.querySelector(".js-del-doc");
+            if (delBtn) delBtn.addEventListener("click", () => removeLocalDoc(doc));
           }
-          renderNotebookView(doc);
-          return;
         }
 
-        let pdfUrl = doc.url;
-        if (doc.isLocal && doc.blob) {
-          if (!docBlobUrls.has(doc.key)) {
-            docBlobUrls.set(doc.key, URL.createObjectURL(doc.blob));
-          }
-          pdfUrl = docBlobUrls.get(doc.key);
-        }
-        const safeUrl = doc.isLocal ? pdfUrl : String(pdfUrl || "").split("/").map(s => encodeURIComponent(s)).join("/");
-        body.innerHTML = `
-          <div class="pdf-wrap">
-            <div class="doc-info-bar">
-              <span>📄 ${escapeHtml(doc.relPath || doc.label)} ${doc.isLocal ? "<strong>(Local privé)</strong>" : "(Hub)"}</span>
-              <div style="display:flex; gap:6px; align-items:center;">
-                <a class="mini-btn" href="${safeUrl}" target="_blank" rel="noopener">Nouvel onglet ↗</a>
-                ${doc.isLocal ? `<button class="mini-btn danger" id="btn-del-active-doc" title="Retirer ce support local">Retirer ✕</button>` : ""}
-              </div>
-            </div>
-            <iframe class="pdf-frame" src="${safeUrl}#toolbar=1&navpanes=0" title="${escapeHtml(doc.label)}"></iframe>
-          </div>`;
-        const delBtn = document.getElementById("btn-del-active-doc");
-        if (delBtn) delBtn.addEventListener("click", () => removeLocalDoc(doc));
+        docPaneCache.forEach((p, k) => p.classList.toggle("active", k === doc.key));
       }
 
       async function addLocalFilesToCurrentSubject(fileList) {
@@ -1910,6 +1967,14 @@
           };
           await idbPutDoc(rec);
           const docObj = { key: "local::" + recId, id: recId, isLocal: true, type, label: file.name, relPath: rec.relPath, blob: file, nb: parsedNb };
+          if (docPaneCache.has(docObj.key)) {
+            docPaneCache.get(docObj.key).remove();
+            docPaneCache.delete(docObj.key);
+          }
+          if (docBlobUrls.has(docObj.key)) {
+            URL.revokeObjectURL(docBlobUrls.get(docObj.key));
+            docBlobUrls.delete(docObj.key);
+          }
           localDocs = [docObj, ...localDocs.filter(d => d.id !== recId)];
           activeDocKey = docObj.key;
           added++;
@@ -1974,8 +2039,14 @@
       }
 
       // Wire Docs Panel UI & Split Resizer
-      document.getElementById("btn-docs").addEventListener("click", () => setDocsOpen(!docsOpen));
-      document.getElementById("btn-close-docs").addEventListener("click", () => setDocsOpen(false));
+      document.getElementById("btn-docs").addEventListener("click", (e) => {
+        e.currentTarget.blur();
+        setDocsOpen(!docsOpen);
+      });
+      document.getElementById("btn-close-docs").addEventListener("click", (e) => {
+        e.currentTarget.blur();
+        setDocsOpen(false);
+      });
       document.getElementById("docs-file-input").addEventListener("change", (e) => {
         addLocalFilesToCurrentSubject(e.target.files);
         e.target.value = "";
