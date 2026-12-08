@@ -1,0 +1,3473 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab Interactif — CPXA (Complexité des Algorithmes, ING1)</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --ink: #0f172a;
+      --ink-2: #334155;
+      --muted: #64748b;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --accent-border: #bfdbfe;
+
+      /* Semantic visualization colors */
+      --vis-default: #94a3b8;
+      --vis-default-bg: #e2e8f0;
+      --vis-active: #2563eb;
+      --vis-active-bg: #dbeafe;
+      --vis-compare: #d97706;
+      --vis-compare-bg: #fef3c7;
+      --vis-swap: #dc2626;
+      --vis-swap-bg: #fee2e2;
+      --vis-sorted: #0d9488;
+      --vis-sorted-bg: #ccfbf1;
+      --vis-pivot: #7c3aed;
+      --vis-pivot-bg: #ede9fe;
+      --vis-dim: #cbd5e1;
+
+      --code-bg: #f8fafc;
+      --code-hl: #dbeafe;
+      --code-hl-border: #2563eb;
+
+      --warn-bg: #fffbeb;
+      --warn-border: #fcd34d;
+      --warn-ink: #92400e;
+      --ok-bg: #f0fdfa;
+      --ok-border: #5eead4;
+      --ok-ink: #115e59;
+
+      --radius: 10px;
+      --radius-sm: 6px;
+      --shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --border: #1f2937;
+      --border-strong: #334155;
+      --ink: #f1f5f9;
+      --ink-2: #cbd5e1;
+      --muted: #94a3b8;
+      --accent: #60a5fa;
+      --accent-soft: #172554;
+      --accent-border: #1e40af;
+
+      --vis-default: #64748b;
+      --vis-default-bg: #334155;
+      --vis-active: #3b82f6;
+      --vis-active-bg: #1e3a8a;
+      --vis-compare: #f59e0b;
+      --vis-compare-bg: #78350f;
+      --vis-swap: #ef4444;
+      --vis-swap-bg: #7f1d1d;
+      --vis-sorted: #14b8a6;
+      --vis-sorted-bg: #134e4a;
+      --vis-pivot: #a78bfa;
+      --vis-pivot-bg: #4c1d95;
+      --vis-dim: #1e293b;
+
+      --code-bg: #0f172a;
+      --code-hl: #1e3a8a;
+      --code-hl-border: #60a5fa;
+
+      --warn-bg: #451a03;
+      --warn-border: #b45309;
+      --warn-ink: #fde68a;
+      --ok-bg: #042f2e;
+      --ok-border: #0f766e;
+      --ok-ink: #99f6e4;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      font-size: 15px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mono, .num, code {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    code {
+      font-size: 0.88em;
+      background: var(--surface-2);
+      padding: 1px 5px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+    }
+
+    /* Top bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 8px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius-sm);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 600;
+      margin: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Nav tabs */
+    .tabs-wrap {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tabs {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+
+    .tab-btn {
+      appearance: none;
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 500;
+      padding: 12px 14px;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: color 0.15s, border-color 0.15s;
+    }
+
+    .tab-btn:hover { color: var(--ink); }
+
+    .tab-btn.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .tab-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--muted);
+    }
+
+    .tab-btn.active .tab-num {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* Main container */
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .module-panel { display: none; }
+    .module-panel.active { display: block; }
+
+    /* Module Header */
+    .mod-header {
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .mod-header h2 {
+      margin: 0 0 4px 0;
+      font-size: 21px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .mod-question {
+      margin: 0;
+      color: var(--ink-2);
+      font-size: 14px;
+    }
+
+    .mod-question strong { color: var(--accent); font-weight: 600; }
+
+    /* Buttons & Inputs */
+    .btn {
+      appearance: none;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 6px 12px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: background 0.12s, border-color 0.12s, color 0.12s;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--surface-2);
+      border-color: var(--muted);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    [data-theme="dark"] .btn-primary {
+      color: #0b1120;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      filter: brightness(1.08);
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .btn-sm { padding: 4px 10px; font-size: 12.5px; }
+    .btn-icon { min-width: 34px; padding: 6px 8px; }
+
+    .seg-group {
+      display: inline-flex;
+      background: var(--surface-2);
+      padding: 3px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      gap: 2px;
+      flex-wrap: wrap;
+    }
+
+    .seg-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--ink-2);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background 0.12s, color 0.12s;
+    }
+
+    .seg-btn:hover { color: var(--ink); }
+
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--accent);
+      font-weight: 600;
+      box-shadow: var(--shadow);
+    }
+
+    /* Cards & Grid */
+    .workbench {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+      margin-bottom: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .card-head {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .card-body { padding: 16px; }
+
+    /* Controls strip */
+    .controls-bar {
+      padding: 12px 16px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 14px;
+    }
+
+    .ctrl-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      color: var(--ink-2);
+    }
+
+    .ctrl-item label { font-weight: 500; white-space: nowrap; }
+
+    input[type="range"] {
+      accent-color: var(--accent);
+      cursor: pointer;
+      vertical-align: middle;
+    }
+
+    input[type="number"], select {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 4px 8px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+    }
+
+    /* Playback bar */
+    .playback-bar {
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .playback-btns { display: inline-flex; gap: 4px; }
+
+    .scrubber-wrap {
+      flex: 1 1 180px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 160px;
+    }
+
+    .scrubber-wrap input[type="range"] { flex: 1; }
+
+    .step-counter {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+      min-width: 84px;
+      text-align: right;
+    }
+
+    /* Stage */
+    .stage-wrap {
+      padding: 16px;
+      background: var(--surface);
+    }
+
+    .stage-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      user-select: none;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 16px;
+      padding: 10px 16px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-2);
+      font-size: 12px;
+      color: var(--ink-2);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .swatch {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    /* Step message & Metrics */
+    .step-msg {
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+      background: var(--accent-soft);
+      color: var(--ink);
+      font-size: 13.5px;
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .step-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: var(--surface);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+      flex-shrink: 0;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      border-top: 1px solid var(--border);
+    }
+
+    .metric {
+      padding: 10px 14px;
+      border-right: 1px solid var(--border);
+    }
+
+    .metric:last-child { border-right: none; }
+
+    .metric-label {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .metric-val {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .metric-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Right column: Pseudocode + Live formula */
+    .side-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .pseudocode {
+      margin: 0;
+      padding: 8px 0;
+      background: var(--code-bg);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1.65;
+      overflow-x: auto;
+    }
+
+    .code-line {
+      display: flex;
+      padding: 1px 14px;
+      border-left: 3px solid transparent;
+      white-space: pre;
+    }
+
+    .code-line.active {
+      background: var(--code-hl);
+      border-left-color: var(--code-hl-border);
+      font-weight: 600;
+    }
+
+    .ln {
+      width: 24px;
+      color: var(--muted);
+      flex-shrink: 0;
+      user-select: none;
+    }
+
+    .vars-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 10px 14px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .var-chip {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--ink);
+    }
+
+    .var-chip strong { color: var(--accent); }
+
+    .formula-box {
+      padding: 12px 16px;
+      font-size: 13.5px;
+      line-height: 1.65;
+    }
+
+    .formula-display {
+      padding: 10px 12px;
+      margin: 8px 0;
+      background: var(--surface-2);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      overflow-x: auto;
+      text-align: center;
+    }
+
+    /* Detailed Course section */
+    .course-section {
+      margin-top: 8px;
+    }
+
+    .course-section-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+      margin: 0 0 12px 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .course-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .course-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .course-card.full { grid-column: 1 / -1; }
+
+    .course-card h3 {
+      margin: 0 0 8px 0;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .course-card p { margin: 0 0 10px 0; color: var(--ink-2); font-size: 14px; }
+    .course-card p:last-child { margin-bottom: 0; }
+    .course-card ul, .course-card ol {
+      margin: 6px 0 0 0;
+      padding-left: 20px;
+      color: var(--ink-2);
+      font-size: 14px;
+    }
+    .course-card li { margin-bottom: 6px; }
+
+    .callout-warn {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-ink);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-size: 13.5px;
+      margin-top: 10px;
+    }
+
+    .callout-warn strong { color: inherit; }
+
+    .callout-ok {
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-border);
+      color: var(--ok-ink);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-size: 13.5px;
+      margin-top: 10px;
+    }
+
+    .cx-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-top: 8px;
+    }
+
+    .cx-table th, .cx-table td {
+      padding: 7px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    .cx-table th {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 12px;
+      background: var(--surface-2);
+    }
+
+    .cx-table tr:last-child td { border-bottom: none; }
+
+    /* Height breakdown mini-table in Heap module */
+    .heap-stats {
+      margin-top: 10px;
+      font-size: 12.5px;
+    }
+
+    /* QuickSort call stack pills */
+    .stack-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      padding: 8px 16px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .stack-frame {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+    }
+
+    .stack-frame.top {
+      background: var(--vis-active-bg);
+      border-color: var(--vis-active);
+      color: var(--vis-active);
+      font-weight: 600;
+    }
+
+    /* Footer */
+    footer {
+      max-width: 1320px;
+      margin: 24px auto 32px;
+      padding: 16px 20px 0;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 12.5px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    @media (max-width: 960px) {
+      .workbench { grid-template-columns: 1fr; }
+      .course-grid { grid-template-columns: 1fr; }
+      .container { padding: 14px; }
+      .topbar-inner { padding: 10px 14px; }
+      .tabs { padding: 0 10px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">CPXA · ING1</span>
+        <div>
+          <h1 class="brand-title">Laboratoire Interactif — Algorithmes &amp; Complexité</h1>
+          <p class="brand-sub">Cours guidé + simulateurs pas-à-pas synchronisés · Programme Examen 1 (Semaines 1 à 7)</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <a class="btn btn-sm" id="hub-back-link" href="../../index.html" style="display:none;">← Hub Révisions</a>
+        <button class="btn btn-sm" id="theme-toggle" type="button" aria-label="Basculer le thème">Thème sombre</button>
+      </div>
+    </div>
+    <nav class="tabs-wrap" aria-label="Modules du laboratoire">
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="m1" role="tab" aria-selected="true"><span class="tab-num">1</span>Tris &amp; Dichotomie</button>
+        <button class="tab-btn" data-tab="m2" role="tab" aria-selected="false"><span class="tab-num">2</span>MergeSort &amp; Arbre</button>
+        <button class="tab-btn" data-tab="m3" role="tab" aria-selected="false"><span class="tab-num">3</span>Tas &amp; HeapSort</button>
+        <button class="tab-btn" data-tab="m4" role="tab" aria-selected="false"><span class="tab-num">4</span>Partition, QuickSort &amp; QuickSelect</button>
+        <button class="tab-btn" data-tab="m5" role="tab" aria-selected="false"><span class="tab-num">5</span>LinearSelect (Groupes de g)</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== MODULE 1 ==================== -->
+    <section id="panel-m1" class="module-panel active" role="tabpanel">
+      <div class="mod-header">
+        <div>
+          <h2>1. Tris élémentaires &amp; Recherche dichotomique (Chap. 2)</h2>
+          <p class="mod-question"><strong>Question clé :</strong> Pourquoi <code>InsertionSort</code> tombe-t-il à <span class="math" data-tex="\Theta(n)">Θ(n)</span> sur un tableau déjà trié alors que <code>SelectionSort</code> reste bloqué à <span class="math" data-tex="\Theta(n^2)">Θ(n²)</span> ?</p>
+        </div>
+      </div>
+
+      <div class="workbench">
+        <div class="card">
+          <div class="controls-bar">
+            <div class="seg-group" id="m1-algo-seg">
+              <button class="seg-btn active" data-algo="selection">SelectionSort</button>
+              <button class="seg-btn" data-algo="insertion">InsertionSort</button>
+              <button class="seg-btn" data-algo="binary">BinarySearch</button>
+            </div>
+            <div class="ctrl-item">
+              <label for="m1-n">Taille n = <span id="m1-n-val" class="num">10</span></label>
+              <input type="range" id="m1-n" min="6" max="15" value="10">
+            </div>
+            <div class="ctrl-item" id="m1-target-wrap" style="display:none;">
+              <label for="m1-target">Cible v =</label>
+              <input type="number" id="m1-target" value="42" min="0" max="99" style="width:64px;">
+            </div>
+            <div class="ctrl-item" id="m1-presets">
+              <button class="btn btn-sm" data-preset="random">Aléatoire</button>
+              <button class="btn btn-sm" data-preset="sorted">Déjà trié</button>
+              <button class="btn btn-sm" data-preset="reversed">Inversé</button>
+              <button class="btn btn-sm" data-preset="nearly">Presque trié</button>
+            </div>
+          </div>
+
+          <div class="playback-bar" data-player="m1">
+            <div class="playback-btns">
+              <button class="btn btn-icon" data-act="first" title="Début">⏮</button>
+              <button class="btn btn-icon" data-act="prev" title="Étape précédente (←)">◀</button>
+              <button class="btn btn-primary btn-sm" data-act="toggle" title="Lecture / Pause (Espace)">▶ Lecture</button>
+              <button class="btn btn-icon" data-act="next" title="Étape suivante (→)">▶</button>
+              <button class="btn btn-icon" data-act="last" title="Fin">⏭</button>
+            </div>
+            <div class="scrubber-wrap">
+              <input type="range" data-act="scrub" min="0" max="0" value="0">
+              <span class="step-counter" data-role="counter">0 / 0</span>
+            </div>
+            <div class="ctrl-item">
+              <label>Vitesse</label>
+              <select data-act="speed">
+                <option value="950">0.5×</option>
+                <option value="520" selected>1×</option>
+                <option value="240">2×</option>
+                <option value="90">4×</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="stage-wrap">
+            <svg id="m1-svg" class="stage-svg" viewBox="0 0 760 280" role="img" aria-label="Visualisation Module 1"></svg>
+          </div>
+          <div class="legend" id="m1-legend"></div>
+          <div class="step-msg" id="m1-msg"><span class="step-tag">PRÊT</span><span>Choisis un préréglage et lance la lecture pas-à-pas.</span></div>
+          <div class="metrics-grid" id="m1-metrics"></div>
+        </div>
+
+        <div class="side-stack">
+          <div class="card">
+            <div class="card-head">
+              <h3 class="card-title" id="m1-code-title">Pseudo-code — SelectionSort(A, n)</h3>
+              <span class="mono" style="font-size:11.5px;color:var(--muted);">Conventions du poly</span>
+            </div>
+            <div class="pseudocode" id="m1-code"></div>
+            <div class="vars-strip" id="m1-vars"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3 class="card-title">Formules exactes en direct</h3>
+            </div>
+            <div class="formula-box" id="m1-formula"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="course-section">
+        <h3 class="course-section-title">Cours détaillé &amp; Points d'examen — Chapitre 2</h3>
+        <div class="course-grid">
+          <div class="course-card">
+            <h3>1. SelectionSort vs InsertionSort : le contraste clé</h3>
+            <p><strong><code>SelectionSort</code></strong> cherche le minimum de la partie non triée <code>A[i..n-1]</code> et l'échange avec <code>A[i]</code>. Même si le tableau est déjà trié, il parcourt quand même tous les indices restants : le nombre de comparaisons vaut <strong>toujours exactement</strong> <span class="math" data-tex="\frac{n(n-1)}{2}">n(n-1)/2</span>, mais il ne fait que <span class="math" data-tex="n-1">n-1</span> échanges.</p>
+            <p><strong><code>InsertionSort</code></strong> insère <code>key = A[i]</code> dans la partie déjà triée <code>A[0..i-1]</code> en décalant vers la droite tant que <code>j >= 0 and A[j] > key</code>. Si le tableau est déjà trié, la boucle <code>while</code> s'arrête au 1<sup>er</sup> test : <strong><span class="math" data-tex="n-1">n-1</span> comparaisons, 0 décalage <span class="math" data-tex="\implies \Theta(n)">⇒ Θ(n)</span></strong> !</p>
+            <div class="callout-warn">
+              <strong>Piège d'examen (court-circuit du <code>and</code>) :</strong> dans le pire cas (tableau décroissant), quand <code>j</code> atteint <code>-1</code>, l'évaluation paresseuse de <code>j >= 0 and A[j] > key</code> ne réévalue pas <code>A[j] > key</code>. Le pire cas exact vaut donc <span class="math" data-tex="\sum_{i=1}^{n-1} i = \frac{n(n-1)}{2}">n(n-1)/2</span> comparaisons de clés.
+            </div>
+          </div>
+
+          <div class="course-card">
+            <h3>2. BinarySearch sur intervalle semi-ouvert <code>A[b..e-1]</code></h3>
+            <p>Dans le cours, la zone active est <code>[b..e[</code> (<code>e</code> exclu, taille <span class="math" data-tex="n = e - b">n = e - b</span>). À chaque appel, on teste le milieu <code>m = b + ⌊(e - b)/2⌋</code> : si <code>v &lt; A[m]</code> on repart sur <code>[b..m[</code>, sinon sur <code>[m+1..e[</code>. Si <code>v</code> est absent, <code>b == e</code> renvoie exactement sa <strong>position d'insertion</strong>.</p>
+            <table class="cx-table">
+              <thead><tr><th>Algorithme</th><th>Meilleur</th><th>Moyen</th><th>Pire</th><th>Espace</th></tr></thead>
+              <tbody>
+                <tr><td><code>SelectionSort</code></td><td><span class="math" data-tex="\Theta(n^2)">Θ(n²)</span></td><td><span class="math" data-tex="\Theta(n^2)">Θ(n²)</span></td><td><span class="math" data-tex="\Theta(n^2)">Θ(n²)</span></td><td><span class="math" data-tex="\Theta(1)">Θ(1)</span></td></tr>
+                <tr><td><code>InsertionSort</code></td><td><span class="math" data-tex="\Theta(n)">Θ(n)</span></td><td><span class="math" data-tex="\Theta(n^2)">Θ(n²)</span></td><td><span class="math" data-tex="\Theta(n^2)">Θ(n²)</span></td><td><span class="math" data-tex="\Theta(1)">Θ(1)</span></td></tr>
+                <tr><td><code>BinarySearch</code></td><td><span class="math" data-tex="\Theta(1)">Θ(1)</span></td><td><span class="math" data-tex="\Theta(\log n)">Θ(log n)</span></td><td><span class="math" data-tex="\Theta(\log n)">Θ(log n)</span></td><td><span class="math" data-tex="O(\log n)">O(log n)</span>*</td></tr>
+              </tbody>
+            </table>
+            <div class="callout-ok">
+              <strong>À tester ici :</strong> clique sur <em>Déjà trié</em> puis bascule entre <code>SelectionSort</code> et <code>InsertionSort</code> (regarde les comparaisons chuter de <span class="math" data-tex="45">45</span> à <span class="math" data-tex="9">9</span> pour <span class="math" data-tex="n=10">n=10</span>). Sur <code>BinarySearch</code>, teste une cible absente pour vérifier la formule d'appels <span class="math" data-tex="S(n) = 2 + \lfloor \log_2 n \rfloor">2 + ⌊log₂ n⌋</span> (et note l'anti-overflow <code>b + (e - b)/2</code>, TD2 ex. 2.1).
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODULE 2 ==================== -->
+    <section id="panel-m2" class="module-panel" role="tabpanel">
+      <div class="mod-header">
+        <div>
+          <h2>2. Diviser pour régner : MergeSort &amp; Arbre de récursion (Chap. 4 &amp; 5)</h2>
+          <p class="mod-question"><strong>Question clé :</strong> Pourquoi <span class="math" data-tex="T(n) = 2T(n/2) + \Theta(n)">T(n) = 2T(n/2) + Θ(n)</span> donne-t-il <span class="math" data-tex="\Theta(n\log n)">Θ(n log n)</span> dans <em>tous</em> les cas, et à quoi sert le tampon <code>B</code> ?</p>
+        </div>
+      </div>
+
+      <div class="workbench">
+        <div class="card">
+          <div class="controls-bar">
+            <div class="ctrl-item">
+              <label for="m2-n">Taille n = <span id="m2-n-val" class="num">8</span></label>
+              <input type="range" id="m2-n" min="4" max="12" value="8">
+            </div>
+            <div class="ctrl-item" id="m2-presets">
+              <button class="btn btn-sm" data-preset="random">Aléatoire</button>
+              <button class="btn btn-sm" data-preset="sorted">Déjà trié</button>
+              <button class="btn btn-sm" data-preset="reversed">Inversé</button>
+            </div>
+          </div>
+
+          <div class="playback-bar" data-player="m2">
+            <div class="playback-btns">
+              <button class="btn btn-icon" data-act="first" title="Début">⏮</button>
+              <button class="btn btn-icon" data-act="prev" title="Étape précédente">◀</button>
+              <button class="btn btn-primary btn-sm" data-act="toggle">▶ Lecture</button>
+              <button class="btn btn-icon" data-act="next" title="Étape suivante">▶</button>
+              <button class="btn btn-icon" data-act="last" title="Fin">⏭</button>
+            </div>
+            <div class="scrubber-wrap">
+              <input type="range" data-act="scrub" min="0" max="0" value="0">
+              <span class="step-counter" data-role="counter">0 / 0</span>
+            </div>
+            <div class="ctrl-item">
+              <label>Vitesse</label>
+              <select data-act="speed">
+                <option value="950">0.5×</option>
+                <option value="500" selected>1×</option>
+                <option value="220">2×</option>
+                <option value="80">4×</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="stage-wrap">
+            <svg id="m2-arr-svg" class="stage-svg" viewBox="0 0 760 220" role="img" aria-label="Tableau A et tampon B de MergeSort"></svg>
+            <div style="height:10px;"></div>
+            <svg id="m2-tree-svg" class="stage-svg" viewBox="0 0 760 230" role="img" aria-label="Arbre de récursion de MergeSort"></svg>
+          </div>
+          <div class="legend">
+            <span class="legend-item"><span class="swatch" style="background:var(--vis-active);"></span>Sous-tableau gauche <code>A[i..j-1]</code></span>
+            <span class="legend-item"><span class="swatch" style="background:var(--vis-compare);"></span>Sous-tableau droit <code>A[j..k-1]</code></span>
+            <span class="legend-item"><span class="swatch" style="background:var(--vis-swap);"></span>Éléments comparés / copiés</span>
+            <span class="legend-item"><span class="swatch" style="background:var(--vis-sorted);"></span>Fusionné / trié</span>
+          </div>
+          <div class="step-msg" id="m2-msg"></div>
+          <div class="metrics-grid" id="m2-metrics"></div>
+        </div>
+
+        <div class="side-stack">
+          <div class="card">
+            <div class="card-head">
+              <h3 class="card-title">Pseudo-code — MergeSort &amp; Merge</h3>
+              <span class="mono" style="font-size:11.5px;color:var(--muted);">Poly pp. 30–31</span>
+            </div>
+            <div class="pseudocode" id="m2-code"></div>
+            <div class="vars-strip" id="m2-vars"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3 class="card-title">Master Theorem &amp; Somme par niveau</h3>
+            </div>
+            <div class="formula-box" id="m2-formula"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="course-section">
+        <h3 class="course-section-title">Cours détaillé &amp; Points d'examen — Chapitres 4 &amp; 5</h3>
+        <div class="course-grid">
+          <div class="course-card">
+            <h3>1. Pourquoi chaque niveau de l'arbre coûte <span class="math" data-tex="\Theta(n)">Θ(n)</span></h3>
+            <p><code>MergeSort(A, i, k)</code> divise toujours l'intervalle en deux au milieu <code>j = ⌊(i + k)/2⌋</code> (coût <span class="math" data-tex="\Theta(1)">Θ(1)</span>), trie récursivement les deux moitiés, puis appelle <code>Merge(A, i, j, k)</code>.</p>
+            <p>À la profondeur <span class="math" data-tex="d">d</span> de l'arbre de récursion, il y a <span class="math" data-tex="2^d">2ᵈ</span> sous-problèmes de taille <span class="math" data-tex="n/2^d">n/2ᵈ</span>. Leur coût de fusion combiné vaut toujours <span class="math" data-tex="2^d \cdot c(n/2^d) = cn">cn</span> ! Comme l'arbre a <span class="math" data-tex="\lceil \log_2 n \rceil">⌈log₂ n⌉</span> étages de fusion, le total vaut <strong><span class="math" data-tex="\Theta(n\log n)">Θ(n log n)</span></strong> (Cas 2 du Master Theorem : <span class="math" data-tex="a=2, b=2, n^{\log_b a} = n = \Theta(f(n))">a=2, b=2</span>).</p>
+          </div>
+
+          <div class="course-card">
+            <h3>2. Espace <span class="math" data-tex="\Theta(n)">Θ(n)</span>, Stabilité &amp; TP1</h3>
+            <ul>
+              <li><strong>Tableau auxiliaire <code>B</code> :</strong> <code>Merge</code> écrit dans un tampon <code>B</code> puis recopie <code>B[i..k-1]</code> dans <code>A[i..k-1]</code>. En allouant <code>B</code> <em>une seule fois</em> avant la récursion (comme dans le TP1), la complexité spatiale est <span class="math" data-tex="\Theta(n) + \Theta(\log n) = \mathbf{\Theta(n)}">Θ(n)</span>.</li>
+              <li><strong>Insensible aux données :</strong> même sur un tableau déjà trié, <code>MergeSort</code> effectue les mêmes découpages et les mêmes copies <span class="math" data-tex="\implies \Theta(n\log n)">⇒ Θ(n log n)</span> au meilleur, moyen et pire cas.</li>
+              <li><strong>Stabilité :</strong> le test <code>A[ℓ] &lt;= A[r]</code> (inégalité large !) garantit qu'en cas d'égalité, l'élément de gauche est toujours pris en premier.</li>
+            </ul>
+            <div class="callout-warn">
+              <strong>TP1 — Algorithme hybride :</strong> sur de très petits sous-tableaux (<span class="math" data-tex="n \le S \approx 16\text{--}64">n ≤ S</span>), l'overhead de récursion et des copies rend <code>MergeSort</code> moins rapide en constantes que <code>InsertionSort</code>. Basculer vers <code>InsertionSort</code> sous un seuil <code>S</code> garde <span class="math" data-tex="\Theta(n\log n)">Θ(n log n)</span> tout en réduisant le temps réel !
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODULE 3 ==================== -->
+    <section id="panel-m3" class="module-panel" role="tabpanel">
+      <div class="mod-header">
+        <div>
+          <h2>3. Tas binaires : Heapify, BuildHeap &amp; HeapSort (Chap. 6)</h2>
+          <p class="mod-question"><strong>Question clé :</strong> Pourquoi <code>BuildHeap</code> construit-il un tas en <strong><span class="math" data-tex="\Theta(n)">Θ(n)</span></strong> alors que <code>HeapSort</code> prend <strong><span class="math" data-tex="O(n\log n)">O(n log n)</span></strong> ?</p>
+        </div>
+      </div>
+
+      <div class="workbench">
+        <div class="card">
+          <div class="controls-bar">
+            <div class="seg-group" id="m3-mode-seg">
+              <button class="seg-btn active" data-mode="build">BuildHeap seul</button>
+              <button class="seg-btn" data-mode="sort">HeapSort complet</button>
+              <button class="seg-btn" data-mode="exam">Annale 2026-02 (3 extractions)</button>
+            </div>
+            <div class="ctrl-item" id="m3-n-wrap">
+              <label for="m3-n">Taille n = <span id="m3-n-val" class="num">11</span></label>
+              <input type="range" id="m3-n" min="7" max="15" value="11">
+            </div>
+            <div class="ctrl-item" id="m3-presets">
+              <button class="btn btn-sm" data-preset="ascending">Croissant (pire BuildHeap)</button>
+              <button class="btn btn-sm" data-preset="random">Aléatoire</button>
+              <button class="btn btn-sm" data-preset="maxheap">Déjà tas-max</button>
+            </div>
+          </div>
+
+          <div class="playback-bar" data-player="m3">
+            <div class="playback-btns">
+              <button class="btn btn-icon" data-act="first" title="Début">⏮</button>
+              <button class="btn btn-icon" data-act="prev" title="Étape précédente">◀</button>
+              <button class="btn btn-primary btn-sm" data-act="toggle">▶ Lecture</button>
+              <button class="btn btn-icon" data-act="next" title="Étape suivante">▶</button>
+              <button class="btn btn-icon" data-act="last" title="Fin">⏭</button>
+            </div>
+            <div class="scrubber-wrap">
+              <input type="range" data-act="scrub" min="0" max="0" value="0">
+              <span class="step-counter" data-role="counter">0 / 0</span>
+            </div>
+            <div class="ctrl-item">
+              <label>Vitesse</label>
+              <select data-act="speed">
+                <option value="950">0.5×</option>
+                <option value="520" selected>1×</option>
+                <option value="240">2×</option>
+                <option value="90">4×</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="stage-wrap">
+            <svg id="m3-svg" class="stage-svg" viewBox="0 0 760 365" role="img" aria-label="Arbre binaire et tableau synchronisés du tas"></svg>
+          </div>
+          <div class="legend">
+            <span class="legend-item"><span class="swatch" style="background:var(--vis-active);"></span>Nœud courant <code>i</code> (<code>Heapify</code>)</span>
+            <span class="legend-item"><span class="swatch" style="background:var(--vis-compare);"></span>Fils comparés (<code>2i+1</code>, <code>2i+2</code>)</span>
+            <span class="legend-item"><span class="swatch" style="background:var(--vis-swap);"></span>Échange <code>A[i] ↔ A[g]</code></span>
+            <span class="legend-item"><span class="swatch" style="background:var(--vis-sorted);"></span>Élément extrait / trié (hors tas <code>m</code>)</span>
+            <span class="legend-item"><span class="swatch" style="background:var(--vis-pivot);"></span>Feuilles initiales (<code>⌊n/2⌋..n-1</code>)</span>
+          </div>
+          <div class="step-msg" id="m3-msg"></div>
+          <div class="metrics-grid" id="m3-metrics"></div>
+        </div>
+
+        <div class="side-stack">
+          <div class="card">
+            <div class="card-head">
+              <h3 class="card-title" id="m3-code-title">Pseudo-code — Heapify &amp; BuildHeap</h3>
+              <span class="mono" style="font-size:11.5px;color:var(--muted);">Poly pp. 39–42</span>
+            </div>
+            <div class="pseudocode" id="m3-code"></div>
+            <div class="vars-strip" id="m3-vars"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3 class="card-title">Preuve visuelle de <span class="math" data-tex="T_{\text{BH}}(n) = \Theta(n)">T_BH(n) = Θ(n)</span></h3>
+            </div>
+            <div class="formula-box" id="m3-formula"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="course-section">
+        <h3 class="course-section-title">Cours détaillé &amp; Points d'examen — Chapitre 6</h3>
+        <div class="course-grid">
+          <div class="course-card">
+            <h3>1. Représentation en tableau (0-indexé) &amp; Localisation</h3>
+            <p>Un tas-max est un <strong>arbre binaire presque complet</strong> stocké sans pointeurs dans <code>A[0..n-1]</code> : les fils de <code>i</code> sont <code>2i + 1</code> et <code>2i + 2</code>, le parent de <code>i &gt; 0</code> est <code>⌊(i - 1)/2⌋</code>, et les <strong>feuilles</strong> sont exactement <code>A[⌊n/2⌋..n-1]</code>.</p>
+            <div class="callout-warn">
+              <strong>Piège Exo Sem. 5 (valeurs distinctes) :</strong>
+              <ul>
+                <li><strong>Maximum :</strong> obligatoirement à la racine <code>A[0]</code>.</li>
+                <li><strong>2<sup>e</sup> plus grand :</strong> forcément en <code>A[1]</code> ou <code>A[2]</code>.</li>
+                <li><strong>3<sup>e</sup> plus grand :</strong> profondeur 1 ou 2, donc dans <code>A[1..6]</code> (jamais en <code>A[0]</code> ni <code>A[7]</code> !).</li>
+                <li><strong>Minimum :</strong> obligatoirement une feuille (<code>A[⌊n/2⌋..n-1]</code>).</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="course-card">
+            <h3>2. BuildHeap (<span class="math" data-tex="\Theta(n)">Θ(n)</span>) vs HeapSort (<span class="math" data-tex="O(n\log n)">O(n log n)</span>)</h3>
+            <p><strong>Pourquoi <code>BuildHeap</code> est linéaire :</strong> on appelle <code>Heapify</code> de bas en haut (<code>⌊n/2⌋ - 1</code> vers <code>0</code>). La moitié des nœuds sont des feuilles (hauteur <span class="math" data-tex="h=0">h=0</span>, 0 travail), un quart sont à <span class="math" data-tex="h=1">h=1</span> (au plus 1 échange), un huitième à <span class="math" data-tex="h=2">h=2</span>… Le coût total est borné par <span class="math" data-tex="\sum_{h=1}^{\lfloor\log_2 n\rfloor} \frac{n}{2^h} \cdot ch \le 2cn = \Theta(n)">2cn = Θ(n)</span>.</p>
+            <p><strong>Pourquoi <code>HeapSort</code> est en <span class="math" data-tex="O(n\log n)">O(n log n)</span> :</strong> à chaque extraction, on met le dernier élément <code>A[i]</code> à la <strong>racine</strong> (hauteur maximale <span class="math" data-tex="\approx \log_2 i">log₂ i</span>) et on appelle <code>Heapify(A, 0, i)</code>. Somme : <span class="math" data-tex="\sum_{i=1}^{n-1} O(\log i) = O(\log((n-1)!)) = O(n\log n)">O(n log n)</span>.</p>
+            <div class="callout-ok">
+              <strong>À tester ici :</strong> sélectionne le mode <em>Annale 2026-02 (3 extractions)</em> pour revivre pas-à-pas la trace d'examen <code>[9,8,6,5,7,4,3,1,2] → [6,5,4,1,2,3]</code>, puis teste <em>Croissant (pire BuildHeap)</em> et observe le tableau d'échanges par hauteur <code>h</code> !
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODULE 4 ==================== -->
+    <section id="panel-m4" class="module-panel" role="tabpanel">
+      <div class="mod-header">
+        <div>
+          <h2>4. Partition de Hoare, QuickSort &amp; QuickSelect (Chap. 7 &amp; 8)</h2>
+          <p class="mod-question"><strong>Question clé :</strong> Où peut finir le pivot après <code>Partition</code>, pourquoi un tableau trié fait exploser <code>QuickSort</code>, et pourquoi <code>QuickSelect</code> est-il linéaire en moyenne ?</p>
+        </div>
+      </div>
+
+      <div class="workbench">
+        <div class="card">
+          <div class="controls-bar">
+            <div class="seg-group" id="m4-mode-seg">
+              <button class="seg-btn active" data-mode="partition">Partition seule</button>
+              <button class="seg-btn" data-mode="quicksort">QuickSort</button>
+              <button class="seg-btn" data-mode="quickselect">QuickSelect</button>
+            </div>
+            <div class="ctrl-item">
+              <label for="m4-pivot">Pivot :</label>
+              <select id="m4-pivot">
+                <option value="first" selected>A[ℓ] (cours)</option>
+                <option value="med3">Median-of-3</option>
+                <option value="last">A[r-1] (droite)</option>
+              </select>
+            </div>
+            <div class="ctrl-item" id="m4-k-wrap" style="display:none;">
+              <label for="m4-k">Rang k = <span id="m4-k-val" class="num">3</span></label>
+              <input type="range" id="m4-k" min="0" max="9" value="3">
+            </div>
+            <div class="ctrl-item" id="m4-presets">
+              <button class="btn btn-sm" data-preset="poly">Poly [4,2,8,7,3,0]</button>
+              <button class="btn btn-sm" data-preset="trap">Piège [4,2,1,3]</button>
+              <button class="btn btn-sm" data-preset="sorted">Déjà trié (n=9)</button>
+              <button class="btn btn-sm" data-preset="random">Aléatoire (n=10)</button>
+            </div>
+          </div>
+
+          <div class="playback-bar" data-player="m4">
+            <div class="playback-btns">
+              <button class="btn btn-icon" data-act="first" title="Début">⏮</button>
+              <button class="btn btn-icon" data-act="prev" title="Étape précédente">◀</button>
+              <button class="btn btn-primary btn-sm" data-act="toggle">▶ Lecture</button>
+              <button class="btn btn-icon" data-act="next" title="Étape suivante">▶</button>
+              <button class="btn btn-icon" data-act="last" title="Fin">⏭</button>
+            </div>
+            <div class="scrubber-wrap">
+              <input type="range" data-act="scrub" min="0" max="0" value="0">
+              <span class="step-counter" data-role="counter">0 / 0</span>
+            </div>
+            <div class="ctrl-item">
+              <label>Vitesse</label>
+              <select data-act="speed">
+                <option value="950">0.5×</option>
+                <option value="520" selected>1×</option>
+                <option value="240">2×</option>
+                <option value="90">4×</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="stage-wrap">
+            <svg id="m4-svg" class="stage-svg" viewBox="0 0 760 285" role="img" aria-label="Visualisation Partition / QuickSort / QuickSelect"></svg>
+          </div>
+          <div class="stack-strip" id="m4-stack"></div>
+          <div class="legend">
+            <span class="legend-item"><span class="swatch" style="background:var(--vis-sorted);"></span>Zone gauche <span class="math" data-tex="\le x">≤ x</span> / triée</span>
+            <span class="legend-item"><span class="swatch" style="background:var(--vis-compare);"></span>Zone droite <span class="math" data-tex="\ge x">≥ x</span> / pointeurs <code>i, j</code></span>
+            <span class="legend-item"><span class="swatch" style="background:var(--vis-swap);"></span>Échange / ligne de coupure <code>p</code></span>
+            <span class="legend-item"><span class="swatch" style="background:var(--vis-pivot);"></span>Élément pivot <code>★ x</code> suivi</span>
+          </div>
+          <div class="step-msg" id="m4-msg"></div>
+          <div class="metrics-grid" id="m4-metrics"></div>
+        </div>
+
+        <div class="side-stack">
+          <div class="card">
+            <div class="card-head">
+              <h3 class="card-title" id="m4-code-title">Pseudo-code — Partition(A, ℓ, r)</h3>
+              <span class="mono" style="font-size:11.5px;color:var(--muted);">Poly pp. 43–49</span>
+            </div>
+            <div class="pseudocode" id="m4-code"></div>
+            <div class="vars-strip" id="m4-vars"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3 class="card-title">Diagnostic &amp; Complexité</h3>
+            </div>
+            <div class="formula-box" id="m4-formula"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="course-section">
+        <h3 class="course-section-title">Cours détaillé &amp; Points d'examen — Chapitres 7 &amp; 8</h3>
+        <div class="course-grid">
+          <div class="course-card">
+            <h3>1. Partition de Hoare (« Collapse the Walls ») &amp; piège du pivot</h3>
+            <p>Les deux murs <code>i = ℓ - 1</code> et <code>j = r</code> avancent l'un vers l'autre : <code>i</code> cherche une valeur <code>&ge; x</code>, <code>j</code> cherche une valeur <code>&le; x</code>. Tant que <code>i &lt; j</code>, on échange <code>A[i] ↔ A[j]</code>. Quand <code>j &le; i</code>, on renvoie <code>p = i + (i == ℓ)</code> pour garantir <span class="math" data-tex="\ell < p < r">ℓ &lt; p &lt; r</span> (aucune partie vide !).</p>
+            <div class="callout-warn">
+              <strong>Piège majeur (Exo Sem. 7 Q1) :</strong> après <code>Partition</code> (même avec valeurs distinctes), <strong>la valeur du pivot <code>x</code> peut finir n'importe où</strong> — ni forcément en <code>A[p]</code>, ni forcément à gauche, ni forcément à droite ! Observe l'étoile <code>★</code> :
+              <ul>
+                <li>Sur <code>[4, 2, 8, 7, 3, 0]</code> (pivot <code>A[ℓ] = 4</code>), <code>★ 4</code> finit en <code>A[5]</code> (à droite).</li>
+                <li>Sur <code>[4, 2, 1, 3]</code> (pivot <code>A[r-1] = 3</code>), <code>★ 3</code> finit en <code>A[0]</code> (à gauche).</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="course-card">
+            <h3>2. QuickSort vs QuickSelect &amp; Optimisations</h3>
+            <p><strong><code>QuickSort</code></strong> fait <strong>2 appels récursifs</strong> : <span class="math" data-tex="T(n) = T(L) + T(n-L) + \Theta(n)">T(n) = T(L) + T(n-L) + Θ(n)</span>. Coupe constante (<span class="math" data-tex="L=1">L=1</span>, ex. tableau trié avec pivot <code>A[ℓ]</code>) <span class="math" data-tex="\implies \Theta(n^2)">⇒ Θ(n²)</span> ; coupe en proportion constante (même 10 %–90 %) ou moyenne <span class="math" data-tex="\implies \Theta(n\log n)">⇒ Θ(n log n)</span>. Pour garantir un espace <span class="math" data-tex="O(\log n)">O(log n)</span>, on récurse sur la <em>plus petite</em> moitié et on boucle (TCO) sur la plus grande. <strong><code>IntroSort</code></strong> (<code>std::sort</code>) bascule sur <code>HeapSort</code> si la profondeur dépasse <span class="math" data-tex="c\lfloor\log_2 n\rfloor">c⌊log₂ n⌋</span>.</p>
+            <p><strong><code>QuickSelect</code></strong> ne fait qu'<strong>un seul appel récursif</strong> (<span class="math" data-tex="k < L">k &lt; L</span> à gauche, sinon <span class="math" data-tex="k - L">k - L</span> à droite) : <span class="math" data-tex="T(n/2) + \Theta(n) = \Theta(n)">Θ(n)</span> en moyenne (pire cas <span class="math" data-tex="\Theta(n^2)">Θ(n²)</span>). À la fin (annale 2027-02 Q6), le tableau n'est <strong>pas trié</strong>, mais <strong><code>A[k]</code> est à sa place finale</strong> avec <span class="math" data-tex="A[0..k-1] \le A[k] \le A[k+1..n-1]">A[0..k-1] ≤ A[k] ≤ A[k+1..n-1]</span>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODULE 5 ==================== -->
+    <section id="panel-m5" class="module-panel" role="tabpanel">
+      <div class="mod-header">
+        <div>
+          <h2>5. LinearSelect (Médiane des médianes) — Groupes de taille g (Chap. 8)</h2>
+          <p class="mod-question"><strong>Question clé :</strong> Pourquoi des groupes de <strong>5</strong> (ou 7) garantissent-ils <span class="math" data-tex="\Theta(n)">Θ(n)</span> au pire cas alors que des groupes de <strong>3</strong> tombent en <span class="math" data-tex="\Theta(n\log n)">Θ(n log n)</span> ?</p>
+        </div>
+      </div>
+
+      <div class="workbench">
+        <div class="card">
+          <div class="controls-bar">
+            <div class="seg-group" id="m5-g-seg">
+              <button class="seg-btn" data-g="3">Groupes de 3</button>
+              <button class="seg-btn active" data-g="5">Groupes de 5 (cours)</button>
+              <button class="seg-btn" data-g="7">Groupes de 7</button>
+            </div>
+            <div class="ctrl-item">
+              <label for="m5-n">Taille n = <span id="m5-n-val" class="num">25</span></label>
+              <input type="range" id="m5-n" min="15" max="35" step="5" value="25">
+            </div>
+            <div class="ctrl-item">
+              <label for="m5-k">Rang k = <span id="m5-k-val" class="num">12</span></label>
+              <input type="range" id="m5-k" min="0" max="24" value="12">
+            </div>
+            <button class="btn btn-sm" id="m5-regen">Nouveau tableau</button>
+          </div>
+
+          <div class="playback-bar" data-player="m5">
+            <div class="playback-btns">
+              <button class="btn btn-icon" data-act="first" title="Début">⏮</button>
+              <button class="btn btn-icon" data-act="prev" title="Étape précédente">◀</button>
+              <button class="btn btn-primary btn-sm" data-act="toggle">▶ Lecture</button>
+              <button class="btn btn-icon" data-act="next" title="Étape suivante">▶</button>
+              <button class="btn btn-icon" data-act="last" title="Fin">⏭</button>
+            </div>
+            <div class="scrubber-wrap">
+              <input type="range" data-act="scrub" min="0" max="0" value="0">
+              <span class="step-counter" data-role="counter">0 / 0</span>
+            </div>
+            <div class="ctrl-item">
+              <label>Vitesse</label>
+              <select data-act="speed">
+                <option value="1600">0.5×</option>
+                <option value="1050" selected>1×</option>
+                <option value="600">2×</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="stage-wrap">
+            <svg id="m5-svg" class="stage-svg" viewBox="0 0 760 340" role="img" aria-label="Grille des groupes de LinearSelect"></svg>
+          </div>
+          <div class="legend">
+            <span class="legend-item"><span class="swatch" style="background:var(--vis-pivot);"></span>Médiane des médianes <code>x</code></span>
+            <span class="legend-item"><span class="swatch" style="background:var(--vis-active);"></span>Ligne des médianes de chaque groupe</span>
+            <span class="legend-item"><span class="swatch" style="background:var(--vis-sorted);"></span>Zone garantie <span class="math" data-tex="\le x">≤ x</span> (bas-gauche)</span>
+            <span class="legend-item"><span class="swatch" style="background:var(--vis-swap);"></span>Zone garantie <span class="math" data-tex="\ge x">≥ x</span> (haut-droite)</span>
+          </div>
+          <div class="step-msg" id="m5-msg"></div>
+          <div class="metrics-grid" id="m5-metrics"></div>
+        </div>
+
+        <div class="side-stack">
+          <div class="card">
+            <div class="card-head">
+              <h3 class="card-title">Les 4 étapes de LinearSelect(A, n, k)</h3>
+              <span class="mono" style="font-size:11.5px;color:var(--muted);">Poly p. 51</span>
+            </div>
+            <div class="pseudocode" id="m5-code"></div>
+            <div class="vars-strip" id="m5-vars"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3 class="card-title">Équation &amp; Verdict pour g = <span id="m5-g-badge" class="num">5</span></h3>
+            </div>
+            <div class="formula-box" id="m5-formula"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="course-section">
+        <h3 class="course-section-title">Cours détaillé &amp; Points d'examen — Chapitre 8 (Exo Sem. 7 Q2)</h3>
+        <div class="course-grid">
+          <div class="course-card">
+            <h3>1. L'argument géométrique des deux rectangles</h3>
+            <p>On range les <span class="math" data-tex="n">n</span> éléments en <span class="math" data-tex="\lceil n/g \rceil">⌈n/g⌉</span> colonnes de <span class="math" data-tex="g">g</span> valeurs, triées verticalement (croissant vers le haut), puis on imagine les colonnes ordonnées selon leur médiane (croissant vers la droite). Soit <span class="math" data-tex="x">x</span> la médiane des médianes :</p>
+            <ul>
+              <li><strong>Rectangle bas-gauche (vert) :</strong> la moitié des colonnes ont une médiane <span class="math" data-tex="\le x">≤ x</span>, et dans chacune, les <span class="math" data-tex="\frac{g+1}{2}">(g+1)/2</span> éléments du bas sont <span class="math" data-tex="\le">\le</span> leur médiane <span class="math" data-tex="\le x">≤ x</span>. Cela garantit au moins <span class="math" data-tex="\approx \frac{g+1}{4g} n">((g+1)/(4g))n</span> éléments <span class="math" data-tex="\le x">≤ x</span>.</li>
+              <li><strong>Rectangle haut-droite (rouge) :</strong> symétriquement, au moins <span class="math" data-tex="\approx \frac{g+1}{4g} n">((g+1)/(4g))n</span> éléments <span class="math" data-tex="\ge x">≥ x</span>.</li>
+            </ul>
+            <p>Donc après partition autour de <span class="math" data-tex="x">x</span>, quel que soit le côté choisi, la partie conservée a taille au plus <span class="math" data-tex="\left(1 - \frac{g+1}{4g}\right)n = \frac{3g - 1}{4g}n">((3g-1)/(4g))n</span> !</p>
+          </div>
+
+          <div class="course-card">
+            <h3>2. Pourquoi <span class="math" data-tex="g = 5">g = 5</span> est le plus petit impair linéaire ?</h3>
+            <p>L'équation de récurrence est <span class="math" data-tex="T(n) \le \Theta(n) + T\!\left(\frac{n}{g}\right) + T\!\left(\frac{3g-1}{4g}n\right)">T(n) ≤ Θ(n) + T(n/g) + T((3g-1)/(4g) n)</span>. Pour que la somme des coûts par étage forme une série géométrique convergente (et donc <span class="math" data-tex="\Theta(n)">Θ(n)</span>), il faut que la somme des deux fractions soit <strong>strictement inférieure à 1</strong> :</p>
+            <div class="formula-display"><span class="math" data-tex="\frac{1}{g} + \frac{3g - 1}{4g} = \frac{3g + 3}{4g} < 1 \iff 3g + 3 < 4g \iff g > 3">1/g + (3g-1)/(4g) &lt; 1 ⇔ g &gt; 3</span></div>
+            <div class="callout-warn">
+              <strong>Piège Exo Sem. 7 Q2 :</strong> avec <strong>groupes de 3</strong> (<span class="math" data-tex="g=3">g=3</span>), l'algorithme reste <strong>parfaitement correct</strong> (le pivot est valide), mais <span class="math" data-tex="\frac{1}{3} + \frac{2}{3} = 1 \implies \Theta(n\log n)">1/3 + 2/3 = 1 ⇒ Θ(n log n)</span> : il perd sa linéarité ! Clique sur <em>Groupes de 3</em> ci-dessus pour le voir en direct.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <span>CPXA (ING1) — Laboratoire interactif autonome · Fidèle au cours (Semaines 1 à 7, Examen 1)</span>
+    <span>Raccourcis clavier : <code>Espace</code> Lecture/Pause · <code>←</code> / <code>→</code> Pas-à-pas</span>
+  </footer>
+
+  <script>
+  (function () {
+    "use strict";
+
+    /* ==================== UTILITIES ==================== */
+    function $(sel, root) { return (root || document).querySelector(sel); }
+    function $$(sel, root) { return Array.from((root || document).querySelectorAll(sel)); }
+
+    function esc(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function renderMathIn(root) {
+      if (typeof window.katex === "undefined") return;
+      $$(".math[data-tex]", root || document).forEach(function (el) {
+        var tex = el.getAttribute("data-tex");
+        var displayMode = el.getAttribute("data-display") === "true";
+        try {
+          window.katex.render(tex, el, { throwOnError: false, displayMode: displayMode });
+        } catch (e) { /* keep fallback text */ }
+      });
+    }
+
+    function mathSpan(tex, fallback, display) {
+      return '<span class="math" data-tex="' + esc(tex) + '"' + (display ? ' data-display="true"' : '') + '>' + esc(fallback || tex) + '</span>';
+    }
+
+    function seededShuffle(arr, seed) {
+      var a = arr.slice();
+      var s = seed >>> 0;
+      for (var i = a.length - 1; i > 0; i--) {
+        s = (s * 1664525 + 1013904223) >>> 0;
+        var j = s % (i + 1);
+        var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+      }
+      return a;
+    }
+
+    function makeDistinctArray(n, preset) {
+      var base = [];
+      var step = Math.max(2, Math.floor(88 / Math.max(1, n)));
+      for (var i = 0; i < n; i++) base.push(8 + i * step + ((i * 7) % Math.max(1, step - 1)));
+      if (preset === "sorted") return base;
+      if (preset === "reversed") return base.slice().reverse();
+      if (preset === "nearly") {
+        var a = base.slice();
+        for (var k = 1; k < n; k += 3) {
+          var t = a[k]; a[k] = a[k - 1]; a[k - 1] = t;
+        }
+        return a;
+      }
+      // random
+      var rnd = [];
+      var used = {};
+      while (rnd.length < n) {
+        var v = 5 + Math.floor(Math.random() * 90);
+        if (!used[v]) { used[v] = true; rnd.push(v); }
+      }
+      return rnd;
+    }
+
+    function renderCodeBlock(container, lines, activeLine) {
+      var html = "";
+      for (var i = 0; i < lines.length; i++) {
+        var ln = i + 1;
+        var cls = (ln === activeLine) ? "code-line active" : "code-line";
+        html += '<div class="' + cls + '"><span class="ln">' + ln + '</span><span>' + esc(lines[i]) + '</span></div>';
+      }
+      container.innerHTML = html;
+    }
+
+    function renderVars(container, varsObj) {
+      var keys = Object.keys(varsObj || {});
+      if (!keys.length) {
+        container.innerHTML = '<span class="var-chip" style="color:var(--muted);">Variables : en attente</span>';
+        return;
+      }
+      container.innerHTML = keys.map(function (k) {
+        return '<span class="var-chip"><strong>' + esc(k) + '</strong> = ' + esc(varsObj[k]) + '</span>';
+      }).join("");
+    }
+
+    function renderMetrics(container, items) {
+      container.innerHTML = items.map(function (it) {
+        return '<div class="metric"><div class="metric-label">' + esc(it.label) + '</div><div class="metric-val">' + esc(it.val) + '</div>' +
+          (it.sub ? '<div class="metric-sub">' + it.sub + '</div>' : '') + '</div>';
+      }).join("");
+      renderMathIn(container);
+    }
+
+    function setMsg(el, tag, htmlText) {
+      el.innerHTML = '<span class="step-tag">' + esc(tag) + '</span><span>' + htmlText + '</span>';
+      renderMathIn(el);
+    }
+
+    /* ==================== PLAYER CONTROLLER ==================== */
+    function createPlayer(id, onRender) {
+      var bar = $('.playback-bar[data-player="' + id + '"]');
+      var scrub = $('[data-act="scrub"]', bar);
+      var counter = $('[data-role="counter"]', bar);
+      var toggleBtn = $('[data-act="toggle"]', bar);
+      var speedSel = $('[data-act="speed"]', bar);
+
+      var state = {
+        steps: [],
+        idx: 0,
+        playing: false,
+        timer: null,
+        speed: parseInt(speedSel.value, 10) || 520
+      };
+
+      function stop() {
+        if (state.timer !== null) {
+          clearTimeout(state.timer);
+          state.timer = null;
+        }
+        state.playing = false;
+        toggleBtn.textContent = "▶ Lecture";
+      }
+
+      function updateChrome() {
+        var maxIdx = Math.max(0, state.steps.length - 1);
+        scrub.max = String(maxIdx);
+        scrub.value = String(state.idx);
+        counter.textContent = (state.idx + 1) + " / " + Math.max(1, state.steps.length);
+      }
+
+      function show(i) {
+        if (!state.steps.length) return;
+        state.idx = Math.max(0, Math.min(state.steps.length - 1, i));
+        updateChrome();
+        onRender(state.steps[state.idx], state.idx, state.steps.length);
+      }
+
+      function tick() {
+        if (!state.playing) return;
+        if (state.idx < state.steps.length - 1) {
+          show(state.idx + 1);
+          state.timer = setTimeout(tick, state.speed);
+        } else {
+          stop();
+        }
+      }
+
+      function play() {
+        if (!state.steps.length) return;
+        if (state.idx >= state.steps.length - 1) show(0);
+        state.playing = true;
+        toggleBtn.textContent = "⏸ Pause";
+        state.timer = setTimeout(tick, state.speed);
+      }
+
+      function toggle() {
+        if (state.playing) stop(); else play();
+      }
+
+      bar.addEventListener("click", function (ev) {
+        var btn = ev.target.closest("button[data-act]");
+        if (!btn) return;
+        var act = btn.getAttribute("data-act");
+        if (act === "first") { stop(); show(0); }
+        else if (act === "prev") { stop(); show(state.idx - 1); }
+        else if (act === "next") { stop(); show(state.idx + 1); }
+        else if (act === "last") { stop(); show(state.steps.length - 1); }
+        else if (act === "toggle") { toggle(); }
+      });
+
+      scrub.addEventListener("input", function () {
+        stop();
+        show(parseInt(scrub.value, 10) || 0);
+      });
+
+      speedSel.addEventListener("change", function () {
+        state.speed = parseInt(speedSel.value, 10) || 520;
+      });
+
+      return {
+        load: function (steps, startIdx) {
+          stop();
+          state.steps = steps || [];
+          show(startIdx || 0);
+        },
+        stop: stop,
+        toggle: toggle,
+        prev: function () { stop(); show(state.idx - 1); },
+        next: function () { stop(); show(state.idx + 1); },
+        refresh: function () { if (state.steps.length) show(state.idx); }
+      };
+    }
+
+    /* ==================== MODULE 1: SELECTION, INSERTION, BINARY SEARCH ==================== */
+    var M1_CODES = {
+      selection: [
+        "SelectionSort(A, n)",
+        "  for i ← 0 to n - 2 do",
+        "    min ← i",
+        "    for j ← i + 1 to n - 1 do",
+        "      if A[j] < A[min] then",
+        "        min ← j",
+        "    A[min] ↔ A[i]"
+      ],
+      insertion: [
+        "InsertionSort(A, n)",
+        "  for i ← 1 to n - 1 do",
+        "    key ← A[i] ; j ← i - 1",
+        "    while j ≥ 0 and A[j] > key do",
+        "      A[j + 1] ← A[j]",
+        "      j ← j - 1",
+        "    A[j + 1] ← key"
+      ],
+      binary: [
+        "BinarySearch(A, b, e, v)  // A[b..e-1]",
+        "  if b < e then",
+        "    m ← b + ⌊(e - b) / 2⌋",
+        "    if v = A[m] then return m",
+        "    else if v < A[m] then BinarySearch(A, b, m, v)",
+        "    else                  BinarySearch(A, m + 1, e, v)",
+        "  else return b  // position d'insertion"
+      ]
+    };
+
+    function genSelectionSort(input) {
+      var a = input.slice();
+      var n = a.length;
+      var steps = [];
+      var comps = 0, swaps = 0;
+
+      steps.push({
+        algo: "selection", arr: a.slice(), line: 1, tag: "DÉBUT",
+        sortedUntil: 0, i: -1, j: -1, min: -1, swapPair: null,
+        comps: 0, swaps: 0, vars: { n: n },
+        msg: "Début de <code>SelectionSort</code> sur " + n + " éléments. La partie triée <code>A[0..i-1]</code> est vide."
+      });
+
+      for (var i = 0; i < n - 1; i++) {
+        var minIdx = i;
+        steps.push({
+          algo: "selection", arr: a.slice(), line: 3, tag: "ITÉR. i=" + i,
+          sortedUntil: i, i: i, j: -1, min: minIdx, swapPair: null,
+          comps: comps, swaps: swaps, vars: { i: i, min: minIdx, "A[min]": a[minIdx] },
+          msg: "On cherche le minimum dans <code>A[" + i + ".." + (n - 1) + "]</code>. Hypothèse initiale : <code>min = " + i + "</code> (valeur <strong>" + a[minIdx] + "</strong>)."
+        });
+
+        for (var j = i + 1; j < n; j++) {
+          comps++;
+          var better = a[j] < a[minIdx];
+          steps.push({
+            algo: "selection", arr: a.slice(), line: 5, tag: "COMP.",
+            sortedUntil: i, i: i, j: j, min: minIdx, swapPair: null,
+            comps: comps, swaps: swaps, vars: { i: i, j: j, min: minIdx, "A[j]": a[j], "A[min]": a[minIdx] },
+            msg: "Compare <code>A[" + j + "] = " + a[j] + "</code> avec <code>A[" + minIdx + "] = " + a[minIdx] + "</code> : " +
+              (better ? "<strong>plus petit !</strong> On met à jour <code>min ← " + j + "</code>." : "non, <code>min</code> reste " + minIdx + ".")
+          });
+          if (better) {
+            minIdx = j;
+            steps.push({
+              algo: "selection", arr: a.slice(), line: 6, tag: "MAJ MIN",
+              sortedUntil: i, i: i, j: j, min: minIdx, swapPair: null,
+              comps: comps, swaps: swaps, vars: { i: i, j: j, min: minIdx, "A[min]": a[minIdx] },
+              msg: "Nouveau minimum trouvé : <code>min = " + minIdx + "</code> (valeur <strong>" + a[minIdx] + "</strong>)."
+            });
+          }
+        }
+
+        swaps++;
+        var oldI = a[i], oldM = a[minIdx];
+        var tmp = a[i]; a[i] = a[minIdx]; a[minIdx] = tmp;
+        steps.push({
+          algo: "selection", arr: a.slice(), line: 7, tag: "ÉCHANGE",
+          sortedUntil: i + 1, i: i, j: -1, min: minIdx, swapPair: [i, minIdx],
+          comps: comps, swaps: swaps, vars: { i: i, min: minIdx },
+          msg: (i === minIdx)
+            ? "<code>A[" + i + "] = " + oldI + "</code> est déjà le minimum (échange sur place, compté comme échange n°" + swaps + ")."
+            : "Échange <code>A[" + i + "] (" + oldI + ") ↔ A[" + minIdx + "] (" + oldM + ")</code>. <code>A[0.." + i + "]</code> est définitivement trié."
+        });
+      }
+
+      steps.push({
+        algo: "selection", arr: a.slice(), line: 1, tag: "TERMINÉ",
+        sortedUntil: n, i: -1, j: -1, min: -1, swapPair: null,
+        comps: comps, swaps: swaps, vars: { n: n, comparaisons: comps, échanges: swaps },
+        msg: "Tri terminé ! Exactement <strong>" + comps + "</strong> comparaisons (= " + n + "×" + (n - 1) + "/2) et <strong>" + swaps + "</strong> échanges (= n − 1), quelle que soit l'entrée."
+      });
+      return steps;
+    }
+
+    function genInsertionSort(input) {
+      var a = input.slice();
+      var n = a.length;
+      var steps = [];
+      var comps = 0, shifts = 0;
+
+      steps.push({
+        algo: "insertion", arr: a.slice(), line: 1, tag: "DÉBUT",
+        sortedUntil: 1, i: -1, j: -1, key: null, hole: -1,
+        comps: 0, shifts: 0, vars: { n: n },
+        msg: "Début de <code>InsertionSort</code>. Le sous-tableau <code>A[0..0]</code> (1 élément) est trivialement trié."
+      });
+
+      for (var i = 1; i < n; i++) {
+        var key = a[i];
+        var j = i - 1;
+        steps.push({
+          algo: "insertion", arr: a.slice(), line: 3, tag: "CLÉ key",
+          sortedUntil: i, i: i, j: j, key: key, hole: i,
+          comps: comps, shifts: shifts, vars: { i: i, key: key, j: j },
+          msg: "On extrait <code>key = A[" + i + "] = " + key + "</code> pour l'insérer dans la zone triée <code>A[0.." + (i - 1) + "]</code>."
+        });
+
+        while (j >= 0) {
+          comps++;
+          var gt = a[j] > key;
+          steps.push({
+            algo: "insertion", arr: a.slice(), line: 4, tag: "TEST while",
+            sortedUntil: i, i: i, j: j, key: key, hole: j + 1,
+            comps: comps, shifts: shifts, vars: { i: i, key: key, j: j, "A[j]": a[j] },
+            msg: "Test <code>A[" + j + "] = " + a[j] + " > key (" + key + ")</code> : " +
+              (gt ? "<strong>VRAI</strong> → on décale <code>A[" + j + "]</code> vers la droite." : "<strong>FAUX</strong> → la boucle <code>while</code> s'arrête aussitôt !")
+          });
+          if (!gt) break;
+          a[j + 1] = a[j];
+          shifts++;
+          steps.push({
+            algo: "insertion", arr: a.slice(), line: 5, tag: "DÉCALAGE",
+            sortedUntil: i, i: i, j: j, key: key, hole: j,
+            comps: comps, shifts: shifts, vars: { i: i, key: key, j: j },
+            msg: "Décale <code>A[" + (j + 1) + "] ← A[" + j + "] (" + a[j] + ")</code> et décrémente <code>j</code>."
+          });
+          j--;
+        }
+
+        if (j < 0) {
+          steps.push({
+            algo: "insertion", arr: a.slice(), line: 4, tag: "j = -1",
+            sortedUntil: i, i: i, j: -1, key: key, hole: 0,
+            comps: comps, shifts: shifts, vars: { i: i, key: key, j: -1 },
+            msg: "<code>j = -1</code> : le test <code>j ≥ 0</code> échoue par court-circuit (sans comparaison supplémentaire de clé !)."
+          });
+        }
+
+        a[j + 1] = key;
+        steps.push({
+          algo: "insertion", arr: a.slice(), line: 7, tag: "INSÈRE",
+          sortedUntil: i + 1, i: i, j: j, key: key, hole: -1, insertedAt: j + 1,
+          comps: comps, shifts: shifts, vars: { i: i, "j+1": j + 1, key: key },
+          msg: "Place <code>key = " + key + "</code> en <code>A[" + (j + 1) + "]</code>. La zone <code>A[0.." + i + "]</code> est triée."
+        });
+      }
+
+      steps.push({
+        algo: "insertion", arr: a.slice(), line: 1, tag: "TERMINÉ",
+        sortedUntil: n, i: -1, j: -1, key: null, hole: -1,
+        comps: comps, shifts: shifts, vars: { n: n, comparaisons: comps, décalages: shifts },
+        msg: "Tri terminé ! <strong>" + comps + "</strong> comparaisons et <strong>" + shifts + "</strong> décalages (bornes : meilleur cas " + (n - 1) + " comp. / 0 déc., pire cas " + (n * (n - 1) / 2) + ")."
+      });
+      return steps;
+    }
+
+    function genBinarySearch(input, target) {
+      var a = input.slice().sort(function (x, y) { return x - y; });
+      var n = a.length;
+      var steps = [];
+      var b = 0, e = n, calls = 0, comps = 0;
+
+      steps.push({
+        algo: "binary", arr: a, line: 1, tag: "DÉBUT",
+        b: b, e: e, m: -1, target: target, found: -1, insertPos: -1,
+        calls: 0, comps: 0, vars: { b: b, e: e, v: target },
+        msg: "Recherche dichotomique de <code>v = " + target + "</code> dans le tableau trié <code>A[0.." + (n - 1) + "]</code> (intervalle semi-ouvert <code>[0.." + n + "[</code>)."
+      });
+
+      while (true) {
+        calls++;
+        if (b >= e) {
+          steps.push({
+            algo: "binary", arr: a, line: 7, tag: "ABSENT",
+            b: b, e: e, m: -1, target: target, found: -1, insertPos: b,
+            calls: calls, comps: comps, vars: { b: b, e: e, v: target, appels: calls },
+            msg: "Intervalle vide (<code>b = e = " + b + "</code>) : <strong>" + target + " est absent</strong>. L'algorithme renvoie sa position d'insertion <code>b = " + b + "</code> (" + calls + " appels)."
+          });
+          break;
+        }
+        var m = b + Math.floor((e - b) / 2);
+        steps.push({
+          algo: "binary", arr: a, line: 3, tag: "MILIEU m",
+          b: b, e: e, m: m, target: target, found: -1, insertPos: -1,
+          calls: calls, comps: comps, vars: { b: b, e: e, m: m, "A[m]": a[m], v: target },
+          msg: "Appel n°" + calls + " sur <code>[" + b + ".." + e + "[</code> (taille " + (e - b) + "). Milieu anti-overflow : <code>m = " + b + " + ⌊(" + e + " - " + b + ")/2⌋ = " + m + "</code> (<code>A[" + m + "] = " + a[m] + "</code>)."
+        });
+
+        comps++;
+        if (target === a[m]) {
+          steps.push({
+            algo: "binary", arr: a, line: 4, tag: "TROUVÉ",
+            b: b, e: e, m: m, target: target, found: m, insertPos: -1,
+            calls: calls, comps: comps, vars: { b: b, e: e, m: m, retour: m },
+            msg: "<strong>Trouvé !</strong> <code>v = A[" + m + "] = " + target + "</code> en " + calls + " appel(s) et " + comps + " comparaison(s)."
+          });
+          break;
+        } else if (target < a[m]) {
+          steps.push({
+            algo: "binary", arr: a, line: 5, tag: "GAUCHE",
+            b: b, e: e, m: m, target: target, found: -1, insertPos: -1,
+            calls: calls, comps: comps, vars: { v: target, "A[m]": a[m], next: "[" + b + ".." + m + "[" },
+            msg: "<code>" + target + " &lt; " + a[m] + "</code> : toute la moitié droite <code>[" + m + ".." + e + "[</code> est éliminée → appel sur <code>[" + b + ".." + m + "[</code>."
+          });
+          e = m;
+        } else {
+          steps.push({
+            algo: "binary", arr: a, line: 6, tag: "DROITE",
+            b: b, e: e, m: m, target: target, found: -1, insertPos: -1,
+            calls: calls, comps: comps, vars: { v: target, "A[m]": a[m], next: "[" + (m + 1) + ".." + e + "[" },
+            msg: "<code>" + target + " &gt; " + a[m] + "</code> : toute la moitié gauche <code>[" + b + ".." + m + "]</code> est éliminée → appel sur <code>[" + (m + 1) + ".." + e + "[</code>."
+          });
+          b = m + 1;
+        }
+      }
+      return steps;
+    }
+
+    function renderM1SVG(svg, st) {
+      var arr = st.arr;
+      var n = arr.length;
+      var W = 760, H = 280;
+      var padL = 26, padR = 26, topY = 44, baseY = 228;
+      var maxVal = Math.max.apply(null, arr.concat([10]));
+      var slot = (W - padL - padR) / n;
+      var barW = Math.min(46, slot * 0.72);
+      var out = [];
+
+      // Baseline
+      out.push('<line x1="' + padL + '" y1="' + baseY + '" x2="' + (W - padR) + '" y2="' + baseY + '" stroke="var(--border-strong)" stroke-width="1.5"/>');
+
+      // Insertion key floating badge
+      if (st.algo === "insertion" && st.key !== null) {
+        out.push('<rect x="' + (W - 148) + '" y="8" width="124" height="28" rx="6" fill="var(--vis-pivot-bg)" stroke="var(--vis-pivot)" stroke-width="1.5"/>');
+        out.push('<text x="' + (W - 86) + '" y="26" text-anchor="middle" font-family="var(--font-mono)" font-size="12.5" font-weight="600" fill="var(--vis-pivot)">key = ' + st.key + '</text>');
+      }
+
+      // Binary search active bracket
+      if (st.algo === "binary") {
+        var x1 = padL + st.b * slot + 2;
+        var x2 = padL + st.e * slot - 2;
+        if (st.b < st.e) {
+          out.push('<rect x="' + x1 + '" y="36" width="' + Math.max(8, x2 - x1) + '" height="' + (baseY - 34) + '" rx="6" fill="var(--vis-active-bg)" opacity="0.32" stroke="var(--vis-active)" stroke-dasharray="4,3" stroke-width="1.2"/>');
+        }
+        out.push('<text x="' + padL + '" y="24" font-family="var(--font-mono)" font-size="12.5" font-weight="600" fill="var(--ink)">Cible v = ' + st.target + '  |  Zone active : [' + st.b + '..' + st.e + '[</text>');
+        if (st.insertPos >= 0) {
+          var ix = padL + st.insertPos * slot;
+          out.push('<line x1="' + ix + '" y1="42" x2="' + ix + '" y2="' + (baseY + 8) + '" stroke="var(--vis-swap)" stroke-width="2.5" stroke-dasharray="5,3"/>');
+          out.push('<text x="' + Math.min(W - 70, Math.max(70, ix)) + '" y="270" text-anchor="middle" font-family="var(--font-mono)" font-size="11.5" font-weight="600" fill="var(--vis-swap)">insertion b=' + st.insertPos + '</text>');
+        }
+      }
+
+      for (var idx = 0; idx < n; idx++) {
+        var v = arr[idx];
+        var cx = padL + idx * slot + slot / 2;
+        var bh = Math.max(18, Math.round((v / maxVal) * (baseY - topY - 16)));
+        var x = cx - barW / 2;
+        var y = baseY - bh;
+
+        var fill = "var(--vis-default-bg)";
+        var stroke = "var(--vis-default)";
+        var opacity = "1";
+
+        if (st.algo === "selection") {
+          if (idx < st.sortedUntil) { fill = "var(--vis-sorted-bg)"; stroke = "var(--vis-sorted)"; }
+          if (idx === st.min) { fill = "var(--vis-pivot-bg)"; stroke = "var(--vis-pivot)"; }
+          if (idx === st.j) { fill = "var(--vis-compare-bg)"; stroke = "var(--vis-compare)"; }
+          if (st.swapPair && (idx === st.swapPair[0] || idx === st.swapPair[1])) { fill = "var(--vis-swap-bg)"; stroke = "var(--vis-swap)"; }
+        } else if (st.algo === "insertion") {
+          if (idx < st.sortedUntil) { fill = "var(--vis-sorted-bg)"; stroke = "var(--vis-sorted)"; }
+          if (idx === st.j) { fill = "var(--vis-compare-bg)"; stroke = "var(--vis-compare)"; }
+          if (idx === st.hole) { fill = "var(--vis-pivot-bg)"; stroke = "var(--vis-pivot)"; }
+          if (idx === st.insertedAt) { fill = "var(--vis-active-bg)"; stroke = "var(--vis-active)"; }
+        } else if (st.algo === "binary") {
+          if (idx < st.b || idx >= st.e) {
+            fill = "var(--vis-dim)"; stroke = "var(--border-strong)"; opacity = "0.45";
+          } else {
+            fill = "var(--vis-active-bg)"; stroke = "var(--vis-active)";
+          }
+          if (idx === st.m) { fill = "var(--vis-compare-bg)"; stroke = "var(--vis-compare)"; opacity = "1"; }
+          if (idx === st.found) { fill = "var(--vis-sorted-bg)"; stroke = "var(--vis-sorted)"; opacity = "1"; }
+        }
+
+        out.push('<g opacity="' + opacity + '">');
+        out.push('<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + bh + '" rx="5" fill="' + fill + '" stroke="' + stroke + '" stroke-width="1.8"/>');
+        out.push('<text x="' + cx.toFixed(1) + '" y="' + (y - 6).toFixed(1) + '" text-anchor="middle" font-family="var(--font-mono)" font-size="12" font-weight="600" fill="var(--ink)">' + v + '</text>');
+        out.push('<text x="' + cx.toFixed(1) + '" y="' + (baseY + 16) + '" text-anchor="middle" font-family="var(--font-mono)" font-size="11" fill="var(--muted)">' + idx + '</text>');
+
+        // Pointer labels under index
+        var ptrs = [];
+        if (st.algo === "selection") {
+          if (idx === st.i) ptrs.push({ t: "i", c: "var(--vis-active)" });
+          if (idx === st.min) ptrs.push({ t: "min", c: "var(--vis-pivot)" });
+          if (idx === st.j) ptrs.push({ t: "j", c: "var(--vis-compare)" });
+        } else if (st.algo === "insertion") {
+          if (idx === st.i) ptrs.push({ t: "i", c: "var(--vis-active)" });
+          if (idx === st.j) ptrs.push({ t: "j", c: "var(--vis-compare)" });
+        } else if (st.algo === "binary") {
+          if (idx === st.b && st.b < n) ptrs.push({ t: "b", c: "var(--vis-active)" });
+          if (idx === st.m) ptrs.push({ t: "m", c: "var(--vis-compare)" });
+          if (idx === st.e - 1 && st.e > 0) ptrs.push({ t: "e-1", c: "var(--vis-active)" });
+        }
+        if (ptrs.length) {
+          var pText = ptrs.map(function (p) { return p.t; }).join(",");
+          out.push('<text x="' + cx.toFixed(1) + '" y="' + (baseY + 34) + '" text-anchor="middle" font-family="var(--font-mono)" font-size="11.5" font-weight="600" fill="' + ptrs[0].c + '">' + pText + '</text>');
+        }
+        out.push('</g>');
+      }
+
+      svg.innerHTML = out.join("");
+    }
+
+    /* ==================== MODULE 2: MERGESORT & RECURSION TREE ==================== */
+    var M2_CODE = [
+      "MergeSort(A, i, k)  // trie A[i..k-1]",
+      "  if k - i > 1 then",
+      "    j ← ⌊(i + k) / 2⌋",
+      "    MergeSort(A, i, j)",
+      "    MergeSort(A, j, k)",
+      "    Merge(A, i, j, k)  // via tampon B",
+      "Merge: ℓ ← i ; r ← j ; for b ← i to k-1",
+      "  if r=k or (ℓ<j and A[ℓ]≤A[r]) B[b]←A[ℓ++]",
+      "  else B[b]←A[r++] ; puis A[i..k-1]←B[i..k-1]"
+    ];
+
+    function genMergeSort(input) {
+      var a = input.slice();
+      var n = a.length;
+      var B = new Array(n).fill(null);
+      var steps = [];
+      var nodes = [];
+      var nextId = 0;
+      var comps = 0, copies = 0, calls = 0;
+
+      // Build recursion tree structure first
+      function buildTree(i, k, depth, parentId) {
+        var id = nextId++;
+        var node = { id: id, i: i, k: k, depth: depth, parentId: parentId, children: [], size: k - i };
+        nodes.push(node);
+        if (k - i > 1) {
+          var j = Math.floor((i + k) / 2);
+          node.mid = j;
+          node.children.push(buildTree(i, j, depth + 1, id));
+          node.children.push(buildTree(j, k, depth + 1, id));
+        }
+        return id;
+      }
+      buildTree(0, n, 0, -1);
+
+      var statusMap = {};
+      nodes.forEach(function (nd) { statusMap[nd.id] = "pending"; });
+
+      function snapStatus() {
+        var cp = {};
+        for (var k in statusMap) cp[k] = statusMap[k];
+        return cp;
+      }
+
+      steps.push({
+        arr: a.slice(), buf: B.slice(), line: 1, tag: "DÉBUT",
+        activeNode: 0, status: snapStatus(), range: [0, n], mid: -1,
+        lPtr: -1, rPtr: -1, bPtr: -1, phase: "init",
+        comps: 0, copies: 0, calls: 0, vars: { n: n },
+        msg: "Début de <code>MergeSort(A, 0, " + n + ")</code>. L'arbre de récursion ci-dessous montre tous les appels et le coût cumulé par niveau."
+      });
+
+      function rec(nodeId) {
+        var nd = nodes[nodeId];
+        var i = nd.i, k = nd.k;
+        calls++;
+        statusMap[nodeId] = "splitting";
+
+        if (k - i <= 1) {
+          statusMap[nodeId] = "done";
+          steps.push({
+            arr: a.slice(), buf: B.slice(), line: 2, tag: "BASE",
+            activeNode: nodeId, status: snapStatus(), range: [i, k], mid: -1,
+            lPtr: -1, rPtr: -1, bPtr: -1, phase: "base",
+            comps: comps, copies: copies, calls: calls, vars: { i: i, k: k, taille: 1 },
+            msg: "Cas de base <code>A[" + i + ".." + i + "] = [" + a[i] + "]</code> : déjà trié (coût Θ(1))."
+          });
+          return;
+        }
+
+        var j = nd.mid;
+        steps.push({
+          arr: a.slice(), buf: B.slice(), line: 3, tag: "DIVISER",
+          activeNode: nodeId, status: snapStatus(), range: [i, k], mid: j,
+          lPtr: -1, rPtr: -1, bPtr: -1, phase: "split",
+          comps: comps, copies: copies, calls: calls, vars: { i: i, j: j, k: k, taille: k - i },
+          msg: "Divise <code>[" + i + ".." + k + "[</code> en <code>[" + i + ".." + j + "[</code> et <code>[" + j + ".." + k + "[</code> (milieu <code>j = " + j + "</code>)."
+        });
+
+        rec(nd.children[0]);
+        rec(nd.children[1]);
+
+        // Merge
+        statusMap[nodeId] = "merging";
+        B = new Array(n).fill(null);
+        var l = i, r = j;
+        steps.push({
+          arr: a.slice(), buf: B.slice(), line: 6, tag: "FUSION",
+          activeNode: nodeId, status: snapStatus(), range: [i, k], mid: j,
+          lPtr: l, rPtr: r, bPtr: i, phase: "merge",
+          comps: comps, copies: copies, calls: calls, vars: { i: i, j: j, k: k, "ℓ": l, r: r },
+          msg: "Lance <code>Merge(A, " + i + ", " + j + ", " + k + ")</code> : fusionne <code>[" + a.slice(i, j).join(",") + "]</code> et <code>[" + a.slice(j, k).join(",") + "]</code> dans le tampon <code>B</code>."
+        });
+
+        for (var b = i; b < k; b++) {
+          var takeLeft;
+          var reason;
+          if (r === k) {
+            takeLeft = true;
+            reason = "moitié droite épuisée (<code>r = k</code>) → copie <code>A[" + l + "] = " + a[l] + "</code>";
+          } else if (l === j) {
+            takeLeft = false;
+            reason = "moitié gauche épuisée (<code>ℓ = j</code>) → copie <code>A[" + r + "] = " + a[r] + "</code>";
+          } else {
+            comps++;
+            takeLeft = a[l] <= a[r];
+            reason = "compare <code>A[" + l + "]=" + a[l] + "</code> et <code>A[" + r + "]=" + a[r] + "</code> → prend <strong>" + (takeLeft ? a[l] : a[r]) + "</strong>" +
+              (a[l] === a[r] ? " (gauche en premier = stabilité !)" : "");
+          }
+          if (takeLeft) {
+            B[b] = a[l];
+            l++;
+          } else {
+            B[b] = a[r];
+            r++;
+          }
+          copies++;
+          steps.push({
+            arr: a.slice(), buf: B.slice(), line: takeLeft ? 8 : 9, tag: "B[" + b + "]",
+            activeNode: nodeId, status: snapStatus(), range: [i, k], mid: j,
+            lPtr: l, rPtr: r, bPtr: b, phase: "merge",
+            comps: comps, copies: copies, calls: calls, vars: { "ℓ": l, r: r, b: b, "B[b]": B[b] },
+            msg: reason + " dans <code>B[" + b + "]</code>."
+          });
+        }
+
+        for (var t = i; t < k; t++) {
+          a[t] = B[t];
+          copies++;
+        }
+        statusMap[nodeId] = "done";
+        steps.push({
+          arr: a.slice(), buf: B.slice(), line: 9, tag: "COPIE B→A",
+          activeNode: nodeId, status: snapStatus(), range: [i, k], mid: j,
+          lPtr: -1, rPtr: -1, bPtr: -1, phase: "copied",
+          comps: comps, copies: copies, calls: calls, vars: { i: i, k: k, "copiés": k - i },
+          msg: "Recopie <code>B[" + i + ".." + (k - 1) + "]</code> dans <code>A[" + i + ".." + (k - 1) + "]</code> : sous-tableau <code>[" + a.slice(i, k).join(", ") + "]</code> trié !"
+        });
+      }
+
+      rec(0);
+
+      steps.push({
+        arr: a.slice(), buf: new Array(n).fill(null), line: 1, tag: "TERMINÉ",
+        activeNode: 0, status: snapStatus(), range: [0, n], mid: -1,
+        lPtr: -1, rPtr: -1, bPtr: -1, phase: "done",
+        comps: comps, copies: copies, calls: calls, vars: { n: n, comparaisons: comps, copies: copies },
+        msg: "Tri fusion terminé ! <strong>" + comps + "</strong> comparaisons et <strong>" + copies + "</strong> copies (tampon B + retour dans A), pour " + calls + " appels récursifs."
+      });
+
+      return { steps: steps, nodes: nodes };
+    }
+
+    function renderM2SVGs(arrSvg, treeSvg, st, nodes) {
+      var a = st.arr, B = st.buf, n = a.length;
+      var W = 760;
+      var padL = 62, padR = 24;
+      var slot = (W - padL - padR) / n;
+      var cellW = Math.min(54, slot - 6);
+      var outA = [];
+
+      // Row A
+      outA.push('<text x="12" y="54" font-family="var(--font-mono)" font-size="13" font-weight="600" fill="var(--ink)">A[ ]</text>');
+      outA.push('<text x="12" y="158" font-family="var(--font-mono)" font-size="13" font-weight="600" fill="var(--muted)">B[ ]</text>');
+
+      // Active range highlight
+      if (st.range) {
+        var rx1 = padL + st.range[0] * slot;
+        var rx2 = padL + st.range[1] * slot;
+        outA.push('<rect x="' + (rx1 - 2).toFixed(1) + '" y="16" width="' + (rx2 - rx1 + 4).toFixed(1) + '" height="66" rx="7" fill="var(--vis-active-bg)" opacity="0.22" stroke="var(--vis-active)" stroke-dasharray="4,3"/>');
+      }
+
+      for (var idx = 0; idx < n; idx++) {
+        var cx = padL + idx * slot + slot / 2;
+        var x = cx - cellW / 2;
+        var fill = "var(--surface-2)", stroke = "var(--border-strong)";
+        var inRange = st.range && idx >= st.range[0] && idx < st.range[1];
+        if (st.phase === "done") {
+          fill = "var(--vis-sorted-bg)"; stroke = "var(--vis-sorted)";
+        } else if (st.phase === "copied" && inRange) {
+          fill = "var(--vis-sorted-bg)"; stroke = "var(--vis-sorted)";
+        } else if (inRange && st.mid >= 0) {
+          if (idx < st.mid) { fill = "var(--vis-active-bg)"; stroke = "var(--vis-active)"; }
+          else { fill = "var(--vis-compare-bg)"; stroke = "var(--vis-compare)"; }
+        } else if (inRange) {
+          fill = "var(--vis-sorted-bg)"; stroke = "var(--vis-sorted)";
+        }
+
+        if (st.phase === "merge" && (idx === st.lPtr || idx === st.rPtr)) {
+          stroke = "var(--vis-swap)";
+        }
+
+        outA.push('<rect x="' + x.toFixed(1) + '" y="28" width="' + cellW.toFixed(1) + '" height="42" rx="6" fill="' + fill + '" stroke="' + stroke + '" stroke-width="1.8"/>');
+        outA.push('<text x="' + cx.toFixed(1) + '" y="54" text-anchor="middle" font-family="var(--font-mono)" font-size="14" font-weight="600" fill="var(--ink)">' + a[idx] + '</text>');
+        outA.push('<text x="' + cx.toFixed(1) + '" y="86" text-anchor="middle" font-family="var(--font-mono)" font-size="11" fill="var(--muted)">' + idx + '</text>');
+
+        // Pointers l / r on A
+        if (st.phase === "merge") {
+          if (idx === st.lPtr && st.lPtr < st.mid) {
+            outA.push('<text x="' + cx.toFixed(1) + '" y="103" text-anchor="middle" font-family="var(--font-mono)" font-size="11.5" font-weight="600" fill="var(--vis-active)">ℓ</text>');
+          }
+          if (idx === st.rPtr && st.rPtr < st.range[1]) {
+            outA.push('<text x="' + cx.toFixed(1) + '" y="103" text-anchor="middle" font-family="var(--font-mono)" font-size="11.5" font-weight="600" fill="var(--vis-compare)">r</text>');
+          }
+        }
+
+        // Row B
+        var bv = B[idx];
+        var bFill = bv !== null ? (idx === st.bPtr ? "var(--vis-swap-bg)" : "var(--vis-sorted-bg)") : "var(--surface)";
+        var bStroke = bv !== null ? (idx === st.bPtr ? "var(--vis-swap)" : "var(--vis-sorted)") : "var(--border)";
+        outA.push('<rect x="' + x.toFixed(1) + '" y="132" width="' + cellW.toFixed(1) + '" height="42" rx="6" fill="' + bFill + '" stroke="' + bStroke + '" stroke-width="' + (bv !== null ? "1.8" : "1.2") + '" ' + (bv === null ? 'stroke-dasharray="3,3"' : '') + '/>');
+        outA.push('<text x="' + cx.toFixed(1) + '" y="158" text-anchor="middle" font-family="var(--font-mono)" font-size="14" font-weight="600" fill="' + (bv !== null ? "var(--ink)" : "var(--muted)") + '">' + (bv !== null ? bv : "·") + '</text>');
+        if (idx === st.bPtr && st.phase === "merge") {
+          outA.push('<text x="' + cx.toFixed(1) + '" y="192" text-anchor="middle" font-family="var(--font-mono)" font-size="11.5" font-weight="600" fill="var(--vis-swap)">b</text>');
+        }
+      }
+      arrSvg.innerHTML = outA.join("");
+
+      // Recursion Tree SVG
+      var maxDepth = 0;
+      nodes.forEach(function (nd) { if (nd.depth > maxDepth) maxDepth = nd.depth; });
+      var treeW = 585;
+      var padT = 22, rowH = Math.min(48, Math.floor(195 / Math.max(1, maxDepth + 1)));
+      var pos = {};
+
+      // Position nodes using their interval midpoint [i, k) mapped to treeW
+      nodes.forEach(function (nd) {
+        var frac = (nd.i + nd.k) / (2 * n);
+        pos[nd.id] = {
+          x: 24 + frac * (treeW - 48),
+          y: padT + nd.depth * rowH
+        };
+      });
+
+      var outT = [];
+      // Level cost column header
+      outT.push('<line x1="' + (treeW + 8) + '" y1="8" x2="' + (treeW + 8) + '" y2="' + (padT + maxDepth * rowH + 22) + '" stroke="var(--border)" stroke-width="1"/>');
+      outT.push('<text x="' + (treeW + 18) + '" y="14" font-family="var(--font-sans)" font-size="11" font-weight="600" fill="var(--muted)">Travail par niveau</text>');
+
+      // Compute level sums (merge nodes with size > 1 vs leaves)
+      for (var d = 0; d <= maxDepth; d++) {
+        var sumMerge = 0, cnt = 0;
+        nodes.forEach(function (nd) {
+          if (nd.depth === d) { cnt++; if (nd.size > 1) sumMerge += nd.size; }
+        });
+        var ly = padT + d * rowH + 4;
+        var label = sumMerge > 0 ? ("niv. " + d + " : " + sumMerge + " élém.") : ("niv. " + d + " : feuilles (Θ(1))");
+        outT.push('<text x="' + (treeW + 18) + '" y="' + ly + '" font-family="var(--font-mono)" font-size="11" fill="' + (sumMerge === n ? "var(--vis-sorted)" : "var(--muted)") + '">' + label + '</text>');
+      }
+
+      // Edges
+      nodes.forEach(function (nd) {
+        if (nd.parentId >= 0) {
+          var p1 = pos[nd.parentId], p2 = pos[nd.id];
+          outT.push('<line x1="' + p1.x.toFixed(1) + '" y1="' + (p1.y + 12) + '" x2="' + p2.x.toFixed(1) + '" y2="' + (p2.y - 12) + '" stroke="var(--border-strong)" stroke-width="1.3"/>');
+        }
+      });
+
+      // Nodes
+      nodes.forEach(function (nd) {
+        var p = pos[nd.id];
+        var s = st.status[nd.id] || "pending";
+        var isActive = nd.id === st.activeNode;
+        var fill = "var(--surface)", stroke = "var(--border-strong)", txtColor = "var(--muted)";
+        if (s === "done") { fill = "var(--vis-sorted-bg)"; stroke = "var(--vis-sorted)"; txtColor = "var(--ink)"; }
+        if (s === "splitting") { fill = "var(--vis-active-bg)"; stroke = "var(--vis-active)"; txtColor = "var(--ink)"; }
+        if (s === "merging") { fill = "var(--vis-compare-bg)"; stroke = "var(--vis-compare)"; txtColor = "var(--ink)"; }
+        if (isActive) { stroke = "var(--vis-swap)"; }
+
+        var w = nd.size === 1 ? 30 : 48;
+        outT.push('<rect x="' + (p.x - w / 2).toFixed(1) + '" y="' + (p.y - 12).toFixed(1) + '" width="' + w + '" height="24" rx="5" fill="' + fill + '" stroke="' + stroke + '" stroke-width="' + (isActive ? "2.4" : "1.4") + '"/>');
+        var lbl = nd.size === 1 ? ("[" + nd.i + "]") : ("[" + nd.i + ".." + nd.k + "[");
+        outT.push('<text x="' + p.x.toFixed(1) + '" y="' + (p.y + 4).toFixed(1) + '" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" font-weight="' + (isActive ? "700" : "500") + '" fill="' + txtColor + '">' + lbl + '</text>');
+      });
+
+      treeSvg.innerHTML = outT.join("");
+    }
+
+    /* ==================== MODULE 3: HEAPIFY, BUILDHEAP, HEAPSORT ==================== */
+    var M3_CODES = {
+      build: [
+        "BuildHeap(A, n)",
+        "  for i ← ⌊n/2⌋ - 1 down to 0 do",
+        "    Heapify(A, i, n)",
+        "Heapify(A, i, m)",
+        "  ℓ ← 2i + 1 ; r ← 2i + 2 ; g ← i",
+        "  if ℓ < m and A[ℓ] > A[g] then g ← ℓ",
+        "  if r < m and A[r] > A[g] then g ← r",
+        "  if g ≠ i then A[i] ↔ A[g] ; Heapify(A, g, m)"
+      ],
+      sort: [
+        "HeapSort(A, n)",
+        "  BuildHeap(A, n)            // Θ(n)",
+        "  for i ← n - 1 down to 1 do",
+        "    A[0] ↔ A[i]              // extrait le max",
+        "    Heapify(A, 0, i)         // O(log i)",
+        "Heapify(A, i, m) :",
+        "  g ← argmax(A[i], A[2i+1], A[2i+2]) (< m)",
+        "  if g ≠ i then A[i] ↔ A[g] ; Heapify(A, g, m)"
+      ]
+    };
+
+    function subtreeHeight(idx, m) {
+      var l = 2 * idx + 1;
+      if (l >= m) return 0;
+      var r = 2 * idx + 2;
+      var hl = subtreeHeight(l, m);
+      var hr = r < m ? subtreeHeight(r, m) : -1;
+      return 1 + Math.max(hl, hr);
+    }
+
+    function genHeap(input, mode) {
+      var a = mode === "exam" ? [9, 8, 6, 5, 7, 4, 3, 1, 2] : input.slice();
+      var n = a.length;
+      var steps = [];
+      var comps = 0, swaps = 0, buildSwaps = 0, sortSwaps = 0;
+      var swapsByH = {};
+
+      function cloneH() {
+        var o = {};
+        for (var k in swapsByH) o[k] = swapsByH[k];
+        return o;
+      }
+
+      function runHeapify(startIdx, m, phase, lineBase) {
+        var idx = startIdx;
+        var hOrigin = subtreeHeight(startIdx, m);
+        while (true) {
+          var l = 2 * idx + 1;
+          var r = 2 * idx + 2;
+          var g = idx;
+          var cmpNodes = [];
+          if (l < m) { cmpNodes.push(l); comps++; if (a[l] > a[g]) g = l; }
+          if (r < m) { cmpNodes.push(r); comps++; if (a[r] > a[g]) g = r; }
+
+          steps.push({
+            mode: mode, arr: a.slice(), heapSize: m, phase: phase,
+            active: idx, compare: cmpNodes, swapPair: null,
+            line: lineBase, tag: "HEAPIFY(" + idx + ")",
+            comps: comps, swaps: swaps, buildSwaps: buildSwaps, sortSwaps: sortSwaps,
+            swapsByH: cloneH(),
+            vars: { i: idx, m: m, "ℓ": l < m ? l : "—", r: r < m ? r : "—", g: g, h: subtreeHeight(idx, m) },
+            msg: "<code>Heapify(A, " + idx + ", " + m + ")</code> : compare <code>A[" + idx + "]=" + a[idx] + "</code> avec ses fils " +
+              (cmpNodes.length ? cmpNodes.map(function (c) { return "<code>A[" + c + "]=" + a[c] + "</code>"; }).join(" et ") : "(aucun)") +
+              (g !== idx ? " → plus grand fils <code>g = " + g + "</code> (<strong>" + a[g] + "</strong>)." : " → propriété de tas-max déjà satisfaite !")
+          });
+
+          if (g === idx) break;
+          var tmp = a[idx]; a[idx] = a[g]; a[g] = tmp;
+          swaps++;
+          if (phase === "build") {
+            buildSwaps++;
+            swapsByH[hOrigin] = (swapsByH[hOrigin] || 0) + 1;
+          } else {
+            sortSwaps++;
+          }
+          steps.push({
+            mode: mode, arr: a.slice(), heapSize: m, phase: phase,
+            active: g, compare: [], swapPair: [idx, g],
+            line: lineBase + 1, tag: "ÉCHANGE",
+            comps: comps, swaps: swaps, buildSwaps: buildSwaps, sortSwaps: sortSwaps,
+            swapsByH: cloneH(),
+            vars: { "A[i]↔A[g]": idx + "↔" + g, m: m, h_orig: hOrigin },
+            msg: "Échange <code>A[" + idx + "] ↔ A[" + g + "]</code> (valeurs <strong>" + a[idx] + "</strong> monte, <strong>" + a[g] + "</strong> descend en " + g + ")."
+          });
+          idx = g;
+        }
+      }
+
+      if (mode === "exam") {
+        steps.push({
+          mode: mode, arr: a.slice(), heapSize: n, phase: "exam",
+          active: 0, compare: [], swapPair: null, line: 1, tag: "ANNALE",
+          comps: 0, swaps: 0, buildSwaps: 0, sortSwaps: 0, swapsByH: {},
+          vars: { n: n, extractions: "0 / 3" },
+          msg: "<strong>Annale 2026-02 Q10 :</strong> on part du tas-max <code>[9, 8, 6, 5, 7, 4, 3, 1, 2]</code> et on supprime successivement ses <strong>3 plus grandes valeurs</strong>."
+        });
+
+        for (var ext = 1; ext <= 3; ext++) {
+          var lastIdx = n - ext;
+          var removed = a[0], moved = a[lastIdx];
+          a[0] = moved;
+          a[lastIdx] = removed;
+          swaps++; sortSwaps++;
+          steps.push({
+            mode: mode, arr: a.slice(), heapSize: lastIdx, phase: "extract",
+            active: 0, compare: [], swapPair: [0, lastIdx], line: 4, tag: "EXTR. #" + ext,
+            comps: comps, swaps: swaps, buildSwaps: buildSwaps, sortSwaps: sortSwaps, swapsByH: {},
+            vars: { extrait: removed, remplace_par: moved, m: lastIdx },
+            msg: "<strong>Extraction #" + ext + " (max = " + removed + ") :</strong> on place le dernier élément <code>" + moved + "</code> à la racine et on réduit le tas à <code>m = " + lastIdx + "</code>."
+          });
+          runHeapify(0, lastIdx, "extract", 7);
+        }
+
+        steps.push({
+          mode: mode, arr: a.slice(), heapSize: n - 3, phase: "done",
+          active: -1, compare: [], swapPair: null, line: 1, tag: "RÉSULTAT",
+          comps: comps, swaps: swaps, buildSwaps: buildSwaps, sortSwaps: sortSwaps, swapsByH: {},
+          vars: { tas_final: a.slice(0, n - 3).join("") },
+          msg: "Après 3 suppressions, le tas restant est exactement <strong><code>[" + a.slice(0, n - 3).join(", ") + "]</code></strong> (réponse QCM : <code>654123</code>) !"
+        });
+        return steps;
+      }
+
+      // BuildHeap phase
+      var startInternal = Math.floor(n / 2) - 1;
+      steps.push({
+        mode: mode, arr: a.slice(), heapSize: n, phase: "build",
+        active: -1, compare: [], swapPair: null, line: mode === "build" ? 1 : 2, tag: "BUILDHEAP",
+        comps: 0, swaps: 0, buildSwaps: 0, sortSwaps: 0, swapsByH: {},
+        vars: { n: n, feuilles: Math.floor(n / 2) + ".." + (n - 1), premier_i: startInternal },
+        msg: "Les feuilles <code>A[" + Math.floor(n / 2) + ".." + (n - 1) + "]</code> sont déjà des tas valides (hauteur 0). <code>BuildHeap</code> parcourt les nœuds internes de <code>i = " + startInternal + "</code> jusqu'à <code>0</code>."
+      });
+
+      for (var bi = startInternal; bi >= 0; bi--) {
+        runHeapify(bi, n, "build", mode === "build" ? 7 : 7);
+      }
+
+      if (mode === "build") {
+        steps.push({
+          mode: mode, arr: a.slice(), heapSize: n, phase: "done",
+          active: 0, compare: [], swapPair: null, line: 1, tag: "TAS VALIDE",
+          comps: comps, swaps: swaps, buildSwaps: buildSwaps, sortSwaps: sortSwaps, swapsByH: cloneH(),
+          vars: { max: a[0], comparaisons: comps, échanges: buildSwaps },
+          msg: "Tas-max construit ! Total : seulement <strong>" + buildSwaps + "</strong> échange(s) pour n = " + n + " (toujours ≤ n = " + n + ", preuve que <code>BuildHeap = Θ(n)</code> !)."
+        });
+        return steps;
+      }
+
+      // HeapSort extraction phase
+      steps.push({
+        mode: mode, arr: a.slice(), heapSize: n, phase: "extract",
+        active: 0, compare: [], swapPair: null, line: 3, tag: "TAS PRÊT",
+        comps: comps, swaps: swaps, buildSwaps: buildSwaps, sortSwaps: sortSwaps, swapsByH: cloneH(),
+        vars: { "échanges BuildHeap": buildSwaps, max: a[0] },
+        msg: "<code>BuildHeap</code> terminé en <strong>" + buildSwaps + "</strong> échanges (Θ(n)). On passe aux <strong>" + (n - 1) + "</strong> extractions de la racine (O(n log n))."
+      });
+
+      for (var si = n - 1; si >= 1; si--) {
+        var maxV = a[0];
+        var t = a[0]; a[0] = a[si]; a[si] = t;
+        swaps++; sortSwaps++;
+        steps.push({
+          mode: mode, arr: a.slice(), heapSize: si, phase: "extract",
+          active: 0, compare: [], swapPair: [0, si], line: 4, tag: "EXTRAIRE",
+          comps: comps, swaps: swaps, buildSwaps: buildSwaps, sortSwaps: sortSwaps, swapsByH: cloneH(),
+          vars: { i: si, max: maxV, m: si },
+          msg: "Échange <code>A[0] (" + maxV + ") ↔ A[" + si + "] (" + a[0] + ")</code> : <strong>" + maxV + "</strong> est à sa position finale <code>A[" + si + "]</code>."
+        });
+        runHeapify(0, si, "extract", 7);
+      }
+
+      steps.push({
+        mode: mode, arr: a.slice(), heapSize: 0, phase: "done",
+        active: -1, compare: [], swapPair: null, line: 1, tag: "TRIÉ",
+        comps: comps, swaps: swaps, buildSwaps: buildSwaps, sortSwaps: sortSwaps, swapsByH: cloneH(),
+        vars: { BuildHeap: buildSwaps + " éch.", Extractions: sortSwaps + " éch." },
+        msg: "<code>HeapSort</code> terminé ! Remarque l'écart : <strong>" + buildSwaps + "</strong> échanges pour <code>BuildHeap</code> (Θ(n)) contre <strong>" + sortSwaps + "</strong> pour les extractions (O(n log n))."
+      });
+      return steps;
+    }
+
+    function renderM3SVG(svg, st) {
+      var a = st.arr, n = a.length, m = st.heapSize;
+      var W = 760;
+      var out = [];
+      var levels = Math.floor(Math.log2(n)) + 1;
+      var leafStart = Math.floor(n / 2);
+
+      // Compute node coordinates for binary tree (y from 34 to 232)
+      var coords = [];
+      var rowStep = levels > 3 ? 62 : 76;
+      for (var i = 0; i < n; i++) {
+        var lv = Math.floor(Math.log2(i + 1));
+        var posInLv = i - (Math.pow(2, lv) - 1);
+        var countInLv = Math.pow(2, lv);
+        var x = ((posInLv + 0.5) / countInLv) * (W - 40) + 20;
+        var y = 34 + lv * rowStep;
+        coords.push({ x: x, y: y, lv: lv });
+      }
+
+      // Edges
+      for (var e = 1; e < n; e++) {
+        var par = Math.floor((e - 1) / 2);
+        var activeEdge = e < m;
+        out.push('<line x1="' + coords[par].x.toFixed(1) + '" y1="' + coords[par].y.toFixed(1) + '" x2="' + coords[e].x.toFixed(1) + '" y2="' + coords[e].y.toFixed(1) + '" stroke="' + (activeEdge ? "var(--border-strong)" : "var(--border)") + '" stroke-width="' + (activeEdge ? "1.8" : "1.1") + '" ' + (activeEdge ? "" : 'stroke-dasharray="4,3"') + '/>');
+      }
+
+      // Nodes
+      for (var idx = 0; idx < n; idx++) {
+        var c = coords[idx];
+        var inHeap = idx < m;
+        var fill = inHeap ? "var(--surface)" : "var(--vis-sorted-bg)";
+        var stroke = inHeap ? "var(--border-strong)" : "var(--vis-sorted)";
+        var op = inHeap ? "1" : "0.78";
+
+        if (inHeap && st.phase === "build" && idx >= leafStart) {
+          fill = "var(--vis-pivot-bg)"; stroke = "var(--vis-pivot)";
+        }
+        if (st.compare && st.compare.indexOf(idx) >= 0) {
+          fill = "var(--vis-compare-bg)"; stroke = "var(--vis-compare)";
+        }
+        if (idx === st.active) {
+          fill = "var(--vis-active-bg)"; stroke = "var(--vis-active)";
+        }
+        if (st.swapPair && (idx === st.swapPair[0] || idx === st.swapPair[1])) {
+          fill = "var(--vis-swap-bg)"; stroke = "var(--vis-swap)"; op = "1";
+        }
+
+        out.push('<g opacity="' + op + '">');
+        out.push('<circle cx="' + c.x.toFixed(1) + '" cy="' + c.y.toFixed(1) + '" r="19" fill="' + fill + '" stroke="' + stroke + '" stroke-width="' + (idx === st.active ? "2.5" : "1.8") + '"/>');
+        out.push('<text x="' + c.x.toFixed(1) + '" y="' + (c.y + 5).toFixed(1) + '" text-anchor="middle" font-family="var(--font-mono)" font-size="13" font-weight="600" fill="var(--ink)">' + a[idx] + '</text>');
+        out.push('<text x="' + (c.x + 22).toFixed(1) + '" y="' + (c.y - 10).toFixed(1) + '" font-family="var(--font-mono)" font-size="10" fill="var(--muted)">' + idx + '</text>');
+        out.push('</g>');
+      }
+
+      // Synced Array A[0..n-1] at bottom
+      var arrY = 292;
+      var padL = 48, padR = 20;
+      var slot = (W - padL - padR) / n;
+      var cellW = Math.min(46, slot - 4);
+      out.push('<text x="10" y="' + (arrY + 23) + '" font-family="var(--font-mono)" font-size="12" font-weight="600" fill="var(--ink)">A[ ]</text>');
+
+      // Separator line between heap [0..m-1] and extracted [m..n-1]
+      if (m > 0 && m < n) {
+        var sx = padL + m * slot;
+        out.push('<line x1="' + sx.toFixed(1) + '" y1="' + (arrY - 8) + '" x2="' + sx.toFixed(1) + '" y2="' + (arrY + 46) + '" stroke="var(--vis-sorted)" stroke-width="2.2" stroke-dasharray="4,2"/>');
+        out.push('<text x="' + sx.toFixed(1) + '" y="' + (arrY - 12) + '" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" font-weight="600" fill="var(--vis-sorted)">m=' + m + '</text>');
+      }
+
+      for (var k = 0; k < n; k++) {
+        var cx = padL + k * slot + slot / 2;
+        var x = cx - cellW / 2;
+        var inH = k < m;
+        var af = inH ? "var(--surface-2)" : "var(--vis-sorted-bg)";
+        var as = inH ? "var(--border-strong)" : "var(--vis-sorted)";
+        if (inH && st.phase === "build" && k >= leafStart) { af = "var(--vis-pivot-bg)"; as = "var(--vis-pivot)"; }
+        if (st.compare && st.compare.indexOf(k) >= 0) { af = "var(--vis-compare-bg)"; as = "var(--vis-compare)"; }
+        if (k === st.active) { af = "var(--vis-active-bg)"; as = "var(--vis-active)"; }
+        if (st.swapPair && (k === st.swapPair[0] || k === st.swapPair[1])) { af = "var(--vis-swap-bg)"; as = "var(--vis-swap)"; }
+
+        out.push('<rect x="' + x.toFixed(1) + '" y="' + arrY + '" width="' + cellW.toFixed(1) + '" height="36" rx="5" fill="' + af + '" stroke="' + as + '" stroke-width="1.6"/>');
+        out.push('<text x="' + cx.toFixed(1) + '" y="' + (arrY + 23) + '" text-anchor="middle" font-family="var(--font-mono)" font-size="13" font-weight="600" fill="var(--ink)">' + a[k] + '</text>');
+        out.push('<text x="' + cx.toFixed(1) + '" y="' + (arrY + 51) + '" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" fill="var(--muted)">' + k + '</text>');
+      }
+
+      svg.innerHTML = out.join("");
+    }
+
+    /* ==================== MODULE 4: PARTITION (HOARE), QUICKSORT, QUICKSELECT ==================== */
+    var M4_CODES = {
+      partition: [
+        "Partition(A, ℓ, r)  // A[ℓ..r-1], r - ℓ ≥ 2",
+        "  x ← pivot(A, ℓ, r) ; i ← ℓ - 1 ; j ← r",
+        "  repeat forever",
+        "    do i ← i + 1 until A[i] ≥ x",
+        "    do j ← j - 1 until A[j] ≤ x",
+        "    if j ≤ i then return i + (i = ℓ)",
+        "    A[i] ↔ A[j]"
+      ],
+      quicksort: [
+        "QuickSort(A, ℓ, r)",
+        "  if r - ℓ > 1 then",
+        "    p ← Partition(A, ℓ, r)     // Θ(n)",
+        "    QuickSort(A, ℓ, p)         // taille L = p - ℓ",
+        "    QuickSort(A, p, r)         // taille n - L",
+        "Partition(A, ℓ, r) :",
+        "  murs i++, j-- puis swap ; renvoie i + (i = ℓ)"
+      ],
+      quickselect: [
+        "QuickSelectRec(A, ℓ, r, k)  // rang relatif k",
+        "  if r - ℓ = 1 then return A[ℓ]",
+        "  p ← Partition(A, ℓ, r)     // Θ(n)",
+        "  L ← p - ℓ",
+        "  if k < L then",
+        "    return QuickSelectRec(A, ℓ, p, k)",
+        "  else return QuickSelectRec(A, p, r, k - L)"
+      ]
+    };
+
+    function pickPivotIndex(items, l, r, rule) {
+      if (rule === "last") return r - 1;
+      if (rule === "med3" && r - l >= 3) {
+        var mid = Math.floor((l + r) / 2);
+        var a = items[l].v, b = items[mid].v, c = items[r - 1].v;
+        if ((a <= b && b <= c) || (c <= b && b <= a)) return mid;
+        if ((b <= a && a <= c) || (c <= a && a <= b)) return l;
+        return r - 1;
+      }
+      return l;
+    }
+
+    function genQuick(input, mode, pivotRule, targetK) {
+      var items = input.map(function (v, idx) { return { v: v, id: idx }; });
+      var n = items.length;
+      var kTarget = Math.max(0, Math.min(n - 1, targetK));
+      var steps = [];
+      var comps = 0, swaps = 0, partCalls = 0, maxDepth = 0;
+      var sortedFlags = new Array(n).fill(false);
+
+      function snap() { return items.map(function (o) { return { v: o.v, id: o.id }; }); }
+
+      function runPartition(l, r, stack, extraVars) {
+        partCalls++;
+        var pivIdx = pickPivotIndex(items, l, r, pivotRule);
+        var x = items[pivIdx].v;
+        var pivId = items[pivIdx].id;
+        var i = l - 1, j = r;
+
+        var ruleLabel = pivotRule === "med3" ? "Median-of-3" : (pivotRule === "last" ? "A[r-1]" : "A[ℓ]");
+        steps.push({
+          mode: mode, items: snap(), range: [l, r], i: i, j: j, cutP: -1,
+          pivotVal: x, pivotId: pivId, swapPair: null, sorted: sortedFlags.slice(),
+          stack: stack.slice(), foundIdx: -1,
+          line: mode === "partition" ? 2 : (mode === "quicksort" ? 3 : 3),
+          tag: "PIVOT x=" + x,
+          comps: comps, swaps: swaps, partCalls: partCalls, maxDepth: maxDepth,
+          vars: Object.assign({ "ℓ": l, r: r, x: x, règle: ruleLabel }, extraVars || {}),
+          msg: "<code>Partition(A, " + l + ", " + r + ")</code> : pivot <strong>x = " + x + "</strong> (★ suivi en violet, choisi par " + ruleLabel + "). Murs initialisés à <code>i = " + i + "</code> et <code>j = " + j + "</code>."
+        });
+
+        while (true) {
+          do { i++; comps++; } while (items[i].v < x);
+          do { j--; comps++; } while (items[j].v > x);
+
+          steps.push({
+            mode: mode, items: snap(), range: [l, r], i: i, j: j, cutP: -1,
+            pivotVal: x, pivotId: pivId, swapPair: null, sorted: sortedFlags.slice(),
+            stack: stack.slice(), foundIdx: -1,
+            line: mode === "partition" ? 5 : 7,
+            tag: "MURS i, j",
+            comps: comps, swaps: swaps, partCalls: partCalls, maxDepth: maxDepth,
+            vars: Object.assign({ x: x, i: i, "A[i]": items[i].v, j: j, "A[j]": items[j].v }, extraVars || {}),
+            msg: "<code>i</code> s'arrête en <strong>" + i + "</strong> (<code>A[" + i + "]=" + items[i].v + " ≥ " + x + "</code>), <code>j</code> s'arrête en <strong>" + j + "</strong> (<code>A[" + j + "]=" + items[j].v + " ≤ " + x + "</code>)." +
+              (j <= i ? " <strong>Croisement (j ≤ i) !</strong>" : " Comme <code>i &lt; j</code>, on les échange.")
+          });
+
+          if (j <= i) {
+            var p = i + (i === l ? 1 : 0);
+            var pivFinalPos = -1;
+            for (var q = l; q < r; q++) if (items[q].id === pivId) pivFinalPos = q;
+            var wherePiv = pivFinalPos < p ? ("dans la partie GAUCHE A[" + l + ".." + (p - 1) + "]") : ("dans la partie DROITE A[" + p + ".." + (r - 1) + "]");
+            steps.push({
+              mode: mode, items: snap(), range: [l, r], i: i, j: j, cutP: p,
+              pivotVal: x, pivotId: pivId, swapPair: null, sorted: sortedFlags.slice(),
+              stack: stack.slice(), foundIdx: -1,
+              line: mode === "partition" ? 6 : (mode === "quicksort" ? 3 : 4),
+              tag: "RETOUR p=" + p,
+              comps: comps, swaps: swaps, partCalls: partCalls, maxDepth: maxDepth,
+              vars: Object.assign({ p: p, L: p - l, "n-L": r - p, "pos(★)": pivFinalPos }, extraVars || {}),
+              msg: "Renvoie <strong>p = " + p + "</strong> (coupe L = " + (p - l) + " / " + (r - p) + "). Remarque : le pivot ★ <code>" + x + "</code> a fini en <code>A[" + pivFinalPos + "]</code> (" + wherePiv + ") !"
+            });
+            return p;
+          }
+
+          var tmp = items[i]; items[i] = items[j]; items[j] = tmp;
+          swaps++;
+          steps.push({
+            mode: mode, items: snap(), range: [l, r], i: i, j: j, cutP: -1,
+            pivotVal: x, pivotId: pivId, swapPair: [i, j], sorted: sortedFlags.slice(),
+            stack: stack.slice(), foundIdx: -1,
+            line: mode === "partition" ? 7 : 7,
+            tag: "ÉCHANGE",
+            comps: comps, swaps: swaps, partCalls: partCalls, maxDepth: maxDepth,
+            vars: Object.assign({ x: x, i: i, j: j }, extraVars || {}),
+            msg: "Échange <code>A[" + i + "] ↔ A[" + j + "]</code> : <strong>" + items[i].v + "</strong> passe à gauche, <strong>" + items[j].v + "</strong> passe à droite."
+          });
+        }
+      }
+
+      if (mode === "partition") {
+        runPartition(0, n, ["Partition(0," + n + ")"]);
+        return steps;
+      }
+
+      if (mode === "quicksort") {
+        function qs(l, r, stack) {
+          var curStack = stack.concat(["QS(" + l + "," + r + ")"]);
+          if (curStack.length > maxDepth) maxDepth = curStack.length;
+          if (r - l <= 1) {
+            if (l < n) sortedFlags[l] = true;
+            steps.push({
+              mode: mode, items: snap(), range: [l, r], i: -1, j: -1, cutP: -1,
+              pivotVal: null, pivotId: -1, swapPair: null, sorted: sortedFlags.slice(),
+              stack: curStack, foundIdx: -1, line: 2, tag: "BASE",
+              comps: comps, swaps: swaps, partCalls: partCalls, maxDepth: maxDepth,
+              vars: { "ℓ": l, r: r },
+              msg: "Sous-tableau <code>A[" + l + ".." + l + "]</code> de taille 1 : déjà en place !"
+            });
+            return;
+          }
+          var p = runPartition(l, r, curStack);
+          qs(l, p, curStack);
+          qs(p, r, curStack);
+        }
+        qs(0, n, []);
+        steps.push({
+          mode: mode, items: snap(), range: [0, n], i: -1, j: -1, cutP: -1,
+          pivotVal: null, pivotId: -1, swapPair: null, sorted: new Array(n).fill(true),
+          stack: [], foundIdx: -1, line: 1, tag: "TRIÉ",
+          comps: comps, swaps: swaps, partCalls: partCalls, maxDepth: maxDepth,
+          vars: { n: n, partitions: partCalls, profondeur_max: maxDepth },
+          msg: "<code>QuickSort</code> terminé ! <strong>" + comps + "</strong> comparaisons, <strong>" + swaps + "</strong> échanges, profondeur de pile max = <strong>" + maxDepth + "</strong>."
+        });
+        return steps;
+      }
+
+      // QuickSelect
+      var l = 0, r = n, kRel = kTarget;
+      var qStack = [];
+      while (true) {
+        qStack.push("QSel(" + l + "," + r + ", k=" + kRel + ")");
+        if (qStack.length > maxDepth) maxDepth = qStack.length;
+        if (r - l === 1) {
+          var isSorted = true;
+          for (var s = 1; s < n; s++) if (items[s - 1].v > items[s].v) isSorted = false;
+          var partOk = true;
+          for (var s1 = 0; s1 < kTarget; s1++) if (items[s1].v > items[kTarget].v) partOk = false;
+          for (var s2 = kTarget + 1; s2 < n; s2++) if (items[s2].v < items[kTarget].v) partOk = false;
+
+          steps.push({
+            mode: mode, items: snap(), range: [l, r], i: -1, j: -1, cutP: -1,
+            pivotVal: null, pivotId: -1, swapPair: null, sorted: sortedFlags.slice(),
+            stack: qStack.slice(), foundIdx: l, targetK: kTarget,
+            finalCheck: { isSorted: isSorted, partOk: partOk, val: items[l].v },
+            line: 2, tag: "TROUVÉ !",
+            comps: comps, swaps: swaps, partCalls: partCalls, maxDepth: maxDepth,
+            vars: { "rang k": kTarget, "A[k]": items[l].v, "trié ?": isSorted ? "Oui" : "Non", "partitionné ?": partOk ? "Oui" : "Non" },
+            msg: "<strong>Valeur de rang k=" + kTarget + " trouvée : A[" + l + "] = " + items[l].v + " !</strong> Observe le tableau final : il " + (isSorted ? "est trié" : "<strong>n'est PAS trié</strong>") + ", mais <code>A[0.." + (kTarget - 1) + "] ≤ " + items[l].v + " ≤ A[" + (kTarget + 1) + ".." + (n - 1) + "]</code> est garanti !"
+          });
+          break;
+        }
+
+        var p = runPartition(l, r, qStack, { "k_rel": kRel, "k_global": kTarget });
+        var L = p - l;
+        if (kRel < L) {
+          steps.push({
+            mode: mode, items: snap(), range: [l, p], i: -1, j: -1, cutP: p,
+            pivotVal: null, pivotId: -1, swapPair: null, sorted: sortedFlags.slice(),
+            stack: qStack.slice(), foundIdx: -1, targetK: kTarget,
+            line: 6, tag: "GARDER GAUCHE",
+            comps: comps, swaps: swaps, partCalls: partCalls, maxDepth: maxDepth,
+            vars: { k_rel: kRel, L: L, next: "[" + l + ".." + p + "[" },
+            msg: "<code>k = " + kRel + " &lt; L = " + L + "</code> : on <strong>jette toute la droite</strong> <code>A[" + p + ".." + (r - 1) + "]</code> et on repart sur <code>A[" + l + ".." + (p - 1) + "]</code> avec le même rang <code>k = " + kRel + "</code>."
+          });
+          r = p;
+        } else {
+          var newK = kRel - L;
+          steps.push({
+            mode: mode, items: snap(), range: [p, r], i: -1, j: -1, cutP: p,
+            pivotVal: null, pivotId: -1, swapPair: null, sorted: sortedFlags.slice(),
+            stack: qStack.slice(), foundIdx: -1, targetK: kTarget,
+            line: 7, tag: "GARDER DROITE",
+            comps: comps, swaps: swaps, partCalls: partCalls, maxDepth: maxDepth,
+            vars: { k_rel: kRel, L: L, "k - L": newK, next: "[" + p + ".." + r + "[" },
+            msg: "<code>k = " + kRel + " ≥ L = " + L + "</code> : on <strong>jette toute la gauche</strong> <code>A[" + l + ".." + (p - 1) + "]</code> et on repart sur <code>A[" + p + ".." + (r - 1) + "]</code> avec le rang ajusté <code>k - L = " + newK + "</code>."
+          });
+          l = p;
+          kRel = newK;
+        }
+      }
+      return steps;
+    }
+
+    function renderM4SVG(svg, st) {
+      var items = st.items, n = items.length;
+      var W = 760, baseY = 220, topY = 56;
+      var padL = 28, padR = 28;
+      var slot = (W - padL - padR) / n;
+      var barW = Math.min(54, slot * 0.72);
+      var maxV = Math.max.apply(null, items.map(function (o) { return o.v; }).concat([10]));
+      var out = [];
+
+      out.push('<line x1="' + padL + '" y1="' + baseY + '" x2="' + (W - padR) + '" y2="' + baseY + '" stroke="var(--border-strong)" stroke-width="1.5"/>');
+
+      // Active range frame
+      if (st.range) {
+        var rx1 = padL + st.range[0] * slot + 1;
+        var rx2 = padL + st.range[1] * slot - 1;
+        out.push('<rect x="' + rx1.toFixed(1) + '" y="36" width="' + Math.max(10, rx2 - rx1).toFixed(1) + '" height="' + (baseY - 34) + '" rx="7" fill="var(--vis-active-bg)" opacity="0.18" stroke="var(--vis-active)" stroke-dasharray="4,3"/>');
+      }
+
+      if (st.pivotVal !== null) {
+        out.push('<rect x="' + (W - 154) + '" y="6" width="128" height="24" rx="5" fill="var(--vis-pivot-bg)" stroke="var(--vis-pivot)"/>');
+        out.push('<text x="' + (W - 90) + '" y="22" text-anchor="middle" font-family="var(--font-mono)" font-size="12" font-weight="600" fill="var(--vis-pivot)">★ pivot x = ' + st.pivotVal + '</text>');
+      }
+
+      // Cut line p
+      if (st.cutP >= 0) {
+        var px = padL + st.cutP * slot;
+        out.push('<line x1="' + px.toFixed(1) + '" y1="30" x2="' + px.toFixed(1) + '" y2="' + (baseY + 26) + '" stroke="var(--vis-swap)" stroke-width="2.6" stroke-dasharray="6,3"/>');
+        out.push('<text x="' + px.toFixed(1) + '" y="24" text-anchor="middle" font-family="var(--font-mono)" font-size="12" font-weight="700" fill="var(--vis-swap)">coupe p = ' + st.cutP + '</text>');
+      }
+
+      for (var idx = 0; idx < n; idx++) {
+        var it = items[idx];
+        var cx = padL + idx * slot + slot / 2;
+        var bh = Math.max(22, Math.round((it.v / maxV) * (baseY - topY - 12)));
+        var x = cx - barW / 2;
+        var y = baseY - bh;
+
+        var inRange = st.range && idx >= st.range[0] && idx < st.range[1];
+        var fill = "var(--vis-default-bg)", stroke = "var(--vis-default)", op = "1";
+
+        if (st.mode === "quickselect" && !inRange && st.foundIdx < 0) {
+          fill = "var(--vis-dim)"; stroke = "var(--border-strong)"; op = "0.42";
+        }
+        if (st.sorted && st.sorted[idx]) {
+          fill = "var(--vis-sorted-bg)"; stroke = "var(--vis-sorted)"; op = "1";
+        }
+        if (st.cutP >= 0 && inRange) {
+          if (idx < st.cutP) { fill = "var(--vis-sorted-bg)"; stroke = "var(--vis-sorted)"; }
+          else { fill = "var(--vis-compare-bg)"; stroke = "var(--vis-compare)"; }
+        }
+        if (idx === st.i || idx === st.j) {
+          fill = "var(--vis-compare-bg)"; stroke = "var(--vis-compare)"; op = "1";
+        }
+        if (st.swapPair && (idx === st.swapPair[0] || idx === st.swapPair[1])) {
+          fill = "var(--vis-swap-bg)"; stroke = "var(--vis-swap)"; op = "1";
+        }
+        if (it.id === st.pivotId) {
+          stroke = "var(--vis-pivot)";
+        }
+        if (idx === st.foundIdx) {
+          fill = "var(--vis-sorted-bg)"; stroke = "var(--vis-sorted)"; op = "1";
+        }
+
+        out.push('<g opacity="' + op + '">');
+        out.push('<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + bh + '" rx="5" fill="' + fill + '" stroke="' + stroke + '" stroke-width="' + (it.id === st.pivotId || idx === st.foundIdx ? "2.6" : "1.8") + '"/>');
+        out.push('<text x="' + cx.toFixed(1) + '" y="' + (y - 6).toFixed(1) + '" text-anchor="middle" font-family="var(--font-mono)" font-size="12.5" font-weight="600" fill="var(--ink)">' + it.v + '</text>');
+        if (it.id === st.pivotId) {
+          out.push('<text x="' + cx.toFixed(1) + '" y="' + (y + 15).toFixed(1) + '" text-anchor="middle" font-size="12" fill="var(--vis-pivot)">★</text>');
+        }
+        out.push('<text x="' + cx.toFixed(1) + '" y="' + (baseY + 16) + '" text-anchor="middle" font-family="var(--font-mono)" font-size="11" fill="var(--muted)">' + idx + '</text>');
+
+        var ptr = [];
+        if (idx === st.i) ptr.push("i→");
+        if (idx === st.j) ptr.push("←j");
+        if (idx === st.foundIdx) ptr.push("A[k]");
+        if (ptr.length) {
+          out.push('<text x="' + cx.toFixed(1) + '" y="' + (baseY + 35) + '" text-anchor="middle" font-family="var(--font-mono)" font-size="12" font-weight="700" fill="' + (idx === st.foundIdx ? "var(--vis-sorted)" : "var(--vis-swap)") + '">' + ptr.join(" ") + '</text>');
+        }
+        out.push('</g>');
+      }
+
+      svg.innerHTML = out.join("");
+    }
+
+    /* ==================== MODULE 5: LINEARSELECT (MEDIAN OF MEDIANS) ==================== */
+    var M5_CODE = [
+      "LinearSelect(A, n, k)  // groupes de taille g",
+      "  1. Découper A en ⌈n/g⌉ groupes de g valeurs",
+      "     et trier chaque groupe localement    [Θ(n)]",
+      "  2. Trouver la médiane x des médianes    [T(⌈n/g⌉)]",
+      "     → garantit ≥ (g+1)/(4g)·n élém. ≤ x et ≥ x",
+      "  3. Partitionner A autour du pivot x     [Θ(n)]",
+      "  4. Récurser sur le côté contenant k     [≤ T((3g-1)/(4g)·n)]"
+    ];
+
+    function genLinearSelect(input, g, targetK) {
+      var arr = input.slice();
+      var k = Math.max(0, Math.min(arr.length - 1, targetK));
+      var steps = [];
+      var round = 1;
+      var cur = arr.slice();
+      var curK = k;
+
+      while (true) {
+        var n = cur.length;
+        if (n <= g) {
+          var sortedEnd = cur.slice().sort(function (a, b) { return a - b; });
+          steps.push({
+            g: g, round: round, phase: "done", n: n, k: curK, globalK: k,
+            cols: [sortedEnd], medRow: Math.floor((n - 1) / 2), pivotCol: -1, pivotVal: sortedEnd[curK],
+            leCount: curK, geCount: n - 1 - curK, remaining: 1,
+            line: 1, tag: "TROUVÉ",
+            vars: { tour: round, n: n, k: curK, résultat: sortedEnd[curK] },
+            msg: "Cas de base (<code>n = " + n + " ≤ g</code>) : tri direct → la valeur de rang global <code>k = " + k + "</code> est exactement <strong>" + sortedEnd[curK] + "</strong> !"
+          });
+          break;
+        }
+
+        // Step 1: raw groups
+        var colsRaw = [];
+        for (var i = 0; i < n; i += g) colsRaw.push(cur.slice(i, i + g));
+        var nbG = colsRaw.length;
+        var medRow = Math.floor(g / 2);
+
+        steps.push({
+          g: g, round: round, phase: "groups", n: n, k: curK, globalK: k,
+          cols: colsRaw, medRow: medRow, pivotCol: -1, pivotVal: null,
+          leCount: 0, geCount: 0, remaining: n,
+          line: 2, tag: "TOUR " + round + " · ÉTAPE 1",
+          vars: { tour: round, n: n, g: g, groupes: nbG, k_rel: curK },
+          msg: "Tour " + round + " : on découpe les <strong>" + n + "</strong> éléments en <strong>" + nbG + "</strong> colonnes de taille " + g + "."
+        });
+
+        // Step 2: sort each column ascending (bottom to top visually)
+        var colsSorted = colsRaw.map(function (col) {
+          return col.slice().sort(function (a, b) { return a - b; });
+        });
+        steps.push({
+          g: g, round: round, phase: "sortedCols", n: n, k: curK, globalK: k,
+          cols: colsSorted, medRow: medRow, pivotCol: -1, pivotVal: null,
+          leCount: 0, geCount: 0, remaining: n,
+          line: 3, tag: "TOUR " + round + " · TRI LOCAL",
+          vars: { groupes: nbG, coût_local: "Θ(n)" },
+          msg: "Chaque colonne de " + g + " éléments est triée du bas vers le haut (coût Θ(1) par colonne ⇒ Θ(n)). La ligne centrale contient les <strong>" + nbG + " médianes</strong>."
+        });
+
+        // Step 3: reorder columns by their median to reveal median-of-medians x
+        var colsByMed = colsSorted.slice().sort(function (c1, c2) {
+          var m1 = c1[Math.floor((c1.length - 1) / 2)];
+          var m2 = c2[Math.floor((c2.length - 1) / 2)];
+          return m1 - m2;
+        });
+        var pivotCol = Math.floor((nbG - 1) / 2);
+        var pivColArr = colsByMed[pivotCol];
+        var x = pivColArr[Math.floor((pivColArr.length - 1) / 2)];
+
+        steps.push({
+          g: g, round: round, phase: "medians", n: n, k: curK, globalK: k,
+          cols: colsByMed, medRow: medRow, pivotCol: pivotCol, pivotVal: x,
+          leCount: 0, geCount: 0, remaining: n,
+          line: 4, tag: "TOUR " + round + " · PIVOT x=" + x,
+          vars: { "⌈n/g⌉": nbG, pivot_x: x },
+          msg: "Appel récursif <code>T(" + nbG + ")</code> sur la ligne des médianes : la <strong>médiane des médianes</strong> est <strong>x = " + x + "</strong> (colonnes classées de gauche à droite par leur médiane)."
+        });
+
+        // Step 4: count guaranteed lower-left (<= x) and upper-right (>= x)
+        var leGuar = 0, geGuar = 0;
+        for (var c = 0; c < nbG; c++) {
+          var col = colsByMed[c];
+          var mIdx = Math.floor((col.length - 1) / 2);
+          for (var r = 0; r < col.length; r++) {
+            if (c <= pivotCol && r <= mIdx) leGuar++;
+            if (c >= pivotCol && r >= mIdx) geGuar++;
+          }
+        }
+        var theoElim = Math.floor(((g + 1) / (4 * g)) * n);
+        steps.push({
+          g: g, round: round, phase: "zones", n: n, k: curK, globalK: k,
+          cols: colsByMed, medRow: medRow, pivotCol: pivotCol, pivotVal: x,
+          leCount: leGuar, geCount: geGuar, remaining: n - Math.min(leGuar, geGuar),
+          line: 5, tag: "TOUR " + round + " · GARANTIE",
+          vars: { "garantis ≤ x": leGuar, "garantis ≥ x": geGuar, "borne (g+1)/4g·n": "≈" + theoElim },
+          msg: "<strong>Preuve géométrique :</strong> le rectangle vert garantit <strong>" + leGuar + "</strong> valeurs ≤ " + x + " et le rouge garantit <strong>" + geGuar + "</strong> valeurs ≥ " + x + " (fraction théorique : " + (g + 1) + "/" + (4 * g) + " ≈ " + Math.round(100 * (g + 1) / (4 * g)) + "%)."
+        });
+
+        // Step 5: actual partition around x
+        var less = [], eq = [], greater = [];
+        for (var u = 0; u < n; u++) {
+          if (cur[u] < x) less.push(cur[u]);
+          else if (cur[u] > x) greater.push(cur[u]);
+          else eq.push(cur[u]);
+        }
+
+        if (curK >= less.length && curK < less.length + eq.length) {
+          steps.push({
+            g: g, round: round, phase: "partition", n: n, k: curK, globalK: k,
+            cols: colsByMed, medRow: medRow, pivotCol: pivotCol, pivotVal: x,
+            leCount: less.length, geCount: greater.length, remaining: 1,
+            partInfo: { less: less.length, eq: eq.length, greater: greater.length, side: "exact" },
+            line: 6, tag: "TROUVÉ !",
+            vars: { "< x": less.length, "= x": eq.length, "> x": greater.length, résultat: x },
+            msg: "Partition réelle autour de <strong>x = " + x + "</strong> : <code>" + less.length + "</code> éléments &lt; x. Comme <code>k = " + curK + "</code> tombe exactement sur <strong>x</strong>, la réponse est <strong>" + x + "</strong> !"
+          });
+          break;
+        }
+
+        var nextArr, nextK, sideLabel;
+        if (curK < less.length) {
+          nextArr = less;
+          nextK = curK;
+          sideLabel = "GAUCHE (< x)";
+        } else {
+          nextArr = greater;
+          nextK = curK - less.length - eq.length;
+          sideLabel = "DROITE (> x)";
+        }
+        var maxAllowed = Math.ceil(((3 * g - 1) / (4 * g)) * n);
+        steps.push({
+          g: g, round: round, phase: "partition", n: n, k: curK, globalK: k,
+          cols: colsByMed, medRow: medRow, pivotCol: pivotCol, pivotVal: x,
+          leCount: less.length, geCount: greater.length, remaining: nextArr.length,
+          partInfo: { less: less.length, eq: eq.length, greater: greater.length, side: sideLabel },
+          line: 7, tag: "TOUR " + round + " → " + sideLabel,
+          vars: { "< x": less.length, "> x": greater.length, "n'": nextArr.length, "max (3g-1)/4g": maxAllowed },
+          msg: "Partition autour de <strong>x = " + x + "</strong> : " + less.length + " à gauche, " + greater.length + " à droite. On garde <strong>" + sideLabel + "</strong> : taille réduite de <strong>" + n + " → " + nextArr.length + "</strong> (borne pire cas ≤ " + maxAllowed + ")."
+        });
+
+        cur = nextArr;
+        curK = nextK;
+        round++;
+        if (round > 12) break;
+      }
+      return steps;
+    }
+
+    function renderM5SVG(svg, st) {
+      var cols = st.cols;
+      var nbG = cols.length;
+      var g = st.g;
+      var W = 760, H = 340;
+      var out = [];
+
+      if (st.phase === "done") {
+        // Simple sorted bar row for base case
+        var arr = cols[0];
+        var slot = Math.min(82, (W - 80) / Math.max(1, arr.length));
+        var startX = (W - slot * arr.length) / 2;
+        out.push('<text x="' + (W / 2) + '" y="96" text-anchor="middle" font-family="var(--font-sans)" font-size="14" font-weight="600" fill="var(--ink)">Cas de base trié (n = ' + arr.length + ' ≤ g = ' + g + ')</text>');
+        for (var i = 0; i < arr.length; i++) {
+          var x = startX + i * slot + 6;
+          var isAns = i === st.k;
+          out.push('<rect x="' + x.toFixed(1) + '" y="128" width="' + (slot - 12).toFixed(1) + '" height="54" rx="8" fill="' + (isAns ? "var(--vis-sorted-bg)" : "var(--surface-2)") + '" stroke="' + (isAns ? "var(--vis-sorted)" : "var(--border-strong)") + '" stroke-width="' + (isAns ? "2.6" : "1.5") + '"/>');
+          out.push('<text x="' + (x + (slot - 12) / 2).toFixed(1) + '" y="161" text-anchor="middle" font-family="var(--font-mono)" font-size="16" font-weight="700" fill="var(--ink)">' + arr[i] + '</text>');
+          out.push('<text x="' + (x + (slot - 12) / 2).toFixed(1) + '" y="202" text-anchor="middle" font-family="var(--font-mono)" font-size="11.5" fill="' + (isAns ? "var(--vis-sorted)" : "var(--muted)") + '">' + (isAns ? "rang k=" + st.globalK + " ✓" : "rel=" + i) + '</text>');
+        }
+        svg.innerHTML = out.join("");
+        return;
+      }
+
+      // Grid layout: columns left to right, rows bottom (r=0 smallest) to top (r=g-1 largest)
+      var colSpacing = Math.min(76, (W - 110) / Math.max(1, nbG));
+      var rowSpacing = Math.min(40, 245 / g);
+      var gridW = (nbG - 1) * colSpacing;
+      var startX = (W - gridW) / 2;
+      var bottomY = H - 48;
+      var rad = g === 7 ? 14 : 16;
+
+      // Subtle axes caption
+      if (st.phase !== "groups") {
+        out.push('<text x="16" y="24" font-family="var(--font-sans)" font-size="11.5" fill="var(--muted)">↑ Croissant dans chaque colonne</text>');
+      }
+      if (st.phase === "medians" || st.phase === "zones" || st.phase === "partition") {
+        out.push('<text x="' + (W - 16) + '" y="24" text-anchor="end" font-family="var(--font-sans)" font-size="11.5" fill="var(--muted)">Médianes croissantes →</text>');
+      }
+
+      // Shaded guaranteed rectangles in zones / partition phases
+      if ((st.phase === "zones" || st.phase === "partition") && st.pivotCol >= 0) {
+        var medY = bottomY - st.medRow * rowSpacing;
+        var pivX = startX + st.pivotCol * colSpacing;
+        // Lower-left (<= x)
+        var llX = startX - rad - 8;
+        var llY = medY - rad - 6;
+        var llW = (pivX - startX) + 2 * (rad + 8);
+        var llH = (bottomY - medY) + 2 * (rad + 6);
+        out.push('<rect x="' + llX.toFixed(1) + '" y="' + llY.toFixed(1) + '" width="' + llW.toFixed(1) + '" height="' + llH.toFixed(1) + '" rx="10" fill="var(--vis-sorted-bg)" opacity="0.45" stroke="var(--vis-sorted)" stroke-width="1.5" stroke-dasharray="5,3"/>');
+
+        // Upper-right (>= x)
+        var topY = bottomY - (g - 1) * rowSpacing;
+        var urX = pivX - rad - 8;
+        var urY = topY - rad - 6;
+        var urW = ((nbG - 1 - st.pivotCol) * colSpacing) + 2 * (rad + 8);
+        var urH = (medY - topY) + 2 * (rad + 6);
+        out.push('<rect x="' + urX.toFixed(1) + '" y="' + urY.toFixed(1) + '" width="' + urW.toFixed(1) + '" height="' + urH.toFixed(1) + '" rx="10" fill="var(--vis-swap-bg)" opacity="0.42" stroke="var(--vis-swap)" stroke-width="1.5" stroke-dasharray="5,3"/>');
+      }
+
+      // Draw columns and vertical order arrows
+      for (var c = 0; c < nbG; c++) {
+        var col = cols[c];
+        var cx = startX + c * colSpacing;
+        var mIdx = Math.floor((col.length - 1) / 2);
+
+        if (st.phase !== "groups") {
+          for (var e = 0; e < col.length - 1; e++) {
+            var y1 = bottomY - e * rowSpacing - rad;
+            var y2 = bottomY - (e + 1) * rowSpacing + rad;
+            out.push('<line x1="' + cx.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + cx.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="var(--border-strong)" stroke-width="1.3"/>');
+          }
+        }
+
+        // Horizontal median links
+        if ((st.phase === "medians" || st.phase === "zones" || st.phase === "partition") && c < nbG - 1) {
+          var ny1 = bottomY - mIdx * rowSpacing;
+          var nextM = Math.floor((cols[c + 1].length - 1) / 2);
+          var ny2 = bottomY - nextM * rowSpacing;
+          out.push('<line x1="' + (cx + rad).toFixed(1) + '" y1="' + ny1.toFixed(1) + '" x2="' + (cx + colSpacing - rad).toFixed(1) + '" y2="' + ny2.toFixed(1) + '" stroke="var(--vis-active)" stroke-width="1.6"/>');
+        }
+
+        for (var r = 0; r < col.length; r++) {
+          var cy = bottomY - r * rowSpacing;
+          var isMed = (r === mIdx) && (st.phase !== "groups");
+          var isPiv = (c === st.pivotCol && r === mIdx && st.pivotVal !== null);
+          var inLE = (st.phase === "zones" || st.phase === "partition") && (c <= st.pivotCol && r <= mIdx);
+          var inGE = (st.phase === "zones" || st.phase === "partition") && (c >= st.pivotCol && r >= mIdx);
+
+          var fill = "var(--surface)", stroke = "var(--border-strong)";
+          if (isMed) { fill = "var(--vis-active-bg)"; stroke = "var(--vis-active)"; }
+          if (inLE) { fill = "var(--vis-sorted-bg)"; stroke = "var(--vis-sorted)"; }
+          if (inGE) { fill = "var(--vis-swap-bg)"; stroke = "var(--vis-swap)"; }
+          if (isPiv) { fill = "var(--vis-pivot-bg)"; stroke = "var(--vis-pivot)"; }
+
+          out.push('<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="' + rad + '" fill="' + fill + '" stroke="' + stroke + '" stroke-width="' + (isPiv ? "2.8" : (isMed ? "2" : "1.4")) + '"/>');
+          out.push('<text x="' + cx.toFixed(1) + '" y="' + (cy + 4.5).toFixed(1) + '" text-anchor="middle" font-family="var(--font-mono)" font-size="' + (g === 7 ? "10.5" : "11.5") + '" font-weight="' + (isPiv || isMed ? "700" : "500") + '" fill="var(--ink)">' + col[r] + '</text>');
+        }
+
+        out.push('<text x="' + cx.toFixed(1) + '" y="' + (bottomY + 26) + '" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" fill="var(--muted)">G' + (c + 1) + '</text>');
+      }
+
+      svg.innerHTML = out.join("");
+    }
+
+    /* ==================== WIRING ALL 5 MODULES ==================== */
+    var players = {};
+    var activeTab = "m1";
+
+    // ----- M1 Wiring -----
+    var m1State = { algo: "selection", n: 10, preset: "random", arr: makeDistinctArray(10, "random"), target: 42 };
+    players.m1 = createPlayer("m1", function (st) {
+      renderM1SVG($("#m1-svg"), st);
+      renderCodeBlock($("#m1-code"), M1_CODES[st.algo], st.line);
+      renderVars($("#m1-vars"), st.vars);
+      setMsg($("#m1-msg"), st.tag, st.msg);
+
+      var n = st.arr.length;
+      if (st.algo === "selection") {
+        $("#m1-code-title").textContent = "Pseudo-code — SelectionSort(A, n)";
+        renderMetrics($("#m1-metrics"), [
+          { label: "Comparaisons", val: st.comps, sub: "Théorique exact : " + (n * (n - 1) / 2) },
+          { label: "Échanges", val: st.swaps, sub: "Théorique exact : " + (n - 1) },
+          { label: "Triés", val: st.sortedUntil + " / " + n, sub: "Zone A[0..i-1]" }
+        ]);
+        $("#m1-formula").innerHTML =
+          '<p style="margin:0 0 6px;">Pour <code>n = ' + n + '</code>, le nombre de comparaisons ne dépend <strong>jamais</strong> des données :</p>' +
+          '<div class="formula-display">' + mathSpan("\\sum_{i=0}^{" + (n - 2) + "} (" + n + "-1-i) = \\frac{" + n + "\\cdot " + (n - 1) + "}{2} = " + (n * (n - 1) / 2), "n(n-1)/2 = " + (n * (n - 1) / 2), true) + '</div>' +
+          '<p style="margin:0;color:var(--muted);font-size:12.5px;">Échanges : exactement ' + mathSpan("n - 1 = " + (n - 1), "n - 1") + '. Complexité : ' + mathSpan("\\Theta(n^2)", "Θ(n²)") + ' dans tous les cas.</p>';
+      } else if (st.algo === "insertion") {
+        $("#m1-code-title").textContent = "Pseudo-code — InsertionSort(A, n)";
+        renderMetrics($("#m1-metrics"), [
+          { label: "Comparaisons clés", val: st.comps, sub: "Min " + (n - 1) + " · Max " + (n * (n - 1) / 2) },
+          { label: "Décalages", val: st.shifts, sub: "Min 0 · Max " + (n * (n - 1) / 2) },
+          { label: "Zone triée", val: st.sortedUntil + " / " + n, sub: "Invariant A[0..i-1]" }
+        ]);
+        $("#m1-formula").innerHTML =
+          '<p style="margin:0 0 6px;">Pour <code>n = ' + n + '</code>, l\'écart entre meilleur cas et pire cas est énorme :</p>' +
+          '<div class="formula-display">' + mathSpan("\\underbrace{" + (n - 1) + "}_{\\text{déjà trié } \\Theta(n)} \\;\\le\\; \\text{comp.} \\;\\le\\; \\underbrace{" + (n * (n - 1) / 2) + "}_{\\text{inversé } \\Theta(n^2)}", (n - 1) + " ≤ comp. ≤ " + (n * (n - 1) / 2), true) + '</div>' +
+          '<p style="margin:0;color:var(--muted);font-size:12.5px;">Compteur actuel : <strong>' + st.comps + '</strong> comparaisons et <strong>' + st.shifts + '</strong> décalages.</p>';
+      } else {
+        $("#m1-code-title").textContent = "Pseudo-code — BinarySearch(A, b, e, v)";
+        var maxCalls = 2 + Math.floor(Math.log2(n));
+        renderMetrics($("#m1-metrics"), [
+          { label: "Appels récursifs", val: st.calls, sub: "Pire cas : 2 + ⌊log₂ n⌋ = " + maxCalls },
+          { label: "Comparaisons", val: st.comps, sub: "Max : ⌊log₂ n⌋ + 1 = " + (Math.floor(Math.log2(n)) + 1) },
+          { label: "Zone active", val: Math.max(0, st.e - st.b) + " élém.", sub: "[" + st.b + ".." + st.e + "[" }
+        ]);
+        $("#m1-formula").innerHTML =
+          '<p style="margin:0 0 6px;">Équation au pire cas (<code>v</code> absent, <code>n = ' + n + '</code>) :</p>' +
+          '<div class="formula-display">' + mathSpan("S(" + n + ") = 2 + \\lfloor \\log_2(" + n + ") \\rfloor = 2 + " + Math.floor(Math.log2(n)) + " = " + maxCalls, "S(n) = " + maxCalls, true) + '</div>' +
+          '<p style="margin:0;color:var(--muted);font-size:12.5px;">Toujours calculer ' + mathSpan("m = b + \\lfloor (e-b)/2 \\rfloor", "b + (e-b)/2") + ' pour éviter l\'overflow de <code>b + e</code>.</p>';
+      }
+      renderMathIn($("#m1-formula"));
+    });
+
+    function updateM1Legend() {
+      var leg = $("#m1-legend");
+      if (m1State.algo === "selection") {
+        leg.innerHTML =
+          '<span class="legend-item"><span class="swatch" style="background:var(--vis-sorted);"></span>Trié <code>A[0..i-1]</code></span>' +
+          '<span class="legend-item"><span class="swatch" style="background:var(--vis-pivot);"></span>Minimum courant <code>min</code></span>' +
+          '<span class="legend-item"><span class="swatch" style="background:var(--vis-compare);"></span>Index scanné <code>j</code></span>' +
+          '<span class="legend-item"><span class="swatch" style="background:var(--vis-swap);"></span>Échange <code>A[i] ↔ A[min]</code></span>';
+      } else if (m1State.algo === "insertion") {
+        leg.innerHTML =
+          '<span class="legend-item"><span class="swatch" style="background:var(--vis-sorted);"></span>Zone triée <code>A[0..i-1]</code></span>' +
+          '<span class="legend-item"><span class="swatch" style="background:var(--vis-pivot);"></span>Emplacement de <code>key</code></span>' +
+          '<span class="legend-item"><span class="swatch" style="background:var(--vis-compare);"></span>Élément comparé <code>A[j]</code></span>' +
+          '<span class="legend-item"><span class="swatch" style="background:var(--vis-active);"></span>Clé insérée</span>';
+      } else {
+        leg.innerHTML =
+          '<span class="legend-item"><span class="swatch" style="background:var(--vis-active);"></span>Zone active <code>[b..e[</code></span>' +
+          '<span class="legend-item"><span class="swatch" style="background:var(--vis-compare);"></span>Milieu testé <code>A[m]</code></span>' +
+          '<span class="legend-item"><span class="swatch" style="background:var(--vis-sorted);"></span>Trouvé !</span>' +
+          '<span class="legend-item"><span class="swatch" style="background:var(--vis-dim);"></span>Éliminé</span>';
+      }
+    }
+
+    function rebuildM1() {
+      $("#m1-target-wrap").style.display = m1State.algo === "binary" ? "inline-flex" : "none";
+      updateM1Legend();
+      var steps;
+      if (m1State.algo === "selection") steps = genSelectionSort(m1State.arr);
+      else if (m1State.algo === "insertion") steps = genInsertionSort(m1State.arr);
+      else steps = genBinarySearch(m1State.arr, m1State.target);
+      players.m1.load(steps, 0);
+    }
+
+    $("#m1-algo-seg").addEventListener("click", function (ev) {
+      var btn = ev.target.closest("button[data-algo]");
+      if (!btn) return;
+      $$("#m1-algo-seg .seg-btn").forEach(function (b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+      m1State.algo = btn.getAttribute("data-algo");
+      if (m1State.algo === "binary") {
+        var sorted = m1State.arr.slice().sort(function (a, b) { return a - b; });
+        m1State.target = sorted[Math.floor(sorted.length * 0.65)];
+        $("#m1-target").value = m1State.target;
+      }
+      rebuildM1();
+    });
+
+    $("#m1-n").addEventListener("input", function () {
+      m1State.n = parseInt(this.value, 10);
+      $("#m1-n-val").textContent = m1State.n;
+      m1State.arr = makeDistinctArray(m1State.n, m1State.preset);
+      rebuildM1();
+    });
+
+    $("#m1-target").addEventListener("change", function () {
+      m1State.target = parseInt(this.value, 10) || 0;
+      rebuildM1();
+    });
+
+    $("#m1-presets").addEventListener("click", function (ev) {
+      var btn = ev.target.closest("button[data-preset]");
+      if (!btn) return;
+      m1State.preset = btn.getAttribute("data-preset");
+      m1State.arr = makeDistinctArray(m1State.n, m1State.preset);
+      rebuildM1();
+    });
+
+    // ----- M2 Wiring -----
+    var m2State = { n: 8, preset: "random", arr: makeDistinctArray(8, "random"), nodes: [] };
+    players.m2 = createPlayer("m2", function (st) {
+      renderM2SVGs($("#m2-arr-svg"), $("#m2-tree-svg"), st, m2State.nodes);
+      renderCodeBlock($("#m2-code"), M2_CODE, st.line);
+      renderVars($("#m2-vars"), st.vars);
+      setMsg($("#m2-msg"), st.tag, st.msg);
+      var n = st.arr.length;
+      var levels = Math.ceil(Math.log2(n));
+      renderMetrics($("#m2-metrics"), [
+        { label: "Comparaisons", val: st.comps, sub: "Borne ≤ n⌈log₂ n⌉ = " + (n * levels) },
+        { label: "Copies (A↔B)", val: st.copies, sub: "2 copies / élém. / niveau" },
+        { label: "Appels MergeSort", val: st.calls, sub: "Total arbre : " + m2State.nodes.length },
+        { label: "Étages de fusion", val: levels, sub: "⌈log₂ " + n + "⌉" }
+      ]);
+      $("#m2-formula").innerHTML =
+        '<p style="margin:0 0 6px;">Équation de récurrence (<code>n = ' + n + '</code>) :</p>' +
+        '<div class="formula-display">' + mathSpan("T(n) = 2T(n/2) + \\Theta(n) \\implies \\mathbf{\\Theta(n \\log n)}", "T(n) = 2T(n/2) + Θ(n) ⇒ Θ(n log n)", true) + '</div>' +
+        '<p style="margin:0;color:var(--muted);font-size:12.5px;">Master Theorem Cas 2 : ' + mathSpan("a=2, b=2, n^{\\log_2 2} = n = \\Theta(f(n))", "a=2, b=2") + '. Espace : ' + mathSpan("\\Theta(n)", "Θ(n)") + ' (tampon <code>B</code> alloué une fois).</p>';
+      renderMathIn($("#m2-formula"));
+    });
+
+    function rebuildM2() {
+      var res = genMergeSort(m2State.arr);
+      m2State.nodes = res.nodes;
+      players.m2.load(res.steps, 0);
+    }
+
+    $("#m2-n").addEventListener("input", function () {
+      m2State.n = parseInt(this.value, 10);
+      $("#m2-n-val").textContent = m2State.n;
+      m2State.arr = makeDistinctArray(m2State.n, m2State.preset);
+      rebuildM2();
+    });
+
+    $("#m2-presets").addEventListener("click", function (ev) {
+      var btn = ev.target.closest("button[data-preset]");
+      if (!btn) return;
+      m2State.preset = btn.getAttribute("data-preset");
+      m2State.arr = makeDistinctArray(m2State.n, m2State.preset);
+      rebuildM2();
+    });
+
+    // ----- M3 Wiring -----
+    var m3State = { mode: "build", n: 11, preset: "ascending", arr: makeDistinctArray(11, "sorted") };
+    players.m3 = createPlayer("m3", function (st) {
+      renderM3SVG($("#m3-svg"), st);
+      var codeKey = st.mode === "build" ? "build" : "sort";
+      $("#m3-code-title").textContent = st.mode === "build" ? "Pseudo-code — BuildHeap & Heapify" : "Pseudo-code — HeapSort & Heapify";
+      renderCodeBlock($("#m3-code"), M3_CODES[codeKey], st.line);
+      renderVars($("#m3-vars"), st.vars);
+      setMsg($("#m3-msg"), st.tag, st.msg);
+
+      var n = st.arr.length;
+      renderMetrics($("#m3-metrics"), [
+        { label: "Taille tas m", val: st.heapSize + " / " + n, sub: "Feuilles : ⌊m/2⌋..m-1" },
+        { label: "Comparaisons", val: st.comps, sub: "Tests A[ℓ], A[r]" },
+        { label: "Éch. BuildHeap", val: st.buildSwaps, sub: "Toujours ≤ n (" + n + ")" },
+        { label: "Éch. Extractions", val: st.sortSwaps, sub: st.mode === "build" ? "—" : "O(n log n)" }
+      ]);
+
+      // Build height breakdown table for BuildHeap
+      var maxH = Math.floor(Math.log2(n));
+      var rows = "";
+      for (var h = 1; h <= maxH; h++) {
+        var maxNodesH = Math.floor(n / Math.pow(2, h));
+        var got = st.swapsByH[h] || 0;
+        rows += '<tr><td class="mono">h = ' + h + '</td><td class="mono">≤ ' + maxNodesH + '</td><td class="mono">' + got + '</td><td class="mono">≤ ' + (maxNodesH * h) + '</td></tr>';
+      }
+      $("#m3-formula").innerHTML =
+        '<div class="formula-display">' + mathSpan("T_{\\text{BH}}(n) \\le cn \\sum_{h=1}^{\\lfloor\\log_2 n\\rfloor} \\frac{h}{2^h} \\le 2cn = \\mathbf{\\Theta(n)}", "T_BH(n) ≤ 2cn = Θ(n)", true) + '</div>' +
+        (st.mode !== "exam"
+          ? '<table class="cx-table heap-stats"><thead><tr><th>Hauteur</th><th>Nœuds</th><th>Éch. mesurés</th><th>Borne n·h/2ʰ</th></tr></thead><tbody>' + rows + '</tbody></table>'
+          : '<p style="margin:6px 0 0;color:var(--muted);font-size:12.5px;">À chaque suppression : remplacer la racine par le dernier élément <code>A[m-1]</code>, décrémenter <code>m</code>, puis réparer avec <code>Heapify(A, 0, m)</code>.</p>');
+      renderMathIn($("#m3-formula"));
+    });
+
+    function makeHeapInput(n, preset) {
+      if (preset === "ascending") return makeDistinctArray(n, "sorted");
+      if (preset === "maxheap") return makeDistinctArray(n, "reversed");
+      return makeDistinctArray(n, "random");
+    }
+
+    function rebuildM3() {
+      var isExam = m3State.mode === "exam";
+      $("#m3-n-wrap").style.display = isExam ? "none" : "inline-flex";
+      $("#m3-presets").style.display = isExam ? "none" : "inline-flex";
+      var steps = genHeap(m3State.arr, m3State.mode);
+      players.m3.load(steps, 0);
+    }
+
+    $("#m3-mode-seg").addEventListener("click", function (ev) {
+      var btn = ev.target.closest("button[data-mode]");
+      if (!btn) return;
+      $$("#m3-mode-seg .seg-btn").forEach(function (b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+      m3State.mode = btn.getAttribute("data-mode");
+      rebuildM3();
+    });
+
+    $("#m3-n").addEventListener("input", function () {
+      m3State.n = parseInt(this.value, 10);
+      $("#m3-n-val").textContent = m3State.n;
+      m3State.arr = makeHeapInput(m3State.n, m3State.preset);
+      rebuildM3();
+    });
+
+    $("#m3-presets").addEventListener("click", function (ev) {
+      var btn = ev.target.closest("button[data-preset]");
+      if (!btn) return;
+      m3State.preset = btn.getAttribute("data-preset");
+      m3State.arr = makeHeapInput(m3State.n, m3State.preset);
+      rebuildM3();
+    });
+
+    // ----- M4 Wiring -----
+    var m4State = { mode: "partition", pivotRule: "first", arr: [4, 2, 8, 7, 3, 0], k: 3 };
+    players.m4 = createPlayer("m4", function (st) {
+      renderM4SVG($("#m4-svg"), st);
+      var titles = {
+        partition: "Pseudo-code — Partition(A, ℓ, r)",
+        quicksort: "Pseudo-code — QuickSort(A, ℓ, r)",
+        quickselect: "Pseudo-code — QuickSelectRec(A, ℓ, r, k)"
+      };
+      $("#m4-code-title").textContent = titles[st.mode];
+      renderCodeBlock($("#m4-code"), M4_CODES[st.mode], st.line);
+      renderVars($("#m4-vars"), st.vars);
+      setMsg($("#m4-msg"), st.tag, st.msg);
+
+      // Call stack strip
+      var stk = $("#m4-stack");
+      if (st.stack && st.stack.length) {
+        stk.innerHTML = '<span>Pile d\'appels :</span>' + st.stack.map(function (f, i) {
+          return '<span class="stack-frame' + (i === st.stack.length - 1 ? " top" : "") + '">' + esc(f) + '</span>';
+        }).join("");
+      } else {
+        stk.innerHTML = '<span>Pile d\'appels : vide (exécution terminée)</span>';
+      }
+
+      var n = st.items.length;
+      renderMetrics($("#m4-metrics"), [
+        { label: "Comparaisons", val: st.comps, sub: "Tests A[i]<x / A[j]>x" },
+        { label: "Échanges", val: st.swaps, sub: "A[i] ↔ A[j]" },
+        { label: "Appels Partition", val: st.partCalls, sub: "Coût Θ(n) chacun" },
+        { label: "Profondeur pile", val: st.maxDepth, sub: "O(log n) moy. · O(n) pire" }
+      ]);
+
+      if (st.mode === "partition") {
+        $("#m4-formula").innerHTML =
+          '<p style="margin:0 0 6px;"><code>Partition(A, ℓ, r)</code> garantit <strong>strictement</strong> ' + mathSpan("\\ell < p < r", "ℓ < p < r") + ' grâce à <code>i + (i == ℓ)</code> :</p>' +
+          '<div class="formula-display">' + mathSpan("A[\\ell..p-1] \\le x \\le A[p..r-1] \\quad (\\text{coût } \\Theta(n))", "A[ℓ..p-1] ≤ x ≤ A[p..r-1]", true) + '</div>' +
+          '<p style="margin:0;color:var(--muted);font-size:12.5px;">Suis l\'étoile violette <strong>★</strong> : le pivot peut finir dans la partie gauche OU droite, pas forcément en <code>A[p]</code> !</p>';
+      } else if (st.mode === "quicksort") {
+        $("#m4-formula").innerHTML =
+          '<div class="formula-display">' + mathSpan("T_{QS}(n) = T_{QS}(L) + T_{QS}(n-L) + \\Theta(n)", "T(n) = T(L) + T(n-L) + Θ(n)", true) + '</div>' +
+          '<p style="margin:0;color:var(--muted);font-size:12.5px;">Compare le préréglage <em>Déjà trié</em> avec pivot <code>A[ℓ]</code> (profondeur <strong>' + n + '</strong>, ' + mathSpan("\\Theta(n^2)", "Θ(n²)") + ') vs <code>Median-of-3</code> (profondeur ' + mathSpan("O(\\log n)", "O(log n)") + ') !</p>';
+      } else {
+        var extra = "";
+        if (st.finalCheck) {
+          extra = '<div class="callout-ok" style="margin-top:8px;"><strong>Vérification annale 2027-02 Q6 :</strong> Tableau trié ? <strong>' + (st.finalCheck.isSorted ? "Oui" : "Non") + '</strong> · <code>A[0..k-1] ≤ A[k] ≤ A[k+1..n-1]</code> ? <strong>' + (st.finalCheck.partOk ? "OUI ✓" : "Non") + '</strong>.</div>';
+        }
+        $("#m4-formula").innerHTML =
+          '<div class="formula-display">' + mathSpan("\\hat{T}(n) = T(n/2) + \\Theta(n) = \\mathbf{\\Theta(n)} \\quad (\\text{pire : } \\Theta(n^2))", "T(n) = T(n/2) + Θ(n) = Θ(n)", true) + '</div>' +
+          '<p style="margin:0;color:var(--muted);font-size:12.5px;">Un <strong>seul</strong> appel récursif : les zones grisées sont définitivement abandonnées.</p>' + extra;
+      }
+      renderMathIn($("#m4-formula"));
+    });
+
+    function rebuildM4() {
+      var n = m4State.arr.length;
+      $("#m4-k-wrap").style.display = m4State.mode === "quickselect" ? "inline-flex" : "none";
+      $("#m4-k").max = String(n - 1);
+      if (m4State.k >= n) m4State.k = Math.floor(n / 2);
+      $("#m4-k").value = String(m4State.k);
+      $("#m4-k-val").textContent = String(m4State.k);
+      var steps = genQuick(m4State.arr, m4State.mode, m4State.pivotRule, m4State.k);
+      players.m4.load(steps, 0);
+    }
+
+    $("#m4-mode-seg").addEventListener("click", function (ev) {
+      var btn = ev.target.closest("button[data-mode]");
+      if (!btn) return;
+      $$("#m4-mode-seg .seg-btn").forEach(function (b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+      m4State.mode = btn.getAttribute("data-mode");
+      rebuildM4();
+    });
+
+    $("#m4-pivot").addEventListener("change", function () {
+      m4State.pivotRule = this.value;
+      rebuildM4();
+    });
+
+    $("#m4-k").addEventListener("input", function () {
+      m4State.k = parseInt(this.value, 10);
+      $("#m4-k-val").textContent = m4State.k;
+      rebuildM4();
+    });
+
+    $("#m4-presets").addEventListener("click", function (ev) {
+      var btn = ev.target.closest("button[data-preset]");
+      if (!btn) return;
+      var p = btn.getAttribute("data-preset");
+      if (p === "poly") {
+        m4State.arr = [4, 2, 8, 7, 3, 0];
+        m4State.pivotRule = "first";
+        $("#m4-pivot").value = "first";
+      } else if (p === "trap") {
+        m4State.arr = [4, 2, 1, 3];
+        m4State.pivotRule = "last";
+        $("#m4-pivot").value = "last";
+      } else if (p === "sorted") {
+        m4State.arr = [10, 20, 30, 40, 50, 60, 70, 80, 90];
+      } else {
+        m4State.arr = makeDistinctArray(10, "random");
+      }
+      rebuildM4();
+    });
+
+    // ----- M5 Wiring -----
+    var m5State = { g: 5, n: 25, k: 12, arr: seededShuffle(makeDistinctArray(25, "sorted"), 20261208) };
+    players.m5 = createPlayer("m5", function (st) {
+      renderM5SVG($("#m5-svg"), st);
+      renderCodeBlock($("#m5-code"), M5_CODE, st.line);
+      renderVars($("#m5-vars"), st.vars);
+      setMsg($("#m5-msg"), st.tag, st.msg);
+      $("#m5-g-badge").textContent = String(st.g);
+
+      var g = st.g;
+      var fracElim = (g + 1) / (4 * g);
+      var fracKeep = (3 * g - 1) / (4 * g);
+      var sumFrac = (3 * g + 3) / (4 * g);
+      var isLinear = g > 3;
+
+      renderMetrics($("#m5-metrics"), [
+        { label: "Taille courante n", val: st.n, sub: "Tour " + st.round },
+        { label: "Éliminés garantis", val: Math.round(fracElim * 100) + "%", sub: "(" + (g + 1) + "/" + (4 * g) + ")·n de chaque côté" },
+        { label: "Reste pire cas", val: "≤ " + Math.round(fracKeep * 100) + "%", sub: "(" + (3 * g - 1) + "/" + (4 * g) + ")·n" },
+        { label: "Somme des fractions", val: (3 * g + 3) + "/" + (4 * g), sub: isLinear ? "< 1 → Θ(n) ✓" : "= 1 → Θ(n log n) !" }
+      ]);
+
+      var texEq = "T(n) \\le \\Theta(n) + T\\!\\left(\\frac{n}{" + g + "}\\right) + T\\!\\left(\\frac{" + (3 * g - 1) + "}{" + (4 * g) + "}n\\right)";
+      var texSum = "\\frac{1}{" + g + "} + \\frac{" + (3 * g - 1) + "}{" + (4 * g) + "} = \\frac{" + (3 * g + 3) + "}{" + (4 * g) + "} " + (isLinear ? "< 1 \\implies \\mathbf{\\Theta(n)}" : "= 1 \\implies \\mathbf{\\Theta(n\\log n)}");
+
+      $("#m5-formula").innerHTML =
+        '<div class="formula-display">' + mathSpan(texEq, "T(n) ≤ Θ(n) + T(n/" + g + ") + T(" + (3 * g - 1) + "n/" + (4 * g) + ")", true) + '</div>' +
+        '<div class="formula-display">' + mathSpan(texSum, "Somme = " + (3 * g + 3) + "/" + (4 * g), true) + '</div>' +
+        (isLinear
+          ? '<div class="callout-ok"><strong>Linéaire garanti !</strong> Pour <code>g = ' + g + '</code>, la somme vaut <code>' + sumFrac.toFixed(2) + ' &lt; 1</code> : le coût décroît géométriquement à chaque niveau ⇒ <strong>Θ(n)</strong> au pire cas.</div>'
+          : '<div class="callout-warn"><strong>Attention (Exo Sem. 7 Q2) :</strong> pour <code>g = 3</code>, l\'algorithme reste <strong>correct</strong>, mais la somme vaut exactement <strong>1</strong> ⇒ chaque niveau coûte Θ(n), donc <strong>Θ(n log n)</strong> !</div>');
+      renderMathIn($("#m5-formula"));
+    });
+
+    function rebuildM5() {
+      $("#m5-k").max = String(m5State.n - 1);
+      if (m5State.k >= m5State.n) m5State.k = Math.floor(m5State.n / 2);
+      $("#m5-k").value = String(m5State.k);
+      $("#m5-k-val").textContent = String(m5State.k);
+      var steps = genLinearSelect(m5State.arr, m5State.g, m5State.k);
+      players.m5.load(steps, 0);
+    }
+
+    $("#m5-g-seg").addEventListener("click", function (ev) {
+      var btn = ev.target.closest("button[data-g]");
+      if (!btn) return;
+      $$("#m5-g-seg .seg-btn").forEach(function (b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+      m5State.g = parseInt(btn.getAttribute("data-g"), 10);
+      rebuildM5();
+    });
+
+    $("#m5-n").addEventListener("input", function () {
+      m5State.n = parseInt(this.value, 10);
+      $("#m5-n-val").textContent = m5State.n;
+      m5State.arr = makeDistinctArray(m5State.n, "random");
+      rebuildM5();
+    });
+
+    $("#m5-k").addEventListener("input", function () {
+      m5State.k = parseInt(this.value, 10);
+      $("#m5-k-val").textContent = m5State.k;
+      rebuildM5();
+    });
+
+    $("#m5-regen").addEventListener("click", function () {
+      m5State.arr = makeDistinctArray(m5State.n, "random");
+      rebuildM5();
+    });
+
+    /* ==================== TABS, THEME, SHORTCUTS ==================== */
+    $$(".tab-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var target = btn.getAttribute("data-tab");
+        if (target === activeTab) return;
+        if (players[activeTab]) players[activeTab].stop();
+        activeTab = target;
+        $$(".tab-btn").forEach(function (b) {
+          var isAct = b.getAttribute("data-tab") === target;
+          b.classList.toggle("active", isAct);
+          b.setAttribute("aria-selected", isAct ? "true" : "false");
+        });
+        $$(".module-panel").forEach(function (p) {
+          p.classList.toggle("active", p.id === "panel-" + target);
+        });
+        if (players[target]) players[target].refresh();
+      });
+    });
+
+    // Theme toggle
+    var themeBtn = $("#theme-toggle");
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      themeBtn.textContent = theme === "dark" ? "Thème clair" : "Thème sombre";
+      try { localStorage.setItem("cpxa_lab_theme", theme); } catch (e) {}
+    }
+    var savedTheme = "light";
+    try {
+      savedTheme = localStorage.getItem("cpxa_lab_theme") || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    } catch (e) {}
+    applyTheme(savedTheme);
+    themeBtn.addEventListener("click", function () {
+      var cur = document.documentElement.getAttribute("data-theme") || "light";
+      applyTheme(cur === "dark" ? "light" : "dark");
+    });
+
+    // Show back-to-hub link if hosted under /labs/<slug>/
+    if (window.location.pathname.indexOf("/labs/") >= 0) {
+      $("#hub-back-link").style.display = "inline-flex";
+    }
+
+    // Keyboard shortcuts
+    document.addEventListener("keydown", function (ev) {
+      var tag = ev.target && ev.target.tagName;
+      if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") return;
+      var pl = players[activeTab];
+      if (!pl) return;
+      if (ev.code === "Space") { ev.preventDefault(); pl.toggle(); }
+      else if (ev.code === "ArrowRight") { ev.preventDefault(); pl.next(); }
+      else if (ev.code === "ArrowLeft") { ev.preventDefault(); pl.prev(); }
+    });
+
+    /* ==================== INIT ==================== */
+    rebuildM1();
+    rebuildM2();
+    rebuildM3();
+    rebuildM4();
+    rebuildM5();
+
+    window.addEventListener("load", function () { renderMathIn(document); });
+    if (typeof window.katex !== "undefined") renderMathIn(document);
+
+    // Expose pure generators for automated verification
+    window.__CPXA_LAB_TEST__ = {
+      genSelectionSort: genSelectionSort,
+      genInsertionSort: genInsertionSort,
+      genBinarySearch: genBinarySearch,
+      genMergeSort: genMergeSort,
+      genHeap: genHeap,
+      genQuick: genQuick,
+      genLinearSelect: genLinearSelect
+    };
+  })();
+  </script>
+</body>
+</html>

@@ -37,8 +37,8 @@
     {
       "id": "cpxa-ing1",
       "title": "CPXA — Complexité des Algorithmes (ING1)",
-      "subtitle": "Cours guidé Partie 1 (Semaines 1 à 7) & Corrections TDs 1, 2, 3, 5",
-      "updated_at": "2026-12-07",
+      "subtitle": "Cours guidé Partie 1 (Semaines 1 à 7), Corrections TDs 1, 2, 3, 5 & Lab interactif",
+      "updated_at": "2026-12-08",
       "docs": [
         {
           "id": "cours-cpxa-partie1",
@@ -57,6 +57,15 @@
           "path": "cours/cpxa-ing1/Corrections_TDs_CPXA_TD1_2_3_5.pdf",
           "size_kb": 606,
           "updated_at": "2026-11-24"
+        },
+        {
+          "id": "lab-interactif-cpxa",
+          "label": "Lab interactif — Visualiseur d'algorithmes",
+          "category": "guide",
+          "filename": "Lab_CPXA.html",
+          "path": "labs/cpxa-ing1/index.html",
+          "size_kb": 162,
+          "updated_at": "2026-12-08"
         }
       ]
     },
@@ -273,5 +282,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07"
+  "updated_at": "2026-12-08"
 }
