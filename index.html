@@ -288,6 +288,19 @@
     .local-item-name svg { width: 15px; height: 15px; color: var(--muted); flex-shrink: 0; }
     .local-del { border: none; background: transparent; color: var(--muted); font-size: 14px; cursor: pointer; padding: 2px 6px; border-radius: 4px; }
     .local-del:hover { color: var(--red); background: var(--red-soft); }
+    .modal-tabs { display: flex; gap: 4px; background: var(--raised); padding: 4px; border-radius: 10px; border: 1px solid var(--hairline); margin-bottom: 16px; }
+    .modal-tab { flex: 1; border: none; background: transparent; color: var(--text-2); height: 30px; padding: 0 10px; border-radius: 6px; font-size: 13px; font-weight: 500; cursor: pointer; transition: background 0.14s, color 0.14s; }
+    .modal-tab:hover { color: var(--text); }
+    .modal-tab.active { background: var(--surface); color: var(--text); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06); }
+    .modal-pane { display: none; }
+    .modal-pane.active { display: block; }
+    .field-lbl { display: block; font-size: 12px; font-weight: 500; color: var(--muted); margin-bottom: 4px; }
+    .text-input { width: 100%; height: 36px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--hairline-strong); background: var(--bg); color: var(--text); font-size: 14px; }
+    .text-input.mono { font-family: var(--mono); font-size: 13px; }
+    .sync-status { margin-top: 10px; font-size: 13px; color: var(--text-2); }
+    .sync-bar { height: 5px; background: var(--raised); border-radius: 3px; overflow: hidden; margin-top: 6px; display: none; }
+    .sync-bar-fill { height: 100%; width: 0%; background: var(--accent); transition: width 0.15s; }
+    .doc-tag.exam { background: var(--accent-soft); color: var(--accent); }
 
     .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--btn-bg); color: var(--btn-fg); padding: 10px 18px; border-radius: 8px; font-size: 13px; font-weight: 500; opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 200; }
     .toast.show { opacity: 1; }
@@ -330,6 +343,7 @@
         <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">Tout <span class="filter-count" id="cnt-all">0</span></button>
         <button class="filter-btn" data-filter="cours" role="tab" aria-selected="false">Cours PDF <span class="filter-count" id="cnt-cours">0</span></button>
         <button class="filter-btn" data-filter="tps" role="tab" aria-selected="false">TPs et guides <span class="filter-count" id="cnt-tps">0</span></button>
+        <button class="filter-btn" data-filter="exams" role="tab" aria-selected="false">Past-Exams <span class="filter-count" id="cnt-exams">0</span></button>
         <button class="filter-btn" data-filter="quiz" role="tab" aria-selected="false">QCM et cartes <span class="filter-count" id="cnt-quiz">0</span></button>
       </div>
     </div>
@@ -341,30 +355,78 @@
     </div>
   </div>
 
-  <!-- Local Private Docs Modal -->
+  <!-- Local Private Docs Modal (Pack ZIP + Private GitHub Sync + Manual) -->
   <div class="modal-backdrop" id="modal-local-docs">
     <div class="modal">
       <div class="modal-head">
-        <h2>Supports locaux privés</h2>
+        <h2>Cours profs et Past-Exams (privé)</h2>
         <button class="btn" id="btn-close-local" style="padding:0 10px;">Fermer</button>
       </div>
-      <p style="margin-top:0; font-size:14px; color:var(--text-2);">
-        Glisse-dépose un dossier de cours (ex. <code>Pack_Cours_ING1/</code> contenant <code>MANA/</code>, <code>ASM/</code>, <code>System/</code>). Chaque <code>.pdf</code> et <code>.ipynb</code> est rangé automatiquement dans la bonne matière et reste stocké dans ton navigateur, sans jamais être envoyé sur GitHub.
+      <p style="margin-top:0; font-size:13px; color:var(--text-2);">
+        Tous les fichiers importés restent stockés localement dans ton navigateur (<code>IndexedDB</code>) et accessibles en écran partagé avec la touche <code>D</code> pendant les QCM.
       </p>
-      <div class="dropzone" id="local-dropzone">
-        <div style="font-weight:500; font-size:14px;">Glisser un dossier complet ou des fichiers .pdf / .ipynb</div>
-        <p>Auto-classement par nom de dossier (<code>MANA</code>, <code>ASM</code>, <code>System</code>, <code>CPXA</code>, <code>THL</code>, <code>Stats</code>, <code>Anglais</code>)</p>
-        <div class="row" style="justify-content:center; margin-top:4px;">
-          <label class="btn btn-primary" style="cursor:pointer;">Importer un dossier<input type="file" id="local-folder-in" webkitdirectory multiple style="display:none;"></label>
+
+      <div class="modal-tabs" id="local-modal-tabs">
+        <button class="modal-tab active" data-ltab="zip">Pack .zip</button>
+        <button class="modal-tab" data-ltab="repo">Repo GitHub privé</button>
+        <button class="modal-tab" data-ltab="manual">Ajout manuel</button>
+      </div>
+
+      <!-- Tab 1: ZIP Pack -->
+      <div class="modal-pane active" id="ltab-zip">
+        <div class="dropzone" id="local-dropzone">
+          <div style="font-weight:500; font-size:14px;">Glisser un fichier Pack .zip ici (sans dézipper)</div>
+          <p>Compatible avec <code>Pack_ING1_Prive.zip</code> et avec <code>Code → Download ZIP</code> d'un repo privé. L'index <code>pack.json</code> classe chaque cours et Past-Exam au bon endroit.</p>
+          <div class="row" style="justify-content:center; margin-top:4px;">
+            <label class="btn btn-primary" style="cursor:pointer;">Importer un Pack .zip<input type="file" id="local-zip-in" accept=".zip,application/zip" style="display:none;"></label>
+          </div>
+        </div>
+        <div class="sync-status" id="zip-status"></div>
+        <div class="sync-bar" id="zip-bar"><div class="sync-bar-fill" id="zip-bar-fill"></div></div>
+      </div>
+
+      <!-- Tab 2: Private GitHub Repo Sync -->
+      <div class="modal-pane" id="ltab-repo">
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <div style="display:grid; grid-template-columns: 1fr 110px; gap:8px;">
+            <div>
+              <label class="field-lbl" for="gh-repo-in">Dépôt GitHub privé (owner/repo)</label>
+              <input type="text" id="gh-repo-in" class="text-input mono" placeholder="Ni-pon/epita-docs-prive" />
+            </div>
+            <div>
+              <label class="field-lbl" for="gh-branch-in">Branche</label>
+              <input type="text" id="gh-branch-in" class="text-input mono" value="main" />
+            </div>
+          </div>
+          <div>
+            <label class="field-lbl" for="gh-token-in">Token GitHub lecture seule (Fine-grained PAT, Contents: Read-only)</label>
+            <input type="password" id="gh-token-in" class="text-input mono" placeholder="github_pat_…" autocomplete="off" />
+          </div>
+          <div class="row" style="margin-top:2px;">
+            <button class="btn btn-primary" id="btn-gh-sync">Synchroniser les cours et Past-Exams</button>
+            <button class="btn" id="btn-gh-forget">Oublier le token</button>
+          </div>
+          <div class="sync-status" id="gh-status"></div>
+          <div class="sync-bar" id="gh-bar"><div class="sync-bar-fill" id="gh-bar-fill"></div></div>
         </div>
       </div>
-      <div style="padding-top:12px; border-top:1px solid var(--hairline);">
-        <div style="font-size:13px; font-weight:500; color:var(--text-2);">Ou ajouter des fichiers dans une matière précise</div>
-        <div class="row">
-          <select id="local-subject-select" class="select-input" aria-label="Choisir une matière"></select>
-          <label class="btn" style="cursor:pointer;">Ajouter .pdf / .ipynb<input type="file" id="local-files-in" accept=".pdf,.ipynb" multiple style="display:none;"></label>
+
+      <!-- Tab 3: Manual Add -->
+      <div class="modal-pane" id="ltab-manual">
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <div class="row" style="margin-top:0;">
+            <select id="local-subject-select" class="select-input" aria-label="Choisir une matière"></select>
+            <select id="local-cat-select" class="select-input" style="max-width:190px;" aria-label="Choisir une catégorie">
+              <option value="prof">Cours / Notebook prof</option>
+              <option value="past-exam">Past-Exam / Annale</option>
+            </select>
+          </div>
+          <div class="row" style="margin-top:0;">
+            <label class="btn btn-primary" style="cursor:pointer;">Ajouter des fichiers .pdf / .ipynb<input type="file" id="local-files-in" accept=".pdf,.ipynb" multiple style="display:none;"></label>
+          </div>
         </div>
       </div>
+
       <div id="local-docs-list" style="margin-top:16px;"></div>
       <div class="row" style="justify-content:flex-end; margin-top:14px;">
         <button class="btn" id="btn-clear-local" style="color:var(--red);">Tout vider</button>
@@ -670,23 +732,40 @@
       }
 
       const locDocs = LOCAL_DOCS_BY_SUBJECT.get(subj.id) || [];
-      if (locDocs.length && filter !== "quiz") {
-        const itemsHtml = locDocs.map(rec => {
-          const isNb = rec.type === "ipynb";
-          const ico = isNb ? ICON_NB : ICON_DOC;
-          const sz = formatSize(Math.max(1, Math.round((rec.size || 0) / 1024)));
-          const tag = `<span class="doc-tag">${isNb ? "ipynb" : "local"}</span>`;
-          if (subj.deck) {
-            const href = `${subj.deck.path}&docs=1&doc=${encodeURIComponent(rec.id)}`;
-            return `<a class="doc-link" href="${escapeHtml(href)}"><span class="doc-name">${ico}<span class="doc-text">${escapeHtml(rec.name)}</span>${tag}</span><span class="doc-meta">${escapeHtml(sz)}</span></a>`;
-          }
-          return `<a class="doc-link local-pdf-open" href="#" data-localid="${escapeHtml(rec.id)}"><span class="doc-name">${ico}<span class="doc-text">${escapeHtml(rec.name)}</span>${tag}</span><span class="doc-meta">${escapeHtml(sz)}</span></a>`;
-        }).join("");
+      const profDocs = locDocs.filter(r => (r.category || "prof") !== "past-exam");
+      const examDocs = locDocs.filter(r => r.category === "past-exam");
+
+      const renderLocalList = (list) => list.map(rec => {
+        const isNb = rec.type === "ipynb";
+        const isExam = rec.category === "past-exam";
+        const ico = isNb ? ICON_NB : ICON_DOC;
+        const sz = formatSize(Math.max(1, Math.round((rec.size || 0) / 1024)));
+        const tag = `<span class="doc-tag ${isExam ? "exam" : ""}">${isNb ? "ipynb" : (isExam ? "annale" : "prof")}</span>`;
+        const disp = rec.label || rec.name;
+        if (subj.deck && !isExam) {
+          const href = `${subj.deck.path}&docs=1&doc=${encodeURIComponent(rec.id)}`;
+          return `<a class="doc-link" href="${escapeHtml(href)}"><span class="doc-name">${ico}<span class="doc-text">${escapeHtml(disp)}</span>${tag}</span><span class="doc-meta">${escapeHtml(sz)}</span></a>`;
+        }
+        return `<a class="doc-link local-pdf-open" href="#" data-localid="${escapeHtml(rec.id)}"><span class="doc-name">${ico}<span class="doc-text">${escapeHtml(disp)}</span>${tag}</span><span class="doc-meta">${escapeHtml(sz)}</span></a>`;
+      }).join("");
+
+      if (profDocs.length && (filter === "all" || filter === "cours")) {
         html += `
           <div class="section-block">
             <details class="sub-docs">
-              <summary>Supports locaux privés (${locDocs.length})</summary>
-              <div class="doc-list">${itemsHtml}</div>
+              <summary>Cours du prof (${profDocs.length})</summary>
+              <div class="doc-list">${renderLocalList(profDocs)}</div>
+            </details>
+          </div>`;
+      }
+
+      if (examDocs.length && (filter === "all" || filter === "exams")) {
+        const openAttr = filter === "exams" ? " open" : "";
+        html += `
+          <div class="section-block">
+            <details class="sub-docs"${openAttr}>
+              <summary>Past-Exams (${examDocs.length})</summary>
+              <div class="doc-list">${renderLocalList(examDocs)}</div>
             </details>
           </div>`;
       }
@@ -748,10 +827,12 @@
       const cntAll = subjects.length;
       const cntCours = subjects.filter(s => (s.docs || []).some(d => (d.category || "cours") === "cours" || d.category === "guide")).length;
       const cntTps = subjects.filter(s => (s.docs || []).some(d => d.category === "tp" || d.category === "guide")).length;
+      const cntExams = subjects.filter(s => (LOCAL_DOCS_BY_SUBJECT.get(s.id) || []).some(r => r.category === "past-exam")).length;
       const cntQuiz = subjects.filter(s => Boolean(s.deck)).length;
       document.getElementById("cnt-all").textContent = cntAll;
       document.getElementById("cnt-cours").textContent = cntCours;
       document.getElementById("cnt-tps").textContent = cntTps;
+      document.getElementById("cnt-exams").textContent = cntExams;
       document.getElementById("cnt-quiz").textContent = cntQuiz;
     }
 
@@ -764,14 +845,22 @@
       const filtered = enriched.filter(({ subj: s, meta }) => {
         if (ACTIVE_FILTER === "cours" && !(s.docs || []).some(d => (d.category || "cours") === "cours" || d.category === "guide")) return false;
         if (ACTIVE_FILTER === "tps" && !(s.docs || []).some(d => d.category === "tp" || d.category === "guide")) return false;
+        if (ACTIVE_FILTER === "exams" && !(LOCAL_DOCS_BY_SUBJECT.get(s.id) || []).some(r => r.category === "past-exam")) return false;
         if (ACTIVE_FILTER === "quiz" && !s.deck) return false;
         if (!q) return true;
-        const docText = (s.docs || []).map(d => (d.label || "") + " " + (d.filename || "")).join(" ");
-        return (s.title + " " + s.subtitle + " " + meta.code + " " + meta.pole + " " + docText).toLowerCase().includes(q);
+        const hubText = (s.docs || []).map(d => (d.label || "") + " " + (d.filename || "")).join(" ");
+        const locText = (LOCAL_DOCS_BY_SUBJECT.get(s.id) || []).map(r => (r.label || "") + " " + (r.name || "")).join(" ");
+        return (s.title + " " + s.subtitle + " " + meta.code + " " + meta.pole + " " + hubText + " " + locText).toLowerCase().includes(q);
       });
 
       const root = document.getElementById("subject-grid");
       if (!filtered.length) {
+        if (ACTIVE_FILTER === "exams" && !q) {
+          root.innerHTML = `<div class="empty-state"><p style="margin:0 0 12px;">Aucun Past-Exam importé localement pour le moment</p><button class="btn btn-primary" id="btn-empty-import">Importer un Pack .zip ou synchroniser le repo privé</button></div>`;
+          const eb = document.getElementById("btn-empty-import");
+          if (eb) eb.addEventListener("click", () => { renderLocalDocsModal(); document.getElementById("modal-local-docs").classList.add("open"); });
+          return;
+        }
         root.innerHTML = `<div class="empty-state">Aucune ressource ne correspond à ce filtre ou cette recherche</div>`;
         return;
       }
@@ -1086,14 +1175,18 @@
             <span>${escapeHtml(titleById.get(subjId) || subjId)}</span>
             <span class="doc-meta">${docs.length} fichier${docs.length > 1 ? "s" : ""}</span>
           </div>
-          ${docs.map(rec => `
+          ${docs.map(rec => {
+            const isExam = rec.category === "past-exam";
+            const tag = `<span class="doc-tag ${isExam ? "exam" : ""}">${rec.type === "ipynb" ? "ipynb" : (isExam ? "annale" : "prof")}</span>`;
+            return `
             <div class="local-item">
-              <span class="local-item-name" title="${escapeHtml(rec.relPath || rec.name)}">${rec.type === "ipynb" ? ICON_NB : ICON_DOC}<span>${escapeHtml(rec.name)}</span></span>
+              <span class="local-item-name" title="${escapeHtml(rec.relPath || rec.name)}">${rec.type === "ipynb" ? ICON_NB : ICON_DOC}<span>${escapeHtml(rec.label || rec.name)}</span>${tag}</span>
               <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
                 <span class="doc-meta">${escapeHtml(formatSize(Math.max(1, Math.round((rec.size || 0) / 1024))))}</span>
                 <button class="local-del" data-delid="${escapeHtml(rec.id)}" title="Retirer">×</button>
               </div>
-            </div>`).join("")}
+            </div>`;
+          }).join("")}
         </div>`).join("");
 
       listEl.querySelectorAll(".local-del").forEach(btn => {
@@ -1105,6 +1198,261 @@
           toast("Fichier local retiré");
         });
       });
+    }
+
+    // --- Native Zero-Dependency ZIP Reader (STORE + DEFLATE via DecompressionStream) ---
+    async function inflateRaw(u8) {
+      if (typeof DecompressionStream !== "function") {
+        throw new Error("Ce navigateur ne supporte pas DecompressionStream (mets à jour Chrome/Firefox/Safari).");
+      }
+      const ds = new DecompressionStream("deflate-raw");
+      const writer = ds.writable.getWriter();
+      writer.write(u8);
+      writer.close();
+      const buf = await new Response(ds.readable).arrayBuffer();
+      return new Uint8Array(buf);
+    }
+
+    async function readZipEntries(arrayBuffer) {
+      const u8 = new Uint8Array(arrayBuffer);
+      const dv = new DataView(arrayBuffer);
+      let eocd = -1;
+      for (let i = u8.length - 22; i >= Math.max(0, u8.length - 65558); i--) {
+        if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+      }
+      if (eocd === -1) throw new Error("Archive .zip invalide (signature EOCD introuvable).");
+      const totalEntries = dv.getUint16(eocd + 10, true);
+      let cdOffset = dv.getUint32(eocd + 16, true);
+      const dec = new TextDecoder("utf-8");
+      const files = new Map();
+
+      for (let idx = 0; idx < totalEntries; idx++) {
+        if (dv.getUint32(cdOffset, true) !== 0x02014b50) break;
+        const method = dv.getUint16(cdOffset + 10, true);
+        const compSize = dv.getUint32(cdOffset + 20, true);
+        const nameLen = dv.getUint16(cdOffset + 28, true);
+        const extraLen = dv.getUint16(cdOffset + 30, true);
+        const commentLen = dv.getUint16(cdOffset + 32, true);
+        const localOff = dv.getUint32(cdOffset + 42, true);
+        const name = dec.decode(u8.subarray(cdOffset + 46, cdOffset + 46 + nameLen));
+        cdOffset += 46 + nameLen + extraLen + commentLen;
+        if (name.endsWith("/")) continue;
+
+        const lNameLen = dv.getUint16(localOff + 26, true);
+        const lExtraLen = dv.getUint16(localOff + 28, true);
+        const dataStart = localOff + 30 + lNameLen + lExtraLen;
+        const rawSlice = u8.subarray(dataStart, dataStart + compSize);
+        let content;
+        if (method === 0) content = rawSlice.slice();
+        else if (method === 8) content = await inflateRaw(rawSlice);
+        else continue;
+        files.set(name.replace(/\\/g, "/"), content);
+      }
+      return files;
+    }
+
+    async function importZipPack(zipFile) {
+      const statusEl = document.getElementById("zip-status");
+      const bar = document.getElementById("zip-bar");
+      const fill = document.getElementById("zip-bar-fill");
+      statusEl.textContent = `Lecture de ${zipFile.name}…`;
+      bar.style.display = "block";
+      fill.style.width = "15%";
+
+      try {
+        const buf = await zipFile.arrayBuffer();
+        const files = await readZipEntries(buf);
+        fill.style.width = "50%";
+
+        // Find pack.json (at root OR inside a single top-level folder like GitHub Download ZIP)
+        let manifestKey = null;
+        let prefix = "";
+        for (const k of files.keys()) {
+          if (k === "pack.json") { manifestKey = k; prefix = ""; break; }
+          if (k.endsWith("/pack.json") && k.split("/").length === 2) {
+            manifestKey = k;
+            prefix = k.slice(0, k.length - "pack.json".length);
+            break;
+          }
+        }
+
+        const toSave = [];
+        let profCnt = 0, examCnt = 0;
+
+        if (manifestKey) {
+          const pack = JSON.parse(new TextDecoder("utf-8").decode(files.get(manifestKey)));
+          const items = Array.isArray(pack.items) ? pack.items : [];
+          for (const it of items) {
+            const bytes = files.get(prefix + it.path) || files.get(it.path);
+            if (!bytes) continue;
+            const mime = it.type === "ipynb" ? "application/json" : "application/pdf";
+            const blob = new Blob([bytes], { type: mime });
+            const cat = it.category === "past-exam" ? "past-exam" : "prof";
+            if (cat === "past-exam") examCnt++; else profCnt++;
+            toSave.push({
+              id: it.id || `${it.subject_id}::${cat}::${it.name}`,
+              subjectId: it.subject_id,
+              category: cat,
+              type: it.type || (it.name.toLowerCase().endsWith(".ipynb") ? "ipynb" : "pdf"),
+              label: it.label || it.name,
+              name: it.name,
+              relPath: it.path,
+              size: bytes.byteLength,
+              sha: it.sha || "",
+              updatedAt: Date.now(),
+              blob
+            });
+          }
+        } else {
+          // Fallback if user drops an arbitrary ZIP without pack.json
+          const subjects = buildUnifiedSubjects();
+          const fallbackId = document.getElementById("local-subject-select").value;
+          for (const [k, bytes] of files.entries()) {
+            if (/(^|\/)(\.git|\.ipynb_checkpoints|__MACOSX|\.DS_Store)(\/|$)/i.test(k)) continue;
+            const low = k.toLowerCase();
+            if (!low.endsWith(".pdf") && !low.endsWith(".ipynb")) continue;
+            const name = k.split("/").pop();
+            const type = low.endsWith(".ipynb") ? "ipynb" : "pdf";
+            const subjId = routeFileToSubject(k, subjects, fallbackId);
+            const cat = /(past[-_]?exam|annale|^exam[-_]|^es\d+[-_])/i.test(k) ? "past-exam" : "prof";
+            if (cat === "past-exam") examCnt++; else profCnt++;
+            toSave.push({
+              id: `${subjId}::${cat}::${name}`,
+              subjectId: subjId,
+              category: cat,
+              type,
+              label: name,
+              name,
+              relPath: k,
+              size: bytes.byteLength,
+              sha: "",
+              updatedAt: Date.now(),
+              blob: new Blob([bytes], { type: type === "ipynb" ? "application/json" : "application/pdf" })
+            });
+          }
+        }
+
+        if (!toSave.length) {
+          statusEl.textContent = "Aucun fichier .pdf ou .ipynb trouvé dans cette archive.";
+          fill.style.width = "0%";
+          return;
+        }
+        fill.style.width = "85%";
+        await saveLocalDocRecords(toSave);
+        await loadAllLocalDocs();
+        renderLocalDocsModal();
+        renderGrid(document.getElementById("search").value);
+        fill.style.width = "100%";
+        statusEl.textContent = `${toSave.length} fichiers importés (${profCnt} cours/notebooks prof, ${examCnt} Past-Exams).`;
+        toast(`Pack importé : ${profCnt} cours prof · ${examCnt} Past-Exams`);
+      } catch (err) {
+        statusEl.textContent = "Erreur ZIP : " + err.message;
+        fill.style.width = "0%";
+      }
+    }
+
+    // --- Private GitHub Repo 1-Click Incremental Sync ---
+    const GH_CFG_KEY = "study_trainer_private_repo_v1";
+
+    function loadGhConfig() {
+      try { return JSON.parse(localStorage.getItem(GH_CFG_KEY) || "null") || { repo: "", branch: "main", token: "" }; }
+      catch (e) { return { repo: "", branch: "main", token: "" }; }
+    }
+
+    function saveGhConfig(cfg) {
+      try { localStorage.setItem(GH_CFG_KEY, JSON.stringify(cfg)); } catch (e) {}
+    }
+
+    async function syncPrivateGitHubRepo() {
+      const repo = document.getElementById("gh-repo-in").value.trim().replace(/^https?:\/\/github\.com\//i, "").replace(/\.git$/i, "").replace(/\/+$/, "");
+      const branch = document.getElementById("gh-branch-in").value.trim() || "main";
+      const token = document.getElementById("gh-token-in").value.trim();
+      const statusEl = document.getElementById("gh-status");
+      const bar = document.getElementById("gh-bar");
+      const fill = document.getElementById("gh-bar-fill");
+
+      if (!repo || !repo.includes("/")) {
+        statusEl.textContent = "Indique un dépôt valide au format owner/repo (ex. Ni-pon/epita-docs-prive).";
+        return;
+      }
+      if (!token) {
+        statusEl.textContent = "Un token GitHub (Contents: Read-only) est requis pour un dépôt privé.";
+        return;
+      }
+      saveGhConfig({ repo, branch, token });
+
+      const headers = {
+        "Authorization": `Bearer ${token}`,
+        "Accept": "application/vnd.github.raw+json"
+      };
+      bar.style.display = "block";
+      fill.style.width = "5%";
+      statusEl.textContent = `Lecture de pack.json sur ${repo} (${branch})…`;
+
+      try {
+        const mUrl = `https://api.github.com/repos/${repo}/contents/pack.json?ref=${encodeURIComponent(branch)}`;
+        const mResp = await fetch(mUrl, { headers, cache: "no-cache" });
+        if (!mResp.ok) {
+          throw new Error(`HTTP ${mResp.status} — vérifie le nom du dépôt, la branche et les permissions du token (Contents: Read-only).`);
+        }
+        const pack = await mResp.json();
+        const items = Array.isArray(pack.items) ? pack.items : [];
+        if (!items.length) {
+          statusEl.textContent = "pack.json est vide.";
+          return;
+        }
+
+        const existingById = new Map(LOCAL_DOCS_ALL.map(r => [r.id, r]));
+        let downloaded = 0, skipped = 0;
+        const toSave = [];
+
+        for (let i = 0; i < items.length; i++) {
+          const it = items[i];
+          const cat = it.category === "past-exam" ? "past-exam" : "prof";
+          const recId = it.id || `${it.subject_id}::${cat}::${it.name}`;
+          const prev = existingById.get(recId);
+          fill.style.width = `${Math.round(((i + 1) / items.length) * 95)}%`;
+
+          if (prev && it.sha && prev.sha === it.sha) {
+            skipped++;
+            continue;
+          }
+          statusEl.textContent = `Téléchargement ${i + 1} / ${items.length} : ${it.name}…`;
+          const encPath = it.path.split("/").map(seg => encodeURIComponent(seg)).join("/");
+          const fUrl = `https://api.github.com/repos/${repo}/contents/${encPath}?ref=${encodeURIComponent(branch)}`;
+          const fResp = await fetch(fUrl, { headers });
+          if (!fResp.ok) continue;
+          const arrBuf = await fResp.arrayBuffer();
+          const mime = it.type === "ipynb" ? "application/json" : "application/pdf";
+          toSave.push({
+            id: recId,
+            subjectId: it.subject_id,
+            category: cat,
+            type: it.type || (it.name.toLowerCase().endsWith(".ipynb") ? "ipynb" : "pdf"),
+            label: it.label || it.name,
+            name: it.name,
+            relPath: it.path,
+            size: arrBuf.byteLength,
+            sha: it.sha || "",
+            updatedAt: Date.now(),
+            blob: new Blob([arrBuf], { type: mime })
+          });
+          downloaded++;
+        }
+
+        if (toSave.length) {
+          await saveLocalDocRecords(toSave);
+        }
+        await loadAllLocalDocs();
+        renderLocalDocsModal();
+        renderGrid(document.getElementById("search").value);
+        fill.style.width = "100%";
+        statusEl.textContent = `Synchronisation terminée : ${downloaded} téléchargé(s), ${skipped} déjà à jour.`;
+        toast(`Repo privé synchronisé (${downloaded} nouveau(x), ${skipped} à jour)`);
+      } catch (err) {
+        statusEl.textContent = "Erreur synchro : " + err.message;
+        fill.style.width = "0%";
+      }
     }
 
     window.addEventListener("DOMContentLoaded", async () => {
@@ -1142,21 +1490,69 @@
       });
 
       document.getElementById("btn-local-docs").addEventListener("click", () => {
+        const cfg = loadGhConfig();
+        document.getElementById("gh-repo-in").value = cfg.repo || "";
+        document.getElementById("gh-branch-in").value = cfg.branch || "main";
+        document.getElementById("gh-token-in").value = cfg.token || "";
         renderLocalDocsModal();
         document.getElementById("modal-local-docs").classList.add("open");
       });
       document.getElementById("btn-close-local").addEventListener("click", () => document.getElementById("modal-local-docs").classList.remove("open"));
       document.getElementById("modal-local-docs").addEventListener("click", (e) => { if (e.target.id === "modal-local-docs") e.target.classList.remove("open"); });
 
-      document.getElementById("local-folder-in").addEventListener("change", (e) => {
-        const entries = Array.from(e.target.files || []).map(f => ({ file: f, relPath: f.webkitRelativePath || f.name }));
-        importLocalEntries(entries, null);
+      document.getElementById("local-modal-tabs").addEventListener("click", (e) => {
+        const b = e.target.closest(".modal-tab");
+        if (!b) return;
+        const target = b.dataset.ltab;
+        document.querySelectorAll("#local-modal-tabs .modal-tab").forEach(t => t.classList.toggle("active", t === b));
+        document.querySelectorAll("#modal-local-docs .modal-pane").forEach(p => p.classList.toggle("active", p.id === "ltab-" + target));
+      });
+
+      document.getElementById("local-zip-in").addEventListener("change", (e) => {
+        const f = e.target.files[0];
+        if (f) importZipPack(f);
         e.target.value = "";
       });
-      document.getElementById("local-files-in").addEventListener("change", (e) => {
+
+      document.getElementById("btn-gh-sync").addEventListener("click", syncPrivateGitHubRepo);
+      document.getElementById("btn-gh-forget").addEventListener("click", () => {
+        saveGhConfig({ repo: "", branch: "main", token: "" });
+        document.getElementById("gh-repo-in").value = "";
+        document.getElementById("gh-token-in").value = "";
+        document.getElementById("gh-status").textContent = "Token supprimé du navigateur.";
+        toast("Configuration repo privé effacée");
+      });
+
+      document.getElementById("local-files-in").addEventListener("change", async (e) => {
         const subjId = document.getElementById("local-subject-select").value;
-        const entries = Array.from(e.target.files || []).map(f => ({ file: f, relPath: f.name }));
-        importLocalEntries(entries, subjId);
+        const cat = document.getElementById("local-cat-select").value || "prof";
+        const files = Array.from(e.target.files || []);
+        const toSave = [];
+        for (const f of files) {
+          const low = f.name.toLowerCase();
+          if (!low.endsWith(".pdf") && !low.endsWith(".ipynb")) continue;
+          const type = low.endsWith(".ipynb") ? "ipynb" : "pdf";
+          toSave.push({
+            id: `${subjId}::${cat}::${f.name}`,
+            subjectId: subjId,
+            category: cat,
+            type,
+            label: f.name,
+            name: f.name,
+            relPath: f.name,
+            size: f.size,
+            sha: "",
+            updatedAt: Date.now(),
+            blob: f
+          });
+        }
+        if (toSave.length) {
+          await saveLocalDocRecords(toSave);
+          await loadAllLocalDocs();
+          renderLocalDocsModal();
+          renderGrid(document.getElementById("search").value);
+          toast(`${toSave.length} fichier(s) ajouté(s)`);
+        }
         e.target.value = "";
       });
 
@@ -1164,6 +1560,12 @@
       ["dragenter", "dragover"].forEach(ev => dz.addEventListener(ev, (e) => { e.preventDefault(); dz.classList.add("drag-over"); }));
       ["dragleave", "drop"].forEach(ev => dz.addEventListener(ev, (e) => { e.preventDefault(); dz.classList.remove("drag-over"); }));
       dz.addEventListener("drop", async (e) => {
+        const droppedFiles = Array.from(e.dataTransfer.files || []);
+        const zipFile = droppedFiles.find(f => f.name.toLowerCase().endsWith(".zip"));
+        if (zipFile) {
+          await importZipPack(zipFile);
+          return;
+        }
         const entries = await collectFilesFromDataTransfer(e.dataTransfer);
         await importLocalEntries(entries, null);
       });

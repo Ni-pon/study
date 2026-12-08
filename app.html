@@ -275,6 +275,10 @@
     .mini-btn.danger:hover { border-color: var(--red); color: var(--red); }
 
     .doc-tabs { display: flex; gap: 6px; padding: 8px 12px; background: var(--surface); border-bottom: 1px solid var(--border); overflow-x: auto; flex-shrink: 0; }
+    .doc-cat-bar { display: none; gap: 4px; padding: 6px 12px; background: var(--surface-2); border-bottom: 1px solid var(--border); flex-shrink: 0; flex-wrap: wrap; }
+    .doc-cat-btn { border: none; background: transparent; color: var(--text-muted); padding: 4px 9px; border-radius: 6px; font-size: 0.76rem; font-weight: 600; cursor: pointer; }
+    .doc-cat-btn:hover { color: var(--text); }
+    .doc-cat-btn.active { background: var(--surface); color: var(--text); box-shadow: 0 1px 2px rgba(0,0,0,0.06); }
     .doc-tab { display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text-muted); font-size: 0.79rem; font-weight: 700; white-space: nowrap; cursor: pointer; transition: 0.15s; }
     .doc-tab:hover { border-color: var(--primary); color: var(--text); }
     .doc-tab.active { background: var(--primary); color: #fff; border-color: transparent; }
@@ -392,6 +396,7 @@
           <button class="mini-btn" id="btn-close-docs" title="Fermer le panneau (touche D ou Échap)">✕ Fermer</button>
         </div>
       </div>
+      <div class="doc-cat-bar" id="doc-cat-bar"></div>
       <div class="doc-tabs" id="doc-tabs"></div>
       <div class="docs-body" id="docs-body"></div>
     </aside>
@@ -1861,19 +1866,57 @@
         showToast("Support local retiré.");
       }
 
+      let activeDocCat = "all"; // all | hub | prof | past-exam
+
+      function filteredDocsList() {
+        const all = allDocsList();
+        if (activeDocCat === "all") return all;
+        return all.filter(d => (d.category || (d.isLocal ? "prof" : "hub")) === activeDocCat);
+      }
+
       function renderDocTabs() {
+        const catBar = document.getElementById("doc-cat-bar");
         const bar = document.getElementById("doc-tabs");
         const all = allDocsList();
         if (!all.length) {
+          catBar.style.display = "none";
           bar.innerHTML = "";
           bar.style.display = "none";
           return;
         }
+        const counts = {
+          all: all.length,
+          prof: all.filter(d => d.category === "prof").length,
+          "past-exam": all.filter(d => d.category === "past-exam").length,
+          hub: all.filter(d => !d.isLocal).length
+        };
+        const nonEmptyCats = ["prof", "past-exam", "hub"].filter(k => counts[k] > 0);
+        if (nonEmptyCats.length > 1) {
+          catBar.style.display = "flex";
+          const labels = { all: `Tout (${counts.all})`, prof: `Cours prof (${counts.prof})`, "past-exam": `Past-Exams (${counts["past-exam"]})`, hub: `Hub (${counts.hub})` };
+          catBar.innerHTML = ["all", ...nonEmptyCats].map(k =>
+            `<button class="doc-cat-btn ${activeDocCat === k ? "active" : ""}" data-doccat="${k}">${labels[k]}</button>`
+          ).join("");
+          catBar.querySelectorAll(".doc-cat-btn").forEach(b => {
+            b.addEventListener("click", () => {
+              b.blur();
+              activeDocCat = b.dataset.doccat;
+              const vis = filteredDocsList();
+              if (vis.length && !vis.some(d => d.key === activeDocKey)) activeDocKey = vis[0].key;
+              renderDocTabs();
+              renderActiveDoc();
+            });
+          });
+        } else {
+          activeDocCat = "all";
+          catBar.style.display = "none";
+        }
+
+        const visible = filteredDocsList();
         bar.style.display = "flex";
-        bar.innerHTML = all.map(d => {
-          const ico = d.type === "ipynb" ? "📓" : "📄";
-          const tag = d.isLocal ? `<span class="doc-tab-tag">Local</span>` : "";
-          return `<button class="doc-tab ${d.key === activeDocKey ? "active" : ""}" data-dockey="${escapeHtml(d.key)}" title="${escapeHtml(d.relPath || d.label)}">${ico} ${escapeHtml(d.label)} ${tag}</button>`;
+        bar.innerHTML = visible.map(d => {
+          const tagTxt = !d.isLocal ? "Hub" : (d.category === "past-exam" ? "Annale" : (d.type === "ipynb" ? "ipynb" : "Prof"));
+          return `<button class="doc-tab ${d.key === activeDocKey ? "active" : ""}" data-dockey="${escapeHtml(d.key)}" title="${escapeHtml(d.relPath || d.label)}">${escapeHtml(d.label)} <span class="doc-tab-tag">${tagTxt}</span></button>`;
         }).join("");
         bar.querySelectorAll(".doc-tab").forEach(btn => {
           btn.addEventListener("click", () => {
@@ -1960,19 +2003,23 @@
           if (type === "ipynb") {
             try { parsedNb = JSON.parse(await file.text()); } catch (e) { showToast("Notebook invalide : " + file.name); continue; }
           }
-          const recId = `${DECK.id}::${file.name}`;
+          const cat = /(past[-_]?exam|annale|^exam[-_]|^es\d+[-_])/i.test(file.name) ? "past-exam" : "prof";
+          const recId = `${DECK.id}::${cat}::${file.name}`;
           const rec = {
             id: recId,
             subjectId: DECK.id,
+            category: cat,
+            label: file.name,
             name: file.name,
             relPath: file.webkitRelativePath || file.name,
             type,
             size: file.size,
+            sha: "",
             updatedAt: Date.now(),
             blob: file
           };
           await idbPutDoc(rec);
-          const docObj = { key: "local::" + recId, id: recId, isLocal: true, type, label: file.name, relPath: rec.relPath, blob: file, nb: parsedNb };
+          const docObj = { key: "local::" + recId, id: recId, isLocal: true, category: cat, type, label: file.name, relPath: rec.relPath, blob: file, nb: parsedNb };
           if (docPaneCache.has(docObj.key)) {
             docPaneCache.get(docObj.key).remove();
             docPaneCache.delete(docObj.key);
@@ -2025,8 +2072,9 @@
           key: "local::" + rec.id,
           id: rec.id,
           isLocal: true,
+          category: rec.category || "prof",
           type: rec.type,
-          label: rec.name,
+          label: rec.label || rec.name,
           relPath: rec.relPath || rec.name,
           blob: rec.blob,
           nb: null
