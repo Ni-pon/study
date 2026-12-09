@@ -227,6 +227,91 @@
     .toast.show { opacity: 1; }
     .storage-warn { display: none; margin-bottom: 14px; padding: 11px 14px; border-radius: var(--radius-sm); background: var(--amber-soft); border: 1px solid var(--amber-border); color: var(--text); font-size: 0.86rem; line-height: 1.45; }
     .storage-warn strong { color: var(--amber); }
+
+    /* Exercise Browser (Combo C Inverted: Catalogue Left + Moodle Grid Right) */
+    .container.browse-wide { max-width: 1120px; }
+    .browse-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .browse-btn.active:hover { color: #fff; filter: brightness(0.95); }
+
+    .session-strip { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 11px 14px; margin-bottom: 14px; }
+    .strip-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 0.84rem; }
+    .strip-body { margin-top: 9px; }
+    .num-grid { display: flex; flex-wrap: wrap; gap: 5px; }
+    .num-cell {
+      min-width: 30px;
+      height: 28px;
+      padding: 0 5px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text-muted);
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.12s, border-color 0.12s;
+    }
+    .num-cell:hover { border-color: var(--text); color: var(--text); }
+    .num-cell.st-ok { background: var(--green-soft); border-color: var(--green-border); color: var(--green); }
+    .num-cell.st-ko { background: var(--red-soft); border-color: var(--red-border); color: var(--red); }
+    .num-cell.picked { box-shadow: 0 0 0 2px var(--amber); }
+    .num-cell.current { background: var(--primary); color: #fff; border-color: var(--primary); font-weight: 700; }
+    .strip-preview { margin-top: 8px; padding-top: 7px; border-top: 1px solid var(--border); font-size: 0.8rem; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    .browse-layout { display: grid; grid-template-columns: 1fr 280px; gap: 16px; align-items: start; }
+    .cat-toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .cat-search { flex: 1; min-width: 190px; height: 34px; padding: 0 11px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 0.85rem; }
+    .cat-search:focus { outline: none; border-color: var(--text-muted); }
+    .cat-chips { display: flex; gap: 5px; flex-wrap: wrap; }
+    .cat-chip { display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 9px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg); color: var(--text-muted); font-size: 0.78rem; font-weight: 600; cursor: pointer; }
+    .cat-chip.active { background: var(--primary); color: #fff; border-color: transparent; }
+    .st-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+    .st-dot.new { background: var(--text-muted); opacity: 0.4; }
+    .st-dot.ok { background: var(--green); }
+    .st-dot.ko { background: var(--red); }
+
+    .cat-scroll { max-height: 560px; overflow-y: auto; padding-right: 4px; }
+    .cat-group { margin-bottom: 14px; }
+    .cat-group:last-child { margin-bottom: 0; }
+    .cat-group-head { display: flex; justify-content: space-between; align-items: center; padding: 5px 0; border-bottom: 1px solid var(--border); margin-bottom: 4px; font-size: 0.8rem; font-weight: 700; color: var(--text-muted); }
+    .cat-row { display: grid; grid-template-columns: 22px 42px 1fr auto; gap: 8px; align-items: center; padding: 7px 9px; border-radius: 7px; border: 1px solid transparent; cursor: pointer; transition: background 0.12s; }
+    .cat-row:hover { background: var(--surface-2); }
+    .cat-row.current { background: var(--surface-2); border-color: var(--border); }
+    .cat-row.flash { background: var(--amber-soft); border-color: var(--amber-border); }
+    .cat-qtext { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.86rem; }
+    .cat-right { display: flex; gap: 6px; align-items: center; }
+    .cat-tag { font-family: var(--mono); font-size: 0.7rem; padding: 1px 6px; border-radius: 4px; background: var(--surface-2); color: var(--text-muted); }
+
+    .ch-mini-block { margin-bottom: 12px; }
+    .ch-mini-block:last-child { margin-bottom: 0; }
+    .ch-mini-head { display: flex; justify-content: space-between; align-items: center; font-size: 0.76rem; font-weight: 700; color: var(--text-muted); margin-bottom: 6px; }
+    .ch-mini-btn { border: none; background: transparent; color: var(--text-muted); font-size: 0.72rem; cursor: pointer; padding: 2px 5px; border-radius: 4px; }
+    .ch-mini-btn:hover { background: var(--surface-2); color: var(--text); }
+
+    .browse-float-bar {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--text);
+      color: var(--bg);
+      border-radius: 10px;
+      padding: 9px 14px;
+      display: none;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+      z-index: 92;
+      font-size: 0.84rem;
+    }
+    .browse-float-bar.show { display: flex; }
+
+    @media (max-width: 860px) {
+      .browse-layout { grid-template-columns: 1fr; }
+    }
     .kbd-hint { text-align: center; font-size: 0.78rem; color: var(--text-muted); margin-top: 14px; }
     .kbd { display: inline-block; padding: 1px 6px; border: 1px solid var(--border); border-radius: 5px; background: var(--surface); font-family: var(--mono); font-size: 0.74rem; }
 
@@ -373,6 +458,7 @@
           <button class="pill-btn" data-mode="weak">Points faibles</button>
           <button class="pill-btn" data-mode="all">Tout</button>
         </div>
+        <button class="icon-btn browse-btn" id="btn-browse" title="Voir tous les exercices et choisir sa sélection">Parcourir</button>
         <button class="icon-btn" id="btn-restart" title="Relancer la session">↻</button>
       </div>
     </section>
@@ -385,9 +471,16 @@
       <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
     </div>
 
+        <div id="session-strip-slot"></div>
         <main id="app-root"></main>
         <div class="kbd-hint" id="kbd-hint"></div>
       </div>
+    </div>
+
+    <div class="browse-float-bar" id="browse-float-bar">
+      <span id="bfb-label" style="font-family:var(--mono);">0 sélectionné</span>
+      <button class="mini-btn" id="bfb-clear">Effacer</button>
+      <button class="mini-btn" id="bfb-launch" style="background:var(--bg); color:var(--text); border-color:transparent;">Lancer cette sélection</button>
     </div>
 
     <div class="split-resizer" id="split-resizer" title="Glisser pour redimensionner"></div>
@@ -461,6 +554,13 @@
     let activeTab = "qcm";
     let selectedChapter = "all";
     let queueMode = "smart"; // smart | weak | all
+    let browseOpen = false;
+    let stripCollapsed = false;
+    let browseSearch = "";
+    let browseStatus = "all"; // all | new | ko | ok
+    let browseSelectedIds = new Set();
+    let browseFlashId = null;
+    let customSelectionActive = false;
     let session = {
       queue: [],
       index: 0,
@@ -859,6 +959,7 @@
     }
 
     function startSession() {
+      customSelectionActive = false;
       const pool = getItemsForTab(activeTab);
       let filtered = [];
       if (queueMode === "smart") {
@@ -955,10 +1056,302 @@
       sel.value = prev;
     }
 
+    // --- Exercise Browser (Combo C Inverted: Catalogue Left + Moodle Grid Right) & Session Strip ---
+    function plainItemPreview(item) {
+      const raw = activeTab === "qcm"
+        ? (item.question || "")
+        : (item.type === "cloze" ? (item.text || "") : (item.front || ""));
+      return String(raw)
+        .replace(/\{\{([^:}]+)(?:::[^}]+)?\}\}/g, "$1")
+        .replace(/\$\$?([^$]+)\$\$?/g, "$1")
+        .replace(/\*\*([^*]+)\*\*/g, "$1")
+        .replace(/`([^`]+)`/g, "$1")
+        .replace(/\\mathbf\{([^}]+)\}/g, "$1")
+        .replace(/\\mathbb\{([^}]+)\}/g, "$1")
+        .replace(/\\mathcal\{([^}]+)\}/g, "$1")
+        .replace(/\\det/g, "det").replace(/\\cdot/g, "·").replace(/\\in/g, "∈")
+        .replace(/\\neq/g, "≠").replace(/\\leq/g, "≤").replace(/\\geq/g, "≥")
+        .replace(/\s+/g, " ").trim();
+    }
+
+    function itemStatusKey(item) {
+      const st = getItemState(item.id);
+      if (st.mastery >= 2) return "ok";
+      if (st.mastery === 1) return "ko";
+      return "new";
+    }
+
+    function allTabItems() {
+      return activeTab === "qcm" ? (DECK.qcm || []) : (DECK.flashcards || []);
+    }
+
+    function openSpecificItem(itemId) {
+      const idxInQueue = session.queue.findIndex(x => x.id === itemId);
+      browseOpen = false;
+      if (idxInQueue >= 0) {
+        session.index = idxInQueue;
+        prepareCurrentCard();
+        render();
+        return;
+      }
+      const all = allTabItems();
+      const target = all.find(x => x.id === itemId);
+      if (!target) { render(); return; }
+      const rest = all.filter(x => x.id !== itemId);
+      session.queue = [target, ...rest];
+      session.index = 0;
+      session.requeuedIds = new Set();
+      customSelectionActive = false;
+      prepareCurrentCard();
+      render();
+    }
+
+    function launchCustomSelection() {
+      const all = allTabItems();
+      const picked = all.filter(x => browseSelectedIds.has(x.id));
+      if (!picked.length) return;
+      customSelectionActive = true;
+      browseOpen = false;
+      stripCollapsed = false;
+      session = {
+        queue: picked,
+        index: 0,
+        doneCount: 0,
+        requeuedIds: new Set(),
+        shuffledChoices: [],
+        selectedChoiceIndices: new Set(),
+        answered: false,
+        lastWasCorrect: false,
+        markedUncertain: false,
+        revealed: false,
+        hintShown: false
+      };
+      prepareCurrentCard();
+      render();
+      showToast(`Session ciblée lancée (${picked.length} élément${picked.length > 1 ? "s" : ""}).`);
+    }
+
+    function updateBrowseFloatBar() {
+      const bar = document.getElementById("browse-float-bar");
+      if (!bar) return;
+      const show = browseOpen && browseSelectedIds.size > 0;
+      bar.classList.toggle("show", show);
+      const lbl = document.getElementById("bfb-label");
+      if (lbl) lbl.textContent = `${browseSelectedIds.size} sélectionné${browseSelectedIds.size > 1 ? "s" : ""}`;
+    }
+
+    function renderSessionStrip() {
+      const slot = document.getElementById("session-strip-slot");
+      if (!slot) return;
+      if (browseOpen || activeTab === "exam" || !session.queue.length) {
+        slot.innerHTML = "";
+        return;
+      }
+      const cur = session.queue[session.index];
+      const prefix = activeTab === "qcm" ? "Q" : "C";
+      const all = allTabItems();
+      const globalNumById = new Map(all.map((it, i) => [it.id, i + 1]));
+      const titleText = customSelectionActive
+        ? `Session ciblée (${session.queue.length})`
+        : `Accès rapide (${session.queue.length})`;
+
+      slot.innerHTML = `
+        <div class="session-strip">
+          <div class="strip-head">
+            <span style="font-weight:600;">${titleText}</span>
+            <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+              ${customSelectionActive ? `<button class="mini-btn" id="btn-strip-exit-custom">Quitter la sélection</button>` : ""}
+              <button class="mini-btn" id="btn-strip-browse">Catalogue &amp; Sélection…</button>
+              <button class="mini-btn" id="btn-strip-fold">${stripCollapsed ? "Déplier" : "Replier"}</button>
+            </div>
+          </div>
+          ${stripCollapsed ? "" : `
+            <div class="strip-body">
+              <div class="num-grid" id="strip-num-grid">
+                ${session.queue.map((it, i) => {
+                  const sk = itemStatusKey(it);
+                  const stCls = sk === "ok" ? "st-ok" : (sk === "ko" ? "st-ko" : "");
+                  const gnum = globalNumById.get(it.id) || (i + 1);
+                  return `<button class="num-cell ${stCls} ${i === session.index ? "current" : ""}" data-qidx="${i}" title="${prefix}${gnum}">${gnum}</button>`;
+                }).join("")}
+              </div>
+              <div class="strip-preview" id="strip-preview"><strong>${prefix}${cur ? (globalNumById.get(cur.id) || (session.index + 1)) : 1} :</strong> ${cur ? escapeHtml(plainItemPreview(cur)) : ""}</div>
+            </div>`}
+        </div>`;
+
+      const exitBtn = document.getElementById("btn-strip-exit-custom");
+      if (exitBtn) exitBtn.addEventListener("click", () => startSession());
+      const brBtn = document.getElementById("btn-strip-browse");
+      if (brBtn) brBtn.addEventListener("click", () => { browseOpen = true; render(); });
+      const foldBtn = document.getElementById("btn-strip-fold");
+      if (foldBtn) foldBtn.addEventListener("click", () => { stripCollapsed = !stripCollapsed; renderSessionStrip(); });
+
+      const grid = document.getElementById("strip-num-grid");
+      const prevEl = document.getElementById("strip-preview");
+      if (grid) {
+        grid.addEventListener("mouseover", e => {
+          const b = e.target.closest(".num-cell");
+          if (!b || !prevEl) return;
+          const idx = Number(b.dataset.qidx);
+          const it = session.queue[idx];
+          if (!it) return;
+          const gnum = globalNumById.get(it.id) || (idx + 1);
+          prevEl.innerHTML = `<strong>${prefix}${gnum} (${escapeHtml(chapterTitle(it.chapter))}) :</strong> ${escapeHtml(plainItemPreview(it))}`;
+        });
+        grid.addEventListener("click", e => {
+          const b = e.target.closest(".num-cell");
+          if (!b) return;
+          session.index = Number(b.dataset.qidx);
+          prepareCurrentCard();
+          render();
+        });
+      }
+    }
+
+    function renderBrowseView(keepSearchFocus = false) {
+      const root = document.getElementById("app-root");
+      const all = allTabItems();
+      const prefix = activeTab === "qcm" ? "Q" : "C";
+      const curId = session.queue[session.index] ? session.queue[session.index].id : null;
+      const q = browseSearch.trim().toLowerCase();
+
+      const filtered = all.map((item, idx) => ({ item, idx, sk: itemStatusKey(item) })).filter(({ item, sk }) => {
+        if (selectedChapter !== "all" && item.chapter !== selectedChapter) return false;
+        if (browseStatus !== "all" && sk !== browseStatus) return false;
+        if (!q) return true;
+        const hay = (plainItemPreview(item) + " " + (item.tags || []).join(" ") + " " + (item.source || "") + " " + chapterTitle(item.chapter)).toLowerCase();
+        return hay.includes(q);
+      });
+
+      const byCh = new Map();
+      filtered.forEach(entry => {
+        if (!byCh.has(entry.item.chapter)) byCh.set(entry.item.chapter, []);
+        byCh.get(entry.item.chapter).push(entry);
+      });
+
+      let catGroupsHtml = "";
+      (DECK.chapters || []).forEach(ch => {
+        const rows = byCh.get(ch.id);
+        if (!rows || !rows.length) return;
+        catGroupsHtml += `
+          <div class="cat-group">
+            <div class="cat-group-head">
+              <span>${escapeHtml(ch.title)}</span>
+              <span style="font-family:var(--mono); font-weight:400;">${rows.length}</span>
+            </div>
+            ${rows.map(({ item, idx, sk }) => `
+              <div class="cat-row ${item.id === curId ? "current" : ""} ${item.id === browseFlashId ? "flash" : ""}" id="cat-row-${escapeHtml(item.id)}" data-open-id="${escapeHtml(item.id)}">
+                <input type="checkbox" class="js-bpick" data-id="${escapeHtml(item.id)}" ${browseSelectedIds.has(item.id) ? "checked" : ""} />
+                <span style="font-family:var(--mono); font-size:0.78rem; color:var(--text-muted);">${prefix}${idx + 1}</span>
+                <div class="cat-qtext">${escapeHtml(plainItemPreview(item))}</div>
+                <div class="cat-right">
+                  ${(item.tags || []).slice(0, 2).map(t => `<span class="cat-tag">${escapeHtml(t)}</span>`).join("")}
+                  <span class="st-dot ${sk}"></span>
+                </div>
+              </div>`).join("")}
+          </div>`;
+      });
+
+      // Right column: Moodle number grid grouped by chapter
+      const rightGridHtml = (DECK.chapters || []).map(ch => {
+        if (selectedChapter !== "all" && ch.id !== selectedChapter) return "";
+        const chEntries = all.map((item, idx) => ({ item, idx })).filter(x => x.item.chapter === ch.id);
+        if (!chEntries.length) return "";
+        const allPicked = chEntries.every(x => browseSelectedIds.has(x.item.id));
+        return `
+          <div class="ch-mini-block">
+            <div class="ch-mini-head">
+              <span>${escapeHtml(ch.id.toUpperCase())} (${chEntries.length})</span>
+              <button class="ch-mini-btn js-pick-ch" data-ch="${escapeHtml(ch.id)}">${allPicked ? "Tout décocher" : "+ Tout cocher"}</button>
+            </div>
+            <div class="num-grid">
+              ${chEntries.map(({ item, idx }) => {
+                const sk = itemStatusKey(item);
+                const stCls = sk === "ok" ? "st-ok" : (sk === "ko" ? "st-ko" : "");
+                const pickCls = browseSelectedIds.has(item.id) ? "picked" : "";
+                return `<button class="num-cell js-grid-jump ${stCls} ${pickCls} ${item.id === curId ? "current" : ""}" data-id="${escapeHtml(item.id)}" title="Clic : repérer à gauche · Double-clic : ouvrir">${idx + 1}</button>`;
+              }).join("")}
+            </div>
+          </div>`;
+      }).join("");
+
+      root.innerHTML = `
+        <div class="browse-layout">
+          <div class="card" style="padding:16px 18px;">
+            <div class="cat-toolbar">
+              <input type="search" class="cat-search" id="browse-search" value="${escapeHtml(browseSearch)}" placeholder="Rechercher un exo, tag, formule…" />
+              <div class="cat-chips" id="browse-st-chips">
+                <button class="cat-chip ${browseStatus === "all" ? "active" : ""}" data-st="all">Tous (${all.length})</button>
+                <button class="cat-chip ${browseStatus === "new" ? "active" : ""}" data-st="new"><span class="st-dot new"></span>Non vus</button>
+                <button class="cat-chip ${browseStatus === "ko" ? "active" : ""}" data-st="ko"><span class="st-dot ko"></span>Ratés</button>
+                <button class="cat-chip ${browseStatus === "ok" ? "active" : ""}" data-st="ok"><span class="st-dot ok"></span>Maîtrisés</button>
+              </div>
+            </div>
+            <div class="cat-scroll">${catGroupsHtml || `<p style="text-align:center; color:var(--text-muted); padding:24px 0;">Aucun exercice ne correspond à ce filtre.</p>`}</div>
+          </div>
+
+          <aside class="card" style="padding:14px 16px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; font-size:0.84rem; font-weight:700;">
+              <span>Grille rapide</span>
+              <span style="font-size:0.72rem; font-weight:500; color:var(--text-muted);">2× clic = ouvrir</span>
+            </div>
+            ${rightGridHtml}
+          </aside>
+        </div>`;
+
+      const sInp = document.getElementById("browse-search");
+      if (sInp) {
+        if (keepSearchFocus) { sInp.focus(); sInp.setSelectionRange(sInp.value.length, sInp.value.length); }
+        sInp.addEventListener("input", e => { browseSearch = e.target.value; renderBrowseView(true); });
+      }
+      const chips = document.getElementById("browse-st-chips");
+      if (chips) chips.addEventListener("click", e => {
+        const b = e.target.closest(".cat-chip");
+        if (!b) return;
+        browseStatus = b.dataset.st;
+        renderBrowseView(false);
+      });
+      root.querySelectorAll(".js-bpick").forEach(cb => {
+        cb.addEventListener("click", e => e.stopPropagation());
+        cb.addEventListener("change", e => {
+          if (e.target.checked) browseSelectedIds.add(cb.dataset.id);
+          else browseSelectedIds.delete(cb.dataset.id);
+          renderBrowseView(false);
+        });
+      });
+      root.querySelectorAll(".cat-row").forEach(row => {
+        row.addEventListener("click", () => openSpecificItem(row.dataset.openId));
+      });
+      root.querySelectorAll(".js-pick-ch").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const cid = btn.dataset.ch;
+          const chItems = all.filter(it => it.chapter === cid);
+          const allOn = chItems.every(it => browseSelectedIds.has(it.id));
+          chItems.forEach(it => { if (allOn) browseSelectedIds.delete(it.id); else browseSelectedIds.add(it.id); });
+          renderBrowseView(false);
+        });
+      });
+      root.querySelectorAll(".js-grid-jump").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.id;
+          browseFlashId = id;
+          browseStatus = "all";
+          browseSearch = "";
+          renderBrowseView(false);
+          const target = document.getElementById("cat-row-" + id);
+          if (target) target.scrollIntoView({ behavior: "smooth", block: "center" });
+        });
+        btn.addEventListener("dblclick", () => openSpecificItem(btn.dataset.id));
+      });
+      updateBrowseFloatBar();
+    }
+
     function render() {
       const controls = document.getElementById("controls-bar");
       const progressWrap = document.getElementById("progress-wrap");
       const kbdHint = document.getElementById("kbd-hint");
+      const containerEl = document.querySelector(".container");
+      const browseBtn = document.getElementById("btn-browse");
 
       document.querySelectorAll(".tab-btn").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.tab === activeTab);
@@ -966,22 +1359,40 @@
       document.querySelectorAll("#queue-mode-pills .pill-btn").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.mode === queueMode);
       });
+      if (browseBtn) {
+        browseBtn.classList.toggle("active", browseOpen && activeTab !== "exam");
+        browseBtn.textContent = browseOpen ? "← Retour" : "Parcourir";
+      }
+      if (containerEl) containerEl.classList.toggle("browse-wide", browseOpen && activeTab !== "exam");
 
       if (activeTab === "exam") {
+        browseOpen = false;
         controls.style.display = "none";
         progressWrap.style.display = exam.phase === "running" ? "block" : "none";
         kbdHint.innerHTML = "";
+        renderSessionStrip();
+        updateBrowseFloatBar();
         renderExam();
         return;
       }
 
       controls.style.display = "flex";
+      if (browseOpen) {
+        progressWrap.style.display = "none";
+        kbdHint.innerHTML = `Clic sur un exercice pour l'ouvrir · Coche plusieurs exercices pour lancer une session ciblée · <span class="kbd">Échap</span> fermer`;
+        renderSessionStrip();
+        renderBrowseView(false);
+        return;
+      }
+
+      updateBrowseFloatBar();
       const total = session.queue.length;
       const cur = session.queue[session.index];
 
       if (!cur) {
         progressWrap.style.display = "none";
         kbdHint.innerHTML = "";
+        renderSessionStrip();
         renderEmptyState();
         return;
       }
@@ -993,6 +1404,7 @@
       document.getElementById("progress-label").textContent = `${activeTab === "qcm" ? "Question" : "Carte"} ${session.index + 1} / ${total}`;
       const requeueCount = session.requeuedIds.size;
       document.getElementById("progress-extra").textContent = requeueCount > 0 ? `↻ ${requeueCount} ré-injectée(s) à consolider` : `${remaining} restante(s)`;
+      renderSessionStrip();
 
       if (activeTab === "qcm") {
         renderQCM(cur);
@@ -1680,11 +2092,25 @@
         btn.addEventListener("click", () => {
           stopExamTimer();
           activeTab = btn.dataset.tab;
+          browseOpen = false;
+          browseSelectedIds.clear();
+          browseFlashId = null;
           saveViewState();
           if (activeTab !== "exam") startSession();
           else render();
         });
       });
+
+      document.getElementById("btn-browse").addEventListener("click", (e) => {
+        e.currentTarget.blur();
+        browseOpen = !browseOpen;
+        render();
+      });
+      document.getElementById("bfb-clear").addEventListener("click", () => {
+        browseSelectedIds.clear();
+        renderBrowseView(false);
+      });
+      document.getElementById("bfb-launch").addEventListener("click", launchCustomSelection);
 
       document.getElementById("chapter-filter").addEventListener("change", (e) => {
         selectedChapter = e.target.value;
@@ -2270,12 +2696,17 @@
           setDocsOpen(!docsOpen);
           return;
         }
+        if (e.key === "Escape" && browseOpen) {
+          browseOpen = false;
+          render();
+          return;
+        }
         if (e.key === "Escape" && docsOpen) {
           setDocsOpen(false);
           return;
         }
         const cur = session.queue[session.index];
-        if (!cur || activeTab === "exam") return;
+        if (!cur || activeTab === "exam" || browseOpen) return;
 
         if (activeTab === "qcm") {
           const isMulti = session.shuffledChoices.filter(c => c.correct).length > 1;
