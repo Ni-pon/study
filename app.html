@@ -1027,6 +1027,8 @@
 
       session = {
         queue: filtered,
+        uniqueTotal: filtered.length,
+        completedIds: new Set(),
         index: 0,
         doneCount: 0,
         requeuedIds: new Set(),
@@ -1085,15 +1087,17 @@
     function populateChapterFilter() {
       const sel = document.getElementById("chapter-filter");
       const prev = selectedChapter;
-      const allItems = [...(DECK.qcm || []), ...(DECK.flashcards || [])];
+      const isFc = activeTab === "flashcards";
+      const tabItems = isFc ? (DECK.flashcards || []) : (DECK.qcm || []);
+      const tabLabel = isFc ? "cartes" : "QCM";
       const pct = (items) => {
         if (!items.length) return 0;
         const mastered = items.filter(it => getItemState(it.id).mastery >= 2).length;
         return Math.round((mastered / items.length) * 100);
       };
-      let html = `<option value="all">Tous les chapitres (${pct(allItems)}% maîtrisé)</option>`;
+      let html = `<option value="all">Tous les chapitres (${pct(tabItems)}% ${tabLabel})</option>`;
       (DECK.chapters || []).forEach(ch => {
-        const chItems = allItems.filter(it => it.chapter === ch.id);
+        const chItems = tabItems.filter(it => it.chapter === ch.id);
         html += `<option value="${escapeHtml(ch.id)}">${escapeHtml(ch.title)} (${pct(chItems)}%)</option>`;
       });
       sel.innerHTML = html;
@@ -1144,6 +1148,8 @@
       if (!target) { render(); return; }
       const rest = all.filter(x => x.id !== itemId);
       session.queue = [target, ...rest];
+      session.uniqueTotal = session.queue.length;
+      session.completedIds = new Set();
       session.index = 0;
       session.requeuedIds = new Set();
       customSelectionActive = false;
@@ -1160,6 +1166,8 @@
       stripCollapsed = false;
       session = {
         queue: picked,
+        uniqueTotal: picked.length,
+        completedIds: new Set(),
         index: 0,
         doneCount: 0,
         requeuedIds: new Set(),
@@ -1449,12 +1457,14 @@
       }
 
       progressWrap.style.display = "block";
-      const pct = total ? Math.round((session.index / total) * 100) : 0;
+      const uniqueTotal = session.uniqueTotal || total;
+      const doneUnique = session.completedIds ? session.completedIds.size : 0;
+      const pct = uniqueTotal ? Math.min(100, Math.round((doneUnique / uniqueTotal) * 100)) : 0;
       document.getElementById("progress-fill").style.width = pct + "%";
-      const remaining = total - session.index;
-      document.getElementById("progress-label").textContent = `${activeTab === "qcm" ? "Question" : "Carte"} ${session.index + 1} / ${total}`;
+      const remaining = Math.max(0, uniqueTotal - doneUnique);
+      document.getElementById("progress-label").textContent = `${activeTab === "qcm" ? "Question" : "Carte"} ${session.index + 1} / ${total} · ${doneUnique}/${uniqueTotal} validée(s) (${pct}%)`;
       const requeueCount = session.requeuedIds.size;
-      document.getElementById("progress-extra").textContent = requeueCount > 0 ? `↻ ${requeueCount} ré-injectée(s) à consolider` : `${remaining} restante(s)`;
+      document.getElementById("progress-extra").textContent = requeueCount > 0 ? `↻ ${requeueCount} à consolider` : `${remaining} restante(s)`;
       renderSessionStrip();
 
       if (activeTab === "qcm") {
@@ -1603,6 +1613,7 @@
       const uncBtn = document.getElementById("btn-uncertain");
       if (uncBtn) uncBtn.addEventListener("click", () => {
         session.markedUncertain = true;
+        if (session.completedIds) session.completedIds.delete(q.id);
         recordReview(q.id, 1, false, false);
         requeueCurrentItem();
         showToast("Question ajoutée aux points faibles et ré-injectée.");
@@ -1632,9 +1643,12 @@
       session.lastWasCorrect = isCorrect;
       recordReview(q.id, isCorrect ? 3 : 1, true, isCorrect);
       if (!isCorrect) {
+        if (session.completedIds) session.completedIds.delete(q.id);
         requeueCurrentItem();
       } else {
         session.doneCount += 1;
+        if (session.completedIds) session.completedIds.add(q.id);
+        session.requeuedIds.delete(q.id);
       }
       render();
     }
@@ -1720,10 +1734,13 @@
       if (!fc) return;
       recordReview(fc.id, rating, false, rating >= 3);
       if (rating === 1) {
+        if (session.completedIds) session.completedIds.delete(fc.id);
         requeueCurrentItem();
         showToast("Carte ré-injectée dans cette session !");
       } else {
         session.doneCount += 1;
+        if (session.completedIds) session.completedIds.add(fc.id);
+        session.requeuedIds.delete(fc.id);
       }
       nextInSession();
     }
@@ -1823,7 +1840,7 @@
         const letters = ["A", "B", "C", "D", "E", "F"];
         const answeredTotal = Object.values(exam.answers).filter(s => s && s.size > 0).length;
 
-        document.getElementById("progress-fill").style.width = Math.round(((exam.index + 1) / exam.questions.length) * 100) + "%";
+        document.getElementById("progress-fill").style.width = Math.round((answeredTotal / exam.questions.length) * 100) + "%";
         document.getElementById("progress-label").textContent = `Question ${exam.index + 1} / ${exam.questions.length} (${answeredTotal} répondue(s))`;
         document.getElementById("progress-extra").innerHTML = exam.useTimer ? `<span id="exam-clock" class="exam-timer">${formatClock(exam.elapsedSec)}</span>` : "";
 
@@ -1961,30 +1978,43 @@
       const allQcm = DECK.qcm || [];
       const allFc = DECK.flashcards || [];
       const allItems = [...allQcm, ...allFc];
-      const mastered = allItems.filter(it => getItemState(it.id).mastery >= 2).length;
-      const weak = allItems.filter(it => isWeak(getItemState(it.id))).length;
-      const due = allItems.filter(it => isDue(getItemState(it.id)) || isWeak(getItemState(it.id))).length;
+      const qcmMastered = allQcm.filter(it => getItemState(it.id).mastery >= 2).length;
+      const fcMastered = allFc.filter(it => getItemState(it.id).mastery >= 2).length;
+      const qcmPct = allQcm.length ? Math.round((qcmMastered / allQcm.length) * 100) : 0;
+      const fcPct = allFc.length ? Math.round((fcMastered / allFc.length) * 100) : 0;
+      const due = allItems.filter(it => {
+        const st = getItemState(it.id);
+        return st.lastSeen === 0 || isDue(st) || st.mastery === 1;
+      }).length;
       const acc = progress.stats.qcmTotal > 0 ? Math.round((progress.stats.qcmCorrect / progress.stats.qcmTotal) * 100) + "%" : "—";
 
       const chRows = (DECK.chapters || []).map(ch => {
-        const items = allItems.filter(it => it.chapter === ch.id);
-        const m = items.filter(it => getItemState(it.id).mastery >= 2).length;
-        const p = items.length ? Math.round((m / items.length) * 100) : 0;
+        const qItems = allQcm.filter(it => it.chapter === ch.id);
+        const fItems = allFc.filter(it => it.chapter === ch.id);
+        const qm = qItems.filter(it => getItemState(it.id).mastery >= 2).length;
+        const fm = fItems.filter(it => getItemState(it.id).mastery >= 2).length;
+        const qp = qItems.length ? Math.round((qm / qItems.length) * 100) : 0;
+        const fp = fItems.length ? Math.round((fm / fItems.length) * 100) : 0;
+        const detail = [
+          qItems.length ? `QCM ${qm}/${qItems.length} (${qp}%)` : "",
+          fItems.length ? `Cartes ${fm}/${fItems.length} (${fp}%)` : ""
+        ].filter(Boolean).join(" · ");
+        const primaryPct = qItems.length ? qp : fp;
         return `
           <div class="ch-bar-row">
-            <div class="ch-bar-head"><span>${escapeHtml(ch.title)}</span><span>${m}/${items.length} (${p}%)</span></div>
-            <div class="progress-track"><div class="progress-fill" style="width:${p}%;"></div></div>
+            <div class="ch-bar-head"><span>${escapeHtml(ch.title)}</span><span>${detail}</span></div>
+            <div class="progress-track"><div class="progress-fill" style="width:${primaryPct}%;"></div></div>
           </div>`;
       }).join("");
 
       document.getElementById("stats-content").innerHTML = `
         <div class="stat-cards">
-          <div class="stat-tile"><div class="num">${allItems.length ? Math.round((mastered / allItems.length) * 100) : 0}%</div><div class="lbl">Maîtrisé</div></div>
+          <div class="stat-tile"><div class="num">${qcmPct}%</div><div class="lbl">QCM (${qcmMastered}/${allQcm.length})</div></div>
+          <div class="stat-tile"><div class="num">${fcPct}%</div><div class="lbl">Cartes (${fcMastered}/${allFc.length})</div></div>
           <div class="stat-tile"><div class="num">${due}</div><div class="lbl">À réviser</div></div>
-          <div class="stat-tile"><div class="num">${weak}</div><div class="lbl">Points faibles</div></div>
           <div class="stat-tile"><div class="num">${acc}</div><div class="lbl">Réussite QCM</div></div>
         </div>
-        <h3 style="margin:0 0 10px; font-size:0.98rem;">Maîtrise par chapitre</h3>
+        <h3 style="margin:0 0 10px; font-size:0.98rem;">Avancement par chapitre (barre = QCM)</h3>
         <div class="chapter-bars">${chRows}</div>
         <div class="actions-row" style="margin-top:20px;">
           <span style="font-size:0.82rem; color:var(--text-muted);">${progress.stats.totalReviews || 0} révision(s) au total · Série : ${progress.streak.count || 0} jour(s)</span>
@@ -2148,6 +2178,7 @@
           browseSelectedIds.clear();
           browseFlashId = null;
           saveViewState();
+          populateChapterFilter();
           if (activeTab !== "exam") startSession();
           else render();
         });
