@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Mes Révisions — Study Trainer</title>
+  <title>Mes Révisions EPITA ING1 — Study Trainer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet" />
@@ -117,7 +117,14 @@
     .badge.requeue { background: var(--red-soft); color: var(--red); border-color: var(--red-border); }
     .badge.multi { background: var(--teal-soft); color: var(--teal); border-color: transparent; }
     .badge.mastered { background: var(--green-soft); color: var(--green); border-color: var(--green-border); }
-    .diff-dots { font-size: 0.78rem; color: var(--text-muted); letter-spacing: 1px; }
+    .diff-dots { font-size: 0.74rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text-muted); letter-spacing: 0.02em; white-space: nowrap; }
+    .diff-dots.d1 { background: var(--green-soft); color: var(--green); border-color: var(--green-border); }
+    .diff-dots.d2 { background: var(--amber-soft); color: var(--amber); border-color: var(--amber-border); }
+    .diff-dots.d3 { background: var(--red-soft); color: var(--red); border-color: var(--red-border); }
+    .cat-diff { font-size: 0.68rem; font-weight: 700; padding: 2px 6px; border-radius: 999px; white-space: nowrap; }
+    .cat-diff.d1 { background: var(--green-soft); color: var(--green); }
+    .cat-diff.d2 { background: var(--amber-soft); color: var(--amber); }
+    .cat-diff.d3 { background: var(--red-soft); color: var(--red); }
 
     /* Rich Text & Math & Code */
     .rich-text { font-size: 1.05rem; overflow-wrap: break-word; }
@@ -458,6 +465,7 @@
           <button class="pill-btn" data-mode="weak">Points faibles</button>
           <button class="pill-btn" data-mode="all">Tout</button>
         </div>
+        <button class="icon-btn" id="btn-order" title="Ordre des nouvelles questions : Progressif (par chapitre et difficulté croissante) ou Aléatoire">↑ Progressif</button>
         <button class="icon-btn browse-btn" id="btn-browse" title="Voir tous les exercices et choisir sa sélection">Parcourir</button>
         <button class="icon-btn" id="btn-restart" title="Relancer la session">↻</button>
       </div>
@@ -554,6 +562,7 @@
     let activeTab = "qcm";
     let selectedChapter = "all";
     let queueMode = "smart"; // smart | weak | all
+    let orderMode = "progressive"; // progressive | shuffle
     let browseOpen = false;
     let stripCollapsed = false;
     let browseSearch = "";
@@ -922,9 +931,33 @@
       return ch ? ch.title : chId;
     }
 
+    function difficultyLevel(d) {
+      return Math.min(3, Math.max(1, Number(d) || 2));
+    }
+
+    function difficultyName(d) {
+      const n = difficultyLevel(d);
+      return n === 1 ? "Facile" : (n === 3 ? "Difficile" : "Moyen");
+    }
+
     function difficultyLabel(d) {
-      const n = Math.min(3, Math.max(1, Number(d) || 2));
-      return "●".repeat(n) + "○".repeat(3 - n);
+      const n = difficultyLevel(d);
+      return "●".repeat(n) + "○".repeat(3 - n) + " " + difficultyName(n);
+    }
+
+    function sortProgressive(items, referenceList) {
+      const chIdx = new Map((DECK.chapters || []).map((c, i) => [c.id, i]));
+      const ref = referenceList || items;
+      const origIdx = new Map(ref.map((it, i) => [it.id, i]));
+      return items.slice().sort((a, b) => {
+        const ca = chIdx.has(a.chapter) ? chIdx.get(a.chapter) : 999;
+        const cb = chIdx.has(b.chapter) ? chIdx.get(b.chapter) : 999;
+        if (ca !== cb) return ca - cb;
+        const da = difficultyLevel(a.difficulty);
+        const db = difficultyLevel(b.difficulty);
+        if (da !== db) return da - db;
+        return (origIdx.get(a.id) ?? 0) - (origIdx.get(b.id) ?? 0);
+      });
     }
 
     function showToast(msg) {
@@ -968,17 +1001,22 @@
           const st = getItemState(it.id);
           return st.mastery === 1 || isDue(st);
         }).sort((a, b) => priorityScore(a) - priorityScore(b));
-        const unseen = shuffle(pool.filter(it => getItemState(it.id).lastSeen === 0));
+        const rawUnseen = pool.filter(it => getItemState(it.id).lastSeen === 0);
+        const unseen = orderMode === "shuffle" ? shuffle(rawUnseen) : sortProgressive(rawUnseen, pool);
         filtered = [...dueOrFailed, ...unseen];
       } else if (queueMode === "weak") {
         filtered = pool
           .filter(it => isWeak(getItemState(it.id)))
           .sort((a, b) => priorityScore(a) - priorityScore(b));
       } else {
-        // Cram / All: weakest first, then shuffled rest
-        const weak = pool.filter(it => isWeak(getItemState(it.id))).sort((a, b) => priorityScore(a) - priorityScore(b));
-        const rest = shuffle(pool.filter(it => !isWeak(getItemState(it.id))));
-        filtered = [...weak, ...rest];
+        // Cram / All
+        if (orderMode === "progressive") {
+          filtered = sortProgressive(pool, pool);
+        } else {
+          const weak = pool.filter(it => isWeak(getItemState(it.id))).sort((a, b) => priorityScore(a) - priorityScore(b));
+          const rest = shuffle(pool.filter(it => !isWeak(getItemState(it.id))));
+          filtered = [...weak, ...rest];
+        }
       }
 
       session = {
@@ -1082,7 +1120,8 @@
     }
 
     function allTabItems() {
-      return activeTab === "qcm" ? (DECK.qcm || []) : (DECK.flashcards || []);
+      const raw = activeTab === "qcm" ? (DECK.qcm || []) : (DECK.flashcards || []);
+      return sortProgressive(raw, raw);
     }
 
     function openSpecificItem(itemId) {
@@ -1245,6 +1284,7 @@
                 <span style="font-family:var(--mono); font-size:0.78rem; color:var(--text-muted);">${prefix}${idx + 1}</span>
                 <div class="cat-qtext">${escapeHtml(plainItemPreview(item))}</div>
                 <div class="cat-right">
+                  <span class="cat-diff d${difficultyLevel(item.difficulty)}">${difficultyName(item.difficulty)}</span>
                   ${(item.tags || []).slice(0, 2).map(t => `<span class="cat-tag">${escapeHtml(t)}</span>`).join("")}
                   <span class="st-dot ${sk}"></span>
                 </div>
@@ -1363,6 +1403,11 @@
         browseBtn.classList.toggle("active", browseOpen && activeTab !== "exam");
         browseBtn.textContent = browseOpen ? "← Retour" : "Parcourir";
       }
+      const orderBtn = document.getElementById("btn-order");
+      if (orderBtn) {
+        orderBtn.textContent = orderMode === "progressive" ? "↑ Progressif" : "⇄ Aléatoire";
+        orderBtn.classList.toggle("active", orderMode === "shuffle");
+      }
       if (containerEl) containerEl.classList.toggle("browse-wide", browseOpen && activeTab !== "exam");
 
       if (activeTab === "exam") {
@@ -1472,7 +1517,7 @@
             ${extraHtml}
             ${tagsHtml}
           </div>
-          <span class="diff-dots" title="Difficulté ${item.difficulty || 2}/3">${difficultyLabel(item.difficulty)}</span>
+          <span class="diff-dots d${difficultyLevel(item.difficulty)}" title="Difficulté ${difficultyLevel(item.difficulty)}/3 (${difficultyName(item.difficulty)})">${difficultyLabel(item.difficulty)}</span>
         </div>`;
     }
 
@@ -1789,7 +1834,7 @@
                 <span class="badge chapter">${escapeHtml(chapterTitle(q.chapter))}</span>
                 ${isMulti ? `<span class="badge multi">Choix multiples</span>` : ""}
               </div>
-              <span class="diff-dots">${difficultyLabel(q.difficulty)}</span>
+              <span class="diff-dots d${difficultyLevel(q.difficulty)}">${difficultyLabel(q.difficulty)}</span>
             </div>
             <div class="question-text rich-text">${renderRichText(q.question)}</div>
             ${q.code ? renderCodeBlock(q.code) : ""}
@@ -2067,7 +2112,7 @@
       await hydrateProgressWithMirror();
       const viewStateKey = "st_view_" + DECK.id;
       const saveViewState = () => {
-        try { sessionStorage.setItem(viewStateKey, JSON.stringify({ activeTab, selectedChapter, queueMode })); } catch (e) {}
+        try { sessionStorage.setItem(viewStateKey, JSON.stringify({ activeTab, selectedChapter, queueMode, orderMode })); } catch (e) {}
       };
       activeTab = (DECK.qcm && DECK.qcm.length > 0) ? "qcm" : "flashcards";
       try {
@@ -2076,6 +2121,7 @@
           if (savedView.activeTab === "qcm" || savedView.activeTab === "flashcards") activeTab = savedView.activeTab;
           if (savedView.selectedChapter) selectedChapter = savedView.selectedChapter;
           if (savedView.queueMode) queueMode = savedView.queueMode;
+          if (savedView.orderMode === "progressive" || savedView.orderMode === "shuffle") orderMode = savedView.orderMode;
         }
       } catch (e) {}
 
@@ -2101,6 +2147,13 @@
         });
       });
 
+      document.getElementById("btn-order").addEventListener("click", (e) => {
+        e.currentTarget.blur();
+        orderMode = orderMode === "progressive" ? "shuffle" : "progressive";
+        saveViewState();
+        startSession();
+        showToast(orderMode === "progressive" ? "Ordre progressif : chapitre puis difficulté croissante (Facile → Difficile)." : "Ordre aléatoire activé.");
+      });
       document.getElementById("btn-browse").addEventListener("click", (e) => {
         e.currentTarget.blur();
         browseOpen = !browseOpen;
