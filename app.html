@@ -1000,14 +1000,20 @@
         const dueOrFailed = pool.filter(it => {
           const st = getItemState(it.id);
           return st.mastery === 1 || isDue(st);
-        }).sort((a, b) => priorityScore(a) - priorityScore(b));
+        });
         const rawUnseen = pool.filter(it => getItemState(it.id).lastSeen === 0);
-        const unseen = orderMode === "shuffle" ? shuffle(rawUnseen) : sortProgressive(rawUnseen, pool);
-        filtered = [...dueOrFailed, ...unseen];
+        if (orderMode === "progressive") {
+          // Keep strict Chapter -> Difficulty (1->2->3) progression so a failed hard Q13 doesn't jump ahead of Q1
+          filtered = sortProgressive([...dueOrFailed, ...rawUnseen], pool);
+        } else {
+          dueOrFailed.sort((a, b) => priorityScore(a) - priorityScore(b));
+          filtered = [...dueOrFailed, ...shuffle(rawUnseen)];
+        }
       } else if (queueMode === "weak") {
-        filtered = pool
-          .filter(it => isWeak(getItemState(it.id)))
-          .sort((a, b) => priorityScore(a) - priorityScore(b));
+        const weak = pool.filter(it => isWeak(getItemState(it.id)));
+        filtered = orderMode === "progressive"
+          ? sortProgressive(weak, pool)
+          : weak.sort((a, b) => priorityScore(a) - priorityScore(b));
       } else {
         // Cram / All
         if (orderMode === "progressive") {
@@ -1108,7 +1114,7 @@
         .replace(/\\mathbb\{([^}]+)\}/g, "$1")
         .replace(/\\mathcal\{([^}]+)\}/g, "$1")
         .replace(/\\det/g, "det").replace(/\\cdot/g, "·").replace(/\\in/g, "∈")
-        .replace(/\\neq/g, "≠").replace(/\\leq/g, "≤").replace(/\\geq/g, "≥")
+        .replace(/\\neq/g, "≠").replace(/\\leq|\\le\b/g, "≤").replace(/\\geq|\\ge\b/g, "≥")
         .replace(/\s+/g, " ").trim();
     }
 
