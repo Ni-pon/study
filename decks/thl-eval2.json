@@ -1,0 +1,2655 @@
+{
+  "schema_version": 1,
+  "id": "thl-eval2",
+  "title": "THL — Entraînement Évaluation 2",
+  "subtitle": "Session dédiée 100 % Grammaires, Chomsky/PDA, Ambiguïté & LL(1) (Slides corrigés, Mock Exam 2 & Annales)",
+  "language": "fr",
+  "updated_at": "2026-12-09",
+  "chapters": [
+    {
+      "id": "g1",
+      "title": "1. Grammaires (CFG), Hiérarchie de Chomsky & PDA"
+    },
+    {
+      "id": "g2",
+      "title": "2. Arbres Syntaxiques, Ambiguïté, Priorité & Erreurs"
+    },
+    {
+      "id": "g3",
+      "title": "3. Algorithme LL(1) : Null, First, Follow, Tables & Transformations"
+    },
+    {
+      "id": "g4",
+      "title": "4. Simulation Éval 2 : Mock Exam 2 & Annales (Comptages & Dérivations)"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "fc-g1-01",
+      "chapter": "g1",
+      "type": "cloze",
+      "difficulty": 1,
+      "tags": [
+        "grammaire",
+        "définition"
+      ],
+      "text": "Une grammaire est un quadruplet $G = (\\Sigma, N, \\Delta, S)$ où $\\Sigma$ et $N$ sont {{disjoints}} ($V = \\Sigma \\cup N$), $S \\in N$ est l'{{axiome}}, et les règles vérifient $\\Delta \\subseteq$ {{$V^+ \\times V^*$}} (donc la partie gauche $w_1$ est toujours {{non vide}}).",
+      "explanation": "Dans une règle $w_1 \\to w_2$, on peut avoir $w_2 = \\varepsilon$, mais jamais $w_1 = \\varepsilon$.",
+      "source": "Section 5.1 — Définition d'une grammaire"
+    },
+    {
+      "id": "fc-g1-02",
+      "chapter": "g1",
+      "type": "cloze",
+      "difficulty": 1,
+      "tags": [
+        "dérivation",
+        "langage"
+      ],
+      "text": "Le langage engendré par une grammaire $G$ est $L(G) = \\{w \\in$ {{$\\Sigma^*$}} $\\mid$ {{$S \\to_G^* w$}} $\\}$, c'est-à-dire uniquement les mots composés de {{terminaux}} dérivables depuis l'axiome.",
+      "explanation": "Les formes sententielles intermédiaires contenant encore des non-terminaux n'appartiennent pas à $L(G)$.",
+      "source": "Section 5.1 — Langage engendré"
+    },
+    {
+      "id": "fc-g1-03",
+      "chapter": "g1",
+      "type": "basic",
+      "difficulty": 1,
+      "tags": [
+        "Chomsky",
+        "hiérarchie"
+      ],
+      "front": "Associe chaque niveau de la hiérarchie de Chomsky (Types 0 à 4) à sa classe de langages et à sa machine abstraite.",
+      "back": "- **Type 0** : Récursivement énumérable $\\leftrightarrow$ **Machine de Turing**\n- **Type 1** : Sensible au contexte $\\leftrightarrow$ **LBA** (Machine de Turing bornée linéairement)\n- **Type 2** : Hors-contexte (CFL) $\\leftrightarrow$ **Automate à pile (PDA)**\n- **Type 3** : Rationnel (régulier) $\\leftrightarrow$ **Automate fini (DFA/NFA)**\n- **Type 4** : Fini (choix fini) $\\leftrightarrow$ **Ensemble fini**",
+      "hint": "Du plus général (0) au plus restrictif (4).",
+      "source": "Section 5.2 — Tableau de Chomsky"
+    },
+    {
+      "id": "fc-g1-04",
+      "chapter": "g1",
+      "type": "cloze",
+      "difficulty": 1,
+      "tags": [
+        "Chomsky",
+        "Type 4"
+      ],
+      "text": "Une grammaire est de **Type 4 (choix fini)** si toutes ses règles sont de la forme {{$S \\to w_1 \\mid \\dots \\mid w_n$}} avec $w_i \\in$ {{$\\Sigma^*$}} (aucun non-terminal en partie droite).",
+      "explanation": "Elle engendre directement l'ensemble fini $\\{w_1, \\dots, w_n\\}$.",
+      "source": "Section 5.2 — Type 4 (Choix fini)"
+    },
+    {
+      "id": "fc-g1-05",
+      "chapter": "g1",
+      "type": "cloze",
+      "difficulty": 1,
+      "tags": [
+        "Chomsky",
+        "Type 2"
+      ],
+      "text": "Une grammaire est **hors-contexte (CFG, Type 2)** si toute règle est de la forme {{$X \\to w$}} avec $X \\in$ {{$N$}} (un unique non-terminal à gauche) et $w \\in$ {{$V^*$}}.",
+      "explanation": "On réécrit un seul non-terminal indépendamment des symboles qui l'entourent (sans regarder son contexte).",
+      "source": "Section 5.2 — Context-free Grammars"
+    },
+    {
+      "id": "fc-g1-06",
+      "chapter": "g1",
+      "type": "cloze",
+      "difficulty": 1,
+      "tags": [
+        "Chomsky",
+        "exemples"
+      ],
+      "text": "Langages témoins de Chomsky (classe la plus restrictive) : $\\{a^n b^m\\}$ est de Type {{3 (Rationnel)}}, $\\{a^n b^n\\}$ est de Type {{2 (Hors-contexte)}}, et $\\{a^n b^n c^n\\}$ est de Type {{1 (Sensible au contexte)}}.",
+      "explanation": "Un DFA ne peut pas compter $a^n b^n$, et un PDA (une seule pile) ne peut pas compter simultanément trois blocs égaux $a^n b^n c^n$.",
+      "source": "Section 5.2 — Langages canoniques"
+    },
+    {
+      "id": "fc-g1-07",
+      "chapter": "g1",
+      "type": "cloze",
+      "difficulty": 1,
+      "tags": [
+        "PDA",
+        "acceptation"
+      ],
+      "text": "Selon la convention du cours, un **automate à pile (PDA)** accepte un mot lorsque toute l'entrée a été lue, qu'on termine dans un état {{acceptant}} **ET** que la pile est {{vide}}.",
+      "explanation": "Une transition de PDA dépend de l'état courant, de la lettre lue et du sommet de pile, et peut faire `push` ou `pop`.",
+      "source": "Section 5.4 — Automates à pile"
+    },
+    {
+      "id": "fc-g1-08",
+      "chapter": "g1",
+      "type": "basic",
+      "difficulty": 1,
+      "tags": [
+        "BNF",
+        "notation"
+      ],
+      "front": "Quelles sont les trois conventions de la forme de Backus-Naur (BNF) utilisée pour décrire les langages de programmation ?",
+      "back": "1. Les non-terminaux s'écrivent entre chevrons `<...>` (ex. `<expr>`).\n2. Le symbole de production $\\to$ est remplacé par `::=`.\n3. Seul un unique non-terminal apparaît à gauche (grammaire hors-contexte).",
+      "hint": "Pense à la syntaxe utilisée pour décrire le langage C ou Logo.",
+      "source": "Section 5.1 — Backus-Naur Form"
+    },
+    {
+      "id": "fc-g1-09",
+      "chapter": "g1",
+      "type": "basic",
+      "difficulty": 1,
+      "tags": [
+        "cfg",
+        "mock-exam-2"
+      ],
+      "front": "Donne une CFG pour $L = \\{a^n b^n \\mid n \\in \\mathbb{N}\\}$, puis pour la variante $L_1 = \\{a^n b^m \\mid n, m \\in \\mathbb{N}^*, m \\ge n\\}$.",
+      "back": "- Pour $L = \\{a^n b^n \\mid n \\in \\mathbb{N}\\}$ :\n  $$S \\to aSb \\mid \\varepsilon$$\n- Pour $L_1 = \\{a^n b^m \\mid n, m \\in \\mathbb{N}^*, m \\ge n\\}$ (au moins un $a$, au moins autant de $b$ que de $a$) :\n  $$S \\to aSb \\mid Sb \\mid ab$$\n\n**Piège :** $n \\in \\mathbb{N}$ autorise $\\varepsilon$ ($n=0$), tandis que $n \\in \\mathbb{N}^*$ impose $n \\ge 1$ (cas de base $ab$, pas $\\varepsilon$).",
+      "hint": "Regarde bien si $n$ appartient à $\\mathbb{N}$ (inclut 0) ou $\\mathbb{N}^*$ (exclut 0).",
+      "source": "Mock Exam 2 (Q1) & Slides Grammars p. 125–128"
+    },
+    {
+      "id": "fc-g1-10",
+      "chapter": "g1",
+      "type": "basic",
+      "difficulty": 1,
+      "tags": [
+        "cfg",
+        "palindromes",
+        "mock-exam-2"
+      ],
+      "front": "Donne une CFG pour le langage des palindromes $L = \\{w \\in \\{a,b\\}^* \\mid w = w^R\\}$ et identifie l'oubli le plus fréquent.",
+      "back": "$$S \\to aSa \\mid bSb \\mid a \\mid b \\mid \\varepsilon$$\n\n- `aSa` et `bSb` garantissent la symétrie aux extrémités.\n- `\\varepsilon` gère les palindromes de **longueur paire**.\n- `a` et `b` gèrent les palindromes de **longueur impaire** (oubli le plus fréquent : sans `a` et `b`, `aba` est impossible à dériver).",
+      "hint": "Pense séparément aux mots de longueur paire et de longueur impaire.",
+      "source": "Mock Exam 2 (Q2) & Slides Chomsky p. 142–143"
+    },
+    {
+      "id": "fc-g1-11",
+      "chapter": "g1",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "grammaire",
+        "exemple"
+      ],
+      "front": "Donne une CFG pour $L = \\{w \\in \\{a,b\\}^* \\mid |w|_a = |w|_b\\}$ et explique pourquoi $S \\to aSb \\mid bSa \\mid \\varepsilon$ ne suffit pas.",
+      "back": "$$S \\to SS \\mid aSb \\mid bSa \\mid \\varepsilon$$\n\nSans la règle $S \\to SS$, tout mot non vide devrait commencer et finir par des lettres différentes : on ne pourrait donc pas dériver `abba` (ni `baab`).",
+      "hint": "Essaie de dériver le mot `abba`.",
+      "source": "Section 5.1 — Exercice 3 des slides"
+    },
+    {
+      "id": "fc-g1-12",
+      "chapter": "g1",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "Chomsky",
+        "Type 3"
+      ],
+      "text": "Dans le cours, une grammaire est **linéaire à droite (Type 3)** si toute règle est de la forme {{$X \\to aY$}} ou {{$X \\to a$}} (avec $X, Y \\in N, a \\in \\Sigma$, et seule exception possible $S \\to \\varepsilon$). Un langage est {{rationnel}} ssi il est engendré par une telle grammaire.",
+      "explanation": "Une grammaire purement linéaire à gauche engendre aussi un langage rationnel, mais mélanger gauche et droite fait basculer la grammaire en Type 2 !",
+      "source": "Section 5.2 & 5.3 — Grammaires linéaires"
+    },
+    {
+      "id": "fc-g1-13",
+      "chapter": "g1",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "Chomsky",
+        "piège"
+      ],
+      "front": "Quelle est la classe la plus restrictive de la **grammaire** $S \\to aS \\mid Sb \\mid c$, et quelle est celle de son **langage** ?",
+      "back": "- **Classe de la grammaire** : **Hors-contexte (Type 2)**, car elle mélange récursion à droite ($aS$) et récursion à gauche ($Sb$).\n- **Classe du langage** : **Rationnel (Type 3)**, car $L(G) = L(a^* c b^*)$ !",
+      "hint": "Ne jamais confondre la classe de la grammaire et la classe du langage engendré.",
+      "source": "Section 5.2 — Exam 2 2026 Q2"
+    },
+    {
+      "id": "fc-g1-14",
+      "chapter": "g1",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "GNF",
+        "théorème"
+      ],
+      "text": "Une CFG est en **Forme Normale de Greibach (GNF)** si toute règle est de la forme {{$X \\to a Y_1 \\dots Y_n$}} avec $a \\in$ {{$\\Sigma$}} et $Y_i \\in$ {{$N$}} (seule exception possible : $S \\to \\varepsilon$). Toute CFG admet une CFG équivalente en GNF.",
+      "explanation": "La GNF garantit que chaque étape de dérivation produit exactement un terminal en tête (utile pour prouver l'équivalence CFG <-> PDA).",
+      "source": "Section 5.3 — Forme Normale de Greibach"
+    },
+    {
+      "id": "fc-g1-15",
+      "chapter": "g1",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "Type 3",
+        "automate"
+      ],
+      "front": "Comment convertir une grammaire linéaire à droite ($X \\to aY \\mid a$, $S \\to \\varepsilon$) en un automate fini équivalent ?",
+      "back": "On crée un état par non-terminal + un état final $f$ :\n- $X \\to aY$ devient une transition $X \\xrightarrow{a} Y$ ;\n- $X \\to a$ devient une transition $X \\xrightarrow{a} f$ ;\n- $S \\to \\varepsilon$ rend l'état initial $S$ acceptant.",
+      "hint": "Chaque non-terminal devient un état de l'automate.",
+      "source": "Section 5.3 — Conversion grammaire -> automate"
+    },
+    {
+      "id": "fc-g1-16",
+      "chapter": "g1",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "PDA",
+        "DPDA"
+      ],
+      "text": "Un langage $L$ est {{hors-contexte (Type 2)}} ssi il existe un PDA tel que $L(P) = L$. Un PDA est **déterministe (DPDA)** s'il a un unique état initial et au plus {{une transition}} applicable pour chaque triplet {{$(q, a, \\gamma)$}} (état, lettre, sommet de pile).",
+      "explanation": "Dans un DPDA, l'exécution est entièrement déterminée par l'état courant, la pile et la lettre lue.",
+      "source": "Section 5.4 — Théorème PDA et définition DPDA"
+    },
+    {
+      "id": "fc-g1-17",
+      "chapter": "g1",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "DPDA",
+        "piège"
+      ],
+      "front": "Peut-on toujours déterminiser un PDA comme on déterminise un NFA ? Quel contre-exemple célèbre le prouve ?",
+      "back": "**Non !** On a l'inclusion stricte $\\mathrm{DPDA} \\subsetneq \\mathrm{PDA}$.\n\n**Contre-exemple du cours** : le langage des palindromes $L_{\\mathrm{Pal}} = \\{w \\in \\Sigma^* \\mid w = w^R\\}$ est reconnu par un PDA (qui bascule de façon non déterministe d'empilement à dépilement au milieu du mot), mais **ne peut être reconnu par aucun DPDA**.",
+      "hint": "Comment savoir où se trouve le milieu d'un mot sans le lire jusqu'au bout ?",
+      "source": "Section 5.4 — Théorème 3 (palindromes)"
+    },
+    {
+      "id": "fc-g1-18",
+      "chapter": "g1",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "cfg",
+        "langage-c"
+      ],
+      "front": "Comment modéliser en CFG : (1) un appel de fonction C imbriqué (`id(...)`), et (2) un bloc C89 (déclarations obligatoirement avant les instructions) ?",
+      "back": "1. **Appels de fonctions C** (0, 1 ou plusieurs arguments séparés par `,`) :\n   - $F \\to \\texttt{id}(L)$\n   - $L \\to AE \\mid \\varepsilon$\n   - $E \\to \\texttt{,}AE \\mid \\varepsilon$\n   - $A \\to F \\mid \\texttt{id}$\n2. **Bloc C89** (on sépare la liste de déclarations $L_d$ avant la liste d'instructions/blocs $L_s$) :\n   - $B \\to \\{ L_d L_s \\}$\n   - $L_d \\to \\texttt{declaration}\\, L_d \\mid \\varepsilon$\n   - $L_s \\to I L_s \\mid \\varepsilon$, avec $I \\to B \\mid \\texttt{statement}$",
+      "hint": "Pour séparer par des virgules sans virgule finale : 1er élément $A$ suivi d'une suite $E$ commençant par `,`.",
+      "source": "Slides Chomsky p. 144–152"
+    },
+    {
+      "id": "fc-g1-19",
+      "chapter": "g1",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "type-3",
+        "dfa",
+        "conversion"
+      ],
+      "text": "Pour convertir un DFA $A$ en grammaire linéaire à droite : chaque état $q$ devient un non-terminal $Q$, l'état initial devient l'axiome, chaque transition $q \\xrightarrow{a} p$ devient la règle {{$Q \\to aP$}}, et chaque état final $f$ ajoute la règle {{$F \\to \\varepsilon$}}.",
+      "explanation": "L'exécution d'une dérivation simule exactement le chemin dans le DFA : lire la lettre $a$ fait passer du non-terminal $Q$ au non-terminal $P$, et on ne peut conclure sur $\\varepsilon$ que dans un état acceptant.",
+      "source": "Slides Chomsky p. 159–160"
+    },
+    {
+      "id": "fc-g1-20",
+      "chapter": "g1",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "chomsky",
+        "type-3",
+        "annale"
+      ],
+      "text": "Toute grammaire **linéaire à gauche** (règles $X \\to Ya \\mid a \\mid \\varepsilon$) engendre un langage {{rationnel (Type 3)}}, donc reconnu par un {{automate fini déterministe (DFA)}}. Attention : une grammaire mélangeant récursivité gauche et droite (ex. $S \\to aS \\mid Sb \\mid c$) est de Type {{2 (hors-contexte)}}.",
+      "explanation": "Les grammaires linéaires à gauche (tout comme les linéaires à droite) caractérisent exactement les langages rationnels (Type 3), pour lesquels il existe toujours un DFA (après déterminisation si besoin). En revanche, mélanger les deux sens dans la même grammaire sort de la classe syntaxique Type 3.",
+      "source": "Exam 2013 (Q.11) & Slides Chomsky"
+    },
+    {
+      "id": "fc-g1-21",
+      "chapter": "g1",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "pda",
+        "pile"
+      ],
+      "text": "Dans un PDA du cours, le symbole de fond de pile {{$\\bot$}} permet de tester si {{la pile est vide}} avant de lire un nouveau symbole (ex. $L = \\{a^n b^n c \\mid n \\ge 1\\}$). Il est en {{lecture seule}} : on ne peut jamais ni l'empiler ni le dépiler.",
+      "explanation": "Sans $\\bot$, la transition sur $c$ ne pourrait pas vérifier que tous les $a$ empilés ont bien été dépilés par les $b$. La transition `c, \\bot` (sans modification de pile) vérifie que la pile est vide au moment de lire $c$.",
+      "source": "Slides PDA p. 176–177"
+    },
+    {
+      "id": "fc-g1-22",
+      "chapter": "g1",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "pda",
+        "alphabet-pile"
+      ],
+      "front": "Pourquoi utilise-t-on parfois un alphabet de pile $\\Gamma$ disjoint de $\\Sigma$ dans un PDA (ex. $L_5 = \\{w \\in \\{a,b,c\\}^* \\mid |w|_a + |w|_b = |w|_c\\}$) ?",
+      "back": "Les symboles empilés n'ont **pas besoin** d'appartenir à l'alphabet d'entrée $\\Sigma$.\n\nPour $|w|_a + |w|_b = |w|_c$, il suffit de compter l'excédent de $(a, b)$ par rapport aux $c$ avec $\\Gamma = \\{\\gamma, \\mu\\}$ :\n- Lire `a` ou `b` : dépile $\\mu$ si sommet = $\\mu$, sinon empile $\\gamma$.\n- Lire `c` : dépile $\\gamma$ si sommet = $\\gamma$, sinon empile $\\mu$.\n\nOn réduit ainsi drastiquement le nombre de transitions par rapport à $\\Gamma = \\{a, b, c\\}$.",
+      "hint": "Deux lettres (`a` et `b`) jouent exactement le même rôle dans l'équation.",
+      "source": "Slides PDA p. 178–180"
+    },
+    {
+      "id": "fc-g1-23",
+      "chapter": "g1",
+      "type": "basic",
+      "difficulty": 3,
+      "tags": [
+        "Chomsky",
+        "Exam 2"
+      ],
+      "front": "Quelle est la distinction syntaxique exacte entre une grammaire **Sensible au contexte (Type 1)** et une grammaire **Monotone (Type 1)** ?",
+      "back": "Toutes deux engendrent les mêmes langages (Type 1), mais :\n- **Sensible au contexte** : chaque règle ne remplace qu'**un seul non-terminal** dans un contexte inchangé : $u X v \\to u w v$ ($w \\neq \\varepsilon$), ex. `bQc -> bbcc`.\n- **Monotone** : chaque règle vérifie seulement $|w_1| \\le |w_2|$ (non-contractante), et peut permuter/modifier plusieurs symboles à la fois, ex. `CB -> BC` !",
+      "hint": "Regarde si plusieurs symboles changent simultanément (comme `CB -> BC`).",
+      "source": "Section 5.2 — Nuance Exam 2 (2027 Q1-Q2)"
+    },
+    {
+      "id": "fc-g1-24",
+      "chapter": "g1",
+      "type": "basic",
+      "difficulty": 3,
+      "tags": [
+        "pda",
+        "palindromes",
+        "ndpda"
+      ],
+      "front": "Comment adapte-t-on le PDA non déterministe des palindromes pairs $L_{\\mathrm{ePal}}$ pour reconnaître **tous** les palindromes $L_{\\mathrm{Pal}}$ sur $\\{a, b\\}$ ?",
+      "back": "Dans le PDA de $L_{\\mathrm{ePal}}$, on empile dans l'état $p$, puis on passe non déterministement vers $q$ en dépilant (`a, a -> pop` ou `b, b -> pop`).\n\nPour accepter aussi les palindromes de **longueur impaire**, on ajoute simplement deux transitions de $p$ vers $q$ qui consomment la lettre centrale **sans toucher à la pile** :\n- $p \\xrightarrow{a} q$ (ne modifie pas la pile)\n- $p \\xrightarrow{b} q$ (ne modifie pas la pile)",
+      "hint": "Quelle est la seule différence entre un palindrome pair `abba` et un palindrome impair `ababa` ?",
+      "source": "Slides PDA p. 183–187"
+    },
+    {
+      "id": "fc-g2-01",
+      "chapter": "g2",
+      "type": "cloze",
+      "difficulty": 1,
+      "tags": [
+        "dérivation",
+        "arbre"
+      ],
+      "text": "Une dérivation {{gauche}} (*leftmost*) réécrit toujours le non-terminal le plus à gauche ; elle correspond au parcours {{préfixe}} de l'arbre syntaxique. Lire les {{feuilles}} de gauche à droite redonne le mot $w \\in L(G)$.",
+      "explanation": "Un parseur descendant LL(1) produit une dérivation gauche, tandis qu'un parseur ascendant LR produit une dérivation droite à l'envers.",
+      "source": "Section 6.1 — Arbres syntaxiques"
+    },
+    {
+      "id": "fc-g2-02",
+      "chapter": "g2",
+      "type": "cloze",
+      "difficulty": 1,
+      "tags": [
+        "parsing",
+        "erreurs"
+      ],
+      "text": "Les 3 types d'erreurs syntaxiques en analyse descendante (top-down) sont : (1) {{trailing terminals::ou extraneous inputs}} (il reste des jetons après l'arbre complet), (2) {{lack of viable alternative::ou table lookup error}} (case vide dans la table LL(1)), et (3) {{terminal mismatch::ou token mismatch}} (le terminal attendu ne correspond pas au look-ahead).",
+      "explanation": "L'ajout de la règle initiale $Z \\to S\\$$ permet justement de transformer les *trailing terminals* en erreur de correspondance sur `$` (terminal mismatch), et l'usage de `First`/`Follow` détecte les erreurs dès la consultation de table.",
+      "source": "Slides Top-down Parsing p. 220, 227, 233"
+    },
+    {
+      "id": "fc-g2-03",
+      "chapter": "g2",
+      "type": "basic",
+      "difficulty": 1,
+      "tags": [
+        "associativite",
+        "semantique"
+      ],
+      "front": "Pourquoi l'associativité de l'addition (`(n + n) + n` vs `n + (n + n)`) compte-t-elle en informatique malgré l'associativité mathématique de $+$ ?",
+      "back": "En arithmétique **flottante** (IEEE 754), les erreurs d'arrondi brisent l'associativité.\n\n**Contre-exemple du cours :** pour un très grand flottant $\\omega$ tel que $\\omega + 1 = \\omega$ :\n- $\\omega + (-\\omega + 1) = \\omega + (-\\omega) = 0$\n- $(\\omega + (-\\omega)) + 1 = 0 + 1 = 1 \\neq 0$\n\nLe choix de l'arbre syntaxique (donc de la grammaire) change donc le résultat d'un programme !",
+      "hint": "Pense aux nombres à virgule flottante et à l'absorption d'un petit nombre par un très grand.",
+      "source": "Slides Syntax Trees p. 199–200"
+    },
+    {
+      "id": "fc-g2-04",
+      "chapter": "g2",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "ambiguïté",
+        "piège"
+      ],
+      "front": "Quelle est la définition exacte d'une grammaire ambiguë, et pourquoi deux dérivations différentes d'un mot ne suffisent-elles pas toujours à prouver l'ambiguïté ?",
+      "back": "$G$ est **ambiguë** s'il existe un mot $w \\in L(G)$ admettant **au moins deux arbres syntaxiques distincts**.\n\n**Piège** : pour $S \\to S+S \\mid n$, le mot $n+n$ a deux dérivations ($S \\to S+S \\to n+S \\to n+n$ et $S \\to S+S \\to S+n \\to n+n$), mais elles représentent le **même** arbre ! Il faut exhiber $n+n+n$ (2 arbres distincts).",
+      "hint": "Distingue l'ordre de réécriture des branches sœurs de la forme de l'arbre.",
+      "source": "Section 6.1 — Définition 1 (Ambiguïté)"
+    },
+    {
+      "id": "fc-g2-05",
+      "chapter": "g2",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "ambiguïté",
+        "dangling else"
+      ],
+      "front": "Pourquoi la grammaire $S \\to \\texttt{if } b \\texttt{ then } S \\mid \\texttt{if } b \\texttt{ then } S \\texttt{ else } S \\mid \\texttt{echo}$ est-elle ambiguë ?",
+      "back": "Le mot `if b then if b then echo else echo` admet **deux arbres syntaxiques distincts** : le `else` peut se rattacher soit au premier `if` (externe), soit au second `if` (interne). C'est le problème classique du *dangling else*.",
+      "hint": "Teste avec deux `if` imbriqués et un seul `else`.",
+      "source": "Section 6.1 — Exercice 5 des slides"
+    },
+    {
+      "id": "fc-g2-06",
+      "chapter": "g2",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "associativité",
+        "priorité"
+      ],
+      "text": "Dans une CFG non ambiguë, une règle directement récursive à {{gauche}} ($X \\to X \\diamond w$) impose une associativité à {{gauche}}, une récursion à droite ($X \\to w \\diamond X$) une associativité à {{droite}}, et un opérateur plus {{profond}} (loin de l'axiome) a une priorité plus élevée.",
+      "explanation": "Exemple : dans $S \\to S+P \\mid P$ et $P \\to P*N \\mid N$, $*$ est plus profond que $+$ donc plus prioritaire, et les deux sont associatifs à gauche.",
+      "source": "Section 6.2 — Associativité et priorités"
+    },
+    {
+      "id": "fc-g2-07",
+      "chapter": "g2",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "priorite",
+        "grammaire"
+      ],
+      "front": "Quelle est la règle d'or pour encoder les priorités d'opérateurs dans une CFG non ambiguë (ex. `*` prioritaire sur `+`) ?",
+      "back": "On crée **un non-terminal par niveau de priorité** :\n- L'opérateur **le moins prioritaire** (`+`) est placé le plus **haut** (proche de l'axiome $S$), donc évalué en dernier.\n- L'opérateur **le plus prioritaire** (`*`) est placé le plus **bas** (plus profond dans l'arbre, $P$), donc évalué en premier.\n\nExemple : $S \\to S + P \\mid P$, $P \\to P * n \\mid n$.\n*(Piège : $S \\to S+n \\mid S*n \\mid n$ est non ambiguë mais donne à tort `+` prioritaire sur `*` dans `n + n * n`.)*",
+      "hint": "Dans un arbre syntaxique, ce qui est plus profond est évalué en premier.",
+      "source": "Slides Syntax Trees p. 203–206"
+    },
+    {
+      "id": "fc-g2-08",
+      "chapter": "g2",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "ll1",
+        "derivation",
+        "arbre"
+      ],
+      "text": "Un parcours {{préfixe}} (*prefix traversal*) de l'arbre syntaxique produit exactement la {{dérivation gauche}} (*leftmost derivation*), c'est-à-dire la suite d'indices de règles appliquées par l'algorithme {{LL(1)}}.",
+      "explanation": "L'algorithme LL(1) développe toujours le non-terminal le plus à gauche avant d'explorer les branches plus à droite, ce qui correspond exactement à un parcours en profondeur préfixe (racine puis fils de gauche à droite).",
+      "source": "Slides LL(1) p. 255 & p. 307"
+    },
+    {
+      "id": "fc-g3-01",
+      "chapter": "g3",
+      "type": "cloze",
+      "difficulty": 1,
+      "tags": [
+        "LL(1)",
+        "convention"
+      ],
+      "text": "Le sigle **LL($k$)** signifie lecture en une passe de {{gauche à droite}} (*Left-to-right*), dérivation {{gauche}} (*Leftmost*), avec $k$ symboles de regard avant (*look-ahead*). On ajoute toujours la règle axiomatique $(0)$ : {{`Z -> S$`}}.",
+      "explanation": "Les symboles `Z` (nouvel axiome) et `$` (fin de flux EOF) n'apparaissent dans aucune autre règle.",
+      "source": "Section 6.3 — Architecture LL(1)"
+    },
+    {
+      "id": "fc-g3-02",
+      "chapter": "g3",
+      "type": "cloze",
+      "difficulty": 1,
+      "tags": [
+        "LL(1)",
+        "pipeline"
+      ],
+      "text": "Les 5 étapes du pipeline LL(1) étendu sont : 1) calculer {{$\\mathrm{Null}$}}, 2) calculer {{$\\mathrm{First}$ puis $\\mathrm{Follow}$}} (à l'aide de $\\mathrm{Null}$), 3) remplir la {{table LL(1)}} et vérifier l'absence de conflits.",
+      "explanation": "L'ordre est strict car First dépend de Null, Follow dépend de First et Null, et la table dépend des trois.",
+      "source": "Section 6.4 — Pipeline LL(1)"
+    },
+    {
+      "id": "fc-g3-03",
+      "chapter": "g3",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "Null",
+        "algorithme"
+      ],
+      "front": "Quelle est la définition de $\\mathrm{Null}$ et comment le calcule-t-on par point fixe ?",
+      "back": "$$\\mathrm{Null} = \\{X \\in N \\mid X \\to_G^* \\varepsilon\\}$$\n\n- **Initialisation** : si $X \\to \\varepsilon \\in \\Delta$, ajouter $X$ à $\\mathrm{Null}$.\n- **Itération** : si $X \\to U_1 \\dots U_n \\in \\Delta$ et que **tous** les $U_i$ sont déjà dans $\\mathrm{Null}$, ajouter $X$ à $\\mathrm{Null}$. Répéter jusqu'à stabilisation.",
+      "hint": "Pense au cas de base $X \\to \\varepsilon$ et à la propagation sur une règle entière.",
+      "source": "Section 6.4 — Calcul de Null"
+    },
+    {
+      "id": "fc-g3-04",
+      "chapter": "g3",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "First",
+        "piège"
+      ],
+      "text": "$\\mathrm{First}(X) = \\{a \\in \\Sigma \\mid X \\to_G^* aw\\}$ ne contient **jamais** {{$\\varepsilon$}} (dans ce cours, l'annulabilité est gérée par $\\mathrm{Null}$). Pour une règle $X \\to uaw$ avec $u \\in$ {{$\\mathrm{Null}^*$}}, on ajoute $a$ à $\\mathrm{First}(X)$.",
+      "explanation": "Piège majeur Exam 2 : ne jamais oublier de « traverser » un préfixe annulable $u \\in \\mathrm{Null}^*$ (ex. si $S \\to T - T$ et $T \\in \\mathrm{Null}$, alors $- \\in \\mathrm{First}(S)$ !).",
+      "source": "Section 6.4 — Calcul de First"
+    },
+    {
+      "id": "fc-g3-05",
+      "chapter": "g3",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "Follow",
+        "algorithme"
+      ],
+      "front": "Quelles sont les deux règles du point fixe pour calculer $\\mathrm{Follow}(X)$ ?",
+      "back": "1. **Initialisation (ce qui suit dans une règle)** : pour toute règle $U \\to w_1 X w_2 w_3$ avec $w_2 \\in \\mathrm{Null}^*$ et $w_3 \\in V^+$, ajouter $\\mathrm{First}(w_3)$ à $\\mathrm{Follow}(X)$. *(En particulier, `Z -> S$` met `$` dans $\\mathrm{Follow}(S)$ !)*\n2. **Propagation (fin de règle)** : pour toute règle $Y \\to w_1 X w_2$ avec $w_2 \\in \\mathrm{Null}^*$, ajouter $\\mathrm{Follow}(Y)$ à $\\mathrm{Follow}(X)$.",
+      "hint": "Regarde ce qui peut apparaître immédiatement après $X$, y compris quand un suffixe $w_2$ s'annule.",
+      "source": "Section 6.4 — Calcul de Follow"
+    },
+    {
+      "id": "fc-g3-06",
+      "chapter": "g3",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "LL(1)",
+        "table"
+      ],
+      "front": "Quelles sont les deux règles exactes de remplissage de la table LL(1) pour une règle $r : X \\to w$ ?",
+      "back": "1. **Via $\\mathrm{First}$** : pour tout découpage $w = w_1 w_2$ avec $w_1 \\in \\mathrm{Null}^*$ et $w_2 \\in V^+$, ajouter $r$ dans la case $(X, a)$ pour tout $a \\in \\mathrm{First}(w_2)$.\n2. **Via $\\mathrm{Follow}$** : si $w \\in \\mathrm{Null}^*$ (en particulier si $w = \\varepsilon$, ou si $w = UV$ avec $U, V \\in \\mathrm{Null}$ !), ajouter $r$ dans la case $(X, a)$ pour tout $a \\in \\mathrm{Follow}(X)$.",
+      "hint": "Attention : une règle sans $\\varepsilon$ explicite comme $T \\to UV$ peut quand même être dans $\\mathrm{Null}^*$ !",
+      "source": "Section 6.4 — Remplissage de la table LL(1)"
+    },
+    {
+      "id": "fc-g3-07",
+      "chapter": "g3",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "LL(1)",
+        "ambiguïté"
+      ],
+      "text": "Une CFG est **LL(1)** ssi chaque case de sa table LL(1) contient {{au plus une règle}}. Toute grammaire ambiguë est {{non-LL(1)}}, mais une grammaire non ambiguë {{n'est pas forcément LL(1)}}.",
+      "explanation": "Exemple : $S \\to S + n \\mid n$ est non ambiguë mais récursive à gauche, donc non-LL(1).",
+      "source": "Section 6.5 — Théorème 3 (Ambiguïté & LL(1))"
+    },
+    {
+      "id": "fc-g3-08",
+      "chapter": "g3",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "factorisation",
+        "formule"
+      ],
+      "text": "**Factorisation de préfixes** : on remplace $X \\to w w_1 \\mid w w_2 \\mid \\dots \\mid w w_n$ par les deux règles {{$X \\to wY$}} et {{$Y \\to w_1 \\mid w_2 \\mid \\dots \\mid w_n$}} (ce qui peut introduire une {{$\\varepsilon$-règle}} si l'un des $w_i$ est vide).",
+      "explanation": "Exemple classique : $S \\to n;S \\mid n$ devient $S \\to nE$ et $E \\to ;S \\mid \\varepsilon$.",
+      "source": "Section 6.5 — Factorisation de préfixes"
+    },
+    {
+      "id": "fc-g3-09",
+      "chapter": "g3",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "récursivité gauche",
+        "formule"
+      ],
+      "text": "**Élimination de la récursivité gauche directe** : on remplace $X \\to X w_2 \\mid w_1$ par {{$X \\to w_1 Y$}} et {{$Y \\to w_2 Y \\mid \\varepsilon$}}.",
+      "explanation": "Toute grammaire récursive à gauche a un conflit en LL(1) car $\\mathrm{First}(w_1)$ se retrouve dans les deux règles de $X$.",
+      "source": "Section 6.5 — Élimination de récursivité gauche"
+    },
+    {
+      "id": "fc-g3-10",
+      "chapter": "g3",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "C",
+        "implémentation"
+      ],
+      "front": "Comment traduit-on une case $(X, a)$ de la table LL(1) contenant $X \\to abY$ dans un parseur C par descente récursive ?",
+      "back": "On crée une fonction `X(in)` avec un `switch(look_ahead(in))` :\n```c\ncase 'a':\n    eat('a', in);\n    eat('b', in);\n    Y(in);\n    break;\n```\nUn terminal appelle `eat()`, un non-terminal appelle sa fonction, et `default:` déclenche une erreur de syntaxe.",
+      "hint": "Chaque non-terminal devient une fonction C utilisant la pile d'appels.",
+      "source": "Section 6.6 — Implémentation C LL(1)"
+    },
+    {
+      "id": "fc-g3-11",
+      "chapter": "g3",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "C",
+        "étoilée"
+      ],
+      "front": "Comment implémenter et évaluer en C une règle étoilée $S \\to T\\,(+T)^*$ en préservant l'associativité gauche ?",
+      "back": "```c\nint S(stream *in) {\n    int res = T(in);\n    while (look_ahead(in) == '+') {\n        eat('+', in);   // Toujours manger '+' AVANT T()\n        res = res + T(in);\n    }\n    return res;\n}\n```",
+      "hint": "Attention à l'ordre entre `eat('+')` et l'appel `T(in)` dans le `while` !",
+      "source": "Section 6.6 — Grammaires étoilées"
+    },
+    {
+      "id": "fc-g3-12",
+      "chapter": "g3",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "ll1",
+        "follow",
+        "arbre"
+      ],
+      "front": "Quelle interprétation géométrique sur l'arbre syntaxique donne le cours pour l'ensemble $\\mathrm{Follow}(X)$ ?",
+      "back": "La **feuille terminale** de la branche non-$\\varepsilon$ la plus proche **à droite** d'un non-terminal $X$ dans un arbre syntaxique appartient toujours à $\\mathrm{Follow}(X)$.\n\nC'est précisément ce terminal qui sert de *look-ahead* pour décider d'appliquer une $\\varepsilon$-règle (ou une règle annulable) sur $X$.",
+      "hint": "Regarde ce qui se trouve immédiatement à droite du sous-arbre de $X$.",
+      "source": "Slides Extended LL(1) p. 306"
+    },
+    {
+      "id": "fc-g3-13",
+      "chapter": "g3",
+      "type": "basic",
+      "difficulty": 3,
+      "tags": [
+        "récursivité gauche",
+        "piège"
+      ],
+      "front": "Quel effet secondaire majeur l'élimination standard de la récursivité gauche a-t-elle sur l'arbre syntaxique, et comment y remédier en LL(1) ?",
+      "back": "Remplacer $S \\to S - n \\mid n$ par $S \\to nY,\\; Y \\to -nY \\mid \\varepsilon$ conserve le même langage et rend la grammaire LL(1), mais **transforme l'associativité gauche en associativité droite** !\n\n**Solution** : utiliser une **grammaire étoilée** $S \\to n(-n)^*$ implémentée en C avec une boucle `while`, qui accumule de gauche à droite.",
+      "hint": "Pense aux grammaires étoilées et à la boucle `while` en C.",
+      "source": "Section 6.5 & 6.6 — Piège d'associativité"
+    },
+    {
+      "id": "fc-g3-14",
+      "chapter": "g3",
+      "type": "cloze",
+      "difficulty": 3,
+      "tags": [
+        "LL(k)",
+        "limites"
+      ],
+      "text": "Le langage $L =$ {{$\\{a^n b^n \\mid n \\in \\mathbb{N}\\} \\cup \\{a^n c^n \\mid n \\in \\mathbb{N}\\}$}} est reconnu par un {{DPDA}}, mais n'est **LL($k$) pour aucun $k$**.",
+      "explanation": "Pour $a^k b^k$, un parseur descendant devrait choisir entre la branche $X \\to aXb$ et la branche $Y \\to aYc$ avant d'avoir pu lire le premier $b$ ou $c$ au-delà du look-ahead $k$.",
+      "source": "Section 6.6 — Théorème 2 (Limite dure de LL(k))"
+    },
+    {
+      "id": "fc-g3-15",
+      "chapter": "g3",
+      "type": "cloze",
+      "difficulty": 3,
+      "tags": [
+        "ll1",
+        "recursivite",
+        "annale"
+      ],
+      "text": "Pour décrire une liste non vide d'instructions (`<instrs>`) : la récursivité gauche (`instrs -> instr | instrs instr`) est interdite en LL(1). On utilise la récursivité {{droite}} (`instrs -> instr | instr instrs`), puis on {{factorise le préfixe}} `instr` pour obtenir {{`instrs -> instr instrs'`, `instrs' -> instrs | ε`}}.",
+      "explanation": "La récursivité gauche provoque un conflit immédiat en LL(1). La récursivité droite brute (`instr | instr instrs`) crée un conflit de préfixe commun sur `First(instr)`, résolu en factorisant `instr`.",
+      "source": "Exam 2014 (Q.14–15) & Slides Limitations LL(1)"
+    },
+    {
+      "id": "fc-g4-01",
+      "chapter": "g4",
+      "type": "basic",
+      "difficulty": 1,
+      "tags": [
+        "mock-exam-2",
+        "ll1"
+      ],
+      "front": "Dans une grammaire LL(1) **sans $\\varepsilon$-règle** (ex. Mock Exam 2, Q3 : `Z->S$`, `S->(nE`, `E->;nE | )`), de quels ensembles a-t-on besoin pour construire la table ?",
+      "back": "Uniquement **`First`** !\n\nComme $\\mathrm{Null} = \\emptyset$, aucune règle n'est annulable : **`Follow` n'intervient jamais** dans le remplissage de la table LL(1). On place chaque règle $r : X \\to w$ uniquement dans $(X, t)$ pour $t \\in \\mathrm{First}(w)$.",
+      "hint": "Quand utilise-t-on la règle 2 de remplissage (`Follow`) ?",
+      "source": "Mock Exam 2 (Q3) & Slides LL(1)"
+    },
+    {
+      "id": "fc-g4-02",
+      "chapter": "g4",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "exam-2",
+        "moodle",
+        "methode"
+      ],
+      "text": "Règles de saisie Moodle à l'Examen 2 : un ensemble (`Null`, `First`, `Follow`) s'écrit {{sans espace, virgule ni accolades}}, dans {{l'ordre exact spécifié}} (alphabétique pour non-terminaux, ordre imposé pour terminaux). Le comptage des cases remplies de la table LL(1) ignore {{les en-têtes de lignes et colonnes}}.",
+      "explanation": "Le sujet précise explicitement que toute réponse ne respectant pas l'ordre imposé ou contenant des espaces, virgules ou accolades est ignorée par la correction automatique Moodle.",
+      "source": "Mock Exam 2 & Exams 2026–2027"
+    },
+    {
+      "id": "fc-g4-03",
+      "chapter": "g4",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "ll1",
+        "table",
+        "comptage",
+        "exam-2"
+      ],
+      "front": "Quelle méthode rapide et anti-erreur utiliser pour compter le nombre de cases remplies d'une table LL(1) (question à 4 points à l'Examen 2) ?",
+      "back": "1. Construire la table **ligne par ligne** (sans jamais oublier la ligne de l'axiome **$Z$** !).\n2. Pour chaque règle $r : X \\to w$ :\n   - placer $r$ dans $(X, t)$ pour tout $t \\in \\mathrm{First}(w)$ ;\n   - si $w \\in \\mathrm{Null}^*$ (tous les symboles de $w$ sont annulables, y compris $w = \\varepsilon$), placer $r$ dans $(X, t)$ pour tout $t \\in \\mathrm{Follow}(X)$.\n3. Compter le nombre de **cases non vides** par ligne, puis additionner.\n\n**Double vérification :** pour une grammaire LL(1) sans conflit, total = $\\sum_{r: X \\to w} |\\mathrm{First}(w) \\cup (\\mathrm{Follow}(X) \\text{ si } w \\in \\mathrm{Null}^*)|$.",
+      "hint": "L'oubli numéro 1 consiste à oublier la ligne `Z` ou à oublier la règle 2 (`Follow`) quand un corps non-vide `UV` est annulable.",
+      "source": "Mock Exam 2 (Q3/Q4) & Exams 2026–2027"
+    },
+    {
+      "id": "fc-g4-04",
+      "chapter": "g4",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "annale",
+        "follow",
+        "piege"
+      ],
+      "front": "Piège récurrent des Examens 2 (2026 & 2027) : dans `S -> TU`, `T -> xV`, `V -> *T | ε`, pourquoi `*` n'est-il **pas** dans $\\mathrm{Follow}(T)$ ?",
+      "back": "Dans `V -> *T`, le terminal `*` est placé **avant** $T$, jamais après $T$.\nEt dans `T -> xV`, le non-terminal $V$ est **à l'intérieur** de la dérivation de $T$ (en fin de $T$), donc $\\mathrm{First}(V)$ n'est pas après $T$ : c'est au contraire $\\mathrm{Follow}(T)$ qui se propage dans $\\mathrm{Follow}(V)$ !\n\nSeules les règles où $T$ est **suivi** par un symbole (ici `S -> TU`) alimentent $\\mathrm{Follow}(T) = \\{\\$, +, -\\}$.",
+      "hint": "Cherche toujours ce qui se trouve *immédiatement à droite* de $T$ dans une partie droite.",
+      "source": "Annale Exam 2 Promo 2027 (Q5)"
+    },
+    {
+      "id": "fc-g4-05",
+      "chapter": "g4",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "annale",
+        "null",
+        "table",
+        "piege"
+      ],
+      "front": "Piège de l'Examen 2 (Promo 2026) : dans `2: T -> UV` avec `U, V ∈ Null`, pourquoi la règle `2` apparaît-elle aussi dans `(T, $)` et `(T, -)` alors qu'elle n'est pas une $\\varepsilon$-règle directe ?",
+      "back": "La règle 2 de remplissage de la table LL(1) ne s'applique pas seulement aux règles `X -> ε`, mais à **toute règle $r : X \\to w$ dont le corps $w$ est entièrement annulable** ($w \\in \\mathrm{Null}^*$, i.e. $w \\to^* \\varepsilon$) !\n\nComme `U ∈ Null` et `V ∈ Null`, on a `UV ->* ε`, donc la règle `2` est placée dans `(T, t)` pour tout $t \\in \\mathrm{Follow}(T) = \\{\\$, -\\}$ (en plus de $\\mathrm{First}(UV) = \\{y, +\\}$).",
+      "hint": "Relis la condition exacte : $w \\to^* \\varepsilon$, et pas seulement $w = \\varepsilon$.",
+      "source": "Annale Exam 2 Promo 2026 (Q5)"
+    },
+    {
+      "id": "fc-g4-06",
+      "chapter": "g4",
+      "type": "basic",
+      "difficulty": 3,
+      "tags": [
+        "ll1",
+        "derivation",
+        "methode",
+        "exam-2"
+      ],
+      "front": "Comment produire sans erreur la **suite d'indices de règles** (dérivation LL) d'un mot $w\\$$ à l'Examen 2 ?",
+      "back": "1. Partir de la forme sententielle `Z` (premier indice presque toujours `0` pour `Z -> S$`).\n2. À chaque étape, repérer le **non-terminal le plus à gauche** $X$ et la **prochaine lettre non consommée** $a$ du mot.\n3. Consulter `Table[X, a]` $\\to$ règle $r$, **noter $r$**, et remplacer $X$ par le corps de $r$.\n4. Vérifier que les terminaux produits à gauche matchent le préfixe du mot.\n5. **Piège final :** ne pas oublier les règles $\\varepsilon$ en fin de mot (souvent plusieurs à la suite, ex. `77` avant `)` et `$`) !",
+      "hint": "Écris toujours la forme sententielle complète à chaque flèche pour ne manquer aucune règle $\\varepsilon$.",
+      "source": "Mock Exam 2 (Q3/Q4) & Exams 2026–2027"
+    },
+    {
+      "id": "fc-g4-07",
+      "chapter": "g4",
+      "type": "cloze",
+      "difficulty": 3,
+      "tags": [
+        "mock-exam-2",
+        "derivation",
+        "piege"
+      ],
+      "text": "Lors du tracé d'une dérivation LL (suite d'indices de règles), le premier indice est presque toujours {{`0`}} (règle `Z -> S$`), et les erreurs les plus fréquentes en fin de mot sont d'oublier les {{$\\varepsilon$-règles}} qui ferment les non-terminaux encore en attente sur la pile (ex. les deux {{`7`}} finaux dans `01256412577` pour `(n;(n))$`).",
+      "explanation": "En écrivant la forme sententielle complète à chaque étape (ex. `(n;(nP)P)$`), chaque non-terminal résiduel saute aux yeux et ne peut plus être oublié.",
+      "source": "Mock Exam 2 (Q4) & Exams 2026–2027"
+    }
+  ],
+  "qcm": [
+    {
+      "id": "qcm-g1-01",
+      "chapter": "g1",
+      "difficulty": 1,
+      "tags": [
+        "Chomsky",
+        "Exam 2"
+      ],
+      "question": "Quelle est la classe **la plus restrictive** de la grammaire suivante : $S \\to aS \\mid bX$, $X \\to c$ ?",
+      "choices": [
+        {
+          "text": "Rationnelle / Linéaire à droite (Type 3).",
+          "correct": true,
+          "feedback": "Exact ! Toutes les règles sont strictement de la forme $X \\to aY$ ou $X \\to a$ : elle est linéaire à droite (Type 3)."
+        },
+        {
+          "text": "Hors-contexte (Type 2).",
+          "correct": false,
+          "feedback": "Trop peu restrictif ! Elle est bien hors-contexte, mais l'énoncé demande la classe la plus restrictive (Type 3 > Type 2)."
+        },
+        {
+          "text": "Choix fini (Type 4).",
+          "correct": false,
+          "feedback": "Faux : les règles $S \\to aS$ et $S \\to bX$ contiennent des non-terminaux à droite (et le langage $a^*bc$ est infini)."
+        },
+        {
+          "text": "Sensible au contexte (Type 1).",
+          "correct": false,
+          "feedback": "Beaucoup trop peu restrictif : chaque partie gauche est un unique non-terminal et chaque règle est linéaire à droite."
+        }
+      ],
+      "explanation": "Toujours vérifier si la grammaire vérifie les contraintes les plus fortes en descendant de Type 4 vers Type 0.",
+      "source": "Section 5.2 — Exam 2 2026 Q1"
+    },
+    {
+      "id": "qcm-g1-02",
+      "chapter": "g1",
+      "difficulty": 1,
+      "tags": [
+        "Chomsky",
+        "Exam 2"
+      ],
+      "question": "Quelle est la classe **la plus restrictive** du langage $L = \\{a^n b^m \\mid n, m \\in \\mathbb{N}\\}$ ?",
+      "choices": [
+        {
+          "text": "Rationnel (Type 3).",
+          "correct": true,
+          "feedback": "Exact ! $n$ et $m$ sont indépendants, donc $L = L(a^* b^*)$ est rationnel (Type 3), et infini (donc pas Type 4)."
+        },
+        {
+          "text": "Hors-contexte (Type 2).",
+          "correct": false,
+          "feedback": "Piège Exam 2 2027 Q3 ! Ne pas confondre $\\{a^n b^m\\}$ (exposants indépendants $\\to$ Type 3) avec $\\{a^n b^n\\}$ (exposants égaux $\\to$ Type 2)."
+        },
+        {
+          "text": "Fini (Type 4).",
+          "correct": false,
+          "feedback": "Faux : $n$ et $m$ parcourent tout $\\mathbb{N}$, le langage est infini."
+        },
+        {
+          "text": "Sensible au contexte (Type 1).",
+          "correct": false,
+          "feedback": "Beaucoup trop large : le langage est déjà décrit par la simple regex $a^* b^*$."
+        }
+      ],
+      "explanation": "Bien lire les exposants : $a^n b^m$ ($n, m$ libres) est rationnel (Type 3), contrairement à $a^n b^n$ (Type 2).",
+      "source": "Section 5.2 — Exam 2 2027 Q3"
+    },
+    {
+      "id": "qcm-g1-03",
+      "chapter": "g1",
+      "difficulty": 1,
+      "tags": [
+        "Chomsky",
+        "Exam 2"
+      ],
+      "question": "Que peut-on dire du langage $L = \\{a^n b^n c^n \\mid n \\in \\mathbb{N}\\}$ ?",
+      "choices": [
+        {
+          "text": "Il n'est ni hors-contexte, ni régulier (il est sensible au contexte, Type 1).",
+          "correct": true,
+          "feedback": "Exact ! Théorème 4 du cours : $\\{a^n b^n c^n\\}$ n'est pas hors-contexte (un PDA n'a qu'une pile), mais il est engendré par une grammaire sensible au contexte."
+        },
+        {
+          "text": "Il est hors-contexte mais pas régulier.",
+          "correct": false,
+          "feedback": "Faux : cela vaut pour $\\{a^n b^n\\}$, mais avec trois exposants égaux ($a^n b^n c^n$), une pile ne suffit plus."
+        },
+        {
+          "text": "Il est régulier mais pas hors-contexte.",
+          "correct": false,
+          "feedback": "Faux (et impossible !) : tout langage régulier est automatiquement hors-contexte (Type 3 $\\subsetneq$ Type 2)."
+        },
+        {
+          "text": "Il est indécidable (uniquement de Type 0).",
+          "correct": false,
+          "feedback": "Faux : on écrit facilement un algorithme qui compte $a$, $b$ et $c$ ; il est sensible au contexte (Type 1), donc décidable."
+        }
+      ],
+      "explanation": "Retenir le trio canonique : $a^*b^*$ (Type 3) $\\subsetneq$ $a^n b^n$ (Type 2) $\\subsetneq$ $a^n b^n c^n$ (Type 1).",
+      "source": "Section 5.2 — Exam 2 2026 Q4"
+    },
+    {
+      "id": "qcm-g1-04",
+      "chapter": "g1",
+      "difficulty": 1,
+      "tags": [
+        "cfg",
+        "mock-exam-2"
+      ],
+      "question": "Laquelle de ces grammaires hors-contexte engendre **exactement** le langage $L = \\{a^n b^n \\mid n \\in \\mathbb{N}\\}$ (Mock Exam 2, Question 1) ?",
+      "choices": [
+        {
+          "text": "$S \\to aSb \\mid \\varepsilon$",
+          "correct": true,
+          "feedback": "Exact ! La règle $S \\to aSb$ ajoute un $a$ à gauche et un $b$ à droite à chaque étape, et $S \\to \\varepsilon$ autorise $n = 0$ ($\\varepsilon \\in L$)."
+        },
+        {
+          "text": "$S \\to aSb \\mid ab$",
+          "correct": false,
+          "feedback": "Faux : cette grammaire impose $n \\ge 1$ ($\\mathbb{N}^*$) et ne peut pas dériver le mot vide $\\varepsilon$ pourtant présent pour $n = 0$."
+        },
+        {
+          "text": "$S \\to aS \\mid Sb \\mid \\varepsilon$",
+          "correct": false,
+          "feedback": "Faux : cette grammaire engendre $\\{a^n b^m \\mid n, m \\in \\mathbb{N}\\}$ sans imposer l'égalité $n = m$ (par exemple `aab` est dérivé)."
+        },
+        {
+          "text": "$S \\to aSb \\mid bSa \\mid \\varepsilon$",
+          "correct": false,
+          "feedback": "Faux : la règle $S \\to bSa$ produit des mots commençant par $b$ comme `ba` ou `abba`, qui n'appartiennent pas à $\\{a^n b^n\\}$."
+        }
+      ],
+      "explanation": "**Méthode :**\nPour synchroniser deux compteurs égaux ($n$ lettres $a$ suivies de $n$ lettres $b$), on encadre le non-terminal récursif : $S \\to aSb$.\n\n**Résolution étape par étape :**\n- $n = 0$ : $S \\to \\varepsilon$ (indispensable car $0 \\in \\mathbb{N}$).\n- $n = 1$ : $S \\to aSb \\to ab$.\n- $n = k$ : $S \\to^k a^k S b^k \\to a^k b^k$.\n\n**Piège à retenir :**\nToujours vérifier la convention d'ensemble : $n \\in \\mathbb{N}$ inclut $0$ (donc $\\varepsilon$), alors que $n \\in \\mathbb{N}^*$ impose $n \\ge 1$ (cas de base $ab$).",
+      "source": "Mock Exam 2 (Q1) & Slides Grammars p. 125–126"
+    },
+    {
+      "id": "qcm-g1-05",
+      "chapter": "g1",
+      "difficulty": 1,
+      "tags": [
+        "cfg",
+        "palindromes",
+        "mock-exam-2"
+      ],
+      "question": "Laquelle de ces grammaires hors-contexte engendre **exactement** le langage des palindromes $L = \\{w \\in \\{a,b\\}^* \\mid w = w^R\\}$ (Mock Exam 2, Question 2) ?",
+      "choices": [
+        {
+          "text": "$S \\to aSa \\mid bSb \\mid a \\mid b \\mid \\varepsilon$",
+          "correct": true,
+          "feedback": "Exact ! Les règles $aSa$ et $bSb$ construisent la symétrie, $\\varepsilon$ clôt les palindromes pairs, et $a, b$ clôturent les palindromes impairs."
+        },
+        {
+          "text": "$S \\to aSa \\mid bSb \\mid \\varepsilon$",
+          "correct": false,
+          "feedback": "Piège classique ! Cette grammaire n'engendre que les palindromes de **longueur paire** ($L_{\\mathrm{ePal}}$) et échoue sur `a`, `b` ou `aba`."
+        },
+        {
+          "text": "$S \\to aSa \\mid bSb \\mid a \\mid b$",
+          "correct": false,
+          "feedback": "Faux : sans $\\varepsilon$, on ne peut dériver aucun palindrome de longueur paire (comme $\\varepsilon$, `aa` ou `abba`)."
+        },
+        {
+          "text": "$S \\to aSa \\mid bSb \\mid SS \\mid \\varepsilon$",
+          "correct": false,
+          "feedback": "Faux : la concaténation $SS$ brise la symétrie (elle permet de dériver `aabb`, qui n'est pas un palindrome) et oublie toujours `a` et `b`."
+        }
+      ],
+      "explanation": "**Méthode :**\nUn palindrome est soit vide ($\\varepsilon$), soit une lettre unique ($a$ ou $b$), soit un palindrome encadré par deux lettres identiques ($aSa$ ou $bSb$).\n\n**Vérification sur petits mots :**\n- Longueur 0 : $S \\to \\varepsilon$.\n- Longueur 1 : $S \\to a$ et $S \\to b$.\n- Longueur 2 : $S \\to aSa \\to aa$.\n- Longueur 3 : $S \\to aSa \\to aba$.\n\n**Piège à retenir :**\nL'erreur la plus fréquente en examen est d'oublier `| a | b` (ce qui restreint aux longueurs paires) ou d'oublier `| ε` (ce qui restreint aux longueurs impaires).",
+      "source": "Mock Exam 2 (Q2) & Slides Chomsky p. 142–143"
+    },
+    {
+      "id": "qcm-g1-06",
+      "chapter": "g1",
+      "difficulty": 2,
+      "tags": [
+        "Chomsky",
+        "Exam 2"
+      ],
+      "question": "Quelle est la classe **la plus restrictive** de la **grammaire** $S \\to aS \\mid Sb \\mid c$ ?",
+      "choices": [
+        {
+          "text": "Hors-contexte (Type 2).",
+          "correct": true,
+          "feedback": "Exact ! Mélanger linéarité à droite ($aS$) et linéarité à gauche ($Sb$) interdit le Type 3 pour la grammaire (même si le langage $a^*cb^*$ est rationnel)."
+        },
+        {
+          "text": "Rationnelle (Type 3).",
+          "correct": false,
+          "feedback": "Piège Exam 2 2026 Q2 ! C'est le *langage* qui est Type 3, mais la *grammaire* mélange $aS$ et $Sb$, donc elle n'est que Type 2 !"
+        },
+        {
+          "text": "Sensible au contexte (Type 1).",
+          "correct": false,
+          "feedback": "Trop peu restrictif : toutes les parties gauches sont un seul non-terminal $S$, donc elle est bien hors-contexte (Type 2)."
+        },
+        {
+          "text": "Choix fini (Type 4).",
+          "correct": false,
+          "feedback": "Faux : le non-terminal $S$ apparaît en partie droite et le langage engendré est infini."
+        }
+      ],
+      "explanation": "Une grammaire Type 3 doit être *uniquement* linéaire à droite (ou uniquement à gauche), jamais les deux ensemble.",
+      "source": "Section 5.2 — Exam 2 2026 Q2"
+    },
+    {
+      "id": "qcm-g1-07",
+      "chapter": "g1",
+      "difficulty": 2,
+      "tags": [
+        "grammaire",
+        "conception"
+      ],
+      "question": "Quelle grammaire hors-contexte engendre **exactement** le langage $L = \\{w \\in \\{a,b\\}^* \\mid |w|_a = |w|_b\\}$ ?",
+      "choices": [
+        {
+          "text": "$S \\to SS \\mid aSb \\mid bSa \\mid \\varepsilon$",
+          "correct": true,
+          "feedback": "Exact ! La règle $S \\to SS$ permet de recoller deux sous-mots équilibrés (indispensable pour `abba` ou `aabbba`)."
+        },
+        {
+          "text": "$S \\to aSb \\mid bSa \\mid \\varepsilon$",
+          "correct": false,
+          "feedback": "Piège des slides ! Cette grammaire ne peut pas engendrer `abba` (qui commence et finit par la même lettre `a`)."
+        },
+        {
+          "text": "$S \\to abS \\mid baS \\mid \\varepsilon$",
+          "correct": false,
+          "feedback": "Faux : cette grammaire impose des blocs de longueur 2 consécutifs et ne peut pas engendrer `aabb`."
+        },
+        {
+          "text": "$S \\to aS \\mid Sb \\mid \\varepsilon$",
+          "correct": false,
+          "feedback": "Faux : cette grammaire engendre $a^* b^*$ sans imposer d'égalité entre le nombre de $a$ et de $b$."
+        }
+      ],
+      "explanation": "Toujours tester sa grammaire candidate sur `abba` et `aabb` pour détecter les cas manquants !",
+      "source": "Section 5.1 — Exercice 3 des slides (Ch. 6)"
+    },
+    {
+      "id": "qcm-g1-08",
+      "chapter": "g1",
+      "difficulty": 2,
+      "tags": [
+        "GNF",
+        "CFG"
+      ],
+      "question": "Laquelle de ces grammaires hors-contexte est strictement en **Forme Normale de Greibach (GNF)** ?",
+      "choices": [
+        {
+          "text": "$S \\to aXY \\mid b \\mid \\varepsilon$, $X \\to aX \\mid a$, $Y \\to b$",
+          "correct": true,
+          "feedback": "Exact ! Chaque règle (sauf $S \\to \\varepsilon$ autorisée pour l'axiome) commence par exactement un terminal suivi de zéro ou plusieurs non-terminaux."
+        },
+        {
+          "text": "$S \\to aSb \\mid \\varepsilon$",
+          "correct": false,
+          "feedback": "Faux : en GNF, aucun terminal ne peut apparaître après le premier symbole (le $b$ à la fin viole $X \\to a Y_1 \\dots Y_n$)."
+        },
+        {
+          "text": "$S \\to XY$, $X \\to a$, $Y \\to b$",
+          "correct": false,
+          "feedback": "Faux : la règle $S \\to XY$ commence par un non-terminal, pas par un terminal (c'est une forme normale de Chomsky, pas de Greibach)."
+        },
+        {
+          "text": "$S \\to aX$, $X \\to bX \\mid \\varepsilon$",
+          "correct": false,
+          "feedback": "Faux : en GNF, seule la règle $S \\to \\varepsilon$ sur l'axiome est autorisée, pas $X \\to \\varepsilon$ sur un autre non-terminal."
+        }
+      ],
+      "explanation": "Forme Normale de Greibach : $X \\to a Y_1 \\dots Y_n$ ($a \\in \\Sigma$, $Y_i \\in N$), avec unique exception possible $S \\to \\varepsilon$.",
+      "source": "Section 5.3 — Définition 2 (GNF)"
+    },
+    {
+      "id": "qcm-g1-09",
+      "chapter": "g1",
+      "difficulty": 2,
+      "tags": [
+        "Type 3",
+        "automate"
+      ],
+      "question": "Quel langage est engendré par la grammaire linéaire à droite $S \\to aX \\mid \\varepsilon$, $X \\to bX \\mid a$ ?",
+      "choices": [
+        {
+          "text": "$L(\\varepsilon + a b^* a)$",
+          "correct": true,
+          "feedback": "Exact ! $S$ accepte $\\varepsilon$, ou lit $a$ vers $X$, boucle $0$ ou plusieurs fois sur $b$, puis lit un dernier $a$ vers l'état final."
+        },
+        {
+          "text": "$L(a b^* a)$",
+          "correct": false,
+          "feedback": "Faux : tu as oublié la règle $S \\to \\varepsilon$, qui rend le mot vide accepté."
+        },
+        {
+          "text": "$L((a b^* a)^*)$",
+          "correct": false,
+          "feedback": "Faux : aucune règle ne revient de $X$ vers $S$, donc le motif $a b^* a$ ne peut pas se répéter."
+        },
+        {
+          "text": "$L(a^* b^* a)$",
+          "correct": false,
+          "feedback": "Faux : depuis $S$, il n'y a pas de boucle $S \\to aS$, on lit exactement un $a$ avant les $b$."
+        }
+      ],
+      "explanation": "Lire la grammaire comme un automate : $S$ (initial & final) $\\xrightarrow{a} X$ (boucle $b$) $\\xrightarrow{a} f$ (final).",
+      "source": "Section 5.3 — Exemple des slides"
+    },
+    {
+      "id": "qcm-g1-10",
+      "chapter": "g1",
+      "difficulty": 2,
+      "tags": [
+        "Chomsky",
+        "machines"
+      ],
+      "question": "Quelle classe de machines abstraites reconnaît exactement les langages **sensibles au contexte (Type 1)** ?",
+      "choices": [
+        {
+          "text": "Les machines de Turing bornées linéairement (LBA).",
+          "correct": true,
+          "feedback": "Exact ! Une LBA dispose d'un ruban dont la taille est bornée linéairement par la longueur du mot d'entrée."
+        },
+        {
+          "text": "Les automates à pile non déterministes (PDA).",
+          "correct": false,
+          "feedback": "Faux : les PDA reconnaissent exactement les langages hors-contexte (Type 2)."
+        },
+        {
+          "text": "Les automates à pile déterministes (DPDA).",
+          "correct": false,
+          "feedback": "Faux : les DPDA reconnaissent une sous-classe stricte des langages hors-contexte (Type 2)."
+        },
+        {
+          "text": "Les machines de Turing générales (sans borne mémoire).",
+          "correct": false,
+          "feedback": "Faux : les machines de Turing générales reconnaissent les langages de Type 0 (récursivement énumérables)."
+        }
+      ],
+      "explanation": "Correspondance Chomsky : Type 0 $\\leftrightarrow$ TM, Type 1 $\\leftrightarrow$ LBA, Type 2 $\\leftrightarrow$ PDA, Type 3 $\\leftrightarrow$ DFA/NFA.",
+      "source": "Section 5.2 — Hiérarchie de Chomsky"
+    },
+    {
+      "id": "qcm-g1-11",
+      "chapter": "g1",
+      "difficulty": 2,
+      "tags": [
+        "PDA",
+        "DPDA"
+      ],
+      "question": "Pourquoi le langage des palindromes $L_{\\mathrm{Pal}} = \\{w \\in \\{a,b\\}^* \\mid w = w^R\\}$ ne peut-il être reconnu par aucun **DPDA** ?",
+      "choices": [
+        {
+          "text": "Parce qu'un parseur déterministe ne peut pas deviner le milieu exact du mot pour passer de l'empilement au dépilement sans lire la suite.",
+          "correct": true,
+          "feedback": "Exact ! Un PDA non déterministe « devine » le milieu, alors qu'un DPDA ne peut faire aucun choix arbitraire en une seule passe."
+        },
+        {
+          "text": "Parce que $L_{\\mathrm{Pal}}$ n'est pas un langage hors-contexte (il est de Type 1).",
+          "correct": false,
+          "feedback": "Faux : $L_{\\mathrm{Pal}}$ est bien hors-contexte ($S \\to aSa \\mid bSb \\mid a \\mid b \\mid \\varepsilon$), donc reconnu par un PDA non déterministe."
+        },
+        {
+          "text": "Parce qu'une pile LIFO inverse l'ordre des lettres et ne permet donc jamais de comparer la fin au début.",
+          "correct": false,
+          "feedback": "Faux : au contraire, l'inversion LIFO est précisément ce qui permet à un PDA de vérifier qu'une seconde moitié est le miroir de la première !"
+        },
+        {
+          "text": "Parce qu'un DPDA ne peut accepter que les mots de longueur paire.",
+          "correct": false,
+          "feedback": "Faux : même les palindromes de longueur paire $L_{\\mathrm{ePal}} = \\{w w^R\\}$ ne sont pas reconnaissables par un DPDA (en revanche $\\{w \\# w^R\\}$ avec marqueur central $\\#$ l'est !)."
+        }
+      ],
+      "explanation": "Contrairement aux automates finis (NFA = DFA), les PDA sont strictement plus puissants que les DPDA ($L_{\\mathrm{Pal}}$ en est le témoin).",
+      "source": "Section 5.4 — Théorème 3 des slides (Ch. 8)"
+    },
+    {
+      "id": "qcm-g1-12",
+      "chapter": "g1",
+      "difficulty": 2,
+      "tags": [
+        "PDA",
+        "pile"
+      ],
+      "question": "Dans le PDA du cours pour les parenthèses équilibrées (`(` empile `(`, `{` empile `{`, `)` dépile `(`, `}` dépile `{`), que contient la pile juste après avoir lu le préfixe `()({` du mot `()({})` ?",
+      "choices": [
+        {
+          "text": "`({` (avec `{` au sommet de la pile).",
+          "correct": true,
+          "feedback": "Exact ! `(` empile `(`, `)` dépile `(` (pile vide), `(` empile `(`, puis `{` empile `{` au-dessus de `(`."
+        },
+        {
+          "text": "`((` (avec le second `(` au sommet de la pile).",
+          "correct": false,
+          "feedback": "Faux : le premier `)` a déjà dépilé le premier `(`, et le quatrième caractère lu est `{`, pas `(`."
+        },
+        {
+          "text": "`{(` (avec `(` au sommet de la pile).",
+          "correct": false,
+          "feedback": "Faux : dans une pile LIFO, le dernier symbole empilé (`{`) se trouve au sommet, pas en dessous de `(`."
+        },
+        {
+          "text": "La pile est vide, car chaque ouvrant a été apparié immédiatement.",
+          "correct": false,
+          "feedback": "Faux : les deux derniers symboles `(` et `{` n'ont pas encore reçu leurs fermants `}` et `)`."
+        }
+      ],
+      "explanation": "Trace complète sur `()({})` : `|-` $\\to$ `|- (` $\\to$ `|-` $\\to$ `|- (` $\\to$ `|- ({` $\\to$ `|- (` $\\to$ `|-` (pile vide $\\implies$ accepté).",
+      "source": "Section 5.4 — Exemple d'exécution des slides"
+    },
+    {
+      "id": "qcm-g1-13",
+      "chapter": "g1",
+      "difficulty": 2,
+      "tags": [
+        "cfg",
+        "slides"
+      ],
+      "question": "Quelle grammaire hors-contexte engendre **exactement** le langage $L_1 = \\{a^n b^m \\mid n, m \\in \\mathbb{N}^*,\\, m \\ge n\\}$ (Exercice corrigé des slides) ?",
+      "choices": [
+        {
+          "text": "$S \\to aSb \\mid Sb \\mid ab$",
+          "correct": true,
+          "feedback": "Exact ! On part d'au moins un couple $ab$ ($n=m=1$), puis chaque $aSb$ incrémente $n$ et $m$ ensemble tandis que $Sb$ ajoute des $b$ supplémentaires."
+        },
+        {
+          "text": "$S \\to aSb \\mid Sb \\mid \\varepsilon$",
+          "correct": false,
+          "feedback": "Faux : la règle $\\varepsilon$ autorise $n = 0$ (elle dérive $\\varepsilon$, `b`, `bb`), alors que l'énoncé impose $n, m \\in \\mathbb{N}^*$ ($n \\ge 1$)."
+        },
+        {
+          "text": "$S \\to aSb \\mid aS \\mid ab$",
+          "correct": false,
+          "feedback": "Faux : la règle $aS$ ajoute des $a$ en surplus, ce qui engendre $n \\ge m$ au lieu de $m \\ge n$ (ex. `aab`)."
+        },
+        {
+          "text": "$S \\to aS \\mid Sb \\mid ab$",
+          "correct": false,
+          "feedback": "Faux : cette grammaire découple $a$ et $b$ et engendre tous les $a^n b^m$ ($n, m \\ge 1$), y compris `aab` où $m < n$."
+        }
+      ],
+      "explanation": "**Méthode :**\nÉcrire $a^n b^m$ avec $m \\ge n \\ge 1$ comme $a^n b^n \\cdot b^{m-n}$ : un noyau $a^n b^n$ ($n \\ge 1$) suivi de $k = m - n \\ge 0$ lettres $b$ supplémentaires à droite.\n\n**Résolution étape par étape :**\n- `S -> Sb` génère les $k$ lettres $b$ en surplus à droite : $S \\to^* S b^k$.\n- `S -> aSb` et `S -> ab` génèrent le noyau $a^n b^n$ avec $n \\ge 1$ : $S \\to^{n-1} a^{n-1} S b^{n-1} \\to a^n b^n$.\n- Attention : $S \\to aSb \\to a(Sb)b = aSb^2$ reste bien dans $a^n b^m$ avec $m \\ge n$ car tous les $a$ sont à gauche et tous les $b$ à droite !\n\n**Vérification :**\n- Plus petit mot : `ab` ($n=1, m=1$). `b` et `aab` sont impossibles à dériver.",
+      "source": "Slides Grammars p. 127–128"
+    },
+    {
+      "id": "qcm-g1-14",
+      "chapter": "g1",
+      "difficulty": 2,
+      "tags": [
+        "cfg",
+        "langage-c",
+        "slides"
+      ],
+      "question": "On modélise les appels de fonctions C imbriqués (0, 1 ou plusieurs arguments séparés par `,`, chaque argument étant `id` ou un appel de fonction). Quelle CFG est correcte sans autoriser de virgule superflue ?",
+      "choices": [
+        {
+          "text": "$F \\to \\texttt{id}(L)$, $L \\to AE \\mid \\varepsilon$, $E \\to \\texttt{,}AE \\mid \\varepsilon$, $A \\to F \\mid \\texttt{id}$",
+          "correct": true,
+          "feedback": "Exact ! $L$ accepte 0 argument ($\\varepsilon$) ou un 1er argument $A$ suivi de 0 ou plusieurs paires `,A` via $E$."
+        },
+        {
+          "text": "$F \\to \\texttt{id}(L)$, $L \\to A\\texttt{,}L \\mid \\varepsilon$, $A \\to F \\mid \\texttt{id}$",
+          "correct": false,
+          "feedback": "Faux : avec un ou plusieurs arguments, cette grammaire impose une virgule finale (ex. `f(x,)` est accepté et `f(x)` est refusé)."
+        },
+        {
+          "text": "$F \\to \\texttt{id}(L)$, $L \\to AL \\mid \\varepsilon$, $A \\to F \\mid \\texttt{id} \\mid \\texttt{,}$",
+          "correct": false,
+          "feedback": "Faux : traiter `,` comme un argument autorise des suites invalides comme `f(,,)` ou `f(x y)` sans virgule."
+        },
+        {
+          "text": "$F \\to \\texttt{id}(L)$, $L \\to A \\mid A\\texttt{,}L$, $A \\to F \\mid \\texttt{id}$",
+          "correct": false,
+          "feedback": "Faux : sans règle $\\varepsilon$ pour $L$, les appels sans argument comme `f()` sont refusés."
+        }
+      ],
+      "explanation": "**Méthode :**\nUne liste d'éléments séparés par un séparateur `,` (potentiellement vide) obéit au schéma canonique : soit vide ($\\varepsilon$), soit un premier élément $A$ suivi d'une queue $E \\to \\texttt{,}AE \\mid \\varepsilon$.\n\n**Vérification sur les 3 cas limites :**\n- 0 argument : `F -> id(L) -> id()`.\n- 1 argument : `F -> id(AE) -> id(id)` (via $E \\to \\varepsilon$).\n- Imbriqué : `f(x, g(y))` dérive par $F \\to \\texttt{id}(AE) \\to \\texttt{id}(\\texttt{id},AE) \\to \\texttt{id}(\\texttt{id},\\texttt{id}(\\texttt{id}))$.\n\n**Piège à retenir :**\nÉcrire `L -> A, L | ε` force une virgule traînante ; oublier `ε` interdit `f()`.",
+      "source": "Slides Chomsky p. 144–146"
+    },
+    {
+      "id": "qcm-g1-15",
+      "chapter": "g1",
+      "difficulty": 2,
+      "tags": [
+        "cfg",
+        "langage-c",
+        "slides"
+      ],
+      "question": "Soit la CFG des blocs C modernes : $B \\to \\{L\\}$, $L \\to IL \\mid \\varepsilon$, $I \\to B \\mid \\texttt{decl} \\mid \\texttt{stmt}$. Comment la modifier pour respecter la norme **C89** (toutes les `decl` doivent précéder les `stmt` et sous-blocs dans chaque bloc) ?",
+      "choices": [
+        {
+          "text": "$B \\to \\{ L_d L_s \\}$, $L_d \\to \\texttt{decl}\\,L_d \\mid \\varepsilon$, $L_s \\to I L_s \\mid \\varepsilon$, $I \\to B \\mid \\texttt{stmt}$",
+          "correct": true,
+          "feedback": "Exact ! On découpe le contenu du bloc en deux phases séquentielles : d'abord 0 ou plusieurs déclarations ($L_d$), puis 0 ou plusieurs instructions/sous-blocs ($L_s$)."
+        },
+        {
+          "text": "$B \\to \\{ L_d L_s \\}$, $L_d \\to \\texttt{decl}\\,L_d \\mid \\texttt{decl}$, $L_s \\to I L_s \\mid \\varepsilon$, $I \\to B \\mid \\texttt{stmt}$",
+          "correct": false,
+          "feedback": "Faux : en supprimant $\\varepsilon$ de $L_d$, on impose au moins une déclaration dans chaque bloc (un bloc vide `{}` ou `{ stmt }` serait refusé)."
+        },
+        {
+          "text": "$B \\to \\{ L \\}$, $L \\to \\texttt{decl}\\,L \\mid I L \\mid \\varepsilon$, $I \\to B \\mid \\texttt{stmt}$",
+          "correct": false,
+          "feedback": "Faux : le même non-terminal $L$ revient après $I$, donc on peut toujours dériver `{ stmt decl }` en appliquant $L \\to IL \\to I\\,\\texttt{decl}\\,L$."
+        },
+        {
+          "text": "$B \\to \\{ L_d L_s \\}$, $L_d \\to B L_d \\mid \\texttt{decl}\\,L_d \\mid \\varepsilon$, $L_s \\to \\texttt{stmt}\\,L_s \\mid \\varepsilon$",
+          "correct": false,
+          "feedback": "Faux : cette grammaire autorise un sous-bloc $B$ avant une déclaration mais interdit un sous-bloc après une instruction (`{ stmt { } }`)."
+        }
+      ],
+      "explanation": "**Méthode :**\nPour imposer un ordre strict « d'abord des $A$, ensuite des $B$ » dans une CFG, on ne peut pas utiliser un seul non-terminal récursif : il faut **deux non-terminaux séquencés** $L_d$ puis $L_s$.\n\n**Résolution étape par étape :**\n- Un bloc C89 peut être vide : donc $L_d$ et $L_s$ doivent tous deux être annulables ($\\to \\varepsilon$).\n- $L_d$ n'engendre que des `decl` en tête du bloc.\n- $L_s$ n'engendre que des `stmt` ou des sous-blocs $B$ (lesquels redémarrent leur propre portée C89 `{ L_d L_s }` !).\n\n**Piège à retenir :**\nLaisser `decl` et `stmt` dans le même non-terminal $L$ autorise toujours leur mélange dans n'importe quel ordre.",
+      "source": "Slides Chomsky p. 148–152"
+    },
+    {
+      "id": "qcm-g1-16",
+      "chapter": "g1",
+      "difficulty": 2,
+      "tags": [
+        "type-3",
+        "dfa",
+        "conversion",
+        "slides"
+      ],
+      "question": "Soit le DFA sur $\\{a, b\\}$ à deux états $i$ (initial et final) et $q$ (non final) tel que : $i \\xrightarrow{a} i$, $i \\xrightarrow{b} q$, $q \\xrightarrow{a} q$, $q \\xrightarrow{b} i$ (nombre pair de $b$). Quelle grammaire linéaire à droite engendre $L(A)$ ?",
+      "choices": [
+        {
+          "text": "$I \\to aI \\mid bQ \\mid \\varepsilon$, $Q \\to aQ \\mid bI$",
+          "correct": true,
+          "feedback": "Exact ! Chaque transition $p \\xrightarrow{x} r$ donne $P \\to xR$, et seul l'état final $i$ possède la règle de terminaison $I \\to \\varepsilon$."
+        },
+        {
+          "text": "$I \\to aI \\mid bQ \\mid \\varepsilon$, $Q \\to aQ \\mid bI \\mid \\varepsilon$",
+          "correct": false,
+          "feedback": "Faux : ajouter $Q \\to \\varepsilon$ rendrait l'état $q$ acceptant, ce qui accepterait tous les mots de $\\{a,b\\}^*$ (y compris `b`)."
+        },
+        {
+          "text": "$I \\to aI \\mid bQ \\mid a$, $Q \\to aQ \\mid bI \\mid b$",
+          "correct": false,
+          "feedback": "Faux : cette grammaire ne dérive pas $\\varepsilon$ alors que l'état initial $i$ est final ($0$ occurrence de $b$ est pair)."
+        },
+        {
+          "text": "$I \\to Ia \\mid Qb \\mid \\varepsilon$, $Q \\to Qa \\mid Ib$",
+          "correct": false,
+          "feedback": "Faux : cette grammaire est linéaire à **gauche**, pas linéaire à droite (même si elle engendre ici le même langage car il est symétrique par miroir)."
+        }
+      ],
+      "explanation": "**Méthode (Conversion DFA $\\to$ Grammaire linéaire à droite) :**\n- Un non-terminal par état : $I$ (axiome, car $i$ est initial) et $Q$.\n- Pour chaque transition $p \\xrightarrow{x} r$, ajouter $P \\to xR$.\n- Pour chaque état final $f$, ajouter $F \\to \\varepsilon$.\n\n**Résolution étape par étape :**\n- Depuis $i$ : $I \\to aI$, $I \\to bQ$, et comme $i$ est final, $I \\to \\varepsilon$.\n- Depuis $q$ : $Q \\to aQ$, $Q \\to bI$ (pas de $\\varepsilon$ car $q$ n'est pas final).\n\n**Vérification :**\n- `baba` : $I \\to bQ \\to baQ \\to babI \\to babaI \\to baba$ (accepté, 2 $b$).",
+      "source": "Slides Chomsky p. 159–160"
+    },
+    {
+      "id": "qcm-g1-17",
+      "chapter": "g1",
+      "difficulty": 2,
+      "tags": [
+        "chomsky",
+        "type-3",
+        "annale"
+      ],
+      "question": "Pour toute grammaire **linéaire à gauche** (toute règle de la forme $X \\to Ya$, $X \\to a$ ou $X \\to \\varepsilon$), quelle est l'affirmation **la plus restrictive** qui soit vraie (Annale Exam 2013) ?",
+      "choices": [
+        {
+          "text": "Il existe un automate fini déterministe (DFA) qui reconnaît son langage",
+          "correct": true,
+          "feedback": "Exact ! Une grammaire linéaire à gauche engendre un langage rationnel (Type 3), et tout langage rationnel est reconnu par un DFA (après déterminisation)."
+        },
+        {
+          "text": "Il existe un automate fini non déterministe (NFA) qui reconnaît son langage",
+          "correct": false,
+          "feedback": "Vrai, mais pas **la plus restrictive** ! Comme tout NFA se déterminise en DFA équivalent, l'existence d'un DFA est strictement plus forte."
+        },
+        {
+          "text": "Il n'existe pas nécessairement d'automate fini, mais toujours un PDA déterministe",
+          "correct": false,
+          "feedback": "Faux : les grammaires linéaires à gauche (sans mélange avec du linéaire à droite) engendrent exactement les langages rationnels, donc toujours reconnus par un DFA."
+        },
+        {
+          "text": "Il existe un automate fini à transitions $\\varepsilon$ qui reconnaît son langage",
+          "correct": false,
+          "feedback": "Vrai, mais moins restrictif que l'existence d'un DFA (on peut toujours éliminer les $\\varepsilon$-transitions puis déterminiser)."
+        }
+      ],
+      "explanation": "**Méthode :**\nRappeler l'équivalence de la classe Type 3 (langages rationnels) :\n- Grammaires linéaires à droite $\\iff$ Grammaires linéaires à gauche $\\iff$ NFA-$\\varepsilon$ $\\iff$ NFA $\\iff$ DFA.\n\n**Pourquoi « la plus restrictive » :**\nLes affirmations « il existe un NFA-$\\varepsilon$ », « il existe un NFA » et « il existe un DFA » sont toutes vraies, mais la hiérarchie d'inclusion des machines donne $\\mathrm{DFA} \\subset \\mathrm{NFA} \\subset \\mathrm{NFA}\\text{-}\\varepsilon$. La réponse la plus restrictive est donc l'existence d'un **DFA**.\n\n**Piège à retenir :**\nSeul le **mélange** de règles linéaires à gauche et à droite dans la *même* grammaire (ex. $S \\to aS \\mid Sb \\mid c$) quitte le Type 3.",
+      "source": "Annale Exam 2013 (Q.11)"
+    },
+    {
+      "id": "qcm-g1-18",
+      "chapter": "g1",
+      "difficulty": 3,
+      "tags": [
+        "Chomsky",
+        "Exam 2"
+      ],
+      "question": "Quelle est la classe **la plus restrictive** de la grammaire suivante (Exam 2 2027) ?",
+      "code": {
+        "language": "text",
+        "content": "A -> aABC | abC\nCB -> BC\nbB -> bb\nbC -> bc\ncC -> cc"
+      },
+      "choices": [
+        {
+          "text": "Monotone (Type 1).",
+          "correct": true,
+          "feedback": "Exact ! Toutes les règles vérifient $|w_1| \\le |w_2|$, mais `CB -> BC` permute 2 symboles simultanément, donc elle n'est pas strictement sensible au contexte."
+        },
+        {
+          "text": "Sensible au contexte (Type 1).",
+          "correct": false,
+          "feedback": "Piège classique d'Exam 2 ! La règle `CB -> BC` ne remplace pas un seul non-terminal dans un contexte fixe $uXv \\to uwv$."
+        },
+        {
+          "text": "Hors-contexte (Type 2).",
+          "correct": false,
+          "feedback": "Faux : plusieurs règles (`CB -> BC`, `bB -> bb`, etc.) ont deux symboles en partie gauche."
+        },
+        {
+          "text": "Générale (Type 0).",
+          "correct": false,
+          "feedback": "Trop peu restrictif : aucune règle ne réduit la longueur du mot ($|w_1| \\le |w_2|$ partout), donc elle est bien Monotone (Type 1)."
+        }
+      ],
+      "explanation": "Dès qu'une grammaire non-contractante ($|w_1| \\le |w_2|$) contient une règle d'échange comme `CB -> BC`, sa classe syntaxique exacte est **Monotone (Type 1)**.",
+      "source": "Section 5.2 — Exam 2 2027 Q1"
+    },
+    {
+      "id": "qcm-g1-19",
+      "chapter": "g1",
+      "difficulty": 3,
+      "tags": [
+        "Chomsky",
+        "Exam 2"
+      ],
+      "question": "Quelle est la classe **la plus restrictive** de la grammaire suivante (Exam 2 2027) ?",
+      "code": {
+        "language": "text",
+        "content": "S -> abc | aSQ\nbQc -> bbcc\ncQ -> cQc"
+      },
+      "choices": [
+        {
+          "text": "Sensible au contexte (Type 1).",
+          "correct": true,
+          "feedback": "Exact ! `bQc -> bbcc` remplace $Q$ par $bc$ dans le contexte $(b, c)$ et `cQ -> cQc` remplace $Q$ par $Qc$ après $c$ : chaque règle est bien de la forme $uXv \\to uwv$."
+        },
+        {
+          "text": "Monotone (Type 1) uniquement (non sensible au contexte).",
+          "correct": false,
+          "feedback": "Faux : vérifie le contexte ! Dans `bQc -> bbcc` ($b\\,[Q]\\,c \\to b\\,[bc]\\,c$) et `cQ -> cQc` ($c\\,[Q] \\to c\\,[Qc]$), un seul non-terminal est réécrit."
+        },
+        {
+          "text": "Hors-contexte (Type 2).",
+          "correct": false,
+          "feedback": "Faux : les parties gauches `bQc` et `cQ` comportent plusieurs symboles, ce qui interdit le Type 2."
+        },
+        {
+          "text": "Rationnelle (Type 3).",
+          "correct": false,
+          "feedback": "Faux : une grammaire Type 3 n'autorise qu'un seul non-terminal à gauche et des règles $X \\to aY \\mid a$."
+        }
+      ],
+      "explanation": "Pour distinguer Sensible au contexte vs Monotone : identifier si un seul non-terminal $X$ est remplacé à l'intérieur d'un préfixe $u$ et d'un suffixe $v$ inchangés.",
+      "source": "Section 5.2 — Exam 2 2027 Q2"
+    },
+    {
+      "id": "qcm-g1-20",
+      "chapter": "g1",
+      "difficulty": 3,
+      "tags": [
+        "chomsky",
+        "piege",
+        "annale"
+      ],
+      "question": "Quelle est la classe **la plus restrictive du langage** engendré par la grammaire suivante (Annale Exam 2015) ?",
+      "code": {
+        "language": "text",
+        "content": "E -> E + T | E - T | T\nT -> T * F | T / F | F\nF -> - F | n"
+      },
+      "choices": [
+        {
+          "text": "Rationnel (Type 3)",
+          "correct": true,
+          "feedback": "Exact ! Sans parenthèses, le langage vaut $(-)^* n\\,((+| - | * | /)\\,(-)^* n)^*$, qui est décrit par une expression régulière : c'est un langage rationnel !"
+        },
+        {
+          "text": "Hors-contexte (Type 2)",
+          "correct": false,
+          "feedback": "Piège classique ! La **grammaire** est bien de Type 2, mais on demande la classe du **langage** : sans parenthèses imbriquées, il est en réalité rationnel (Type 3)."
+        },
+        {
+          "text": "Sensible au contexte (Type 1)",
+          "correct": false,
+          "feedback": "Faux : un langage rationnel est inclus dans le Type 1, mais ce n'est pas du tout la classe la plus restrictive."
+        },
+        {
+          "text": "Fini (Type 4)",
+          "correct": false,
+          "feedback": "Faux : on peut enchaîner un nombre arbitraire d'opérateurs (`n`, `n+n`, `n+n+n`…), donc le langage est infini."
+        }
+      ],
+      "explanation": "**Méthode :**\nToujours distinguer **classe de la grammaire** (propriété syntaxique des règles) et **classe du langage** (la classe la plus restrictive parmi toutes les grammaires équivalentes).\n\n**Résolution étape par étape :**\n- `F` génère $(-)^* n$ (un nombre quelconque de `-` unaires devant `n`).\n- `T` génère des `F` séparés par `*` ou `/`.\n- `E` génère des `T` séparés par `+` ou `-`.\n- Au total, sans règles de parenthésage `F -> (E)`, le langage est exactement l'expression régulière :\n  $$-^* n \\big((+ \\mid - \\mid * \\mid /)\\, -^* n\\big)^*$$\n\n**Piège à retenir :**\nUne grammaire Type 2 peut parfaitement engendrer un langage Type 3 (voire Type 4). C'est l'absence de parenthèses (pas de comptage non borné) qui rend ce langage rationnel.",
+      "source": "Annale Exam 2015 (Q.9)"
+    },
+    {
+      "id": "qcm-g1-21",
+      "chapter": "g1",
+      "difficulty": 3,
+      "tags": [
+        "pda",
+        "pile",
+        "slides"
+      ],
+      "question": "Pour reconnaître $L_4 = \\{a^n b^n c \\mid n \\in \\mathbb{N}^*\\}$ par un PDA (acceptation en état final **et** pile vide), pourquoi a-t-on besoin du symbole de fond de pile $\\bot$ (en lecture seule) ?",
+      "choices": [
+        {
+          "text": "Pour garantir sur la transition lisant `c` que tous les `a` empilés ont bien été dépilés par les `b`",
+          "correct": true,
+          "feedback": "Exact ! La transition `c, \\bot` (sans modifier la pile) vérifie que la pile est vide au moment où le `c` final arrive, rejetant ainsi `aab c`."
+        },
+        {
+          "text": "Pour pouvoir empiler $\\bot$ au départ puis le dépiler lors de la lecture du terminal `c`",
+          "correct": false,
+          "feedback": "Faux : dans le formalisme du cours, $\\bot$ est strictement en **lecture seule** — il ne peut jamais être ni empilé ni dépilé."
+        },
+        {
+          "text": "Pour autoriser le mot `c` seul ($n = 0$) tout en refusant le mot vide $\\varepsilon$",
+          "correct": false,
+          "feedback": "Faux : ici $n \\in \\mathbb{N}^*$ donc `c` seul ($n=0$) doit être **refusé** (on passe de $p$ à $q$ sur `b, a -> pop` avant de pouvoir lire `c, \\bot`)."
+        },
+        {
+          "text": "Pour permettre au PDA de rester non déterministe lorsqu'il devine la transition entre `a` et `b`",
+          "correct": false,
+          "feedback": "Faux : $L_4$ est déterministe (la transition entre `a`, `b` et `c` est directement dictée par la lettre lue) ; $\\bot$ sert au test de pile vide."
+        }
+      ],
+      "explanation": "**Méthode :**\nDans le PDA corrigé des slides (p. 176–177) :\n- État initial $p$ (non final) : boucle `a -> push a`.\n- Transition $p \\to q$ : `b, a -> pop` (impose au moins un $a$ et un $b$, donc $n \\ge 1$).\n- État $q$ (non final) : boucle `b, a -> pop`.\n- Transition $q \\to r$ (avec $r$ final) : `c, \\bot` (ne touche pas la pile).\n\n**Pourquoi `c, \\bot` est crucial :**\nSans tester $\\bot$, on pourrait quitter $q$ sur `c` alors qu'il reste encore des `a` sur la pile ; même si l'acceptation finale vérifie la pile vide, le test explicite `c, \\bot` bloque immédiatement tout mot de type $a^n b^m c$ avec $m < n$.\n\n**Piège à retenir :**\n$\\bot$ est **read-only** : il ne s'empile pas et ne se dépile pas.",
+      "source": "Slides PDA p. 176–177"
+    },
+    {
+      "id": "qcm-g2-01",
+      "chapter": "g2",
+      "difficulty": 1,
+      "tags": [
+        "parsing",
+        "erreurs",
+        "slides"
+      ],
+      "question": "Lors d'une analyse top-down sur `Z -> S$`, `S -> X = X`, `X -> Px`, `P -> *P | ε`, le parseur échoue sur le mot `*x$` après avoir dérivé `P -> *P -> *ε` et lu `*x`, lorsqu'il attend `=` mais lit `$`. Comment le cours nomme-t-il cette erreur ?",
+      "choices": [
+        {
+          "text": "Un *terminal mismatch* (ou *token mismatch*)",
+          "correct": true,
+          "feedback": "Exact ! Le parseur attend un terminal précis (`=`) issu de la règle en cours, mais le look-ahead lu dans l'entrée (`$`) ne correspond pas."
+        },
+        {
+          "text": "Un *lack of viable alternative* (ou *table lookup error*)",
+          "correct": false,
+          "feedback": "Faux : un *lack of viable alternative* survient quand le parseur doit développer un **non-terminal** mais tombe sur une case vide de la table LL(1) (ex. `true $` depuis `S`)."
+        },
+        {
+          "text": "Une erreur de *trailing terminals* (ou *extraneous inputs*)",
+          "correct": false,
+          "feedback": "Faux : les *trailing terminals* surviennent quand l'arbre syntaxique est déjà complet mais qu'il reste des jetons non lus en entrée (ex. `if false then echo fi fi`)."
+        },
+        {
+          "text": "Un conflit de prédiction LL(1) dans la table",
+          "correct": false,
+          "feedback": "Faux : un conflit LL(1) est une propriété de la **grammaire** (case contenant $\\ge 2$ règles), pas une erreur de syntaxe sur un mot invalide."
+        }
+      ],
+      "explanation": "**Méthode (les 3 erreurs syntaxiques top-down du cours) :**\n1. **Trailing terminals** (*extraneous inputs*, slide p. 220) : l'arbre est fini mais des terminaux restent en entrée (`if false then echo fi fi` sans `$`).\n2. **Lack of viable alternative** (*table lookup error*, slide p. 227) : aucune règle n'est disponible dans la table pour `(X, lookahead)` (`true $` depuis `S`).\n3. **Terminal mismatch** (*token mismatch*, slide p. 233) : le terminal attendu dans la production (`=`) diffère du look-ahead courant (`$`).\n\n**Piège à retenir :**\nNe pas confondre **erreur syntaxique** (sur un mot hors langage) et **conflit LL(1)** (propriété de la grammaire).",
+      "source": "Slides Top-down Parsing p. 216–233"
+    },
+    {
+      "id": "qcm-g2-02",
+      "chapter": "g2",
+      "difficulty": 2,
+      "tags": [
+        "ambiguïté",
+        "arbre"
+      ],
+      "question": "Une grammaire hors-contexte $G$ est **ambiguë** si et seulement si :",
+      "choices": [
+        {
+          "text": "Il existe un mot $w \\in L(G)$ possédant au moins deux arbres syntaxiques distincts.",
+          "correct": true,
+          "feedback": "Exact ! C'est équivalent à l'existence d'un mot ayant au moins deux dérivations *gauches* distinctes (ou deux dérivations droites distinctes)."
+        },
+        {
+          "text": "Il existe un mot $w \\in L(G)$ possédant à la fois une dérivation gauche et une dérivation droite.",
+          "correct": false,
+          "feedback": "Piège classique ! Tout mot de toute CFG (même non ambiguë) possède une dérivation gauche et une dérivation droite pour le même arbre."
+        },
+        {
+          "text": "Il existe un mot $w \\in L(G)$ admettant deux suites de réécritures distinctes.",
+          "correct": false,
+          "feedback": "Faux : pour $S \\to S+S \\mid n$, le mot $n+n$ a deux suites de réécritures mais un unique arbre syntaxique."
+        },
+        {
+          "text": "Sa table d'analyse LL(1) contient au moins une case avec un conflit.",
+          "correct": false,
+          "feedback": "Faux : toute grammaire ambiguë est non-LL(1), mais la réciproque est fausse (ex. une grammaire récursive à gauche non ambiguë)."
+        }
+      ],
+      "explanation": "Ambiguïté = $\\ge 2$ arbres syntaxiques pour un même mot $w \\in L(G)$ (jamais la simple différence entre dérivation gauche et droite).",
+      "source": "Section 6.1 — Définition 1 & QCM-S5"
+    },
+    {
+      "id": "qcm-g2-03",
+      "chapter": "g2",
+      "difficulty": 2,
+      "tags": [
+        "associativité",
+        "priorité"
+      ],
+      "question": "Dans la grammaire $S \\to S \\lor T \\mid T$, $T \\to T \\land F \\mid F$, $F \\to \\neg F \\mid [S] \\mid \\top \\mid \\bot$, quelles sont les associativités et priorités croissantes ?",
+      "choices": [
+        {
+          "text": "$\\land$ et $\\lor$ associatifs à gauche ; priorités croissantes $\\lor < \\land < \\neg$.",
+          "correct": true,
+          "feedback": "Exact ! Récursivité gauche sur $S$ et $T$ $\\implies$ associativité gauche ; $\\neg$ est le plus profond ($F$), puis $\\land$ ($T$), puis $\\lor$ ($S$)."
+        },
+        {
+          "text": "$\\land$ et $\\lor$ associatifs à droite ; priorités croissantes $\\lor < \\land < \\neg$.",
+          "correct": false,
+          "feedback": "Faux : les règles $S \\to S \\lor T$ et $T \\to T \\land F$ sont directement récursives à *gauche*, donc associatives à *gauche*."
+        },
+        {
+          "text": "$\\land$ et $\\lor$ associatifs à gauche ; priorités croissantes $\\neg < \\land < \\lor$.",
+          "correct": false,
+          "feedback": "Piège d'inversion ! Plus un opérateur est proche des feuilles (profond dans la grammaire), plus sa priorité est *élevée*."
+        },
+        {
+          "text": "$\\land$ et $\\lor$ associatifs à droite ; priorités croissantes $\\neg < \\land < \\lor$.",
+          "correct": false,
+          "feedback": "Faux sur les deux plans : la récursion est à gauche et la profondeur donne $\\lor < \\land < \\neg$."
+        }
+      ],
+      "explanation": "Règle d'or : récursion gauche $\\implies$ associativité gauche ; plus profond dans la grammaire $\\implies$ priorité plus haute.",
+      "source": "Section 6.2 — Annale 2015 Q13"
+    },
+    {
+      "id": "qcm-g2-04",
+      "chapter": "g2",
+      "difficulty": 2,
+      "tags": [
+        "ambiguite",
+        "priorite",
+        "slides"
+      ],
+      "question": "Quel est le problème exact de la grammaire arithmétique $G_1 : S \\to S + n \\mid S * n \\mid n$ (Exercice corrigé des slides), et comment le corriger ?",
+      "choices": [
+        {
+          "text": "$G_1$ n'est pas ambiguë, mais donne à `+` la priorité sur `*` dans `n + n * n` ; on corrige avec $S \\to S+P \\mid P$, $P \\to P*n \\mid n$",
+          "correct": true,
+          "feedback": "Exact ! Dans $G_1$, l'unique arbre de `n + n * n` regroupe `(n + n) * n`. Séparer somme ($S$) et produit ($P$) rétablit la priorité de `*` sur `+`."
+        },
+        {
+          "text": "$G_1$ est ambiguë car `n + n * n` possède deux arbres distincts ; on corrige en passant en récursivité droite",
+          "correct": false,
+          "feedback": "Piège ! $G_1$ est **non ambiguë** (un seul arbre par mot, tous les opérateurs étant à droite de $S$ avec un seul opérande terminal `n` à droite)."
+        },
+        {
+          "text": "$G_1$ impose une associativité à droite à `+` et `*` ; on corrige en écrivant $S \\to n + S \\mid n * S \\mid n$",
+          "correct": false,
+          "feedback": "Faux : $S \\to S+n$ est récursive à **gauche**, donc déjà associative à gauche ; $S \\to n+S$ la rendrait associative à droite sans résoudre les priorités."
+        },
+        {
+          "text": "$G_1$ n'est pas ambiguë, mais donne à `*` la priorité sur `+` dans `n * n + n` ; on corrige avec $S \\to S*P \\mid P$, $P \\to P+n \\mid n$",
+          "correct": false,
+          "feedback": "Faux : mettre `*` dans $S$ et `+` dans $P$ donnerait au contraire la priorité à `+` (le plus profond dans l'arbre est évalué en premier)."
+        }
+      ],
+      "explanation": "**Méthode :**\nConstruire l'arbre syntaxique de `n + n * n` dans $G_1$ pour vérifier la sémantique (priorité/associativité).\n\n**Résolution étape par étape :**\n- Pour dériver `n + n * n` dans $G_1$, le dernier opérateur à droite est `* n`, donc la racine **doit** utiliser $S \\to S * n$.\n- Le sous-arbre gauche $S$ dérive alors `n + n` via $S \\to S + n \\to n + n$.\n- L'arbre est **unique** (donc $G_1$ n'est **pas ambiguë**), mais il interprète `n + n * n` comme `(n + n) * n` !\n- Correction : exprimer une expression comme une somme de produits ($S \\to S+P \\mid P$, $P \\to P*n \\mid n$) afin que `*` soit plus profond que `+`.\n\n**Piège à retenir :**\nNon ambiguë $\\neq$ sémantiquement correcte !",
+      "source": "Slides Syntax Trees p. 203–206"
+    },
+    {
+      "id": "qcm-g2-05",
+      "chapter": "g2",
+      "difficulty": 2,
+      "tags": [
+        "ll1",
+        "arithmetique",
+        "annale"
+      ],
+      "question": "Parmi ces 4 définitions de l'arithmétique (où `{e}` signifie $e^*$), laquelle est **directement** adaptée à un parseur **LL(1)** (Annale Exam 2013) ?",
+      "choices": [
+        {
+          "text": "$E \\to T\\,\\{+T \\mid -T\\}$, $T \\to F\\,\\{\\times F \\mid /F\\}$, $F \\to (E) \\mid n$",
+          "correct": true,
+          "feedback": "Exact ! Pas d'ambiguïté, pas de récursivité gauche, pas de préfixe commun : les opérateurs `+`, `-`, `×`, `/` choisissent immédiatement la branche."
+        },
+        {
+          "text": "$E \\to E+T \\mid E-T \\mid T$, $T \\to T \\times F \\mid T/F \\mid F$, $F \\to (E) \\mid n$",
+          "correct": false,
+          "feedback": "Faux : cette grammaire est non ambiguë mais possède des **récursivités gauches** ($E \\to E+T$, $T \\to T \\times F$), incompatibles avec LL(1)."
+        },
+        {
+          "text": "$E \\to T+E \\mid T-E \\mid T$, $T \\to F \\times T \\mid F/T \\mid F$, $F \\to (E) \\mid n$",
+          "correct": false,
+          "feedback": "Faux : bien que récursive à droite, les trois règles de $E$ partagent le même préfixe `T` (mêmes `First`), d'où un conflit LL(1) avant factorisation."
+        },
+        {
+          "text": "$E \\to E+E \\mid E-E \\mid E \\times E \\mid E/E \\mid (E) \\mid n$",
+          "correct": false,
+          "feedback": "Faux : cette grammaire est **ambiguë** (et récursive à gauche), donc impossible à parser en LL(1)."
+        }
+      ],
+      "explanation": "**Méthode :**\nVérifier successivement les 3 obstacles classiques à LL(1) : ambiguïté, récursivité gauche, et préfixes communs non factorisés.\n\n**Analyse des 4 propositions :**\n- `E -> E+E | ...` : ambiguë $\\implies$ jamais LL(1).\n- `E -> E+T | T` : récursive à gauche $\\implies$ conflit sur `First(E) = {(, n}`.\n- `E -> T+E | T-E | T` : pas de récursivité gauche, mais les 3 alternatives commencent par `T` $\\implies$ conflit sur `First(T) = {(, n}` (cf. Slides p. 261–262).\n- `E -> T { +T | -T }` : équivalente à la version factorisée LL(1) (`E -> T E'`, `E' -> +T E' | -T E' | ε`), et en plus la boucle `while` préserve l'**associativité gauche** !\n\n**Piège à retenir :**\nPasser en récursivité droite (`E -> T+E | T`) ne suffit **jamais** seul à rendre une grammaire LL(1) : il faut aussi factoriser le préfixe commun `T` !",
+      "source": "Annale Exam 2013 (Q.10) & Slides Limitations LL(1) p. 261–273"
+    },
+    {
+      "id": "qcm-g2-06",
+      "chapter": "g2",
+      "difficulty": 2,
+      "tags": [
+        "ll1",
+        "recursivite",
+        "annale"
+      ],
+      "question": "On veut étendre une grammaire d'instructions (`<instr>`) pour autoriser une suite non vide d'instructions (`<instrs>`). Quelle écriture faut-il retenir en vue d'un parseur **LL(1)** (Annale Exam 2014) ?",
+      "choices": [
+        {
+          "text": "Récursivité droite (`<instrs> ::= <instr> | <instr> <instrs>`), puis factorisation de `<instr>`",
+          "correct": true,
+          "feedback": "Exact ! LL(1) rejette la récursivité gauche ; on écrit en récursivité droite (sans mot vide) puis on factorise en `<instrs> -> <instr> <instrs'>`, `<instrs'> -> <instrs> | ε`."
+        },
+        {
+          "text": "Récursivité gauche (`<instrs> ::= <instr> | <instrs> <instr>`), car elle garde la pile bornée",
+          "correct": false,
+          "feedback": "Faux : la récursivité gauche est privilégiée en **LR(1)** (Bison), mais elle provoque systématiquement un conflit (boucle infinie) en LL(1)."
+        },
+        {
+          "text": "Récursivité droite avec règle vide (`<instrs> ::= ε | <instr> <instrs>`)",
+          "correct": false,
+          "feedback": "Faux : cette règle autorise une liste **vide** (0 instruction), alors que l'énoncé exige au moins une instruction."
+        },
+        {
+          "text": "Récursivité gauche avec règle vide (`<instrs> ::= ε | <instrs> <instr>`)",
+          "correct": false,
+          "feedback": "Faux : cumul des deux erreurs — récursivité gauche incompatible avec LL(1) et autorisation de la liste vide."
+        }
+      ],
+      "explanation": "**Méthode :**\n1. Contrainte du langage : « au moins une instruction » $\\implies$ interdire `<instrs> -> ε`.\n2. Contrainte du parseur : en **LR(1)** on préfère la récursivité **gauche** (`<instrs> <instr>`), mais en **LL(1)** la récursivité gauche est impossible $\\implies$ on choisit la récursivité **droite** (`<instr> <instrs>`).\n\n**Finalisation LL(1) :**\nPour éliminer le préfixe commun `<instr>` entre `<instr>` et `<instr> <instrs>`, on factorise :\n- `<instrs>  -> <instr> <instrs'>`\n- `<instrs'> -> <instrs> | ε`\n\n**Piège à retenir :**\nToujours vérifier deux choses dans ces QCM : (1) LL vs LR (droite vs gauche), et (2) « au moins un » vs « zéro ou plusieurs ».",
+      "source": "Annale Exam 2014 (Q.14–15)"
+    },
+    {
+      "id": "qcm-g2-07",
+      "chapter": "g2",
+      "difficulty": 3,
+      "tags": [
+        "ll1",
+        "conflit",
+        "ambiguite",
+        "slides"
+      ],
+      "question": "On considère la grammaire « piège » des slides ci-dessous. Dans quelle case exacte de la table LL(1) survient un **conflit**, et quelle en est la cause profonde ?",
+      "code": {
+        "language": "text",
+        "content": "0  Z -> S$\n1  S -> XY\n2  X -> a\n3     | Y\n4  Y -> b\n5     | eps"
+      },
+      "choices": [
+        {
+          "text": "Conflit `{4, 5}` dans la case `(Y, b)`, car la grammaire est **ambiguë** sur le mot `b$`",
+          "correct": true,
+          "feedback": "Exact ! `Null = {S, X, Y}`, `Follow(Y) = {$, b}` (via `X -> Y` et `S -> XY`), donc `4: Y -> b` et `5: Y -> eps` entrent toutes deux dans `(Y, b)`. Le mot `b$` a deux arbres distincts !"
+        },
+        {
+          "text": "Conflit `{2, 3}` dans la case `(X, b)`, car `X` est récursif à gauche via `Y`",
+          "correct": false,
+          "feedback": "Faux : `2: X -> a` n'est que sur `a`, et `3: X -> Y` est sur `b` et `$` (car `Y` est annulable et `Follow(X) = {$, b}`) ; la ligne `X` n'a aucun conflit !"
+        },
+        {
+          "text": "Conflit `{3, 5}` dans la case `(X, $)`, car `X` et `Y` sont tous deux annulables",
+          "correct": false,
+          "feedback": "Faux : la règle `5` appartient à `Y`, pas à `X`, donc `5` ne peut jamais apparaître dans la ligne `X`."
+        },
+        {
+          "text": "Aucun conflit dans la table : la grammaire est bien LL(1) mais non ambiguë uniquement pour `k = 2`",
+          "correct": false,
+          "feedback": "Faux : une grammaire **ambiguë** n'est LL($k$) pour **aucun** $k$, et sa table LL(1) présente bien le conflit `{4, 5}` en `(Y, b)`."
+        }
+      ],
+      "explanation": "**Méthode :**\nCalculer `Null`, `First`, `Follow` puis vérifier les collisions dans la table.\n\n**Résolution étape par étape :**\n1. `Null` : `Y -> eps` $\\implies Y \\in \\mathrm{Null}$, puis `X -> Y` $\\implies X \\in \\mathrm{Null}$, puis `S -> XY` $\\implies S \\in \\mathrm{Null}$.\n2. `First` : `First(Y) = {b}`, `First(X) = First(S) = {a, b}`, `First(Z) = {a, b, $}`.\n3. `Follow` :\n   - `Z -> S$` $\\implies \\$ \\in \\mathrm{Follow}(S)$.\n   - `S -> XY` : `First(Y) = {b} ⊆ Follow(X)`, et comme `Y ∈ Null`, `Follow(S) = {$} ⊆ Follow(X)` $\\implies \\mathrm{Follow}(X) = \\{\\$, b\\}$.\n   - `X -> Y` : $\\mathrm{Follow}(X) \\subseteq \\mathrm{Follow}(Y) \\implies \\mathbf{\\mathrm{Follow}(Y) = \\{\\$, b\\}}$ !\n4. Table ligne `Y` : `4: Y -> b` va en `(Y, b)` et `5: Y -> eps` va en `(Y, $)` **et `(Y, b)`** $\\implies$ **conflit `{4, 5}` en `(Y, b)`** !\n\n**Cause profonde :**\nDeux dérivations gauches différentes produisent `b$` : `S -> XY -> YY -> bY -> b` et `S -> XY -> YY -> Y -> b` (grammaire ambiguë).",
+      "source": "Slides Extended LL(1) p. 300–302 (« It's a trap! »)"
+    },
+    {
+      "id": "qcm-g3-01",
+      "chapter": "g3",
+      "difficulty": 1,
+      "tags": [
+        "LL(k)",
+        "définition"
+      ],
+      "question": "Que signifie exactement le sigle **LL($k$)** ?",
+      "choices": [
+        {
+          "text": "Lecture en une passe de gauche à droite, dérivation gauche, avec $k$ symboles de regard avant.",
+          "correct": true,
+          "feedback": "Exact ! Premier L = Left-to-right, second L = Leftmost derivation, $(k)$ = $k$ symboles de look-ahead."
+        },
+        {
+          "text": "Lecture en une passe de gauche à droite, avec une pile bornée à $k$ symboles.",
+          "correct": false,
+          "feedback": "Faux : la pile d'un parseur LL($k$) n'est pas bornée à $k$ symboles ; $k$ désigne la taille du regard avant (*look-ahead*)."
+        },
+        {
+          "text": "Lecture en deux passes de gauche à droite, avec $k$ symboles de regard avant.",
+          "correct": false,
+          "feedback": "Faux : un parseur LL($k$) lit le flux d'entrée en une seule passe, sans retour arrière."
+        },
+        {
+          "text": "Lecture en une passe de gauche à droite, dérivation droite, avec $k$ symboles de regard avant.",
+          "correct": false,
+          "feedback": "Faux : la dérivation droite (à l'envers) caractérise les parseurs LR($k$), pas LL($k$)."
+        }
+      ],
+      "explanation": "LL($k$) = Left-to-right, Leftmost derivation, $k$ tokens of look-ahead (en une seule passe linéaire).",
+      "source": "Section 6.3 — Définition LL(k)"
+    },
+    {
+      "id": "qcm-g3-02",
+      "chapter": "g3",
+      "difficulty": 2,
+      "tags": [
+        "factorisation",
+        "LL(1)"
+      ],
+      "question": "La grammaire `Z -> S$`, $S \\to n;S \\mid n$ n'est pas LL(1). Quelle grammaire équivalente obtient-on par **factorisation de préfixes** ?",
+      "choices": [
+        {
+          "text": "`Z -> S$`, $S \\to nE$, $E \\to ;S \\mid \\varepsilon$",
+          "correct": true,
+          "feedback": "Exact ! Le préfixe commun `n` est factorisé, et la seconde branche `n = n · eps` produit la règle `E -> eps`."
+        },
+        {
+          "text": "`Z -> S$`, $S \\to nE$, $E \\to ;S$",
+          "correct": false,
+          "feedback": "Faux : sans la règle `E -> eps`, la grammaire ne peut plus engendrer le mot `n$` (ni terminer aucune dérivation !)."
+        },
+        {
+          "text": "`Z -> S$`, $S \\to S;n \\mid n$",
+          "correct": false,
+          "feedback": "Faux : cela introduit une récursivité gauche directe, qui n'est jamais LL(1)."
+        },
+        {
+          "text": "`Z -> S$`, $S \\to n;E \\mid n$, $E \\to S$",
+          "correct": false,
+          "feedback": "Faux : les deux règles de $S$ commencent toujours par le même terminal `n`, le conflit LL(1) sur `(S, n)` persiste."
+        }
+      ],
+      "explanation": "La factorisation $X \\to w w_1 \\mid w w_2 \\implies X \\to wY,\\; Y \\to w_1 \\mid w_2$ crée une $\\varepsilon$-règle dès que l'un des $w_i$ est vide.",
+      "source": "Section 6.5 — Exemple des slides (Ch. 12)"
+    },
+    {
+      "id": "qcm-g3-03",
+      "chapter": "g3",
+      "difficulty": 2,
+      "tags": [
+        "récursivité gauche",
+        "piège"
+      ],
+      "question": "On transforme la grammaire $S \\to S - n \\mid n$ (non LL(1)) en $S \\to nY$, $Y \\to -nY \\mid \\varepsilon$. Que peut-on dire de la nouvelle grammaire par rapport à l'ancienne ?",
+      "choices": [
+        {
+          "text": "Même langage, devenue LL(1), mais l'associativité de `-` a changé (elle est devenue droite).",
+          "correct": true,
+          "feedback": "Exact ! Le langage reste identique, il n'y a plus de conflit LL(1), mais la récursivité droite sur $Y$ change la structure de l'arbre."
+        },
+        {
+          "text": "Même langage, mêmes priorités et même associativité gauche, et devenue LL(1).",
+          "correct": false,
+          "feedback": "Piège d'annale (Exam 2015 Q15) ! L'élimination standard de récursivité gauche casse l'associativité gauche (contrairement à une grammaire étoilée)."
+        },
+        {
+          "text": "Même langage, mais toujours pas LL(1) à cause de la règle $Y \\to \\varepsilon$.",
+          "correct": false,
+          "feedback": "Faux : l'algorithme LL(1) étendu gère très bien les $\\varepsilon$-règles grâce à `Follow(Y) = {$}`, disjoint de $\\mathrm{First}(-nY)=\\{-\\}$."
+        },
+        {
+          "text": "Langage différent, car la nouvelle grammaire accepte désormais le mot vide $\\varepsilon$.",
+          "correct": false,
+          "feedback": "Faux : $S \\to nY$ impose toujours au moins un `n`, seul $Y$ est annulable."
+        }
+      ],
+      "explanation": "Pour obtenir à la fois LL(1) ET l'associativité gauche, on emploie une grammaire étoilée $S \\to n(-n)^*$ (implémentée par `while`).",
+      "source": "Section 6.5 — Annale 2015 Q15 & Slides"
+    },
+    {
+      "id": "qcm-g3-04",
+      "chapter": "g3",
+      "difficulty": 2,
+      "tags": [
+        "LL(1)",
+        "comptage"
+      ],
+      "question": "Lorsqu'on compte le nombre total de **cases remplies (non vides)** dans une table LL(1) à l'Examen 2 (en ignorant les en-têtes de lignes/colonnes), quel oubli fait le plus souvent perdre les points ?",
+      "choices": [
+        {
+          "text": "Oublier la ligne de l'axiome $Z$ (règle `0: Z -> S$`) ou les cases remplies via $\\mathrm{Follow}(X)$ pour une règle $X \\to w \\in \\mathrm{Null}^*$.",
+          "correct": true,
+          "feedback": "Exact ! La règle $0$ remplit une case pour chaque symbole de $\\mathrm{First}(S)$, et toute règle $X \\to w$ avec $w \\in \\mathrm{Null}^*$ (pas seulement $X \\to \\varepsilon$) se place sur $\\mathrm{Follow}(X)$."
+        },
+        {
+          "text": "Oublier d'ajouter une colonne dédiée au mot vide $\\varepsilon$ dans le tableau LL(1).",
+          "correct": false,
+          "feedback": "Faux : les colonnes d'une table LL(1) sont uniquement les terminaux $\\Sigma$ (incluant `$`), jamais $\\varepsilon$."
+        },
+        {
+          "text": "Oublier de compter les colonnes correspondant aux symboles non-terminaux $N$.",
+          "correct": false,
+          "feedback": "Faux : les non-terminaux sont en colonnes uniquement dans les tables *LR* (`Goto`), jamais dans une table LL(1)."
+        },
+        {
+          "text": "Oublier de remplir la case `(Z, $)` même lorsque $S$ n'est pas annulable.",
+          "correct": false,
+          "feedback": "Faux : `(Z, $)` n'est remplie par la règle `0: Z -> S$` que si $S \\in \\mathrm{Null}$ (car le cours refuse de mettre la règle $0$ par défaut pour rejeter tôt les erreurs)."
+        }
+      ],
+      "explanation": "Double vérification rapide à l'Exam 2 : compter ligne par ligne à partir de $Z$, et vérifier chaque règle $w \\in \\mathrm{Null}^*$.",
+      "source": "Section 6.4 — Pièges Exam 2 Q5.6"
+    },
+    {
+      "id": "qcm-g3-05",
+      "chapter": "g3",
+      "difficulty": 2,
+      "tags": [
+        "C",
+        "étoilée"
+      ],
+      "question": "Pour la grammaire étoilée $S \\to T\\,(\\lor T)^*$ (logique booléenne, où `la` est le look-ahead courant et `eat(c)` vérifie puis consomme `c`), quelle routine C parse et évalue correctement $S$ ?",
+      "choices": [
+        {
+          "text": "`bool res = T(); while (la == '|') { eat('|'); res |= T(); } return res;`",
+          "correct": true,
+          "feedback": "Exact ! On évalue d'abord le premier $T$, puis tant qu'on voit l'opérateur, on le consomme *avant* d'appeler le $T$ suivant."
+        },
+        {
+          "text": "`bool res = T(); while (la == '|') { res |= T(); eat('|'); } return res;`",
+          "correct": false,
+          "feedback": "Faux : il faut consommer `'|'` avec `eat('|')` *avant* d'appeler `T()`, sinon `T()` rencontre `'|'` et échoue !"
+        },
+        {
+          "text": "`bool res = false; do { eat('|'); res |= T(); } while (la == '|'); return res;`",
+          "correct": false,
+          "feedback": "Faux : cette version attend un `'|'` en tout début d'expression et refuse un simple terme $T$ sans opérateur."
+        },
+        {
+          "text": "`bool res = true; while (la == '|') { eat('|'); res |= T(); } return res;`",
+          "correct": false,
+          "feedback": "Faux : elle ne parse jamais le premier $T$ obligatoire et force toujours le résultat à `true`."
+        }
+      ],
+      "explanation": "Dans une boucle `while` pour $X \\to T\\,(\\diamond T)^*$, toujours parser le premier $T$, puis dans le `while` : `eat(op)` d'abord, `T()` ensuite.",
+      "source": "Section 6.6 — Annale 2015 Q20 & Slides"
+    },
+    {
+      "id": "qcm-g3-06",
+      "chapter": "g3",
+      "difficulty": 2,
+      "tags": [
+        "ll1",
+        "null",
+        "first",
+        "follow",
+        "slides"
+      ],
+      "question": "On considère la grammaire corrigée des slides (p. 283–297). Que valent exactement `Null`, `First(S)` et **`Follow(F)`** ?",
+      "code": {
+        "language": "text",
+        "content": "0  Z -> S$\n1  S -> LQ\n2     | (S)S\n3  L -> FL\n4     | eps\n5  F -> !\n6  Q -> ?"
+      },
+      "choices": [
+        {
+          "text": "`Null = {L}`, `First(S) = {(, !, ?}`, `Follow(F) = {!, ?}`",
+          "correct": true,
+          "feedback": "Exact ! `L` est annulable, donc dans `S -> LQ`, `First(Q) = {?}` s'ajoute à `First(S)`, et dans `L -> FL`, `Follow(F)` reçoit `First(L) = {!}` ET `Follow(L) = {?}` !"
+        },
+        {
+          "text": "`Null = {L}`, `First(S) = {(, !, ?}`, `Follow(F) = {!}`",
+          "correct": false,
+          "feedback": "Piège classique ! Dans `L -> FL`, comme `L` est annulable (`L -> eps`), on doit aussi propager `Follow(L) = {?}` dans `Follow(F)`."
+        },
+        {
+          "text": "`Null = {L}`, `First(S) = {(, !}`, `Follow(F) = {!, ?}`",
+          "correct": false,
+          "feedback": "Faux : dans `S -> LQ`, `L` est annulable donc `S` peut commencer directement par `Q`, ce qui ajoute `?` à `First(S)`."
+        },
+        {
+          "text": "`Null = {L, S}`, `First(S) = {(, !, ?}`, `Follow(F) = {!, ?, )}`",
+          "correct": false,
+          "feedback": "Faux : `Q -> ?` n'est pas annulable, donc `S -> LQ` n'est pas annulable (`S` n'est pas dans `Null`), et `Follow(L) = {?}` ne contient pas `)`."
+        }
+      ],
+      "explanation": "**Méthode :**\nAppliquer le point fixe `Null` $\\to$ `First` $\\to$ `Follow` en vérifiant chaque symbole annulable.\n\n**Résolution étape par étape :**\n1. **Null** : seul `L` dérive `ε` (`4: L -> eps`) ; `Q -> ?` bloque la nullabilité de `S -> LQ`. Donc `Null = {L}`.\n2. **First** :\n   - `First(F) = {!}`, `First(Q) = {?}`, `First(L) = First(F) = {!}`.\n   - `S -> LQ` : `First(L) = {!}`, et comme `L ∈ Null`, on ajoute `First(Q) = {?}`.\n   - `S -> (S)S` : ajoute `(`.\n   - Donc `First(S) = {(, !, ?}`.\n3. **Follow** :\n   - `S -> LQ` : `First(Q) = {?} ⊆ Follow(L)` (`Q` non annulable $\\implies$ `Follow(L) = {?}`).\n   - `L -> FL` : `First(L) = {!} ⊆ Follow(F)`, **et comme `L ∈ Null`**, `Follow(L) = {?} ⊆ Follow(F)` $\\implies$ **`Follow(F) = {!, ?}`**.\n\n**Piège à retenir :**\nUn non-terminal annulable `L` laisse « passer » aussi bien `First` (à sa droite) que `Follow` (à sa gauche).",
+      "source": "Slides Limitations & Extended LL(1) p. 283–297"
+    },
+    {
+      "id": "qcm-g3-07",
+      "chapter": "g3",
+      "difficulty": 2,
+      "tags": [
+        "ll1",
+        "follow",
+        "associativite",
+        "slides",
+        "annale"
+      ],
+      "question": "On transforme l'arithmétique récursive à gauche (`S -> S+P | P`, `P -> P*I | I`, `I -> n`) en la grammaire LL(1) des slides ci-dessous. Que valent **`Follow(I)`**, le nombre de cases remplies, et l'associativité obtenue ?",
+      "code": {
+        "language": "text",
+        "content": "0  Z -> S$\n1  S -> PU\n2  U -> +PU\n3     | eps\n4  P -> IV\n5  V -> *IV\n6     | eps\n7  I -> n"
+      },
+      "choices": [
+        {
+          "text": "`Follow(I) = {$, +, *}`, **9** cases remplies, et associativité devenue **à droite**",
+          "correct": true,
+          "feedback": "Exact ! `I` est suivi de `V` (`First(V) = {*}`, `V ∈ Null` $\\implies$ `Follow(P) = {$, +}` s'ajoute), il y a 9 cases (Z:1, S:1, U:2, P:1, V:3, I:1), et la récursivité droite de `U`/`V` bascule l'associativité à droite."
+        },
+        {
+          "text": "`Follow(I) = {$, +, *}`, **9** cases remplies, et associativité conservée **à gauche**",
+          "correct": false,
+          "feedback": "Piège classique (Exam 2015 Q.15) ! L'élimination standard de la récursivité gauche (`U -> +PU | eps`) produit un arbre penché à droite, donc une associativité **à droite**."
+        },
+        {
+          "text": "`Follow(I) = {*}`, **9** cases remplies, et associativité devenue **à droite**",
+          "correct": false,
+          "feedback": "Faux : comme `V` est annulable (`6: V -> eps`), `Follow(P) = {$, +}` se propage aussi dans `Follow(I)` via `4: P -> IV`."
+        },
+        {
+          "text": "`Follow(I) = {$, +, *}`, **8** cases remplies, et associativité devenue **à droite**",
+          "correct": false,
+          "feedback": "Faux : ne pas oublier la case `(Z, n) = 0` de la ligne `Z` ($1 + 1 + 2 + 1 + 3 + 1 = 9$)."
+        }
+      ],
+      "explanation": "**Méthode :**\nCalculer `Null`, `First`, `Follow` et la table, puis analyser la forme de l'arbre.\n\n**Résolution étape par étape :**\n1. `Null = {U, V}` ; `First(Z) = First(S) = First(P) = First(I) = {n}`, `First(U) = {+}`, `First(V) = {*}`.\n2. `Follow` :\n   - `Follow(S) = Follow(U) = {$}`.\n   - `S -> PU` (`U ∈ Null`) $\\implies \\mathrm{Follow}(P) = \\mathrm{First}(U) \\cup \\mathrm{Follow}(S) = \\{+, \\$\\}$.\n   - `P -> IV` (`V ∈ Null`) $\\implies \\mathrm{Follow}(I) = \\mathrm{First}(V) \\cup \\mathrm{Follow}(P) = \\{*, +, \\$\\}$.\n3. Table : `Z` (1), `S` (1), `U` (2 : `+, $`), `P` (1), `V` (3 : `*, +, $`), `I` (1) $\\implies$ **9 cases remplies**.\n4. **Effet sur l'associativité :** `U -> +PU` et `V -> *IV` regroupent à droite (`n + (n + n)`). Pour préserver l'associativité gauche en LL(1), on utilise la notation étoilée `S -> P (+ P)*` implémentée par une boucle `while` en C.",
+      "source": "Slides Applying LL(1) p. 325–328 & Annale Exam 2015 (Q.15–19)"
+    },
+    {
+      "id": "qcm-g3-08",
+      "chapter": "g3",
+      "difficulty": 3,
+      "tags": [
+        "LL(k)",
+        "limites"
+      ],
+      "question": "Parmi les langages suivants, lequel est reconnu par un **DPDA** mais n'est **LL($k$) pour aucun $k \\in \\mathbb{N}^*$** ?",
+      "choices": [
+        {
+          "text": "$\\{a^n b^n \\mid n \\in \\mathbb{N}\\} \\cup \\{a^n c^n \\mid n \\in \\mathbb{N}\\}$",
+          "correct": true,
+          "feedback": "Exact ! Théorème 2 du cours : un parseur LL($k$) ne peut pas choisir entre dériver `aXb` ou `aYc` sur $a^k b^k$ avec un regard avant fini $k$."
+        },
+        {
+          "text": "$\\{aa, ab\\}$",
+          "correct": false,
+          "feedback": "Faux : ce langage est même LL(2) (et LL(1) après factorisation $S \\to aX$, $X \\to a \\mid b$)."
+        },
+        {
+          "text": "$\\{w \\in \\{a,b\\}^* \\mid w = w^R\\}$ (palindromes)",
+          "correct": false,
+          "feedback": "Piège ! Ce langage n'est effectivement pas LL($k$), mais il n'est **pas non plus reconnu par un DPDA**."
+        },
+        {
+          "text": "$\\{a^n b^n \\mid n \\in \\mathbb{N}\\}$",
+          "correct": false,
+          "feedback": "Faux : `Z -> S$`, $S \\to aSb \\mid \\varepsilon$ est parfaitement LL(1) (`a` $\\to$ règle 1 ; `b, $` $\\to$ règle 2)."
+        }
+      ],
+      "explanation": "Bien distinguer les deux contre-exemples clés : $L_{\\mathrm{Pal}}$ est PDA mais pas DPDA ; $\\{a^n b^n\\} \\cup \\{a^n c^n\\}$ est DPDA mais pas LL($k$).",
+      "source": "Section 6.6 — Théorème 2 des slides (Ch. 14)"
+    },
+    {
+      "id": "qcm-g3-09",
+      "chapter": "g3",
+      "difficulty": 3,
+      "tags": [
+        "ll1",
+        "derivation",
+        "comptage",
+        "slides"
+      ],
+      "question": "Pour la même grammaire des slides (`Null = {L}`, `First(Z) = First(S) = {(, !, ?}`, `First(L) = First(F) = {!}`, `First(Q) = {?}`, `Follow(L) = {?}`), quel est le **nombre de cases remplies** de sa table LL(1) et la **dérivation LL** du mot **`(!?)?$`** ?",
+      "code": {
+        "language": "text",
+        "content": "0  Z -> S$\n1  S -> LQ\n2     | (S)S\n3  L -> FL\n4     | eps\n5  F -> !\n6  Q -> ?"
+      },
+      "choices": [
+        {
+          "text": "**10** cases remplies, et dérivation `0213546146`",
+          "correct": true,
+          "feedback": "Exact ! Z:3 (`(,!,?`), S:3 (`(` $\\to 2$ ; `!,?` $\\to 1$), L:2 (`!` $\\to 3$ ; `?` $\\to 4$), F:1 (`!` $\\to 5$), Q:1 (`?` $\\to 6$) = 10 cases ; et `(!?)?$` suit `0213546146`."
+        },
+        {
+          "text": "**10** cases remplies, et dérivation `021356146`",
+          "correct": false,
+          "feedback": "Faux : tu as oublié la règle `4` (`L -> eps`) après `5` (`F -> !`) pour fermer la boucle `L -> FL` avant le premier `?` !"
+        },
+        {
+          "text": "**7** cases remplies, et dérivation `0213546146`",
+          "correct": false,
+          "feedback": "Piège classique ! Tu as oublié les 3 cases de la ligne `Z` (`(Z,'(')=0`, `(Z,'!')=0`, `(Z,'?')=0`) : $3 + 3 + 2 + 1 + 1 = 10$."
+        },
+        {
+          "text": "**11** cases remplies, et dérivation `0213546146`",
+          "correct": false,
+          "feedback": "Faux : la table n'a que 10 cases remplies (`S` n'est pas annulable, donc ni `Z` ni `S` n'ont de règle sur `$` ou `)`)."
+        }
+      ],
+      "explanation": "**Méthode :**\nCompter les cases ligne par ligne puis tracer la forme sententielle pour `(!?)?$`.\n\n**1. Comptage de la table (10 cases) :**\n- `Z` (`0: S$`) : `(, !, ?` $\\to$ **3 cases**.\n- `S` (`1: LQ` sur `!, ?` ; `2: (S)S` sur `(`) $\\to$ **3 cases**.\n- `L` (`3: FL` sur `!` ; `4: eps` sur `Follow(L) = {?}`) $\\to$ **2 cases**.\n- `F` (`5: !` sur `!`) $\\to$ **1 case** ; `Q` (`6: ?` sur `?`) $\\to$ **1 case**.\n- Total = $3 + 3 + 2 + 1 + 1 = \\mathbf{10}$.\n\n**2. Dérivation LL de `(!?)?$` :**\n`Z` $\\xrightarrow{0}$ `S$` $\\xrightarrow{2}$ `(S)S$` $\\xrightarrow{1}$ `(LQ)S$` $\\xrightarrow{3}$ `(FLQ)S$` $\\xrightarrow{5}$ `(!LQ)S$` $\\xrightarrow{4}$ `(!Q)S$` $\\xrightarrow{6}$ `(!?)S$` $\\xrightarrow{1}$ `(!?)LQ$` $\\xrightarrow{4}$ `(!?)Q$` $\\xrightarrow{6}$ `(!?)?$` $\\implies$ **`0213546146`**.",
+      "source": "Slides Extended LL(1) p. 303–307"
+    },
+    {
+      "id": "qcm-g4-01",
+      "chapter": "g4",
+      "difficulty": 1,
+      "tags": [
+        "ll1",
+        "first",
+        "table",
+        "mock-exam-2"
+      ],
+      "question": "On considère la grammaire du Mock Exam 2 (Question 3, ordre `$ < ( < ) < n < ;`). Que valent $\\mathrm{First}(E)$, la case $(E, \\texttt{;})$ et le **nombre total de cases remplies** de la table LL(1) ?",
+      "code": {
+        "language": "text",
+        "content": "0  Z -> S$\n1  S -> (nE\n2  E -> ;nE\n3     | )"
+      },
+      "choices": [
+        {
+          "text": "$\\mathrm{First}(E) = \\texttt{);}$, case $(E, \\texttt{;}) = 2$, et **4** cases remplies au total",
+          "correct": true,
+          "feedback": "Exact ! Les 4 cases remplies sont $(Z,\\texttt{(})=0$, $(S,\\texttt{(})=1$, $(E,\\texttt{;})=2$ et $(E,\\texttt{)})=3$."
+        },
+        {
+          "text": "$\\mathrm{First}(E) = \\texttt{);}$, case $(E, \\texttt{;}) = 2$, et **3** cases remplies au total",
+          "correct": false,
+          "feedback": "Piège fréquent : tu as oublié la ligne de l'axiome $Z$ ! La case $(Z, \\texttt{(}) = 0$ compte bien parmi les cases remplies ($1 + 1 + 2 = 4$)."
+        },
+        {
+          "text": "$\\mathrm{First}(E) = \\texttt{)n;}$, case $(E, \\texttt{;}) = 2$, et **5** cases remplies au total",
+          "correct": false,
+          "feedback": "Faux : le terminal `n` apparaît *après* `;` dans `;nE`, jamais en première position de $E$, donc `n` n'appartient pas à $\\mathrm{First}(E)$."
+        },
+        {
+          "text": "$\\mathrm{First}(E) = \\texttt{;\\$}$, case $(E, \\texttt{;}) = 2$, et **4** cases remplies au total",
+          "correct": false,
+          "feedback": "Faux : `$` est dans $\\mathrm{Follow}(E)$, pas dans $\\mathrm{First}(E)$, et la règle 3 commence par `)`."
+        }
+      ],
+      "explanation": "**Méthode :**\nGrammaire sans $\\varepsilon$-règle ($\\mathrm{Null} = \\emptyset$) : il suffit de calculer $\\mathrm{First}$ puis de remplir `(X, t)` pour tout $t \\in \\mathrm{First}(w)$.\n\n**Résolution étape par étape :**\n- $\\mathrm{First}(S) = \\{\\texttt{(}\\}$ (règle 1).\n- $\\mathrm{First}(Z) = \\mathrm{First}(S) = \\{\\texttt{(}\\}$ (règle 0).\n- $\\mathrm{First}(E) = \\{\\texttt{)}, \\texttt{;}\\}$ $\\to$ ordonné selon `$ < ( < ) < n < ;` : **`);`**.\n- Remplissage de la table :\n  - Ligne $Z$ : $(Z, \\texttt{(}) = 0$ (1 case).\n  - Ligne $S$ : $(S, \\texttt{(}) = 1$ (1 case).\n  - Ligne $E$ : $(E, \\texttt{;}) = 2$ et $(E, \\texttt{)}) = 3$ (2 cases).\n- Total des cases remplies : $1 + 1 + 2 = \\mathbf{4}$.\n\n**Piège à retenir :**\nNe jamais oublier la ligne de l'axiome $Z$ lors du comptage des cases !",
+      "source": "Mock Exam 2 (Q3 — Questions 1 à 5)"
+    },
+    {
+      "id": "qcm-g4-02",
+      "chapter": "g4",
+      "difficulty": 2,
+      "tags": [
+        "Null",
+        "Exam 2 Q5"
+      ],
+      "question": "Quel est l'ensemble $\\mathrm{Null}$ de la grammaire suivante (Exam 2 Promo 2026) ?",
+      "code": {
+        "language": "text",
+        "content": "0  Z -> S$\n1  S -> T - T\n2  T -> U V\n3  T -> x\n4  V -> + S\n5  V -> eps\n6  U -> y\n7  U -> eps"
+      },
+      "choices": [
+        {
+          "text": "$\\{T, U, V\\}$",
+          "correct": true,
+          "feedback": "Exact ! $U$ et $V$ sont annulables par (7) et (5), puis $T \\to UV$ avec $U, V \\in \\mathrm{Null}$ ajoute $T$. $S$ contient le terminal `-`, donc $S \\notin \\mathrm{Null}$."
+        },
+        {
+          "text": "$\\{U, V\\}$",
+          "correct": false,
+          "feedback": "Piège classique ! Tu t'es arrêté à l'étape 0 sans faire la propagation par point fixe sur la règle `T -> U V`."
+        },
+        {
+          "text": "$\\{S, T, U, V\\}$",
+          "correct": false,
+          "feedback": "Faux : la règle `S -> T - T` contient le terminal `-` qui ne peut jamais s'effacer, donc $S \\notin \\mathrm{Null}$."
+        },
+        {
+          "text": "$\\{T, U, V, Z\\}$",
+          "correct": false,
+          "feedback": "Faux : `Z -> S$` contient le terminal `$` (et $S \\notin \\mathrm{Null}$), donc $Z$ n'est jamais annulable."
+        }
+      ],
+      "explanation": "Toujours itérer jusqu'au point fixe : `U -> eps` et `V -> eps` donnent `{U, V}`, puis `T -> U V` ajoute `T`.",
+      "source": "Section 6.4 — Exam 2 2026 Q5.1"
+    },
+    {
+      "id": "qcm-g4-03",
+      "chapter": "g4",
+      "difficulty": 2,
+      "tags": [
+        "First",
+        "Exam 2 Q5"
+      ],
+      "question": "Pour la même grammaire (`S -> T - T`, `T -> UV | x`, `V -> +S | eps`, `U -> y | eps`, avec $\\mathrm{Null} = \\{T, U, V\\}$), que vaut $\\mathrm{First}(S)$ ?",
+      "choices": [
+        {
+          "text": "$\\{x, y, +, -\\}$",
+          "correct": true,
+          "feedback": "Exact ! $\\mathrm{First}(T) = \\{x, y, +\\}$ (car $U \\in \\mathrm{Null}$ laisse passer $\\mathrm{First}(V)=\\{+\\}$), et comme $T \\in \\mathrm{Null}$ dans `S -> T - T`, `-` appartient aussi à $\\mathrm{First}(S)$ !"
+        },
+        {
+          "text": "$\\{x, y, +\\}$",
+          "correct": false,
+          "feedback": "Piège très fréquent ! Comme $T \\in \\mathrm{Null}$, le premier $T$ de `S -> T - T` peut s'annuler, exposant le terminal `-` en tête."
+        },
+        {
+          "text": "$\\{x, y, -\\}$",
+          "correct": false,
+          "feedback": "Faux : dans `T -> U V`, comme $U \\in \\mathrm{Null}$, on doit aussi ajouter $\\mathrm{First}(V) = \\{+\\}$ à $\\mathrm{First}(T)$, puis à $\\mathrm{First}(S)$."
+        },
+        {
+          "text": "$\\{\\varepsilon, x, y, +, -\\}$",
+          "correct": false,
+          "feedback": "Double piège ! D'une part $S \\notin \\mathrm{Null}$, d'autre part $\\varepsilon$ n'appartient **jamais** à $\\mathrm{First}$ selon les conventions du cours."
+        }
+      ],
+      "explanation": "À chaque règle $X \\to Y_1 Y_2 \\dots$, on inclut $\\mathrm{First}$ de chaque symbole tant que le préfixe précédent reste dans $\\mathrm{Null}^*$.",
+      "source": "Section 6.4 — Exam 2 2026 Q5.2"
+    },
+    {
+      "id": "qcm-g4-04",
+      "chapter": "g4",
+      "difficulty": 2,
+      "tags": [
+        "Follow",
+        "Exam 2 Q5"
+      ],
+      "question": "Toujours pour la grammaire `Z -> S$`, `S -> T - T`, `T -> UV | x`, `V -> +S | eps`, `U -> y | eps` (avec $\\mathrm{Null} = \\{T, U, V\\}$), que vaut $\\mathrm{Follow}(U)$ ?",
+      "choices": [
+        {
+          "text": "`{$, +, -}`",
+          "correct": true,
+          "feedback": "Exact ! `T -> U V` donne $\\mathrm{First}(V) = \\{+\\}$, et comme $V \\in \\mathrm{Null}$, on propage `Follow(T) = {$, -}` dans $\\mathrm{Follow}(U)$."
+        },
+        {
+          "text": "`{+}`",
+          "correct": false,
+          "feedback": "Faux : tu as oublié que $V \\in \\mathrm{Null}$ dans `T -> U V`, ce qui propage tout $\\mathrm{Follow}(T)$ dans $\\mathrm{Follow}(U)$."
+        },
+        {
+          "text": "`{$, -}`",
+          "correct": false,
+          "feedback": "Faux : cela correspond à $\\mathrm{Follow}(T)$ et $\\mathrm{Follow}(V)$, mais $U$ peut aussi être suivi immédiatement par $\\mathrm{First}(V) = \\{+\\}$."
+        },
+        {
+          "text": "`{$, +, -, y}`",
+          "correct": false,
+          "feedback": "Faux : $y$ appartient à $\\mathrm{First}(U)$, jamais à $\\mathrm{Follow}(U)$ (aucun $U$ n'est suivi de $U$ ou de $y$)."
+        }
+      ],
+      "explanation": "Dans `T -> U V` avec $V \\in \\mathrm{Null}$ : $\\mathrm{Follow}(U)$ reçoit à la fois $\\mathrm{First}(V) = \\{+\\}$ et `Follow(T) = {$, -}`.",
+      "source": "Section 6.4 — Exam 2 2026 Q5.3"
+    },
+    {
+      "id": "qcm-g4-05",
+      "chapter": "g4",
+      "difficulty": 2,
+      "tags": [
+        "LL(1)",
+        "table"
+      ],
+      "question": "Dans la table LL(1) de cette même grammaire (`2: T -> UV`, `3: T -> x`, `6: U -> y`, `7: U -> eps`, `Null = {T,U,V}`, `Follow(T) = {$,-}`, `Follow(U) = {$,+,-}`), quelles règles se trouvent respectivement dans les cases $(T, +)$ et $(U, -)$ ?",
+      "choices": [
+        {
+          "text": "Règle $2$ dans $(T, +)$ et règle $7$ dans $(U, -)$.",
+          "correct": true,
+          "feedback": "Exact ! Pour `2: T -> UV`, $U \\in \\mathrm{Null}$ donc $+ \\in \\mathrm{First}(V)$ place $2$ en $(T, +)$ ; pour `7: U -> eps`, $- \\in \\mathrm{Follow}(U)$ place $7$ en $(U, -)$."
+        },
+        {
+          "text": "Case vide dans $(T, +)$ et règle $7$ dans $(U, -)$.",
+          "correct": false,
+          "feedback": "Faux : la règle `2: T -> UV` peut produire `+` en tête en annulant $U$ puis en dérivant `V -> +S`."
+        },
+        {
+          "text": "Règle $2$ dans $(T, +)$ et case vide dans $(U, -)$.",
+          "correct": false,
+          "feedback": "Faux : comme $- \\in \\mathrm{Follow}(U)$, la règle `7: U -> eps` doit bien figurer dans $(U, -)$ pour annuler $U$ avant le `-`."
+        },
+        {
+          "text": "Règle $4$ dans $(T, +)$ et règle $5$ dans $(U, -)$.",
+          "correct": false,
+          "feedback": "Faux : les règles $4$ et $5$ ont pour partie gauche $V$, elles ne peuvent jamais apparaître dans les lignes $T$ ou $U$ !"
+        }
+      ],
+      "explanation": "Une ligne $X$ de la table LL(1) ne contient *que* des règles dont la partie gauche est $X$.",
+      "source": "Section 6.4 — Exam 2 2026 Q5.4 & Q5.5"
+    },
+    {
+      "id": "qcm-g4-06",
+      "chapter": "g4",
+      "difficulty": 2,
+      "tags": [
+        "LL(1)",
+        "dérivation"
+      ],
+      "question": "Toujours pour la grammaire `0: Z->S$`, `1: S->T-T`, `2: T->UV`, `3: T->x`, `4: V->+S`, `5: V->eps`, `6: U->y`, `7: U->eps`, quelle est la suite d'indices de la **dérivation gauche LL(1)** du mot `x-y$` ?",
+      "choices": [
+        {
+          "text": "`013265`",
+          "correct": true,
+          "feedback": "Exact ! `Z -(0)-> S$ -(1)-> T-T$ -(3)-> x-T$ -(2)-> x-UV$ -(6)-> x-yV$ -(5)-> x-y$`."
+        },
+        {
+          "text": "`012653`",
+          "correct": false,
+          "feedback": "Faux : tu as dérivé le second $T$ avant le premier $T$ ! Une dérivation LL(1) est toujours *gauche* (le premier $T$ produit `x` par la règle $3$ en premier)."
+        },
+        {
+          "text": "`13265`",
+          "correct": false,
+          "feedback": "Faux : il ne faut jamais oublier la règle axiomatique `0: Z -> S$` au tout début de la dérivation !"
+        },
+        {
+          "text": "`013256`",
+          "correct": false,
+          "feedback": "Faux : dans `x - U V $`, le non-terminal le plus à gauche est $U$ (règle $6$), avant $V$ (règle $5$)."
+        }
+      ],
+      "explanation": "Dérivation gauche = toujours remplacer le non-terminal le plus à gauche, en commençant systématiquement par la règle `0`.",
+      "source": "Section 6.4 — Exam 2 2026 Q5.7"
+    },
+    {
+      "id": "qcm-g4-07",
+      "chapter": "g4",
+      "difficulty": 2,
+      "tags": [
+        "Follow",
+        "Exam 2 Q5"
+      ],
+      "question": "Dans la grammaire de l'Exam 2 Promo 2027 ci-dessous (avec $\\mathrm{Null} = \\{U, V\\}$), que vaut $\\mathrm{Follow}(T)$ ?",
+      "code": {
+        "language": "text",
+        "content": "0  Z -> S$\n1  S -> T U\n2  U -> + S\n3  U -> - S\n4  U -> eps\n5  T -> - T\n6  T -> x V\n7  V -> * T\n8  V -> eps"
+      },
+      "choices": [
+        {
+          "text": "`{$, +, -}`",
+          "correct": true,
+          "feedback": "Exact ! `S -> T U` donne $\\mathrm{First}(U) = \\{+, -\\}$ et (comme $U \\in \\mathrm{Null}$) `Follow(S) = {$}` ; `T -> -T` et `V -> *T` bouclent dans $\\mathrm{Follow}(T)$ sans rien ajouter."
+        },
+        {
+          "text": "`{$, +, -, *}`",
+          "correct": false,
+          "feedback": "Piège classique (erreur réelle d'Exam 2 2027) ! Le `*` est dans $\\mathrm{First}(V)$, qui suit `x` (un terminal), jamais $T$ !"
+        },
+        {
+          "text": "`{+, -}`",
+          "correct": false,
+          "feedback": "Faux : comme $U \\in \\mathrm{Null}$ dans `S -> T U`, `Follow(S) = {$}` se propage bien dans $\\mathrm{Follow}(T)$."
+        },
+        {
+          "text": "`{$, x, +, -}`",
+          "correct": false,
+          "feedback": "Faux : $x$ appartient à $\\mathrm{First}(T)$ mais ne suit jamais $T$ dans aucune règle."
+        }
+      ],
+      "explanation": "Vérifier uniquement les occurrences de $T$ en partie droite : `S -> T U` (donne `First(U)` + `Follow(S)`), `T -> -T` (donne `Follow(T)`), `V -> *T` (donne `Follow(V) = Follow(T)`).",
+      "source": "Section 6.4 — Exam 2 2027 Q5.3"
+    },
+    {
+      "id": "qcm-g4-08",
+      "chapter": "g4",
+      "difficulty": 2,
+      "tags": [
+        "ll1",
+        "derivation",
+        "mock-exam-2"
+      ],
+      "question": "Pour la même grammaire du Mock Exam 2 (Question 3), quelle est la **dérivation LL** (suite d'indices de règles dans l'ordre d'application) du mot **`(n;n;n)$`** ?",
+      "code": {
+        "language": "text",
+        "content": "0  Z -> S$\n1  S -> (nE\n2  E -> ;nE\n3     | )"
+      },
+      "choices": [
+        {
+          "text": "`01223`",
+          "correct": true,
+          "feedback": "Exact ! `Z -0-> S$ -1-> (nE$ -2-> (n;nE$ -2-> (n;n;nE$ -3-> (n;n;n)$`."
+        },
+        {
+          "text": "`0123`",
+          "correct": false,
+          "feedback": "Faux : `0123` ne génère qu'un seul `;n`, soit `(n;n)$` au lieu de `(n;n;n)$`."
+        },
+        {
+          "text": "`1223`",
+          "correct": false,
+          "feedback": "Piège classique ! Tu as oublié la règle `0` (`Z -> S$`) : toute dérivation LL démarre toujours depuis l'axiome `Z`."
+        },
+        {
+          "text": "`012223`",
+          "correct": false,
+          "feedback": "Faux : le premier `n` est produit par la règle `1` (`S -> (nE`), donc il ne faut appliquer la règle `2` (`;nE`) que **2 fois** (une par `;`)."
+        }
+      ],
+      "explanation": "**Méthode :**\nDérouler la dérivation gauche pas-à-pas depuis l'axiome `Z` en notant chaque numéro de règle appliquée.\n\n**Résolution étape par étape :**\n1. `Z` $\\xrightarrow{0}$ `S$` (look-ahead `(` $\\to$ table `[Z, '('] = 0`).\n2. `S$` $\\xrightarrow{1}$ `(nE$` (look-ahead `(` $\\to$ table `[S, '('] = 1` ; on consomme `(` et `n`).\n3. `(nE$` $\\xrightarrow{2}$ `(n;nE$` (look-ahead `;` $\\to$ table `[E, ';'] = 2` ; on consomme `;` et `n`).\n4. `(n;nE$` $\\xrightarrow{2}$ `(n;n;nE$` (look-ahead `;` $\\to$ table `[E, ';'] = 2` ; on consomme `;` et `n`).\n5. `(n;n;nE$` $\\xrightarrow{3}$ `(n;n;n)$` (look-ahead `)` $\\to$ table `[E, ')'] = 3` ; on consomme `)` et `$`).\n\n**Vérification :**\nSuite d'indices = **`01223`** (toujours commencer par `0` !).",
+      "source": "Mock Exam 2 (Q3 — Question 6)"
+    },
+    {
+      "id": "qcm-g4-09",
+      "chapter": "g4",
+      "difficulty": 2,
+      "tags": [
+        "ll1",
+        "null",
+        "first",
+        "follow",
+        "mock-exam-2"
+      ],
+      "question": "On considère la grammaire du Mock Exam 2 (Question 4, ordre `$ < ( < ) < n < ;`). Que valent exactement `Null`, `First(I)` et `Follow(S)` ?",
+      "code": {
+        "language": "text",
+        "content": "0  Z -> S$\n1  S -> (I)\n2  I -> E\n3     | eps\n4  E -> SP\n5     | nP\n6  P -> ;E\n7     | eps"
+      },
+      "choices": [
+        {
+          "text": "`Null = IP`, `First(I) = (n`, `Follow(S) = $);`",
+          "correct": true,
+          "feedback": "Exact ! Seuls `I` et `P` dérivent `ε` ; `First(I) = First(E) = {(, n}` ; et `S` est suivi par `$` (règle 0) et par `P` dans `E -> SP`, donc `First(P) = {;}` et comme `P` est annulable, `Follow(E) = {)}` !"
+        },
+        {
+          "text": "`Null = IP`, `First(I) = (n`, `Follow(S) = $;`",
+          "correct": false,
+          "feedback": "Piège classique ! Dans `E -> SP`, comme $P \\in \\mathrm{Null}$, on doit aussi ajouter $\\mathrm{Follow}(E) = \\{\\texttt{)}\\}$ dans $\\mathrm{Follow}(S)$."
+        },
+        {
+          "text": "`Null = EIP`, `First(I) = (n;`, `Follow(S) = $);`",
+          "correct": false,
+          "feedback": "Faux : `E` n'est **pas** annulable (ni `S` ni `n` ne sont dans `Null`), et `;` n'est pas dans `First(E)` car ni `S` ni `n` ne peuvent s'effacer devant `P`."
+        },
+        {
+          "text": "`Null = IP`, `First(I) = ()n`, `Follow(S) = $);`",
+          "correct": false,
+          "feedback": "Faux : `)` appartient à `Follow(I)` (via `S -> (I)`), pas à `First(I)`."
+        }
+      ],
+      "explanation": "**Méthode :**\nCalculer dans l'ordre strict : `Null` $\\to$ `First` $\\to$ `Follow`.\n\n**Résolution étape par étape :**\n1. **Null** : `I -> eps` (3) et `P -> eps` (7) $\\implies \\mathrm{Null} = \\{I, P\\}$ (ni `S`, ni `E`, ni `Z` ne sont entièrement composés de symboles annulables).\n2. **First** :\n   - $\\mathrm{First}(S) = \\{\\texttt{(}\\}$, $\\mathrm{First}(P) = \\{\\texttt{;}\\}$.\n   - $\\mathrm{First}(E) = \\mathrm{First}(S) \\cup \\{\\texttt{n}\\} = \\{\\texttt{(}, \\texttt{n}\\}$ (`S` non annulable, donc on ne regarde pas `P`).\n   - $\\mathrm{First}(I) = \\mathrm{First}(E) = \\{\\texttt{(}, \\texttt{n}\\}$ $\\to$ **`(n`**.\n3. **Follow** :\n   - Règle 0 (`Z -> S$`) : `$` $\\in \\mathrm{Follow}(S)$.\n   - Règle 1 (`S -> (I)`) : `)` $\\in \\mathrm{Follow}(I)$.\n   - Règle 2 (`I -> E`) : $\\mathrm{Follow}(I) \\subseteq \\mathrm{Follow}(E) \\implies \\texttt{)} \\in \\mathrm{Follow}(E)$.\n   - Règle 4 (`E -> SP`) : $\\mathrm{First}(P) = \\{\\texttt{;}\\} \\subseteq \\mathrm{Follow}(S)$, **et comme $P \\in \\mathrm{Null}$**, $\\mathrm{Follow}(E) = \\{\\texttt{)}\\} \\subseteq \\mathrm{Follow}(S)$ !\n   - Ordonné selon `$ < ( < ) < n < ;` : $\\mathrm{Follow}(S) =$ **`$);`**.\n\n**Piège à retenir :**\nDès qu'un non-terminal $S$ est suivi d'un symbole annulable $P$ (`E -> SP`), ne jamais oublier la propagation $\\mathrm{Follow}(E) \\subseteq \\mathrm{Follow}(S)$ !",
+      "source": "Mock Exam 2 (Q4 — Questions 1 à 3)"
+    },
+    {
+      "id": "qcm-g4-10",
+      "chapter": "g4",
+      "difficulty": 2,
+      "tags": [
+        "ll1",
+        "table",
+        "comptage",
+        "mock-exam-2"
+      ],
+      "question": "Pour la même grammaire du Mock Exam 2 (Question 4, avec `Null = IP`, `First(I) = First(E) = (n`, `First(P) = ;`, `Follow(I) = Follow(P) = )`), quelles règles figurent dans `(I, '(')` et `(P, ')')`, et combien de **cases remplies** compte la table LL(1) ?",
+      "code": {
+        "language": "text",
+        "content": "0  Z -> S$\n1  S -> (I)\n2  I -> E\n3     | eps\n4  E -> SP\n5     | nP\n6  P -> ;E\n7     | eps"
+      },
+      "choices": [
+        {
+          "text": "`(I, '(') = 2`, `(P, ')') = 7`, et **9** cases remplies au total",
+          "correct": true,
+          "feedback": "Exact ! Z:1, S:1, I:3 (`(`, `n` $\\to 2$ ; `)` $\\to 3$), E:2 (`(` $\\to 4$ ; `n` $\\to 5$), P:2 (`;` $\\to 6$ ; `)` $\\to 7$) $\\implies 1+1+3+2+2 = 9$."
+        },
+        {
+          "text": "`(I, '(') = 2`, `(P, ')') = 7`, et **8** cases remplies au total",
+          "correct": false,
+          "feedback": "Piège classique : tu as oublié la case `(Z, '(') = 0` de la ligne de l'axiome `Z` ! Avec `Z`, on obtient $1 + 1 + 3 + 2 + 2 = 9$."
+        },
+        {
+          "text": "`(I, '(') = 4`, `(P, ')') = 7`, et **9** cases remplies au total",
+          "correct": false,
+          "feedback": "Faux : la règle `4` (`E -> SP`) est une règle de **E**, jamais de **I** ! Sur la ligne `I`, on ne peut placer que les règles `2` et `3`."
+        },
+        {
+          "text": "`(I, '(') = 2`, `(P, ')') = 3`, et **10** cases remplies au total",
+          "correct": false,
+          "feedback": "Faux : la règle `3` appartient à `I`, pas à `P` (sur `P`, l'ε-règle est la règle `7`), et la table ne comporte que 9 cases remplies."
+        }
+      ],
+      "explanation": "**Méthode :**\nRemplir la table ligne par ligne (sans oublier `Z` !), en rappelant qu'une ligne `X` ne peut contenir que les indices des règles ayant `X` en partie gauche.\n\n**Résolution étape par étape :**\n- **Z** (`0: Z -> S$`, $\\mathrm{First}(S\\$) = \\{\\texttt{(}\\}$) : `(Z, '(') = 0` $\\to$ **1 case**.\n- **S** (`1: S -> (I)`, $\\mathrm{First} = \\{\\texttt{(}\\}$) : `(S, '(') = 1` $\\to$ **1 case**.\n- **I** :\n  - `2: I -> E` ($\\mathrm{First}(E) = \\{\\texttt{(}, \\texttt{n}\\}$) $\\to$ `(I, '(') = 2`, `(I, n) = 2`.\n  - `3: I -> eps` ($\\mathrm{Follow}(I) = \\{\\texttt{)}\\}$) $\\to$ `(I, ')') = 3`.\n  - Total ligne `I` : **3 cases**.\n- **E** :\n  - `4: E -> SP` ($\\mathrm{First}(SP) = \\{\\texttt{(}\\}$) $\\to$ `(E, '(') = 4`.\n  - `5: E -> nP` ($\\mathrm{First}(nP) = \\{\\texttt{n}\\}$) $\\to$ `(E, n) = 5`.\n  - Total ligne `E` : **2 cases**.\n- **P** :\n  - `6: P -> ;E` ($\\mathrm{First} = \\{\\texttt{;}\\}$) $\\to$ `(P, ';') = 6`.\n  - `7: P -> eps` ($\\mathrm{Follow}(P) = \\{\\texttt{)}\\}$) $\\to$ `(P, ')') = 7`.\n  - Total ligne `P` : **2 cases**.\n\n**Total :** $1 + 1 + 3 + 2 + 2 = \\mathbf{9}$ cases remplies (aucun conflit : la grammaire est LL(1)).",
+      "source": "Mock Exam 2 (Q4 — Questions 4 à 6)"
+    },
+    {
+      "id": "qcm-g4-11",
+      "chapter": "g4",
+      "difficulty": 2,
+      "tags": [
+        "ll1",
+        "first",
+        "table",
+        "annale"
+      ],
+      "question": "Dans la grammaire de l'Examen 2 (Promo 2027, ordre `$ < x < + < - < *`, avec `Null = UV` et `Follow(T) = Follow(V) = $+-`), que valent **`First(Z)`**, la case **`(V, '-')`** et la case **`(U, '-')`** de la table LL(1) ?",
+      "code": {
+        "language": "text",
+        "content": "0  Z -> S$\n1  S -> TU\n2  U -> +S\n3  U -> -S\n4     | eps\n5  T -> -T\n6     | xV\n7  V -> *T\n8     | eps"
+      },
+      "choices": [
+        {
+          "text": "`First(Z) = x-`, case `(V, '-') = 8` et case `(U, '-') = 3`",
+          "correct": true,
+          "feedback": "Exact ! `First(Z) = First(S) = First(T) = {x, -}` ; `-` est dans `Follow(V)` donc `(V, '-') = 8` (`V -> eps`) ; et `-` est dans `First(-S)` donc `(U, '-') = 3`."
+        },
+        {
+          "text": "`First(Z) = x-`, case `(V, '-') = 5` et case `(U, '-') = 3`",
+          "correct": false,
+          "feedback": "Erreur réelle de l'annale 2027 ! La règle `5` (`T -> -T`) appartient au non-terminal **T**, jamais à **V** : sur la ligne `V`, seuls `7` et `8` peuvent figurer."
+        },
+        {
+          "text": "`First(Z) = x+-`, case `(V, '-') = 8` et case `(U, '-') = 3`",
+          "correct": false,
+          "feedback": "Faux : `T` n'est **pas** annulable (`T ∉ Null`), donc `First(U) = {+, -}` ne se propage pas dans `First(S)` ni dans `First(Z)` (`+` n'est pas dans `First(Z)`)."
+        },
+        {
+          "text": "`First(Z) = x-`, case `(V, '-') = 8` et case `(U, '-') = 4`",
+          "correct": false,
+          "feedback": "Faux : sur `(U, '-')`, c'est la règle `3` (`U -> -S`) qui s'applique via `First(-S) = {-}`, alors que `4` (`U -> eps`) ne va que sur `Follow(U) = {$}`."
+        }
+      ],
+      "explanation": "**Méthode :**\n1. Pour `First(Z)`, suivre la chaîne depuis `Z -> S$` et `S -> TU` (en vérifiant si `T` est annulable).\n2. Pour une case `(X, a)`, ne considérer **que** les règles ayant `X` en partie gauche.\n\n**Résolution étape par étape :**\n- `T` n'est pas annulable (`5: T -> -T`, `6: T -> xV`) $\\implies \\mathrm{First}(Z) = \\mathrm{First}(S) = \\mathrm{First}(T) = \\{x, -\\}$ (ordonné selon `$ < x < + < - < *` : **`x-`**).\n- Ligne `V` (règles `7: *T` et `8: eps`) : `-` $\\notin \\mathrm{First}(*T) = \\{*\\}$, mais `-` $\\in \\mathrm{Follow}(V) = \\{\\$, +, -\\}$ $\\implies$ **`(V, '-') = 8`**.\n- Ligne `U` (règles `2: +S`, `3: -S`, `4: eps`) : `-` $\\in \\mathrm{First}(-S)$ $\\implies$ **`(U, '-') = 3`**.\n\n**Piège à retenir :**\nUne ligne `X` de la table LL(1) ne contient **jamais** le numéro d'une règle d'un autre non-terminal.",
+      "source": "Annale Exam 2 Promo 2027 (Q5 — Questions 2, 4 & 5)"
+    },
+    {
+      "id": "qcm-g4-12",
+      "chapter": "g4",
+      "difficulty": 3,
+      "tags": [
+        "ll1",
+        "derivation",
+        "mock-exam-2"
+      ],
+      "question": "Pour la même grammaire du Mock Exam 2 (Question 4), quelle est la **dérivation LL** (suite d'indices de règles) du mot **`(n;(n))$`** ?",
+      "code": {
+        "language": "text",
+        "content": "0  Z -> S$\n1  S -> (I)\n2  I -> E\n3     | eps\n4  E -> SP\n5     | nP\n6  P -> ;E\n7     | eps"
+      },
+      "choices": [
+        {
+          "text": "`01256412577`",
+          "correct": true,
+          "feedback": "Exact ! Après le second `n`, il y a **deux** `P` en attente sur la pile (celui du `(n)` interne puis celui du `E` externe), d'où les deux `7` finaux !"
+        },
+        {
+          "text": "`0125641257`",
+          "correct": false,
+          "feedback": "Piège redoutable ! Tu as oublié le second `P -> eps` (règle 7) qui ferme le `E -> SP` extérieur après la parenthèse `(n)`."
+        },
+        {
+          "text": "`0125612577`",
+          "correct": false,
+          "feedback": "Faux : après `6` (`P -> ;E`), le non-terminal en tête est `E`, pas `S` ! Il faut appliquer `4` (`E -> SP`) avant `1` (`S -> (I)`)."
+        },
+        {
+          "text": "`01256412573`",
+          "correct": false,
+          "feedback": "Faux : la règle `3` (`I -> eps`) ne sert que pour une parenthèse vide `()`. Ici les deux fermetures finales sont des `P` (donc `7` puis `7`)."
+        }
+      ],
+      "explanation": "**Méthode :**\nÉcrire systématiquement toute la forme sententielle (avec tous les `P` et `)` encore en attente) à chaque étape.\n\n**Résolution étape par étape (11 règles) :**\n- `Z` $\\xrightarrow{0}$ `S$`\n- $\\xrightarrow{1}$ `(I)$` (consomme `(`)\n- $\\xrightarrow{2}$ `(E)$` (la = `n`)\n- $\\xrightarrow{5}$ `(nP)$` (consomme `n`)\n- $\\xrightarrow{6}$ `(n;E)$` (la = `;`, consomme `;`)\n- $\\xrightarrow{4}$ `(n;SP)$` (la = `(`)\n- $\\xrightarrow{1}$ `(n;(I)P)$` (consomme `(`)\n- $\\xrightarrow{2}$ `(n;(E)P)$` (la = `n`)\n- $\\xrightarrow{5}$ `(n;(nP)P)$` (consomme `n`)\n- $\\xrightarrow{7}$ `(n;(n)P)$` (la = `)` $\\to$ ferme le `P` interne, consomme `)`)\n- $\\xrightarrow{7}$ `(n;(n))$` (la = `)` $\\to$ ferme le `P` externe, consomme `)` et `$`)\n\n**Vérification :**\nSuite complète : **`01256412577`**.",
+      "source": "Mock Exam 2 (Q4 — Question 7)"
+    },
+    {
+      "id": "qcm-g4-13",
+      "chapter": "g4",
+      "difficulty": 3,
+      "tags": [
+        "ll1",
+        "table",
+        "comptage",
+        "annale"
+      ],
+      "question": "Pour la même grammaire de l'Examen 2 (Promo 2027), quel est le **nombre total de cases remplies (non vides)** dans la table LL(1) (en ignorant les en-têtes) ?",
+      "code": {
+        "language": "text",
+        "content": "0  Z -> S$\n1  S -> TU\n2  U -> +S\n3  U -> -S\n4     | eps\n5  T -> -T\n6     | xV\n7  V -> *T\n8     | eps"
+      },
+      "choices": [
+        {
+          "text": "13",
+          "correct": true,
+          "feedback": "Exact ! Z:2 (`x,-`), S:2 (`x,-`), T:2 (`x,-`), U:3 (`$,+,-`), V:4 (`$,+,-,*`) $\\implies 2 + 2 + 2 + 3 + 4 = 13$."
+        },
+        {
+          "text": "11",
+          "correct": false,
+          "feedback": "Piège classique ! Tu as oublié la ligne de l'axiome `Z` (2 cases : `(Z, x) = 0` et `(Z, '-') = 0`)."
+        },
+        {
+          "text": "15",
+          "correct": false,
+          "feedback": "Faux : ce surcomptage vient souvent de l'ajout à tort de `$` ou `+` dans `First(S)` ou `First(T)`, alors que ni `S` ni `T` ne sont annulables."
+        },
+        {
+          "text": "19",
+          "correct": false,
+          "feedback": "Faux (erreur réelle d'un étudiant sur l'annale !) : il n'y a que 5 non-terminaux × 5 terminaux = 25 cases au total, et la plupart des cases de `Z, S, T` sont vides."
+        }
+      ],
+      "explanation": "**Méthode :**\nDresser `Null`, `First`, `Follow` puis compter ligne par ligne.\n\n**Résolution étape par étape :**\n- `Null = {U, V}`.\n- `First` : `First(Z) = First(S) = First(T) = {x, -}`, `First(U) = {+, -}`, `First(V) = {*}`.\n- `Follow` : `Follow(Z) = ∅`, `Follow(S) = Follow(U) = {$}`, `Follow(T) = Follow(V) = {$, +, -}`.\n- **Comptage ligne par ligne :**\n  - **Z** (`0: S$`, non annulable) : `x, -` $\\to$ **2 cases**.\n  - **S** (`1: TU`, non annulable) : `x, -` $\\to$ **2 cases**.\n  - **T** (`5: -T` sur `-` ; `6: xV` sur `x`) $\\to$ **2 cases**.\n  - **U** (`2: +S` sur `+` ; `3: -S` sur `-` ; `4: eps` sur `Follow(U) = {$}`) $\\to$ **3 cases**.\n  - **V** (`7: *T` sur `*` ; `8: eps` sur `Follow(V) = {$, +, -}`) $\\to$ **4 cases**.\n\n**Total :** $2 + 2 + 2 + 3 + 4 = \\mathbf{13}$ cases remplies.",
+      "source": "Annale Exam 2 Promo 2027 (Q5 — Question 6)"
+    },
+    {
+      "id": "qcm-g4-14",
+      "chapter": "g4",
+      "difficulty": 3,
+      "tags": [
+        "ll1",
+        "derivation",
+        "annale"
+      ],
+      "question": "Toujours pour la grammaire de l'Examen 2 (Promo 2027), quelle est la **dérivation LL** (suite d'indices de règles) du mot **`x---x$`** ?",
+      "code": {
+        "language": "text",
+        "content": "0  Z -> S$\n1  S -> TU\n2  U -> +S\n3  U -> -S\n4     | eps\n5  T -> -T\n6     | xV\n7  V -> *T\n8     | eps"
+      },
+      "choices": [
+        {
+          "text": "`01683155684`",
+          "correct": true,
+          "feedback": "Exact ! Le 1er `-` est consommé comme soustraction binaire par `U -> -S` (3), puis les deux `-` suivants sont des moins unaires via `T -> -T` (5, 5), et on clôt `V` (8) puis `U` (4)."
+        },
+        {
+          "text": "`0168315568`",
+          "correct": false,
+          "feedback": "Piège classique ! Tu as oublié la règle finale `4` (`U -> eps`) qui efface le `U` externe devant `$`."
+        },
+        {
+          "text": "`0163155684`",
+          "correct": false,
+          "feedback": "Faux : après le premier `6` (`T -> xV`), il faut d'abord effacer `V` sur look-ahead `-` par la règle `8` (`V -> eps`) avant d'atteindre `U` !"
+        },
+        {
+          "text": "`016831315684`",
+          "correct": false,
+          "feedback": "Faux : après `3` (`U -> -S`) et `1` (`S -> TU`), c'est `T` qui est en tête (pas `U`) ; devant `-`, on applique donc `5` (`T -> -T`), jamais `3`."
+        }
+      ],
+      "explanation": "**Méthode :**\nSuivre la forme sententielle pas-à-pas en distinguant bien `-` binaire (`3: U -> -S`) et `-` unaire (`5: T -> -T`).\n\n**Résolution étape par étape :**\n1. `Z` $\\xrightarrow{0}$ `S$` $\\xrightarrow{1}$ `TU$`\n2. (la=`x`) $\\xrightarrow{6}$ `xVU$` (consomme `x`)\n3. (la=`-`) $\\xrightarrow{8}$ `xU$` (`V -> eps`)\n4. (la=`-`) $\\xrightarrow{3}$ `x-S$` (consomme 1er `-`)\n5. (la=`-`) $\\xrightarrow{1}$ `x-TU$`\n6. (la=`-`) $\\xrightarrow{5}$ `x--TU$` (consomme 2e `-`)\n7. (la=`-`) $\\xrightarrow{5}$ `x---TU$` (consomme 3e `-`)\n8. (la=`x`) $\\xrightarrow{6}$ `x---xVU$` (consomme `x`)\n9. (la=`$`) $\\xrightarrow{8}$ `x---xU$` (`V -> eps`)\n10. (la=`$`) $\\xrightarrow{4}$ `x---x$` (`U -> eps`, consomme `$`)\n\n**Vérification :**\nSuite complète : **`01683155684`**.",
+      "source": "Annale Exam 2 Promo 2027 (Q5 — Question 7)"
+    },
+    {
+      "id": "qcm-g4-15",
+      "chapter": "g4",
+      "difficulty": 3,
+      "tags": [
+        "ll1",
+        "table",
+        "comptage",
+        "derivation",
+        "annale"
+      ],
+      "question": "Dans la grammaire de l'Examen 2 (Promo 2026, avec `Null = TUV`, `First(Z) = First(S) = xy+-`, `Follow(T) = Follow(V) = $-`, `Follow(U) = $+-`), quel est le **nombre total de cases remplies** dans la table LL(1) et quelle est la **dérivation LL** du mot **`-x$`** ?",
+      "code": {
+        "language": "text",
+        "content": "0  Z -> S$\n1  S -> T - T\n2  T -> UV\n3     | x\n4  V -> +S\n5     | eps\n6  U -> y\n7     | eps"
+      },
+      "choices": [
+        {
+          "text": "**20** cases remplies, et dérivation `012753`",
+          "correct": true,
+          "feedback": "Exact ! Z:4, S:4, T:5 (règle 2 sur `y,+,$,−` et règle 3 sur `x`), U:4, V:3 $\\implies 4+4+5+4+3 = 20$ ; et pour `-x$`, le 1er `T` s'annule via `2 -> 7 -> 5` avant `-`, puis `3` donne `x` !"
+        },
+        {
+          "text": "**18** cases remplies, et dérivation `012753`",
+          "correct": false,
+          "feedback": "Piège classique ! Tu as oublié que `2: T -> UV` est entièrement annulable (`U, V ∈ Null`), ce qui ajoute `2` dans `(T, $)` et `(T, -)` (soit 2 cases de plus : $18 + 2 = 20$)."
+        },
+        {
+          "text": "**20** cases remplies, et dérivation `01753`",
+          "correct": false,
+          "feedback": "Faux : le 1er `T` ne peut pas directement appliquer `7` (`U -> eps`) ; il doit d'abord appliquer `2` (`T -> UV`) sur look-ahead `-` !"
+        },
+        {
+          "text": "**16** cases remplies, et dérivation `012753`",
+          "correct": false,
+          "feedback": "Faux : tu as oublié les 4 cases de la ligne `Z` (`(Z, t) = 0` pour `t ∈ {x, y, +, -}`) : $4 + 4 + 5 + 4 + 3 = 20$."
+        }
+      ],
+      "explanation": "**Méthode :**\n1. Compter les cases ligne par ligne sans oublier `Z` ni la règle 2 de remplissage sur `2: T -> UV` (car `UV ∈ Null*`).\n2. Tracer la dérivation de `-x$` étape par étape.\n\n**1. Comptage de la table (20 cases) :**\n- **Z** (`0: S$`, non annulable) : `x, y, +, -` $\\to$ **4 cases**.\n- **S** (`1: T-T`, non annulable) : `x, y, +, -` $\\to$ **4 cases**.\n- **T** : `3: x` sur `x` (1) ; `2: UV` sur `First(UV) = {y, +}` **et** `Follow(T) = {$, -}` car `UV ->* eps` (4) $\\to$ **5 cases**.\n- **U** : `6: y` sur `y` (1) ; `7: eps` sur `Follow(U) = {$, +, -}` (3) $\\to$ **4 cases**.\n- **V** : `4: +S` sur `+` (1) ; `5: eps` sur `Follow(V) = {$, -}` (2) $\\to$ **3 cases**.\n- Total = $4 + 4 + 5 + 4 + 3 = \\mathbf{20}$.\n\n**2. Dérivation LL de `-x$` :**\n`Z` $\\xrightarrow{0}$ `S$` $\\xrightarrow{1}$ `T-T$` $\\xrightarrow{2}$ `UV-T$` $\\xrightarrow{7}$ `V-T$` $\\xrightarrow{5}$ `-T$` (consomme `-`) $\\xrightarrow{3}$ `-x$` $\\implies$ **`012753`**.",
+      "source": "Annale Exam 2 Promo 2026 (Q5 — Question 6 + dérivation nullable)"
+    }
+  ]
+}
