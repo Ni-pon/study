@@ -225,6 +225,8 @@
     .sync-box { width: 100%; min-height: 84px; padding: 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-family: var(--mono); font-size: 0.8rem; resize: vertical; }
     .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 0.88rem; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 200; box-shadow: 0 8px 24px rgba(0,0,0,0.25); }
     .toast.show { opacity: 1; }
+    .storage-warn { display: none; margin-bottom: 14px; padding: 11px 14px; border-radius: var(--radius-sm); background: var(--amber-soft); border: 1px solid var(--amber-border); color: var(--text); font-size: 0.86rem; line-height: 1.45; }
+    .storage-warn strong { color: var(--amber); }
     .kbd-hint { text-align: center; font-size: 0.78rem; color: var(--text-muted); margin-top: 14px; }
     .kbd { display: inline-block; padding: 1px 6px; border: 1px solid var(--border); border-radius: 5px; background: var(--surface); font-family: var(--mono); font-size: 0.74rem; }
 
@@ -352,6 +354,8 @@
             <button class="icon-btn" id="btn-theme" title="Changer de thème">Sombre</button>
           </div>
         </header>
+
+        <div class="storage-warn" id="storage-warn" role="alert"></div>
 
     <nav class="tabs" role="tablist">
       <button class="tab-btn active" data-tab="qcm">QCM <span class="tab-badge" id="badge-qcm">0</span></button>
@@ -485,7 +489,63 @@
       onlyErrors: false
     };
 
-    // --- Persistence & SM-2 Spaced Repetition ---
+    // --- Persistence & SM-2 Spaced Repetition (localStorage + IndexedDB mirror) ---
+    const PROGRESS_DB_NAME = "study_trainer_progress_v1";
+    const PROGRESS_DB_STORE = "decks";
+    let storageWritable = true;
+
+    function openProgressDB() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) return reject(new Error("IndexedDB indisponible"));
+        const req = indexedDB.open(PROGRESS_DB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(PROGRESS_DB_STORE)) {
+            db.createObjectStore(PROGRESS_DB_STORE, { keyPath: "deckId" });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function idbLoadProgress(deckId) {
+      try {
+        const db = await openProgressDB();
+        return await new Promise((resolve, reject) => {
+          const tx = db.transaction(PROGRESS_DB_STORE, "readonly");
+          const req = tx.objectStore(PROGRESS_DB_STORE).get(deckId);
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => reject(req.error);
+        });
+      } catch (e) { return null; }
+    }
+
+    async function idbSaveProgress(progObj) {
+      try {
+        const db = await openProgressDB();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(PROGRESS_DB_STORE, "readwrite");
+          tx.objectStore(PROGRESS_DB_STORE).put(progObj);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+        return true;
+      } catch (e) { return false; }
+    }
+
+    function checkStorageWritable() {
+      try {
+        const k = "__st_probe__";
+        localStorage.setItem(k, "1");
+        const ok = localStorage.getItem(k) === "1";
+        localStorage.removeItem(k);
+        return ok;
+      } catch (e) {
+        return false;
+      }
+    }
+
     function defaultProgress() {
       return {
         version: 1,
@@ -509,6 +569,35 @@
       }
     }
 
+    async function hydrateProgressWithMirror() {
+      const fromLs = loadProgress();
+      const fromIdb = await idbLoadProgress(DECK.id);
+      if (!fromIdb || !fromIdb.items) {
+        progress = fromLs;
+        if (Object.keys(fromLs.items || {}).length > 0) idbSaveProgress(fromLs);
+        return;
+      }
+      const lsCount = Object.keys(fromLs.items || {}).length;
+      const idbCount = Object.keys(fromIdb.items || {}).length;
+      if (lsCount === 0 && idbCount > 0) {
+        progress = Object.assign(defaultProgress(), fromIdb);
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(progress)); } catch (e) {}
+        return;
+      }
+      // Merge keeping the most recent lastSeen per item
+      const merged = Object.assign(defaultProgress(), fromLs);
+      merged.items = Object.assign({}, fromLs.items);
+      Object.entries(fromIdb.items).forEach(([id, st]) => {
+        const cur = merged.items[id];
+        if (!cur || (st.lastSeen || 0) > (cur.lastSeen || 0)) {
+          merged.items[id] = st;
+        }
+      });
+      merged.updatedAt = Math.max(fromLs.updatedAt || 0, fromIdb.updatedAt || 0);
+      progress = merged;
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(progress)); } catch (e) {}
+    }
+
     function saveProgress() {
       progress.updatedAt = Date.now();
       const today = new Date().toISOString().slice(0, 10);
@@ -517,11 +606,25 @@
         progress.streak.count = (progress.streak.lastDay === yest) ? (progress.streak.count + 1) : 1;
         progress.streak.lastDay = today;
       }
+      let lsOk = false;
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+        lsOk = true;
       } catch (e) {}
+      idbSaveProgress(progress);
+      if (!lsOk && storageWritable) {
+        storageWritable = false;
+        showStorageWarning();
+      }
       updateTabBadges();
       populateChapterFilter();
+    }
+
+    function showStorageWarning() {
+      const box = document.getElementById("storage-warn");
+      if (!box) return;
+      box.style.display = "block";
+      box.innerHTML = `<strong>Sauvegarde locale bloquée par ton navigateur</strong> : ta progression risque de ne pas être conservée après actualisation ou fermeture (navigation privée ou cookies/données de site bloqués). Sur Firefox, clique sur le cadenas à gauche de l'adresse pour autoriser les données de site sur <code>${escapeHtml(location.hostname || "ce site")}</code>, ou utilise le bouton <strong>Synchro</strong> pour sauvegarder.`;
     }
 
     function getItemState(id) {
@@ -759,12 +862,13 @@
       const pool = getItemsForTab(activeTab);
       let filtered = [];
       if (queueMode === "smart") {
-        const dueOrWeak = pool.filter(it => {
+        // Only surface items actually needing review now (mastery === 1 or due <= now), not already-answered items scheduled for tomorrow
+        const dueOrFailed = pool.filter(it => {
           const st = getItemState(it.id);
-          return isWeak(st) || isDue(st);
+          return st.mastery === 1 || isDue(st);
         }).sort((a, b) => priorityScore(a) - priorityScore(b));
         const unseen = shuffle(pool.filter(it => getItemState(it.id).lastSeen === 0));
-        filtered = [...dueOrWeak, ...unseen];
+        filtered = [...dueOrFailed, ...unseen];
       } else if (queueMode === "weak") {
         filtered = pool
           .filter(it => isWeak(getItemState(it.id)))
@@ -827,7 +931,7 @@
     function updateTabBadges() {
       const countDue = (list) => (list || []).filter(it => {
         const st = getItemState(it.id);
-        return st.lastSeen === 0 || isDue(st) || isWeak(st);
+        return st.lastSeen === 0 || isDue(st) || st.mastery === 1;
       }).length;
       document.getElementById("badge-qcm").textContent = countDue(DECK.qcm);
       document.getElementById("badge-fc").textContent = countDue(DECK.flashcards);
@@ -1427,7 +1531,8 @@
       document.getElementById("btn-reset-progress").addEventListener("click", () => {
         if (confirm("Effacer toute ta progression sur cette matière ?")) {
           progress = defaultProgress();
-          localStorage.removeItem(STORAGE_KEY);
+          try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+          idbSaveProgress(progress);
           updateTabBadges();
           populateChapterFilter();
           document.getElementById("modal-stats").classList.remove("open");
@@ -1510,8 +1615,16 @@
 
     // --- Init & Event Wiring ---
     async function init() {
-      const savedTheme = localStorage.getItem(THEME_KEY) || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      let savedTheme = null;
+      try { savedTheme = localStorage.getItem(THEME_KEY); } catch (e) {}
+      savedTheme = savedTheme || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
       applyTheme(savedTheme);
+
+      storageWritable = checkStorageWritable();
+      if (!storageWritable) showStorageWarning();
+      if (navigator.storage && typeof navigator.storage.persist === "function") {
+        navigator.storage.persist().catch(() => {});
+      }
 
       if (HUB_URL) {
         const link = document.getElementById("hub-back-link");
@@ -1539,8 +1652,21 @@
       }
 
       STORAGE_KEY = "study_trainer_v1_" + DECK.id;
-      progress = loadProgress();
+      await hydrateProgressWithMirror();
+      const viewStateKey = "st_view_" + DECK.id;
+      const saveViewState = () => {
+        try { sessionStorage.setItem(viewStateKey, JSON.stringify({ activeTab, selectedChapter, queueMode })); } catch (e) {}
+      };
       activeTab = (DECK.qcm && DECK.qcm.length > 0) ? "qcm" : "flashcards";
+      try {
+        const savedView = JSON.parse(sessionStorage.getItem(viewStateKey) || "null");
+        if (savedView) {
+          if (savedView.activeTab === "qcm" || savedView.activeTab === "flashcards") activeTab = savedView.activeTab;
+          if (savedView.selectedChapter) selectedChapter = savedView.selectedChapter;
+          if (savedView.queueMode) queueMode = savedView.queueMode;
+        }
+      } catch (e) {}
+
       document.title = `${DECK.title || "Révision"} — Study Trainer`;
       document.getElementById("deck-title").textContent = DECK.title || "Révision";
       document.getElementById("deck-subtitle").textContent = DECK.subtitle || "";
@@ -1554,6 +1680,7 @@
         btn.addEventListener("click", () => {
           stopExamTimer();
           activeTab = btn.dataset.tab;
+          saveViewState();
           if (activeTab !== "exam") startSession();
           else render();
         });
@@ -1561,12 +1688,14 @@
 
       document.getElementById("chapter-filter").addEventListener("change", (e) => {
         selectedChapter = e.target.value;
+        saveViewState();
         startSession();
       });
 
       document.querySelectorAll("#queue-mode-pills .pill-btn").forEach(btn => {
         btn.addEventListener("click", () => {
           queueMode = btn.dataset.mode;
+          saveViewState();
           startSession();
         });
       });
