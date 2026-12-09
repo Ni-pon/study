@@ -26,6 +26,7 @@
       --red: #dc2626;
       --red-soft: rgba(220, 38, 38, 0.11);
       --shadow: 0 2px 10px rgba(31, 27, 22, 0.05);
+      --shadow-hover: 0 8px 24px rgba(31, 27, 22, 0.10);
       --radius: 12px;
       --font: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       --serif: "Newsreader", Georgia, "Times New Roman", serif;
@@ -49,6 +50,7 @@
       --red: #e5484d;
       --red-soft: rgba(229, 72, 77, 0.14);
       --shadow: none;
+      --shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.35);
     }
     * { box-sizing: border-box; }
     body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
@@ -64,20 +66,11 @@
     .actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      height: 36px;
-      padding: 0 14px;
-      border-radius: 8px;
-      border: 1px solid var(--hairline-strong);
-      background: var(--surface);
-      color: var(--text);
-      font-weight: 500;
-      font-size: 14px;
-      cursor: pointer;
-      text-decoration: none;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      height: 36px; padding: 0 14px; border-radius: 8px;
+      border: 1px solid var(--hairline-strong); background: var(--surface);
+      color: var(--text); font-weight: 500; font-size: 14px;
+      cursor: pointer; text-decoration: none;
       transition: background 0.14s, border-color 0.14s, opacity 0.14s;
     }
     .btn:hover { background: var(--raised); }
@@ -87,55 +80,36 @@
     .btn-primary:hover { background: var(--btn-bg); opacity: 0.9; }
     .btn-primary svg { color: var(--btn-fg); }
     .btn-block { width: 100%; justify-content: space-between; }
+    .btn-sm { height: 30px; padding: 0 10px; font-size: 13px; }
     .local-pill { font-family: var(--mono); font-size: 12px; font-variant-numeric: tabular-nums; padding: 1px 6px; border-radius: 4px; background: var(--raised); color: var(--text-2); }
 
-    /* Toolbar: Search + Filters */
-    .controls { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 32px; }
-    .search-wrap { position: relative; flex: 1; min-width: 240px; max-width: 400px; }
+    /* Toolbar */
+    .controls { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 28px; }
+    .search-wrap { position: relative; flex: 1; min-width: 240px; max-width: 420px; }
     .search-wrap svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; color: var(--muted); pointer-events: none; }
     .search-bar {
-      width: 100%;
-      height: 36px;
-      padding: 0 12px 0 36px;
-      border-radius: 8px;
-      border: 1px solid var(--hairline-strong);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 14px;
+      width: 100%; height: 36px; padding: 0 12px 0 36px; border-radius: 8px;
+      border: 1px solid var(--hairline-strong); background: var(--surface); color: var(--text); font-size: 14px;
     }
     .search-bar:focus { outline: none; border-color: var(--text-2); }
 
-    .filter-bar { display: flex; gap: 4px; background: var(--raised); padding: 4px; border-radius: 10px; border: 1px solid var(--hairline); flex-wrap: wrap; }
+    .filter-bar { display: flex; gap: 4px; background: var(--raised); padding: 4px; border-radius: 10px; border: 1px solid var(--hairline); }
     .filter-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      height: 28px;
-      padding: 0 12px;
-      border-radius: 6px;
-      border: none;
-      background: transparent;
-      color: var(--text-2);
-      font-weight: 500;
-      font-size: 13px;
-      cursor: pointer;
-      transition: background 0.14s, color 0.14s;
+      display: inline-flex; align-items: center; gap: 6px;
+      height: 28px; padding: 0 14px; border-radius: 6px; border: none;
+      background: transparent; color: var(--text-2); font-weight: 500; font-size: 13.5px;
+      cursor: pointer; transition: background 0.14s, color 0.14s;
     }
     .filter-btn:hover { color: var(--text); }
     .filter-btn.active { background: var(--surface); color: var(--text); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06); }
     .filter-count { font-family: var(--mono); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
 
     /* Pole sections */
-    .pole-section { margin-bottom: 40px; }
+    .pole-section { margin-bottom: 36px; }
     .pole-section:last-child { margin-bottom: 0; }
     .pole-header {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 16px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--hairline);
+      display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+      margin-bottom: 14px; padding-bottom: 8px; border-bottom: 1px solid var(--hairline);
     }
     .pole-title-wrap { display: flex; align-items: baseline; gap: 12px; }
     .pole-num { font-family: var(--mono); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -144,126 +118,251 @@
 
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
 
-    /* Subject Card (Mix A+: Editorial chrome + Colored SVG Banner) */
+    /* Subject Card (Preserved exact banner look) */
     .subject-card {
       position: relative;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      display: flex; flex-direction: column; justify-content: space-between;
       background: var(--surface);
       border: 1px solid var(--hairline);
       border-radius: var(--radius);
       box-shadow: var(--shadow);
       overflow: hidden;
-      transition: border-color 0.14s;
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
     }
-    .subject-card:hover { border-color: var(--hairline-strong); }
+    .subject-card:hover {
+      border-color: var(--hairline-strong);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+    }
+    .subject-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
     .card-banner {
       position: relative;
       padding: 16px 20px;
       background: linear-gradient(135deg, var(--grad-1), var(--grad-2));
       color: #fdfbf7;
-      min-height: 100px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      min-height: 102px;
+      display: flex; flex-direction: column; justify-content: space-between;
       overflow: hidden;
     }
     .banner-pattern {
-      position: absolute;
-      right: -4px;
-      bottom: -8px;
-      width: 152px;
-      height: 100px;
-      opacity: 0.22;
-      pointer-events: none;
+      position: absolute; right: -4px; bottom: -8px; width: 152px; height: 100px;
+      opacity: 0.22; pointer-events: none;
     }
     .banner-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; position: relative; z-index: 1; }
     .banner-code {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-family: var(--mono);
-      font-size: 12px;
-      font-weight: 500;
-      padding: 2px 8px;
-      border-radius: 6px;
-      background: rgba(255, 255, 255, 0.18);
-      backdrop-filter: blur(4px);
+      display: inline-flex; align-items: center; gap: 6px;
+      font-family: var(--mono); font-size: 12px; font-weight: 500;
+      padding: 2px 8px; border-radius: 6px;
+      background: rgba(255, 255, 255, 0.18); backdrop-filter: blur(4px);
     }
     .banner-code svg { width: 14px; height: 14px; flex-shrink: 0; }
     .banner-title { position: relative; z-index: 1; margin: 12px 0 0; font-size: 17px; font-weight: 600; line-height: 1.28; letter-spacing: -0.01em; color: #ffffff; }
-
     .banner-meta {
-      font-family: var(--mono);
-      font-size: 12px;
-      font-variant-numeric: tabular-nums;
-      padding: 2px 8px;
-      border-radius: 6px;
-      background: rgba(18, 16, 14, 0.28);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      color: #fdfbf7;
-      white-space: nowrap;
-      flex-shrink: 0;
+      font-family: var(--mono); font-size: 12px; font-variant-numeric: tabular-nums;
+      padding: 2px 8px; border-radius: 6px;
+      background: rgba(18, 16, 14, 0.28); border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #fdfbf7; white-space: nowrap; flex-shrink: 0;
     }
     .banner-meta.ok { background: rgba(22, 163, 74, 0.58); border-color: rgba(255, 255, 255, 0.28); }
 
-    .card-body { padding: 16px 20px; display: flex; flex-direction: column; gap: 14px; flex: 1; }
-    .card-sub { margin: 0; font-size: 13px; color: var(--text-2); line-height: 1.45; }
-
-    .section-block { display: flex; flex-direction: column; gap: 6px; }
-    .section-label { font-size: 12px; font-weight: 500; color: var(--muted); }
-    .doc-list { display: flex; flex-direction: column; gap: 2px; }
-    .doc-link {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      min-height: 34px;
-      padding: 4px 8px;
-      margin: 0 -8px;
-      border-radius: 6px;
-      color: var(--text);
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 400;
-      transition: background 0.12s;
+    .card-body { padding: 14px 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .card-sub {
+      margin: 0; font-size: 13.5px; color: var(--text-2); line-height: 1.45;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
     }
-    .doc-link:hover { background: var(--raised); }
-    .doc-name { display: flex; align-items: center; gap: 8px; min-width: 0; }
-    .doc-name svg { width: 16px; height: 16px; color: var(--muted); flex-shrink: 0; }
-    .doc-name span.doc-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .doc-tag { font-family: var(--mono); font-size: 11px; padding: 1px 5px; border-radius: 4px; background: var(--raised); color: var(--text-2); flex-shrink: 0; }
-    .doc-meta { font-family: var(--mono); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; flex-shrink: 0; }
 
-    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
-    .chip-link {
-      display: inline-flex;
-      align-items: center;
-      height: 28px;
-      padding: 0 10px;
-      border-radius: 6px;
-      background: var(--bg);
-      border: 1px solid var(--hairline-strong);
-      color: var(--text-2);
-      text-decoration: none;
-      font-family: var(--mono);
-      font-size: 12px;
-      font-weight: 500;
-      transition: background 0.12s, color 0.12s;
+    .card-foot-compact {
+      padding: 11px 20px;
+      border-top: 1px solid var(--hairline);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      font-size: 12.5px; color: var(--muted);
     }
-    .chip-link:hover { background: var(--raised); color: var(--text); }
+    .foot-pills { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .foot-pill {
+      font-family: var(--mono); font-size: 11.5px; padding: 2px 7px; border-radius: 5px;
+      background: var(--raised); color: var(--text-2); font-variant-numeric: tabular-nums;
+    }
+    .foot-pill.epita { background: var(--accent-soft); color: var(--accent); }
+    .open-cue {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 12.5px; font-weight: 500; color: var(--text-2);
+      transition: transform 0.15s, color 0.15s; white-space: nowrap;
+    }
+    .open-cue svg { width: 14px; height: 14px; }
+    .subject-card:hover .open-cue { color: var(--text); transform: translateX(2px); }
 
-    details.sub-docs { margin-top: 2px; }
-    details.sub-docs summary { cursor: pointer; font-size: 13px; font-weight: 500; color: var(--muted); user-select: none; padding: 4px 0; list-style-position: inside; }
-    details.sub-docs summary:hover { color: var(--text); }
-    details.sub-docs[open] summary { margin-bottom: 4px; color: var(--text); }
+    .card-progress-slim { height: 3px; background: var(--raised); width: 100%; }
+    .card-progress-slim .fill { height: 100%; background: var(--subj-ink, var(--accent)); }
 
     .card-footer { padding: 14px 20px 18px; border-top: 1px solid var(--hairline); display: flex; flex-direction: column; gap: 10px; }
     .quiz-meta { display: flex; justify-content: space-between; align-items: center; font-family: var(--mono); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
-    .track { height: 4px; background: var(--raised); border-radius: 2px; overflow: hidden; }
-    .fill { height: 100%; background: var(--subj-ink, var(--accent)); border-radius: 2px; }
+    .track { height: 5px; background: var(--raised); border-radius: 3px; overflow: hidden; }
+    .fill { height: 100%; background: var(--subj-ink, var(--accent)); border-radius: 3px; }
+
+    /* Single-page Moodle Course View (V2: Sidebar + Collapsible Sections) */
+    .course-view { display: none; animation: fadeIn 0.18s ease; }
+    .course-view.active { display: block; }
+    .home-view.hidden { display: none; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .back-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      height: 36px; padding: 0 12px; border-radius: 8px;
+      border: 1px solid var(--hairline-strong); background: var(--surface);
+      color: var(--text); font-weight: 500; font-size: 13.5px; cursor: pointer;
+      transition: background 0.14s; width: 100%;
+    }
+    .back-btn:hover { background: var(--raised); }
+    .back-btn svg { width: 15px; height: 15px; }
+
+    .moodle-layout {
+      display: grid;
+      grid-template-columns: 248px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .moodle-sidebar {
+      position: sticky;
+      top: 20px;
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .side-box {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .side-label {
+      font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em;
+      color: var(--muted); padding: 2px 8px 8px;
+    }
+    .side-nav-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 7px 10px; border-radius: 7px; color: var(--text-2);
+      text-decoration: none; font-size: 13.5px; font-weight: 500;
+      cursor: pointer; border: none; background: transparent; width: 100%; text-align: left;
+      transition: background 0.12s, color 0.12s;
+    }
+    .side-nav-item:hover { background: var(--raised); color: var(--text); }
+    .side-nav-item.active { background: var(--raised); color: var(--text); }
+    .side-dot { width: 9px; height: 9px; border-radius: 3px; flex-shrink: 0; }
+    .side-subj-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
+
+    .moodle-main { min-width: 0; display: flex; flex-direction: column; gap: 18px; }
+
+    .course-hero {
+      position: relative;
+      border-radius: 14px;
+      padding: 24px 28px;
+      background: linear-gradient(135deg, var(--grad-1), var(--grad-2));
+      color: #fdfbf7;
+      overflow: hidden;
+      display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap;
+    }
+    .course-hero .banner-pattern { width: 220px; height: 145px; right: 6px; bottom: -14px; opacity: 0.2; }
+    .hero-left { position: relative; z-index: 1; max-width: 680px; }
+    .hero-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .hero-title { margin: 0; font-family: var(--serif); font-size: 32px; font-weight: 400; line-height: 1.15; letter-spacing: -0.015em; color: #ffffff; }
+    .hero-sub { margin: 8px 0 0; font-size: 14.5px; color: rgba(255, 255, 255, 0.86); line-height: 1.45; }
+
+    .quiz-banner {
+      background: var(--surface); border: 1px solid var(--hairline);
+      border-radius: 12px; padding: 16px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+    }
+    .quiz-banner-info { flex: 1; min-width: 220px; }
+    .quiz-banner-title { font-weight: 600; font-size: 15px; display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .quiz-banner-sub { font-family: var(--mono); font-size: 12.5px; color: var(--muted); margin-bottom: 8px; }
+
+    .moodle-section {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .moodle-section summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 16px 22px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      user-select: none;
+      border-bottom: 1px solid transparent;
+      transition: background 0.12s;
+    }
+    .moodle-section summary::-webkit-details-marker { display: none; }
+    .moodle-section summary:hover { background: var(--raised); }
+    .moodle-section[open] summary { border-bottom-color: var(--hairline); }
+    .ms-left { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .ms-chevron { width: 16px; height: 16px; color: var(--muted); transition: transform 0.16s; flex-shrink: 0; }
+    .moodle-section[open] .ms-chevron { transform: rotate(90deg); }
+    .ms-title { margin: 0; font-family: var(--serif); font-size: 22px; font-weight: 400; }
+    .ms-body { padding: 16px 20px 20px; }
+
+    .badge-scope {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-family: var(--mono); font-size: 11px; font-weight: 500;
+      padding: 2px 8px; border-radius: 999px;
+    }
+    .badge-scope.perso { background: var(--green-soft); color: var(--green); }
+    .badge-scope.epita { background: var(--accent-soft); color: var(--accent); }
+    .badge-scope svg { width: 12px; height: 12px; }
+
+    .sub-heading {
+      font-family: var(--mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.05em;
+      color: var(--muted); margin: 18px 0 8px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .sub-heading:first-child { margin-top: 0; }
+
+    .doc-list { display: flex; flex-direction: column; gap: 6px; }
+    .doc-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 10px 14px; border-radius: 9px;
+      color: var(--text); text-decoration: none; font-size: 14px;
+      background: var(--bg); border: 1px solid var(--hairline);
+      transition: background 0.12s, border-color 0.12s;
+    }
+    .doc-row:hover { background: var(--raised); border-color: var(--hairline-strong); }
+    .doc-row-main { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .doc-icon {
+      width: 32px; height: 32px; border-radius: 7px;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+      background: var(--raised); color: var(--text-2);
+    }
+    .doc-icon svg { width: 16px; height: 16px; }
+    .doc-icon.lab { background: var(--green-soft); color: var(--green); }
+    .doc-icon.exam { background: var(--accent-soft); color: var(--accent); }
+    .doc-icon.nb { background: rgba(59, 130, 246, 0.12); color: #3b82f6; }
+    .doc-row-text { display: flex; flex-direction: column; min-width: 0; }
+    .doc-row-title { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .doc-row-sub { font-family: var(--mono); font-size: 11.5px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .doc-row-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .doc-tag { font-family: var(--mono); font-size: 11px; padding: 2px 6px; border-radius: 4px; background: var(--raised); color: var(--text-2); flex-shrink: 0; }
+    .doc-tag.exam { background: var(--accent-soft); color: var(--accent); }
+    .doc-tag.lab { background: var(--green-soft); color: var(--green); }
+    .doc-meta { font-family: var(--mono); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      height: 32px; padding: 0 12px; border-radius: 8px;
+      background: var(--bg); border: 1px solid var(--hairline-strong);
+      color: var(--text); text-decoration: none;
+      font-family: var(--mono); font-size: 12.5px; font-weight: 500;
+      transition: background 0.12s, border-color 0.12s;
+    }
+    .chip-link:hover { background: var(--raised); border-color: var(--text-2); }
+    .chip-link svg { width: 14px; height: 14px; color: var(--muted); }
+
+    .epita-empty {
+      padding: 24px 18px; border-radius: 10px;
+      border: 1px dashed var(--hairline-strong); background: var(--bg);
+      text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px;
+    }
+    .epita-empty p { margin: 0; font-size: 13.5px; color: var(--text-2); max-width: 400px; }
+    .epita-empty .hint { font-size: 12.5px; color: var(--muted); max-width: 420px; }
 
     .empty-state { text-align: center; padding: 40px 20px; color: var(--muted); background: var(--surface); border: 1px dashed var(--hairline-strong); border-radius: var(--radius); font-size: 14px; }
     .footer-note { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--hairline); text-align: center; font-size: 13px; color: var(--muted); }
@@ -300,14 +399,20 @@
     .sync-status { margin-top: 10px; font-size: 13px; color: var(--text-2); }
     .sync-bar { height: 5px; background: var(--raised); border-radius: 3px; overflow: hidden; margin-top: 6px; display: none; }
     .sync-bar-fill { height: 100%; width: 0%; background: var(--accent); transition: width 0.15s; }
-    .doc-tag.exam { background: var(--accent-soft); color: var(--accent); }
 
     .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--btn-bg); color: var(--btn-fg); padding: 10px 18px; border-radius: 8px; font-size: 13px; font-weight: 500; opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 200; }
     .toast.show { opacity: 1; }
 
+    @media (max-width: 860px) {
+      .moodle-layout { grid-template-columns: 1fr; }
+      .moodle-sidebar { position: static; }
+      .side-switcher { display: none; }
+    }
     @media (max-width: 640px) {
       .container { padding: 20px 16px 56px; }
       .header h1 { font-size: 30px; }
+      .hero-title { font-size: 26px; }
+      .course-hero { padding: 20px; }
       .grid { grid-template-columns: 1fr; }
     }
   </style>
@@ -318,12 +423,12 @@
       <div>
         <div class="kicker">EPITA · ING1</div>
         <h1 id="hub-title">Mes Révisions</h1>
-        <p id="hub-subtitle">Cours synthétiques, guides de TPs corrigés et entraînement par répétition espacée, regroupés par pôle</p>
+        <p id="hub-subtitle">Choisis une matière pour accéder aux supports Perso, aux cours EPITA et aux QCM</p>
       </div>
       <div class="actions">
-        <button class="btn" id="btn-local-docs" title="Importer un dossier privé de slides PDF et notebooks .ipynb (100 % local)">
+        <button class="btn" id="btn-local-docs" title="Importer le Pack EPITA (.zip) ou synchroniser le repo privé">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
-          <span>Cours locaux</span>
+          <span>Pack EPITA</span>
           <span class="local-pill" id="local-docs-count" style="display:none;">0</span>
         </button>
         <button class="btn" id="btn-global-sync">
@@ -334,24 +439,27 @@
       </div>
     </header>
 
-    <div class="controls">
-      <div class="search-wrap">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        <input type="search" id="search" class="search-bar" placeholder="Rechercher une matière ou un document" />
+    <!-- HOME VIEW -->
+    <div id="home-view" class="home-view">
+      <div class="controls">
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="search" id="search" class="search-bar" placeholder="Rechercher une matière ou un document..." />
+        </div>
+        <div class="filter-bar" id="filter-bar" role="tablist" aria-label="Filtrer la vue">
+          <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">Tout <span class="filter-count" id="cnt-all">0</span></button>
+          <button class="filter-btn" data-filter="quiz" role="tab" aria-selected="false">QCM et cartes <span class="filter-count" id="cnt-quiz">0</span></button>
+        </div>
       </div>
-      <div class="filter-bar" id="filter-bar" role="tablist" aria-label="Filtrer par type de ressource">
-        <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">Tout <span class="filter-count" id="cnt-all">0</span></button>
-        <button class="filter-btn" data-filter="cours" role="tab" aria-selected="false">Cours PDF <span class="filter-count" id="cnt-cours">0</span></button>
-        <button class="filter-btn" data-filter="tps" role="tab" aria-selected="false">TPs et guides <span class="filter-count" id="cnt-tps">0</span></button>
-        <button class="filter-btn" data-filter="exams" role="tab" aria-selected="false">Past-Exams <span class="filter-count" id="cnt-exams">0</span></button>
-        <button class="filter-btn" data-filter="quiz" role="tab" aria-selected="false">QCM et cartes <span class="filter-count" id="cnt-quiz">0</span></button>
-      </div>
+
+      <main id="subject-grid"></main>
     </div>
 
-    <main id="subject-grid"></main>
+    <!-- SINGLE-PAGE COURSE VIEW (MOODLE V2) -->
+    <section id="course-view" class="course-view" aria-live="polite"></section>
 
     <div class="footer-note">
-      Chacun conserve sa progression localement dans son navigateur. Utilise Synchro pour transférer ton avancement entre ton PC et ton téléphone.
+      Chacun conserve sa progression localement dans son navigateur. Les supports EPITA restent 100 % privés (Pack .zip ou Repo GitHub privé).
     </div>
   </div>
 
@@ -359,11 +467,11 @@
   <div class="modal-backdrop" id="modal-local-docs">
     <div class="modal">
       <div class="modal-head">
-        <h2>Cours profs et Past-Exams (privé)</h2>
+        <h2>Supports EPITA (privé &amp; local)</h2>
         <button class="btn" id="btn-close-local" style="padding:0 10px;">Fermer</button>
       </div>
       <p style="margin-top:0; font-size:13px; color:var(--text-2);">
-        Tous les fichiers importés restent stockés localement dans ton navigateur (<code>IndexedDB</code>) et accessibles en écran partagé avec la touche <code>D</code> pendant les QCM.
+        Tous les fichiers importés restent stockés localement dans ton navigateur (<code>IndexedDB</code>), classés dans la section <strong>EPITA</strong> de chaque matière et accessibles en écran partagé avec la touche <code>D</code> pendant les QCM.
       </p>
 
       <div class="modal-tabs" id="local-modal-tabs">
@@ -376,7 +484,7 @@
       <div class="modal-pane active" id="ltab-zip">
         <div class="dropzone" id="local-dropzone">
           <div style="font-weight:500; font-size:14px;">Glisser un fichier Pack .zip ici (sans dézipper)</div>
-          <p>Compatible avec <code>Pack_ING1_Prive.zip</code> et avec <code>Code → Download ZIP</code> d'un repo privé. L'index <code>pack.json</code> classe chaque cours et Past-Exam au bon endroit.</p>
+          <p>Compatible avec <code>Pack_ING1_Prive.zip</code> et avec <code>Code → Download ZIP</code> d'un repo privé. L'index <code>pack.json</code> classe chaque cours et Past-Exam dans sa matière.</p>
           <div class="row" style="justify-content:center; margin-top:4px;">
             <label class="btn btn-primary" style="cursor:pointer;">Importer un Pack .zip<input type="file" id="local-zip-in" accept=".zip,application/zip" style="display:none;"></label>
           </div>
@@ -391,7 +499,7 @@
           <div style="display:grid; grid-template-columns: 1fr 110px; gap:8px;">
             <div>
               <label class="field-lbl" for="gh-repo-in">Dépôt GitHub privé (owner/repo)</label>
-              <input type="text" id="gh-repo-in" class="text-input mono" placeholder="Ni-pon/epita-docs-prive" />
+              <input type="text" id="gh-repo-in" class="text-input mono" placeholder="Ni-pon/study-prive" />
             </div>
             <div>
               <label class="field-lbl" for="gh-branch-in">Branche</label>
@@ -403,7 +511,7 @@
             <input type="password" id="gh-token-in" class="text-input mono" placeholder="github_pat_…" autocomplete="off" />
           </div>
           <div class="row" style="margin-top:2px;">
-            <button class="btn btn-primary" id="btn-gh-sync">Synchroniser les cours et Past-Exams</button>
+            <button class="btn btn-primary" id="btn-gh-sync">Synchroniser les cours EPITA</button>
             <button class="btn" id="btn-gh-forget">Oublier le token</button>
           </div>
           <div class="sync-status" id="gh-status"></div>
@@ -416,8 +524,8 @@
         <div style="display:flex; flex-direction:column; gap:10px;">
           <div class="row" style="margin-top:0;">
             <select id="local-subject-select" class="select-input" aria-label="Choisir une matière"></select>
-            <select id="local-cat-select" class="select-input" style="max-width:190px;" aria-label="Choisir une catégorie">
-              <option value="prof">Cours / Notebook prof</option>
+            <select id="local-cat-select" class="select-input" style="max-width:200px;" aria-label="Choisir une catégorie">
+              <option value="prof">Cours / Notebook EPITA</option>
               <option value="past-exam">Past-Exam / Annale</option>
             </select>
           </div>
@@ -460,12 +568,19 @@
   <script>
     let HUB = {"title":"Mes Révisions EPITA ING1","decks":[{"id":"anglais-toeic-test2-listening","title":"Anglais TOEIC — Vocabulaire Test 2","subtitle":"Official Test 2 Vocabulary Bank — Listening (Parts 1 à 4, 60 expressions)","path":"app.html?deck=anglais-toeic-test2-listening","chapters_count":4,"flashcards_count":72,"qcm_count":45,"total_items":117,"item_ids":["fc-p1-01","fc-p1-02","fc-p1-03","fc-p1-04","fc-p1-05","fc-p1-06","fc-p1-07","fc-p1-08","fc-p1-09","fc-p1-10","fc-p1-11","fc-p1-12","fc-p1-13","fc-p1-14","fc-p1-15","fc-p1-16","fc-p1-17","fc-p2-01","fc-p2-02","fc-p2-03","fc-p2-04","fc-p2-05","fc-p2-06","fc-p2-07","fc-p2-08","fc-p2-09","fc-p2-10","fc-p2-11","fc-p2-12","fc-p2-13","fc-p2-14","fc-p2-15","fc-p2-16","fc-p2-17","fc-p2-18","fc-p3-01","fc-p3-02","fc-p3-03","fc-p3-04","fc-p3-05","fc-p3-06","fc-p3-07","fc-p3-08","fc-p3-09","fc-p3-10","fc-p3-11","fc-p3-12","fc-p3-13","fc-p3-14","fc-p3-15","fc-p3-16","fc-p3-17","fc-p3-18","fc-p3-19","fc-p3-20","fc-p3-21","fc-p3-22","fc-p3-23","fc-p3-24","fc-p3-25","fc-p4-01","fc-p4-02","fc-p4-03","fc-p4-04","fc-p4-05","fc-p4-06","fc-p4-07","fc-p4-08","fc-p4-09","fc-p4-10","fc-p4-11","fc-p4-12","qcm-p1-01","qcm-p1-02","qcm-p1-03","qcm-p1-04","qcm-p1-05","qcm-p1-06","qcm-p1-07","qcm-p1-08","qcm-p1-09","qcm-p1-10","qcm-p2-01","qcm-p2-02","qcm-p2-03","qcm-p2-04","qcm-p2-05","qcm-p2-06","qcm-p2-07","qcm-p2-08","qcm-p2-09","qcm-p2-10","qcm-p2-11","qcm-p2-12","qcm-p3-01","qcm-p3-02","qcm-p3-03","qcm-p3-04","qcm-p3-05","qcm-p3-06","qcm-p3-07","qcm-p3-08","qcm-p3-09","qcm-p3-10","qcm-p3-11","qcm-p3-12","qcm-p3-13","qcm-p3-14","qcm-p3-15","qcm-p4-01","qcm-p4-02","qcm-p4-03","qcm-p4-04","qcm-p4-05","qcm-p4-06","qcm-p4-07","qcm-p4-08"],"updated_at":"2026-11-26"},{"id":"asm-ing1","title":"Assembleur x86-64 (ING1)","subtitle":"Architecture AT&T, Lecture GCC/Waldo, ABI System V, Pile, Syscalls & Chasse à la doc","path":"app.html?deck=asm-ing1","chapters_count":6,"flashcards_count":65,"qcm_count":55,"total_items":120,"item_ids":["fc-ch1-01","fc-ch1-02","fc-ch1-03","fc-ch1-04","fc-ch1-05","fc-ch1-06","fc-ch1-07","fc-ch1-08","fc-ch1-09","fc-ch1-10","fc-ch1-11","fc-ch1-12","fc-ch1-13","fc-ch1-14","fc-ch2-01","fc-ch2-02","fc-ch2-03","fc-ch2-04","fc-ch2-05","fc-ch2-06","fc-ch2-07","fc-ch2-08","fc-ch3-01","fc-ch3-02","fc-ch3-03","fc-ch3-04","fc-ch3-05","fc-ch3-06","fc-ch3-07","fc-ch3-08","fc-ch3-09","fc-ch3-10","fc-ch3-11","fc-ch3-12","fc-ch3-13","fc-ch3-14","fc-ch4-01","fc-ch4-02","fc-ch4-03","fc-ch4-04","fc-ch4-05","fc-ch4-06","fc-ch4-07","fc-ch4-08","fc-ch4-09","fc-ch4-10","fc-ch5-01","fc-ch5-02","fc-ch5-03","fc-ch5-04","fc-ch5-05","fc-ch5-06","fc-ch5-07","fc-ch5-08","fc-ch6-01","fc-ch6-02","fc-ch6-03","fc-ch6-04","fc-ch6-05","fc-ch6-06","fc-ch6-07","fc-ch6-08","fc-ch6-09","fc-ch6-10","fc-ch6-11","qcm-ch1-01","qcm-ch1-02","qcm-ch1-03","qcm-ch1-04","qcm-ch1-05","qcm-ch1-06","qcm-ch1-07","qcm-ch1-08","qcm-ch1-09","qcm-ch1-10","qcm-ch1-11","qcm-ch2-01","qcm-ch2-02","qcm-ch2-03","qcm-ch2-04","qcm-ch2-05","qcm-ch2-06","qcm-ch2-07","qcm-ch2-08","qcm-ch2-09","qcm-ch3-01","qcm-ch3-02","qcm-ch3-03","qcm-ch3-04","qcm-ch3-05","qcm-ch3-06","qcm-ch3-07","qcm-ch3-08","qcm-ch3-09","qcm-ch3-10","qcm-ch4-01","qcm-ch4-02","qcm-ch4-03","qcm-ch4-04","qcm-ch4-05","qcm-ch4-06","qcm-ch4-07","qcm-ch4-08","qcm-ch5-01","qcm-ch5-02","qcm-ch5-03","qcm-ch5-04","qcm-ch5-05","qcm-ch5-06","qcm-ch6-01","qcm-ch6-02","qcm-ch6-03","qcm-ch6-04","qcm-ch6-05","qcm-ch6-06","qcm-ch6-07","qcm-ch6-08","qcm-ch6-09","qcm-ch6-10","qcm-ch6-11"],"updated_at":"2026-12-07"},{"id":"cpxa-ing1","title":"CPXA — Complexité des Algorithmes (ING1)","subtitle":"Préparation Examen 1 (14 déc.) — Semaines 1 à 7 (hors preuves par récurrence), 4 TDs & TP1","path":"app.html?deck=cpxa-ing1","chapters_count":8,"flashcards_count":65,"qcm_count":95,"total_items":160,"item_ids":["fc-ch1-01","fc-ch1-02","fc-ch1-03","fc-ch1-04","fc-ch1-05","fc-ch1-06","fc-ch1-07","fc-ch1-08","fc-ch1-09","fc-ch1-10","fc-ch2-01","fc-ch2-02","fc-ch2-03","fc-ch2-04","fc-ch2-05","fc-ch2-06","fc-ch2-07","fc-ch2-08","fc-ch3-01","fc-ch3-02","fc-ch3-03","fc-ch3-04","fc-ch3-05","fc-ch3-06","fc-ch3-07","fc-ch3-08","fc-ch4-01","fc-ch4-02","fc-ch4-03","fc-ch4-04","fc-ch4-05","fc-ch4-06","fc-ch4-07","fc-ch4-08","fc-ch5-01","fc-ch5-02","fc-ch5-03","fc-ch5-04","fc-ch5-05","fc-ch5-06","fc-ch5-07","fc-ch5-08","fc-ch6-01","fc-ch6-02","fc-ch6-03","fc-ch6-04","fc-ch6-05","fc-ch6-06","fc-ch6-07","fc-ch6-08","fc-ch7-01","fc-ch7-02","fc-ch7-03","fc-ch7-04","fc-ch7-05","fc-ch7-06","fc-ch7-07","fc-ch7-08","fc-ch8-01","fc-ch8-02","fc-ch8-03","fc-ch8-04","fc-ch8-05","fc-ch8-06","fc-ch8-07","qcm-ch1-10","qcm-ch1-11","qcm-ch1-12","qcm-ch1-08","qcm-ch1-09","qcm-ch1-13","qcm-ch1-01","qcm-ch1-02","qcm-ch1-03","qcm-ch1-05","qcm-ch1-06","qcm-ch1-07","qcm-ch1-04","qcm-ch1-14","qcm-ch1-15","qcm-ch2-07","qcm-ch2-08","qcm-ch2-09","qcm-ch2-01","qcm-ch2-02","qcm-ch2-04","qcm-ch2-05","qcm-ch2-06","qcm-ch2-03","qcm-ch2-10","qcm-ch2-11","qcm-ch3-08","qcm-ch3-09","qcm-ch3-01","qcm-ch3-10","qcm-ch3-06","qcm-ch3-07","qcm-ch3-03","qcm-ch3-05","qcm-ch3-04","qcm-ch3-11","qcm-ch3-12","qcm-ch3-02","qcm-ch4-08","qcm-ch4-09","qcm-ch4-01","qcm-ch4-04","qcm-ch4-02","qcm-ch4-10","qcm-ch4-05","qcm-ch4-03","qcm-ch4-06","qcm-ch4-11","qcm-ch4-12","qcm-ch4-07","qcm-ch5-09","qcm-ch5-10","qcm-ch5-11","qcm-ch5-01","qcm-ch5-02","qcm-ch5-03","qcm-ch5-05","qcm-ch5-08","qcm-ch5-07","qcm-ch5-06","qcm-ch5-12","qcm-ch5-13","qcm-ch5-04","qcm-ch6-07","qcm-ch6-08","qcm-ch6-02","qcm-ch6-09","qcm-ch6-01","qcm-ch6-04","qcm-ch6-03","qcm-ch6-05","qcm-ch6-10","qcm-ch6-06","qcm-ch6-11","qcm-ch7-07","qcm-ch7-08","qcm-ch7-09","qcm-ch7-10","qcm-ch7-02","qcm-ch7-03","qcm-ch7-06","qcm-ch7-04","qcm-ch7-01","qcm-ch7-05","qcm-ch7-11","qcm-ch8-07","qcm-ch8-08","qcm-ch8-09","qcm-ch8-02","qcm-ch8-01","qcm-ch8-04","qcm-ch8-06","qcm-ch8-10","qcm-ch8-03","qcm-ch8-05"],"updated_at":"2026-12-09"},{"id":"mana-ing1","title":"MANA — Algèbre Matricielle & Analyse Numérique (ING1)","subtitle":"Révision ES2 : CM1 à CM4, TD1–TD2, TP1–TP4, EF1/EF2 & Annales ES1/ES2 (Ex 1–2)","path":"app.html?deck=mana-ing1","chapters_count":5,"flashcards_count":65,"qcm_count":50,"total_items":115,"item_ids":["fc-cm1-01","fc-cm1-02","fc-cm1-03","fc-cm1-04","fc-cm1-05","fc-cm1-06","fc-cm1-07","fc-cm1-08","fc-cm1-09","fc-cm1-10","fc-cm1-11","fc-cm1-12","fc-cm1-13","fc-cm2-01","fc-cm2-02","fc-cm2-03","fc-cm2-04","fc-cm2-05","fc-cm2-06","fc-cm2-07","fc-cm2-08","fc-cm2-09","fc-cm2-10","fc-cm2-11","fc-cm2-12","fc-cm2-13","fc-cm3-01","fc-cm3-02","fc-cm3-03","fc-cm3-04","fc-cm3-05","fc-cm3-06","fc-cm3-07","fc-cm3-08","fc-cm3-09","fc-cm3-10","fc-cm3-11","fc-cm3-12","fc-cm3-13","fc-cm4-01","fc-cm4-02","fc-cm4-03","fc-cm4-04","fc-cm4-05","fc-cm4-06","fc-cm4-07","fc-cm4-08","fc-cm4-09","fc-cm4-10","fc-cm4-11","fc-cm4-12","fc-cm4-13","fc-cm4-14","fc-es2-01","fc-es2-02","fc-es2-03","fc-es2-04","fc-es2-05","fc-es2-06","fc-es2-07","fc-es2-08","fc-es2-09","fc-es2-10","fc-es2-11","fc-es2-12","qcm-cm1-01","qcm-cm1-02","qcm-cm1-03","qcm-cm1-04","qcm-cm1-05","qcm-cm1-06","qcm-cm1-07","qcm-cm1-08","qcm-cm1-09","qcm-cm1-10","qcm-cm2-01","qcm-cm2-02","qcm-cm2-03","qcm-cm2-04","qcm-cm2-05","qcm-cm2-06","qcm-cm2-07","qcm-cm2-08","qcm-cm2-09","qcm-cm2-10","qcm-cm3-01","qcm-cm3-02","qcm-cm3-03","qcm-cm3-04","qcm-cm3-05","qcm-cm3-06","qcm-cm3-07","qcm-cm3-08","qcm-cm3-09","qcm-cm3-10","qcm-cm4-01","qcm-cm4-02","qcm-cm4-03","qcm-cm4-04","qcm-cm4-05","qcm-cm4-06","qcm-cm4-07","qcm-cm4-08","qcm-cm4-09","qcm-cm4-10","qcm-es2-01","qcm-es2-02","qcm-es2-03","qcm-es2-04","qcm-es2-05","qcm-es2-06","qcm-es2-07","qcm-es2-08","qcm-es2-09","qcm-es2-10"],"updated_at":"2026-12-07"},{"id":"systeme-ing1","title":"Système d'Exploitation (ING1)","subtitle":"Introduction, Processus & ELF, Mémoire Virtuelle, Scheduling et Filesystems","path":"app.html?deck=systeme-ing1","chapters_count":5,"flashcards_count":70,"qcm_count":50,"total_items":120,"item_ids":["fc-ch1-01","fc-ch1-02","fc-ch1-03","fc-ch1-04","fc-ch1-05","fc-ch1-06","fc-ch1-07","fc-ch1-08","fc-ch1-09","fc-ch1-10","fc-ch1-11","fc-ch1-12","fc-ch1-13","fc-ch1-14","fc-ch2-01","fc-ch2-02","fc-ch2-03","fc-ch2-04","fc-ch2-05","fc-ch2-06","fc-ch2-07","fc-ch2-08","fc-ch2-09","fc-ch2-10","fc-ch2-11","fc-ch2-12","fc-ch2-13","fc-ch2-14","fc-ch3-01","fc-ch3-02","fc-ch3-03","fc-ch3-04","fc-ch3-05","fc-ch3-06","fc-ch3-07","fc-ch3-08","fc-ch3-09","fc-ch3-10","fc-ch3-11","fc-ch3-12","fc-ch3-13","fc-ch3-14","fc-ch4-01","fc-ch4-02","fc-ch4-03","fc-ch4-04","fc-ch4-05","fc-ch4-06","fc-ch4-07","fc-ch4-08","fc-ch4-09","fc-ch4-10","fc-ch4-11","fc-ch4-12","fc-ch4-13","fc-ch4-14","fc-ch5-01","fc-ch5-02","fc-ch5-03","fc-ch5-04","fc-ch5-05","fc-ch5-06","fc-ch5-07","fc-ch5-08","fc-ch5-09","fc-ch5-10","fc-ch5-11","fc-ch5-12","fc-ch5-13","fc-ch5-14","qcm-ch1-01","qcm-ch1-02","qcm-ch1-03","qcm-ch1-04","qcm-ch1-05","qcm-ch1-06","qcm-ch1-07","qcm-ch1-08","qcm-ch1-09","qcm-ch1-10","qcm-ch2-01","qcm-ch2-02","qcm-ch2-03","qcm-ch2-04","qcm-ch2-05","qcm-ch2-06","qcm-ch2-07","qcm-ch2-08","qcm-ch2-09","qcm-ch2-10","qcm-ch3-01","qcm-ch3-02","qcm-ch3-03","qcm-ch3-04","qcm-ch3-05","qcm-ch3-06","qcm-ch3-07","qcm-ch3-08","qcm-ch3-09","qcm-ch3-10","qcm-ch4-01","qcm-ch4-02","qcm-ch4-03","qcm-ch4-04","qcm-ch4-05","qcm-ch4-06","qcm-ch4-07","qcm-ch4-08","qcm-ch4-09","qcm-ch4-10","qcm-ch5-01","qcm-ch5-02","qcm-ch5-03","qcm-ch5-04","qcm-ch5-05","qcm-ch5-06","qcm-ch5-07","qcm-ch5-08","qcm-ch5-09","qcm-ch5-10"],"updated_at":"2026-12-07"},{"id":"thl-ing1","title":"Théorie des Langages — THL (ING1)","subtitle":"Révision Examen 2 (Sections 1 à 6) : Mots, Regex, Automates/Flex, Chomsky/PDA & Analyse LL(1)","path":"app.html?deck=thl-ing1","chapters_count":5,"flashcards_count":67,"qcm_count":56,"total_items":123,"item_ids":["fc-ch1-01","fc-ch1-02","fc-ch1-03","fc-ch1-04","fc-ch1-05","fc-ch1-06","fc-ch1-07","fc-ch1-08","fc-ch1-09","fc-ch1-10","fc-ch1-11","fc-ch2-01","fc-ch2-02","fc-ch2-03","fc-ch2-04","fc-ch2-05","fc-ch2-06","fc-ch2-07","fc-ch2-08","fc-ch2-09","fc-ch2-10","fc-ch2-11","fc-ch3-01","fc-ch3-02","fc-ch3-03","fc-ch3-04","fc-ch3-05","fc-ch3-06","fc-ch3-07","fc-ch3-08","fc-ch3-09","fc-ch3-10","fc-ch3-11","fc-ch3-12","fc-ch4-01","fc-ch4-02","fc-ch4-03","fc-ch4-04","fc-ch4-05","fc-ch4-06","fc-ch4-07","fc-ch4-08","fc-ch4-09","fc-ch4-10","fc-ch4-11","fc-ch4-12","fc-ch4-13","fc-ch4-14","fc-ch4-15","fc-ch4-16","fc-ch5-01","fc-ch5-02","fc-ch5-03","fc-ch5-04","fc-ch5-05","fc-ch5-06","fc-ch5-07","fc-ch5-08","fc-ch5-09","fc-ch5-10","fc-ch5-11","fc-ch5-12","fc-ch5-13","fc-ch5-14","fc-ch5-15","fc-ch5-16","fc-ch5-17","qcm-ch1-01","qcm-ch1-02","qcm-ch1-03","qcm-ch1-04","qcm-ch1-05","qcm-ch1-06","qcm-ch1-07","qcm-ch1-08","qcm-ch1-09","qcm-ch1-10","qcm-ch2-01","qcm-ch2-02","qcm-ch2-03","qcm-ch2-04","qcm-ch2-05","qcm-ch2-06","qcm-ch2-07","qcm-ch2-08","qcm-ch2-09","qcm-ch2-10","qcm-ch3-01","qcm-ch3-02","qcm-ch3-03","qcm-ch3-04","qcm-ch3-05","qcm-ch3-06","qcm-ch3-07","qcm-ch3-08","qcm-ch3-09","qcm-ch3-10","qcm-ch4-01","qcm-ch4-02","qcm-ch4-03","qcm-ch4-04","qcm-ch4-05","qcm-ch4-06","qcm-ch4-07","qcm-ch4-08","qcm-ch4-09","qcm-ch4-10","qcm-ch4-11","qcm-ch4-12","qcm-ch5-01","qcm-ch5-02","qcm-ch5-03","qcm-ch5-04","qcm-ch5-05","qcm-ch5-06","qcm-ch5-07","qcm-ch5-08","qcm-ch5-09","qcm-ch5-10","qcm-ch5-11","qcm-ch5-12","qcm-ch5-13","qcm-ch5-14"],"updated_at":"2026-12-07"}],"updated_at":"2026-12-09"};
     let COURSES = {"courses":[{"id":"anglais-toeic-test2-listening","title":"Anglais TOEIC — Vocabulaire Test 2","subtitle":"Official Test 2 Vocabulary Bank — Listening (Parts 1 à 4, 60 expressions)","updated_at":"2026-11-26","docs":[{"id":"vocabulaire-toeic-test2-listening","label":"Vocabulaire Officiel Test 2 (Listening)","category":"cours","filename":"Vocabulaire_TOEIC_Test2_Listening.pdf","path":"cours/anglais-toeic-test2-listening/Vocabulaire_TOEIC_Test2_Listening.pdf","size_kb":397,"updated_at":"2026-11-26"}]},{"id":"asm-ing1","title":"Assembleur x86-64 (ING1)","subtitle":"Architecture AT&T, Lecture GCC/Waldo, ABI System V, Pile, Syscalls & Chasse à la doc","updated_at":"2026-12-07","docs":[{"id":"condense-cours-asm","label":"Cours complet expliqué","category":"cours","filename":"Condense_Cours_ASM.pdf","path":"cours/asm-ing1/Condense_Cours_ASM.pdf","size_kb":776,"updated_at":"2026-12-07"}]},{"id":"cpxa-ing1","title":"CPXA — Complexité des Algorithmes (ING1)","subtitle":"Cours guidé Partie 1, Fiche Boucles, Corrections TDs 1, 2, 3, 5 & Lab interactif","updated_at":"2026-12-08","docs":[{"id":"cours-cpxa-partie1","label":"Cours complet guidé (Partie 1)","category":"cours","filename":"Cours_CPXA_Partie1.pdf","path":"cours/cpxa-ing1/Cours_CPXA_Partie1.pdf","size_kb":889,"updated_at":"2026-12-07"},{"id":"corrections-tds-cpxa-td1-2-3-5","label":"Corrections TDs 1, 2, 3 & 5","category":"guide","filename":"Corrections_TDs_CPXA_TD1_2_3_5.pdf","path":"cours/cpxa-ing1/Corrections_TDs_CPXA_TD1_2_3_5.pdf","size_kb":606,"updated_at":"2026-11-24"},{"id":"fiche-methode-boucles-cpxa","label":"Fiche Méthode — Compter les boucles","category":"guide","filename":"Fiche_Methode_Boucles_CPXA.pdf","path":"cours/cpxa-ing1/Fiche_Methode_Boucles_CPXA.pdf","size_kb":633,"updated_at":"2026-12-08"},{"id":"lab-interactif-cpxa","label":"Lab interactif — Visualiseur d'algorithmes","category":"guide","filename":"Lab_CPXA.html","path":"labs/cpxa-ing1/index.html","size_kb":162,"updated_at":"2026-12-08"}]},{"id":"mana-ing1","title":"MANA — Algèbre Matricielle & Analyse Numérique (ING1)","subtitle":"CM1 à CM4, TD1–TD2, Notebooks, Guide ES2 & TPs Python","updated_at":"2026-12-07","docs":[{"id":"condense-cours-mana","label":"Cours complet expliqué","category":"cours","filename":"Condense_Cours_MANA.pdf","path":"cours/mana-ing1/Condense_Cours_MANA.pdf","size_kb":768,"updated_at":"2026-11-25"},{"id":"guide-revision-es2-mana","label":"Guide Révision ES2","category":"guide","filename":"Guide_Revision_ES2_MANA.pdf","path":"cours/mana-ing1/Guide_Revision_ES2_MANA.pdf","size_kb":803,"updated_at":"2026-12-07"},{"id":"tp1-guide-corrige","label":"TP1","category":"tp","filename":"TP1_Guide_Corrige.pdf","path":"cours/mana-ing1/tps/TP1_Guide_Corrige.pdf","size_kb":676,"updated_at":"2026-11-25"},{"id":"tp2-guide-corrige","label":"TP2","category":"tp","filename":"TP2_Guide_Corrige.pdf","path":"cours/mana-ing1/tps/TP2_Guide_Corrige.pdf","size_kb":909,"updated_at":"2026-11-25"},{"id":"tp3-guide-corrige","label":"TP3","category":"tp","filename":"TP3_Guide_Corrige.pdf","path":"cours/mana-ing1/tps/TP3_Guide_Corrige.pdf","size_kb":737,"updated_at":"2026-11-25"},{"id":"tp4-guide-corrige","label":"TP4","category":"tp","filename":"TP4_Guide_Corrige.pdf","path":"cours/mana-ing1/tps/TP4_Guide_Corrige.pdf","size_kb":896,"updated_at":"2026-11-25"}]},{"id":"stats-ing1","title":"Statistiques (ING1)","subtitle":"Chapitres 1 à 5 — Lois usuelles, estimateurs, tests d'hypothèses & TPs Python","updated_at":"2026-11-25","docs":[{"id":"condense-cours-statistiques","label":"Cours complet (Ch. 1 à 5)","category":"cours","filename":"Condense_Cours_Statistiques.pdf","path":"cours/stats-ing1/Condense_Cours_Statistiques.pdf","size_kb":863,"updated_at":"2026-11-25"},{"id":"fiche-complete-de-statistiques-chapitres-1-a-4","label":"Fiche complète (Ch. 1 à 4)","category":"guide","filename":"Fiche_Complete_de_Statistiques_Chapitres_1_a_4.pdf","path":"cours/stats-ing1/Fiche_Complete_de_Statistiques_Chapitres_1_a_4.pdf","size_kb":419,"updated_at":"2026-11-22"},{"id":"tp1-guide-corrige","label":"TP1","category":"tp","filename":"TP1_Guide_Corrige.pdf","path":"cours/stats-ing1/tps/TP1_Guide_Corrige.pdf","size_kb":659,"updated_at":"2026-11-25"},{"id":"tp2-guide-corrige","label":"TP2","category":"tp","filename":"TP2_Guide_Corrige.pdf","path":"cours/stats-ing1/tps/TP2_Guide_Corrige.pdf","size_kb":814,"updated_at":"2026-11-25"},{"id":"tp3-guide-corrige","label":"TP3","category":"tp","filename":"TP3_Guide_Corrige.pdf","path":"cours/stats-ing1/tps/TP3_Guide_Corrige.pdf","size_kb":697,"updated_at":"2026-11-25"},{"id":"tp4-guide-corrige","label":"TP4","category":"tp","filename":"TP4_Guide_Corrige.pdf","path":"cours/stats-ing1/tps/TP4_Guide_Corrige.pdf","size_kb":628,"updated_at":"2026-11-25"},{"id":"tp5-guide-corrige","label":"TP5","category":"tp","filename":"TP5_Guide_Corrige.pdf","path":"cours/stats-ing1/tps/TP5_Guide_Corrige.pdf","size_kb":1035,"updated_at":"2026-11-25"}]},{"id":"systeme-ing1","title":"Système d'Exploitation (ING1)","subtitle":"Introduction, Processus & ELF, Mémoire Virtuelle, Scheduling et Filesystems","updated_at":"2026-12-07","docs":[{"id":"cours-complet-systeme","label":"Cours complet (Ch. 1 à 5)","category":"cours","filename":"Cours_Complet_Systeme.pdf","path":"cours/systeme-ing1/Cours_Complet_Systeme.pdf","size_kb":2886,"updated_at":"2026-12-07"},{"id":"cours-1-introduction","label":"Ch. 1 — Introduction","category":"cours","filename":"Cours_1_Introduction.pdf","path":"cours/systeme-ing1/Cours_1_Introduction.pdf","size_kb":548,"updated_at":"2026-11-24"},{"id":"cours-2-process","label":"Ch. 2 — Processus & ELF","category":"cours","filename":"Cours_2_Process.pdf","path":"cours/systeme-ing1/Cours_2_Process.pdf","size_kb":534,"updated_at":"2026-11-24"},{"id":"cours-3-memory-management","label":"Ch. 3 — Mémoire Virtuelle","category":"cours","filename":"Cours_3_Memory_Management.pdf","path":"cours/systeme-ing1/Cours_3_Memory_Management.pdf","size_kb":666,"updated_at":"2026-11-24"},{"id":"cours-4-scheduling","label":"Ch. 4 — Scheduling","category":"cours","filename":"Cours_4_Scheduling.pdf","path":"cours/systeme-ing1/Cours_4_Scheduling.pdf","size_kb":466,"updated_at":"2026-11-24"},{"id":"cours-5-filesystems","label":"Ch. 5 — Filesystems","category":"cours","filename":"Cours_5_Filesystems.pdf","path":"cours/systeme-ing1/Cours_5_Filesystems.pdf","size_kb":536,"updated_at":"2026-11-24"}]},{"id":"thl-ing1","title":"Théorie des Langages — THL (ING1)","subtitle":"Mots, expressions régulières, automates finis (DFA/NFA), Flex & grammaires","updated_at":"2026-11-25","docs":[{"id":"condense-cours-thl","label":"Cours complet expliqué","category":"cours","filename":"Condense_Cours_THL.pdf","path":"cours/thl-ing1/Condense_Cours_THL.pdf","size_kb":809,"updated_at":"2026-11-25"}]}],"updated_at":"2026-12-08"};
+    let EPITA_STATIC = {"items":[]};
     let ACTIVE_FILTER = "all";
+    let ACTIVE_SUBJECT_ID = null;
     const THEME_KEY = "study_trainer_theme";
 
     const ICON_DOC = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>`;
     const ICON_NB = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>`;
-    const ICON_ARROW = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>`;
+    const ICON_LAB = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v6.5L4.5 18a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 9.5V3"/></svg>`;
+    const ICON_EXAM = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>`;
+    const ICON_ARROW = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>`;
+    const ICON_BACK = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>`;
+    const ICON_LOCK = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`;
+    const ICON_CHEVRON = `<svg class="ms-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>`;
 
     const ICONS = {
       cpu: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v5M15 1v5M9 18v5M15 18v5M1 9h5M1 15h5M18 9h5M18 15h5"/></svg>`,
@@ -493,7 +608,6 @@
       book: `<svg class="banner-pattern" viewBox="0 0 160 100" fill="none" stroke="white" stroke-width="2"><rect x="28" y="14" width="104" height="72" rx="8"/><line x1="80" y1="14" x2="80" y2="86"/><line x1="42" y1="34" x2="68" y2="34"/><line x1="42" y1="48" x2="68" y2="48"/><line x1="92" y1="34" x2="118" y2="34"/><line x1="92" y1="48" x2="118" y2="48"/></svg>`
     };
 
-    /* Editorial-harmonized palettes for Mix A+ */
     const PALETTES = {
       orange:  { ink: "#b84214", inkDark: "#fb923c", grad1: "#b84214", grad2: "#df6324" },
       indigo:  { ink: "#34318e", inkDark: "#818cf8", grad1: "#34318e", grad2: "#504bc0" },
@@ -520,38 +634,27 @@
     function inferVisualMeta(subj) {
       const hay = ((subj.id || "") + " " + (subj.title || "")).toLowerCase();
       let def = { code: "", pole: "Autres matières", icon: "book", color: "indigo" };
-
-      if (/\b(asm|assembleur|x86|archi|microproc)/.test(hay)) {
-        def = { code: "ASM", pole: "Système et bas niveau", icon: "cpu", color: "orange" };
-      } else if (/\b(sys|system|système|os\b|kernel|posix)/.test(hay)) {
-        def = { code: "SYS", pole: "Système et bas niveau", icon: "layers", color: "indigo" };
-      } else if (/\b(stat|proba|pbs)/.test(hay)) {
-        def = { code: "STATS", pole: "Maths et modélisation", icon: "bell", color: "emerald" };
-      } else if (/\b(mana|algebr|algèbr|matric|analyse|math)/.test(hay)) {
-        def = { code: "MANA", pole: "Maths et modélisation", icon: "matrix", color: "sky" };
-      } else if (/\b(cpxa|complex|algo)/.test(hay)) {
-        def = { code: "CPXA", pole: "Algorithmique et théorie", icon: "growth", color: "violet" };
-      } else if (/\b(thl|langage|automat|grammair|compil|logique)/.test(hay)) {
-        def = { code: "THL", pole: "Algorithmique et théorie", icon: "automaton", color: "pink" };
-      } else if (/\b(toeic|anglais|english|langue)/.test(hay)) {
-        def = { code: "TOEIC", pole: "Langues", icon: "audio", color: "amber" };
-      } else if (/\b(reseau|réseau|net\b|tcp|secu|sécu|crypto)/.test(hay)) {
-        def = { code: "NET", pole: "Réseau et sécurité", icon: "network", color: "teal" };
-      } else if (/\b(cpp|c\+\+|java|python|sql|bdd|prog|dev|web)/.test(hay)) {
-        def = { code: "DEV", pole: "Développement et données", icon: "code", color: "rose" };
-      } else {
+      if (/\b(asm|assembleur|x86|archi|microproc)/.test(hay)) def = { code: "ASM", pole: "Système et bas niveau", icon: "cpu", color: "orange" };
+      else if (/\b(sys|system|système|os\b|kernel|posix)/.test(hay)) def = { code: "SYS", pole: "Système et bas niveau", icon: "layers", color: "indigo" };
+      else if (/\b(stat|proba|pbs)/.test(hay)) def = { code: "STATS", pole: "Maths et modélisation", icon: "bell", color: "emerald" };
+      else if (/\b(mana|algebr|algèbr|matric|analyse|math)/.test(hay)) def = { code: "MANA", pole: "Maths et modélisation", icon: "matrix", color: "sky" };
+      else if (/\b(cpxa|complex|algo)/.test(hay)) def = { code: "CPXA", pole: "Algorithmique et théorie", icon: "growth", color: "violet" };
+      else if (/\b(thl|langage|automat|grammair|compil|logique)/.test(hay)) def = { code: "THL", pole: "Algorithmique et théorie", icon: "automaton", color: "pink" };
+      else if (/\b(toeic|anglais|english|langue)/.test(hay)) def = { code: "TOEIC", pole: "Langues", icon: "audio", color: "amber" };
+      else if (/\b(reseau|réseau|net\b|tcp|secu|sécu|crypto)/.test(hay)) def = { code: "NET", pole: "Réseau et sécurité", icon: "network", color: "teal" };
+      else if (/\b(cpp|c\+\+|java|python|sql|bdd|prog|dev|web)/.test(hay)) def = { code: "DEV", pole: "Développement et données", icon: "code", color: "rose" };
+      else {
         const keys = Object.keys(PALETTES);
-        let h = 0;
-        for (let i = 0; i < hay.length; i++) h = (h * 31 + hay.charCodeAt(i)) >>> 0;
+        let h = 0; for (let i = 0; i < hay.length; i++) h = (h * 31 + hay.charCodeAt(i)) >>> 0;
         def.color = keys[h % keys.length];
         def.code = (subj.id || "MAT").split("-")[0].slice(0, 5).toUpperCase();
       }
-
-      const code = subj.code || def.code;
-      const pole = subj.pole || def.pole;
-      const icon = ICONS[subj.icon] ? subj.icon : def.icon;
-      const palette = PALETTES[subj.color] || PALETTES[def.color] || PALETTES.indigo;
-      return { code, pole, icon, palette };
+      return {
+        code: subj.code || def.code,
+        pole: subj.pole || def.pole,
+        icon: ICONS[subj.icon] ? subj.icon : def.icon,
+        palette: PALETTES[subj.color] || PALETTES[def.color] || PALETTES.indigo
+      };
     }
 
     function subjectStyleVars(palette) {
@@ -565,7 +668,7 @@
       el.textContent = msg;
       el.classList.add("show");
       clearTimeout(el._t);
-      el._t = setTimeout(() => el.classList.remove("show"), 2200);
+      el._t = setTimeout(() => el.classList.remove("show"), 2400);
     }
 
     function applyTheme(t) {
@@ -585,14 +688,17 @@
     function formatShortDate(iso) {
       if (!iso || typeof iso !== "string") return "";
       const parts = iso.split("-");
-      if (parts.length !== 3) return iso;
-      return `${parts[2]}/${parts[1]}`;
+      return parts.length === 3 ? `${parts[2]}/${parts[1]}` : iso;
     }
 
     function formatSize(kb) {
       if (!kb || kb <= 0) return "";
       if (kb >= 1024) return (kb / 1024).toFixed(1).replace(".", ",") + " Mo";
       return Math.round(kb) + " Ko";
+    }
+
+    function isLabDoc(doc) {
+      return String(doc.path || "").includes("labs/") || String(doc.filename || "").toLowerCase().endsWith(".html");
     }
 
     function readDeckProgress(deck) {
@@ -619,16 +725,9 @@
       const map = new Map();
       (HUB.decks || []).forEach(deck => {
         map.set(deck.id, {
-          id: deck.id,
-          title: deck.title || deck.id,
-          subtitle: deck.subtitle || "",
-          updated_at: deck.updated_at || "",
-          pole: deck.pole || "",
-          code: deck.code || "",
-          icon: deck.icon || "",
-          color: deck.color || "",
-          deck,
-          docs: []
+          id: deck.id, title: deck.title || deck.id, subtitle: deck.subtitle || "",
+          updated_at: deck.updated_at || "", pole: deck.pole || "", code: deck.code || "",
+          icon: deck.icon || "", color: deck.color || "", deck, docs: []
         });
       });
       ((COURSES && COURSES.courses) || []).forEach(course => {
@@ -641,159 +740,219 @@
           if (course.code) existing.code = course.code;
           if (course.icon) existing.icon = course.icon;
           if (course.color) existing.color = course.color;
-          if (course.updated_at && course.updated_at > (existing.updated_at || "")) {
-            existing.updated_at = course.updated_at;
-          }
+          if (course.updated_at && course.updated_at > (existing.updated_at || "")) existing.updated_at = course.updated_at;
         } else {
           map.set(course.id, {
-            id: course.id,
-            title: course.title || course.id,
-            subtitle: course.subtitle || "",
-            updated_at: course.updated_at || "",
-            pole: course.pole || "",
-            code: course.code || "",
-            icon: course.icon || "",
-            color: course.color || "",
-            deck: null,
-            docs
+            id: course.id, title: course.title || course.id, subtitle: course.subtitle || "",
+            updated_at: course.updated_at || "", pole: course.pole || "", code: course.code || "",
+            icon: course.icon || "", color: course.color || "", deck: null, docs
           });
         }
       });
       return Array.from(map.values()).sort((a, b) => a.title.localeCompare(b.title, "fr", { sensitivity: "base" }));
     }
 
-    function categorizeDocs(docs) {
-      const cours = docs.filter(d => (d.category || "cours") === "cours");
-      const guides = docs.filter(d => d.category === "guide");
-      const tps = docs.filter(d => d.category === "tp");
-      return { cours, guides, tps };
+    function categorizePersoDocs(docs) {
+      const labs = docs.filter(isLabDoc);
+      const cours = docs.filter(d => !isLabDoc(d) && (d.category || "cours") === "cours");
+      const guides = docs.filter(d => !isLabDoc(d) && d.category === "guide");
+      const tps = docs.filter(d => !isLabDoc(d) && d.category === "tp");
+      return { cours, guides, tps, labs };
     }
 
-    function renderDocRow(doc) {
+    // --- Shared Local Private Docs Store (IndexedDB) + Static Private Repo Support ---
+    const LOCAL_DOCS_DB = "study_trainer_local_docs_v1";
+    const LOCAL_DOCS_STORE = "docs";
+    let LOCAL_DOCS_ALL = [];
+    let LOCAL_DOCS_BY_SUBJECT = new Map();
+
+    function getStaticEpitaDocs() {
+      const items = (EPITA_STATIC && Array.isArray(EPITA_STATIC.items)) ? EPITA_STATIC.items : [];
+      return items.map(it => ({
+        id: it.id || `${it.subject_id}::${it.category || "prof"}::${it.name}`,
+        subjectId: it.subject_id,
+        category: it.category === "past-exam" ? "past-exam" : "prof",
+        type: it.type || (String(it.name || "").toLowerCase().endsWith(".ipynb") ? "ipynb" : "pdf"),
+        label: it.label || it.name,
+        name: it.name,
+        relPath: it.path,
+        size: it.size || 0,
+        isStatic: true
+      }));
+    }
+
+    function getMergedEpitaDocsAll() {
+      const byId = new Map();
+      getStaticEpitaDocs().forEach(rec => byId.set(rec.id, rec));
+      LOCAL_DOCS_ALL.forEach(rec => byId.set(rec.id, rec));
+      return Array.from(byId.values()).sort((a, b) => (a.name || "").localeCompare(b.name || "", "fr", { numeric: true, sensitivity: "base" }));
+    }
+
+    function getEpitaDocsForSubject(subjectId) {
+      return getMergedEpitaDocsAll().filter(r => r.subjectId === subjectId);
+    }
+
+    function updateEpitaBadge() {
+      const total = getMergedEpitaDocsAll().length;
+      const badge = document.getElementById("local-docs-count");
+      if (badge) {
+        badge.textContent = String(total);
+        badge.style.display = total > 0 ? "inline-block" : "none";
+      }
+    }
+
+    function openLocalDocsDB() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) return reject(new Error("IndexedDB indisponible"));
+        const req = indexedDB.open(LOCAL_DOCS_DB, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(LOCAL_DOCS_STORE)) {
+            const store = db.createObjectStore(LOCAL_DOCS_STORE, { keyPath: "id" });
+            store.createIndex("subjectId", "subjectId", { unique: false });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function loadAllLocalDocs() {
+      try {
+        const db = await openLocalDocsDB();
+        LOCAL_DOCS_ALL = await new Promise((resolve, reject) => {
+          const tx = db.transaction(LOCAL_DOCS_STORE, "readonly");
+          const req = tx.objectStore(LOCAL_DOCS_STORE).getAll();
+          req.onsuccess = () => resolve(req.result || []);
+          req.onerror = () => reject(req.error);
+        });
+      } catch (e) {
+        LOCAL_DOCS_ALL = [];
+      }
+      LOCAL_DOCS_BY_SUBJECT = new Map();
+      LOCAL_DOCS_ALL.sort((a, b) => (a.name || "").localeCompare(b.name || "", "fr", { numeric: true, sensitivity: "base" }));
+      LOCAL_DOCS_ALL.forEach(rec => {
+        if (!LOCAL_DOCS_BY_SUBJECT.has(rec.subjectId)) LOCAL_DOCS_BY_SUBJECT.set(rec.subjectId, []);
+        LOCAL_DOCS_BY_SUBJECT.get(rec.subjectId).push(rec);
+      });
+      updateEpitaBadge();
+    }
+
+    async function saveLocalDocRecords(records) {
+      const db = await openLocalDocsDB();
+      await new Promise((resolve, reject) => {
+        const tx = db.transaction(LOCAL_DOCS_STORE, "readwrite");
+        const store = tx.objectStore(LOCAL_DOCS_STORE);
+        records.forEach(r => store.put(r));
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    async function deleteLocalDocById(docId) {
+      const db = await openLocalDocsDB();
+      await new Promise((resolve, reject) => {
+        const tx = db.transaction(LOCAL_DOCS_STORE, "readwrite");
+        tx.objectStore(LOCAL_DOCS_STORE).delete(docId);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    async function clearAllLocalDocs() {
+      const db = await openLocalDocsDB();
+      await new Promise((resolve, reject) => {
+        const tx = db.transaction(LOCAL_DOCS_STORE, "readwrite");
+        tx.objectStore(LOCAL_DOCS_STORE).clear();
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    // --- Renderers (Home Grid + V2 Moodle Course Page) ---
+    function renderPersoDocRow(doc) {
+      const lab = isLabDoc(doc);
       const cat = doc.category || "cours";
-      const tag = cat === "guide" ? `<span class="doc-tag">Guide</span>` : "";
-      const metaParts = [formatSize(doc.size_kb), formatShortDate(doc.updated_at)].filter(Boolean);
+      const iconCls = lab ? "lab" : "";
+      const ico = lab ? ICON_LAB : ICON_DOC;
+      const tagLabel = lab ? "Lab interactif" : (cat === "guide" ? "Guide" : (cat === "tp" ? "TP corrigé" : "Cours"));
+      const tag = `<span class="doc-tag ${lab ? "lab" : ""}">${tagLabel}</span>`;
+      const meta = [formatSize(doc.size_kb), formatShortDate(doc.updated_at)].filter(Boolean).join(" · ");
       return `
-        <a class="doc-link" href="${safeHref(doc.path)}" target="_blank" rel="noopener">
-          <span class="doc-name">${ICON_DOC}<span class="doc-text">${escapeHtml(doc.label || doc.filename)}</span>${tag}</span>
-          <span class="doc-meta">${escapeHtml(metaParts.join(" · "))}</span>
+        <a class="doc-row" href="${safeHref(doc.path)}" target="_blank" rel="noopener">
+          <span class="doc-row-main">
+            <span class="doc-icon ${iconCls}">${ico}</span>
+            <span class="doc-row-text">
+              <span class="doc-row-title">${escapeHtml(doc.label || doc.filename)}</span>
+              <span class="doc-row-sub">${escapeHtml(doc.filename || "")}</span>
+            </span>
+          </span>
+          <span class="doc-row-right">${tag}<span class="doc-meta">${escapeHtml(meta)}</span></span>
         </a>`;
     }
 
-    function renderDocsSection(subj, filter) {
-      const { cours, guides, tps } = categorizeDocs(subj.docs || []);
-      let html = "";
+    function renderEpitaDocRow(rec, subj) {
+      const isNb = rec.type === "ipynb";
+      const isExam = rec.category === "past-exam";
+      const iconCls = isNb ? "nb" : (isExam ? "exam" : "");
+      const ico = isNb ? ICON_NB : (isExam ? ICON_EXAM : ICON_DOC);
+      const sz = formatSize(Math.max(1, Math.round((rec.size || 0) / 1024)));
+      const tagLabel = isNb ? "Notebook" : (isExam ? "Past-Exam" : "Cours prof");
+      const tag = `<span class="doc-tag ${isExam ? "exam" : ""}">${tagLabel}</span>`;
+      const disp = rec.label || rec.name;
 
-      const showCours = (filter === "all" || filter === "cours") && cours.length > 0;
-      const showGuides = (filter === "all" || filter === "cours" || filter === "tps") && guides.length > 0;
-      const showTps = (filter === "all" || filter === "tps") && tps.length > 0;
-
-      if (showCours || (showGuides && filter !== "tps")) {
-        const primaryCours = cours.length > 2 ? cours.slice(0, 1) : cours;
-        const extraCours = cours.length > 2 ? cours.slice(1) : [];
-        const rows = [];
-        if (showCours) primaryCours.forEach(d => rows.push(renderDocRow(d)));
-        if (showGuides && filter !== "tps") guides.forEach(d => rows.push(renderDocRow(d)));
-
-        let extraHtml = "";
-        if (showCours && extraCours.length > 0) {
-          extraHtml = `
-            <details class="sub-docs">
-              <summary>Autres chapitres (${extraCours.length})</summary>
-              <div class="doc-list">${extraCours.map(renderDocRow).join("")}</div>
-            </details>`;
-        }
-        if (rows.length || extraHtml) {
-          html += `
-            <div class="section-block">
-              <span class="section-label">Supports</span>
-              <div class="doc-list">${rows.join("")}</div>
-              ${extraHtml}
-            </div>`;
-        }
+      let href = "#";
+      let attrs = `class="doc-row local-pdf-open" data-localid="${escapeHtml(rec.id)}"`;
+      if (rec.isStatic) {
+        const staticPath = rec.relPath.startsWith("epita/") ? rec.relPath : ("epita/" + rec.relPath);
+        href = safeHref(staticPath);
+        attrs = `class="doc-row" target="_blank" rel="noopener"`;
+      } else if (subj && subj.deck && !isExam) {
+        href = `${subj.deck.path}&docs=1&doc=${encodeURIComponent(rec.id)}`;
+        attrs = `class="doc-row"`;
       }
 
-      if (filter === "tps" && showGuides) {
-        html += `
-          <div class="section-block">
-            <span class="section-label">Guides et corrections</span>
-            <div class="doc-list">${guides.map(renderDocRow).join("")}</div>
-          </div>`;
-      }
-
-      if (showTps) {
-        html += `
-          <div class="section-block">
-            <span class="section-label">TPs corrigés (${tps.length})</span>
-            <div class="chip-row">
-              ${tps.map(d => `<a class="chip-link" href="${safeHref(d.path)}" target="_blank" rel="noopener">${escapeHtml(d.label || d.filename)}</a>`).join("")}
-            </div>
-          </div>`;
-      }
-
-      const locDocs = LOCAL_DOCS_BY_SUBJECT.get(subj.id) || [];
-      const profDocs = locDocs.filter(r => (r.category || "prof") !== "past-exam");
-      const examDocs = locDocs.filter(r => r.category === "past-exam");
-
-      const renderLocalList = (list) => list.map(rec => {
-        const isNb = rec.type === "ipynb";
-        const isExam = rec.category === "past-exam";
-        const ico = isNb ? ICON_NB : ICON_DOC;
-        const sz = formatSize(Math.max(1, Math.round((rec.size || 0) / 1024)));
-        const tag = `<span class="doc-tag ${isExam ? "exam" : ""}">${isNb ? "ipynb" : (isExam ? "annale" : "prof")}</span>`;
-        const disp = rec.label || rec.name;
-        if (subj.deck && !isExam) {
-          const href = `${subj.deck.path}&docs=1&doc=${encodeURIComponent(rec.id)}`;
-          return `<a class="doc-link" href="${escapeHtml(href)}"><span class="doc-name">${ico}<span class="doc-text">${escapeHtml(disp)}</span>${tag}</span><span class="doc-meta">${escapeHtml(sz)}</span></a>`;
-        }
-        return `<a class="doc-link local-pdf-open" href="#" data-localid="${escapeHtml(rec.id)}"><span class="doc-name">${ico}<span class="doc-text">${escapeHtml(disp)}</span>${tag}</span><span class="doc-meta">${escapeHtml(sz)}</span></a>`;
-      }).join("");
-
-      if (profDocs.length && (filter === "all" || filter === "cours")) {
-        html += `
-          <div class="section-block">
-            <details class="sub-docs">
-              <summary>Cours du prof (${profDocs.length})</summary>
-              <div class="doc-list">${renderLocalList(profDocs)}</div>
-            </details>
-          </div>`;
-      }
-
-      if (examDocs.length && (filter === "all" || filter === "exams")) {
-        const openAttr = filter === "exams" ? " open" : "";
-        html += `
-          <div class="section-block">
-            <details class="sub-docs"${openAttr}>
-              <summary>Past-Exams (${examDocs.length})</summary>
-              <div class="doc-list">${renderLocalList(examDocs)}</div>
-            </details>
-          </div>`;
-      }
-
-      return html;
+      return `
+        <a href="${escapeHtml(href)}" ${attrs}>
+          <span class="doc-row-main">
+            <span class="doc-icon ${iconCls}">${ico}</span>
+            <span class="doc-row-text">
+              <span class="doc-row-title">${escapeHtml(disp)}</span>
+              <span class="doc-row-sub">${escapeHtml(rec.name)}</span>
+            </span>
+          </span>
+          <span class="doc-row-right">${tag}<span class="doc-meta">${escapeHtml(sz)}</span></span>
+        </a>`;
     }
 
-    function renderQuizFooter(subj, filter) {
-      if (!subj.deck || (filter !== "all" && filter !== "quiz")) return "";
-      const d = subj.deck;
-      const st = readDeckProgress(d);
-      const pct = st.total ? Math.round((st.mastered / st.total) * 100) : 0;
+    function renderEpitaEmptyBox(hasAnyLoadedGlobally) {
+      if (hasAnyLoadedGlobally) {
+        return `
+          <div class="epita-empty">
+            <p>Aucun support EPITA indexé pour cette matière.</p>
+            <span class="hint">Tu peux ajouter des PDF manuellement via « Pack EPITA » en haut à droite.</span>
+          </div>`;
+      }
       return `
-        <div class="card-footer">
-          <div class="quiz-meta">
-            <span>${d.qcm_count} QCM · ${d.flashcards_count} cartes · ${d.chapters_count} chap.</span>
-            <span>${pct}%</span>
-          </div>
-          <div class="track"><div class="fill" style="width:${pct}%;"></div></div>
-          <a class="btn btn-primary btn-block" href="${escapeHtml(d.path)}"><span>S'entraîner</span>${ICON_ARROW}</a>
+        <div class="epita-empty">
+          <p><strong>Supports officiels EPITA non chargés</strong></p>
+          <span class="hint">Pour respecter les droits d'auteur, les slides profs et Past-Exams ne sont pas sur le dépôt public. Importe le Pack .zip ou synchronise le repo privé.</span>
+          <button class="btn btn-primary btn-sm js-open-local-modal">Importer Pack .zip ou Repo privé</button>
         </div>`;
     }
 
-    function renderCard(s, meta) {
+    function renderHomeCard(s, meta) {
       const vars = subjectStyleVars(meta.palette);
+      const epitaDocs = getEpitaDocsForSubject(s.id);
+      const persoCount = (s.docs || []).length;
+      const epitaCount = epitaDocs.length;
+      const totalEpitaGlobal = getMergedEpitaDocsAll().length;
+
       let badge = "";
-      if (s.deck && (ACTIVE_FILTER === "all" || ACTIVE_FILTER === "quiz")) {
+      let pct = 0;
+      if (s.deck) {
         const st = readDeckProgress(s.deck);
+        pct = st.total ? Math.round((st.mastered / st.total) * 100) : 0;
         badge = st.due > 0
           ? `<span class="banner-meta">${st.due} à réviser</span>`
           : `<span class="banner-meta ok">À jour</span>`;
@@ -801,10 +960,40 @@
         badge = `<span class="banner-meta">MAJ ${escapeHtml(formatShortDate(s.updated_at))}</span>`;
       }
 
-      const docsHtml = renderDocsSection(s, ACTIVE_FILTER);
-      const quizHtml = renderQuizFooter(s, ACTIVE_FILTER);
+      if (ACTIVE_FILTER === "quiz" && s.deck) {
+        const d = s.deck;
+        return `
+          <article class="subject-card" data-open-subject="${escapeHtml(s.id)}" tabindex="0" role="button" aria-label="Ouvrir ${escapeHtml(s.title)}" style="${vars}">
+            <div>
+              <div class="card-banner">
+                ${PATTERNS[meta.icon] || PATTERNS.book}
+                <div class="banner-top">
+                  <span class="banner-code">${ICONS[meta.icon] || ICONS.book}${escapeHtml(meta.code)}</span>
+                  ${badge}
+                </div>
+                <h3 class="banner-title">${escapeHtml(s.title)}</h3>
+              </div>
+              <div class="card-body">
+                ${s.subtitle ? `<p class="card-sub">${escapeHtml(s.subtitle)}</p>` : ""}
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="quiz-meta">
+                <span>${d.qcm_count} QCM · ${d.flashcards_count} cartes · ${d.chapters_count} chap.</span>
+                <span>${pct}%</span>
+              </div>
+              <div class="track"><div class="fill" style="width:${pct}%;"></div></div>
+              <a class="btn btn-primary btn-block js-stop-prop" href="${escapeHtml(d.path)}"><span>S'entraîner</span>${ICON_ARROW}</a>
+            </div>
+          </article>`;
+      }
+
+      const epitaPill = epitaCount > 0
+        ? `<span class="foot-pill epita">${epitaCount} EPITA</span>`
+        : (totalEpitaGlobal === 0 ? `<span class="foot-pill">EPITA privé</span>` : "");
+
       return `
-        <article class="subject-card" style="${vars}">
+        <article class="subject-card" data-open-subject="${escapeHtml(s.id)}" tabindex="0" role="button" aria-label="Ouvrir ${escapeHtml(s.title)}" style="${vars}">
           <div>
             <div class="card-banner">
               ${PATTERNS[meta.icon] || PATTERNS.book}
@@ -816,52 +1005,39 @@
             </div>
             <div class="card-body">
               ${s.subtitle ? `<p class="card-sub">${escapeHtml(s.subtitle)}</p>` : ""}
-              ${docsHtml}
             </div>
           </div>
-          ${quizHtml}
+          <div>
+            <div class="card-foot-compact">
+              <div class="foot-pills">
+                <span class="foot-pill">${persoCount} Perso</span>
+                ${epitaPill}
+              </div>
+              <span class="open-cue">Ouvrir ${ICON_ARROW}</span>
+            </div>
+            ${s.deck ? `<div class="card-progress-slim"><div class="fill" style="width:${pct}%;"></div></div>` : ""}
+          </div>
         </article>`;
-    }
-
-    function updateFilterCounts(subjects) {
-      const cntAll = subjects.length;
-      const cntCours = subjects.filter(s => (s.docs || []).some(d => (d.category || "cours") === "cours" || d.category === "guide")).length;
-      const cntTps = subjects.filter(s => (s.docs || []).some(d => d.category === "tp" || d.category === "guide")).length;
-      const cntExams = subjects.filter(s => (LOCAL_DOCS_BY_SUBJECT.get(s.id) || []).some(r => r.category === "past-exam")).length;
-      const cntQuiz = subjects.filter(s => Boolean(s.deck)).length;
-      document.getElementById("cnt-all").textContent = cntAll;
-      document.getElementById("cnt-cours").textContent = cntCours;
-      document.getElementById("cnt-tps").textContent = cntTps;
-      document.getElementById("cnt-exams").textContent = cntExams;
-      document.getElementById("cnt-quiz").textContent = cntQuiz;
     }
 
     function renderGrid(query = "") {
       const q = query.trim().toLowerCase();
       const allSubjects = buildUnifiedSubjects();
-      updateFilterCounts(allSubjects);
+      document.getElementById("cnt-all").textContent = allSubjects.length;
+      document.getElementById("cnt-quiz").textContent = allSubjects.filter(s => Boolean(s.deck)).length;
 
       const enriched = allSubjects.map(s => ({ subj: s, meta: inferVisualMeta(s) }));
       const filtered = enriched.filter(({ subj: s, meta }) => {
-        if (ACTIVE_FILTER === "cours" && !(s.docs || []).some(d => (d.category || "cours") === "cours" || d.category === "guide")) return false;
-        if (ACTIVE_FILTER === "tps" && !(s.docs || []).some(d => d.category === "tp" || d.category === "guide")) return false;
-        if (ACTIVE_FILTER === "exams" && !(LOCAL_DOCS_BY_SUBJECT.get(s.id) || []).some(r => r.category === "past-exam")) return false;
         if (ACTIVE_FILTER === "quiz" && !s.deck) return false;
         if (!q) return true;
         const hubText = (s.docs || []).map(d => (d.label || "") + " " + (d.filename || "")).join(" ");
-        const locText = (LOCAL_DOCS_BY_SUBJECT.get(s.id) || []).map(r => (r.label || "") + " " + (r.name || "")).join(" ");
-        return (s.title + " " + s.subtitle + " " + meta.code + " " + meta.pole + " " + hubText + " " + locText).toLowerCase().includes(q);
+        const epitaText = getEpitaDocsForSubject(s.id).map(r => (r.label || "") + " " + (r.name || "")).join(" ");
+        return (s.title + " " + s.subtitle + " " + meta.code + " " + meta.pole + " " + hubText + " " + epitaText).toLowerCase().includes(q);
       });
 
       const root = document.getElementById("subject-grid");
       if (!filtered.length) {
-        if (ACTIVE_FILTER === "exams" && !q) {
-          root.innerHTML = `<div class="empty-state"><p style="margin:0 0 12px;">Aucun Past-Exam importé localement pour le moment</p><button class="btn btn-primary" id="btn-empty-import">Importer un Pack .zip ou synchroniser le repo privé</button></div>`;
-          const eb = document.getElementById("btn-empty-import");
-          if (eb) eb.addEventListener("click", () => { renderLocalDocsModal(); document.getElementById("modal-local-docs").classList.add("open"); });
-          return;
-        }
-        root.innerHTML = `<div class="empty-state">Aucune ressource ne correspond à ce filtre ou cette recherche</div>`;
+        root.innerHTML = `<div class="empty-state">Aucune matière ou ressource ne correspond à cette recherche.</div>`;
         return;
       }
 
@@ -873,8 +1049,7 @@
       });
 
       const poleNames = Array.from(byPole.keys()).sort((a, b) => {
-        const ia = POLE_PRIORITY.indexOf(a);
-        const ib = POLE_PRIORITY.indexOf(b);
+        const ia = POLE_PRIORITY.indexOf(a), ib = POLE_PRIORITY.indexOf(b);
         if (ia !== -1 && ib !== -1) return ia - ib;
         if (ia !== -1) return -1;
         if (ib !== -1) return 1;
@@ -894,12 +1069,178 @@
               <span class="pole-count">${items.length} matière${items.length > 1 ? "s" : ""}</span>
             </div>
             <div class="grid">
-              ${items.map(({ subj, meta }) => renderCard(subj, meta)).join("")}
+              ${items.map(({ subj, meta }) => renderHomeCard(subj, meta)).join("")}
             </div>
           </section>`;
       }).join("");
     }
 
+    function renderCoursePage(subj, meta, allSubjects) {
+      const vars = subjectStyleVars(meta.palette);
+      const { cours, guides, tps, labs } = categorizePersoDocs(subj.docs || []);
+      const epitaDocs = getEpitaDocsForSubject(subj.id);
+      const profDocs = epitaDocs.filter(r => r.category !== "past-exam");
+      const examDocs = epitaDocs.filter(r => r.category === "past-exam");
+      const hasAnyGlobal = getMergedEpitaDocsAll().length > 0;
+
+      let quizHtml = "";
+      let heroBadge = "";
+      if (subj.deck) {
+        const d = subj.deck;
+        const st = readDeckProgress(d);
+        const pct = st.total ? Math.round((st.mastered / st.total) * 100) : 0;
+        heroBadge = st.due > 0
+          ? `<span class="banner-meta">${st.due} à réviser</span>`
+          : `<span class="banner-meta ok">À jour</span>`;
+        quizHtml = `
+          <div id="sec-quiz" class="quiz-banner" style="${vars}">
+            <div class="quiz-banner-info">
+              <div class="quiz-banner-title">QCM &amp; Flashcards adaptatives</div>
+              <div class="quiz-banner-sub">${d.qcm_count} QCM · ${d.flashcards_count} cartes · ${d.chapters_count} chap. · ${pct}% maîtrisé</div>
+              <div class="track"><div class="fill" style="width:${pct}%;"></div></div>
+            </div>
+            <a class="btn btn-primary" href="${escapeHtml(d.path)}"><span>S'entraîner</span>${ICON_ARROW}</a>
+          </div>`;
+      } else if (subj.updated_at) {
+        heroBadge = `<span class="banner-meta">MAJ ${escapeHtml(formatShortDate(subj.updated_at))}</span>`;
+      }
+
+      let persoBody = "";
+      if (cours.length) {
+        persoBody += `<div class="sub-heading"><span>Cours synthétiques</span><span>${cours.length}</span></div>`;
+        persoBody += `<div class="doc-list">${cours.map(renderPersoDocRow).join("")}</div>`;
+      }
+      if (labs.length || guides.length) {
+        persoBody += `<div class="sub-heading"><span>Guides, fiches &amp; labs interactifs</span><span>${labs.length + guides.length}</span></div>`;
+        persoBody += `<div class="doc-list">${[...labs, ...guides].map(renderPersoDocRow).join("")}</div>`;
+      }
+      if (tps.length) {
+        persoBody += `<div class="sub-heading"><span>TPs corrigés</span><span>${tps.length}</span></div>`;
+        persoBody += `<div class="chip-row">${tps.map(d => `<a class="chip-link" href="${safeHref(d.path)}" target="_blank" rel="noopener">${ICON_DOC}<span>${escapeHtml(d.label || d.filename)}</span></a>`).join("")}</div>`;
+      }
+      if (!persoBody) {
+        persoBody = `<div class="epita-empty"><p>Aucun support Perso publié pour cette matière pour le moment.</p></div>`;
+      }
+
+      let epitaBody = "";
+      if (epitaDocs.length) {
+        if (profDocs.length) {
+          epitaBody += `<div class="sub-heading"><span>Cours officiels &amp; notebooks</span><span>${profDocs.length}</span></div>`;
+          epitaBody += `<div class="doc-list">${profDocs.map(r => renderEpitaDocRow(r, subj)).join("")}</div>`;
+        }
+        if (examDocs.length) {
+          epitaBody += `<div class="sub-heading"><span>Past-Exams &amp; Annales</span><span>${examDocs.length}</span></div>`;
+          epitaBody += `<div class="doc-list">${examDocs.map(r => renderEpitaDocRow(r, subj)).join("")}</div>`;
+        }
+      } else {
+        epitaBody = renderEpitaEmptyBox(hasAnyGlobal);
+      }
+
+      const switcherHtml = allSubjects.map(other => {
+        const om = inferVisualMeta(other);
+        const active = other.id === subj.id ? "active" : "";
+        return `
+          <button class="side-nav-item ${active}" data-switch-subject="${escapeHtml(other.id)}">
+            <span class="side-dot" style="background:${om.palette.grad1};"></span>
+            <span class="side-subj-name">${escapeHtml(om.code)} · ${escapeHtml(other.title.replace(/\s*\(ING1\)/, ""))}</span>
+          </button>`;
+      }).join("");
+
+      document.getElementById("course-view").innerHTML = `
+        <div class="moodle-layout">
+          <aside class="moodle-sidebar">
+            <button class="back-btn js-back-home">${ICON_BACK}<span>Toutes les matières</span></button>
+
+            <div class="side-box">
+              <div class="side-label">Sommaire du cours</div>
+              ${subj.deck ? `<button class="side-nav-item" data-scroll-to="sec-quiz"><span>QCM &amp; Cartes</span><span class="doc-meta">${subj.deck.total_items}</span></button>` : ""}
+              <button class="side-nav-item" data-scroll-to="sec-perso"><span>01 · Perso</span><span class="doc-meta">${(subj.docs || []).length}</span></button>
+              <button class="side-nav-item" data-scroll-to="sec-epita"><span>02 · EPITA</span><span class="doc-meta">${epitaDocs.length}</span></button>
+            </div>
+
+            <div class="side-box side-switcher">
+              <div class="side-label">Changer de matière</div>
+              ${switcherHtml}
+            </div>
+          </aside>
+
+          <div class="moodle-main">
+            <div class="course-hero" style="${vars}">
+              ${PATTERNS[meta.icon] || PATTERNS.book}
+              <div class="hero-left">
+                <div class="hero-top">
+                  <span class="banner-code">${ICONS[meta.icon] || ICONS.book}${escapeHtml(meta.code)}</span>
+                  ${heroBadge}
+                </div>
+                <h2 class="hero-title">${escapeHtml(subj.title)}</h2>
+                ${subj.subtitle ? `<p class="hero-sub">${escapeHtml(subj.subtitle)}</p>` : ""}
+              </div>
+            </div>
+
+            ${quizHtml}
+
+            <details id="sec-perso" class="moodle-section" open>
+              <summary>
+                <div class="ms-left">
+                  ${ICON_CHEVRON}
+                  <h3 class="ms-title">Perso</h3>
+                  <span class="badge-scope perso">Nos cours, guides &amp; TPs</span>
+                </div>
+                <span class="doc-meta">${(subj.docs || []).length} ressource${(subj.docs || []).length > 1 ? "s" : ""}</span>
+              </summary>
+              <div class="ms-body">${persoBody}</div>
+            </details>
+
+            <details id="sec-epita" class="moodle-section" open>
+              <summary>
+                <div class="ms-left">
+                  ${ICON_CHEVRON}
+                  <h3 class="ms-title">EPITA</h3>
+                  <span class="badge-scope epita">${ICON_LOCK}Supports officiels</span>
+                </div>
+                <span class="doc-meta">${epitaDocs.length} ressource${epitaDocs.length > 1 ? "s" : ""}</span>
+              </summary>
+              <div class="ms-body">${epitaBody}</div>
+            </details>
+          </div>
+        </div>`;
+    }
+
+    function openSubject(subjectId, pushHash = true) {
+      const all = buildUnifiedSubjects();
+      const subj = all.find(s => s.id === subjectId);
+      if (!subj) { closeSubject(pushHash); return; }
+      ACTIVE_SUBJECT_ID = subj.id;
+      if (pushHash && location.hash !== "#" + subj.id) {
+        history.pushState(null, "", "#" + subj.id);
+      }
+      document.getElementById("home-view").classList.add("hidden");
+      document.getElementById("course-view").classList.add("active");
+      renderCoursePage(subj, inferVisualMeta(subj), all);
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    function closeSubject(pushHash = true) {
+      ACTIVE_SUBJECT_ID = null;
+      if (pushHash && location.hash) {
+        history.pushState(null, "", location.pathname + location.search);
+      }
+      document.getElementById("course-view").classList.remove("active");
+      document.getElementById("home-view").classList.remove("hidden");
+      renderGrid(document.getElementById("search").value);
+    }
+
+    function rerenderCurrentView() {
+      updateEpitaBadge();
+      if (ACTIVE_SUBJECT_ID) {
+        const all = buildUnifiedSubjects();
+        const subj = all.find(s => s.id === ACTIVE_SUBJECT_ID);
+        if (subj) { renderCoursePage(subj, inferVisualMeta(subj), all); return; }
+      }
+      renderGrid(document.getElementById("search").value);
+    }
+
+    // --- Global Progression Sync ---
     function exportAll() {
       const payload = { version: 1, exportedAt: Date.now(), decks: {} };
       (HUB.decks || []).forEach(d => {
@@ -944,97 +1285,18 @@
         }
         updatedDecks += 1;
       });
-      renderGrid(document.getElementById("search").value);
+      rerenderCurrentView();
       toast(`Progression fusionnée sur ${updatedDecks} matière(s)`);
     }
 
-    // --- Shared Local Private Docs Store (IndexedDB) ---
-    const LOCAL_DOCS_DB = "study_trainer_local_docs_v1";
-    const LOCAL_DOCS_STORE = "docs";
-    let LOCAL_DOCS_ALL = [];
-    let LOCAL_DOCS_BY_SUBJECT = new Map();
-
-    function openLocalDocsDB() {
-      return new Promise((resolve, reject) => {
-        if (!window.indexedDB) return reject(new Error("IndexedDB indisponible"));
-        const req = indexedDB.open(LOCAL_DOCS_DB, 1);
-        req.onupgradeneeded = () => {
-          const db = req.result;
-          if (!db.objectStoreNames.contains(LOCAL_DOCS_STORE)) {
-            const store = db.createObjectStore(LOCAL_DOCS_STORE, { keyPath: "id" });
-            store.createIndex("subjectId", "subjectId", { unique: false });
-          }
-        };
-        req.onsuccess = () => resolve(req.result);
-        req.onerror = () => reject(req.error);
-      });
-    }
-
-    async function loadAllLocalDocs() {
-      try {
-        const db = await openLocalDocsDB();
-        LOCAL_DOCS_ALL = await new Promise((resolve, reject) => {
-          const tx = db.transaction(LOCAL_DOCS_STORE, "readonly");
-          const req = tx.objectStore(LOCAL_DOCS_STORE).getAll();
-          req.onsuccess = () => resolve(req.result || []);
-          req.onerror = () => reject(req.error);
-        });
-      } catch (e) {
-        LOCAL_DOCS_ALL = [];
-      }
-      LOCAL_DOCS_BY_SUBJECT = new Map();
-      LOCAL_DOCS_ALL.sort((a, b) => (a.name || "").localeCompare(b.name || "", "fr", { numeric: true, sensitivity: "base" }));
-      LOCAL_DOCS_ALL.forEach(rec => {
-        if (!LOCAL_DOCS_BY_SUBJECT.has(rec.subjectId)) LOCAL_DOCS_BY_SUBJECT.set(rec.subjectId, []);
-        LOCAL_DOCS_BY_SUBJECT.get(rec.subjectId).push(rec);
-      });
-      const badge = document.getElementById("local-docs-count");
-      if (badge) {
-        badge.textContent = String(LOCAL_DOCS_ALL.length);
-        badge.style.display = LOCAL_DOCS_ALL.length > 0 ? "inline-block" : "none";
-      }
-    }
-
-    async function saveLocalDocRecords(records) {
-      const db = await openLocalDocsDB();
-      await new Promise((resolve, reject) => {
-        const tx = db.transaction(LOCAL_DOCS_STORE, "readwrite");
-        const store = tx.objectStore(LOCAL_DOCS_STORE);
-        records.forEach(r => store.put(r));
-        tx.oncomplete = () => resolve();
-        tx.onerror = () => reject(tx.error);
-      });
-    }
-
-    async function deleteLocalDocById(docId) {
-      const db = await openLocalDocsDB();
-      await new Promise((resolve, reject) => {
-        const tx = db.transaction(LOCAL_DOCS_STORE, "readwrite");
-        tx.objectStore(LOCAL_DOCS_STORE).delete(docId);
-        tx.oncomplete = () => resolve();
-        tx.onerror = () => reject(tx.error);
-      });
-    }
-
-    async function clearAllLocalDocs() {
-      const db = await openLocalDocsDB();
-      await new Promise((resolve, reject) => {
-        const tx = db.transaction(LOCAL_DOCS_STORE, "readwrite");
-        tx.objectStore(LOCAL_DOCS_STORE).clear();
-        tx.oncomplete = () => resolve();
-        tx.onerror = () => reject(tx.error);
-      });
-    }
-
+    // --- Local Docs Routing, Dropzone & Modal Rendering ---
     function routeFileToSubject(relPath, subjects, fallbackId) {
       const segments = String(relPath || "").toLowerCase().split(/[\\/]+/).filter(Boolean);
       const dirSegments = segments.slice(0, -1);
       const subjIds = new Set(subjects.map(s => s.id));
-
       for (const seg of dirSegments) {
         if (subjIds.has(seg)) return seg;
       }
-
       const aliasRules = [
         [/^(mana|algebr|algèbr|matric|analyse)/, /\b(mana|algebr|algèbr)/],
         [/^(asm|assembleur|x86)/, /\b(asm|assembleur)/],
@@ -1045,7 +1307,6 @@
         [/^(anglais|english|toeic)/, /\b(anglais|toeic)/],
         [/^(reseau|réseau|net|secu|sécu)/, /\b(reseau|réseau|net|secu)/]
       ];
-
       for (const seg of [...dirSegments].reverse()) {
         for (const [segRe, subjRe] of aliasRules) {
           if (segRe.test(seg)) {
@@ -1056,7 +1317,6 @@
         const tokenMatch = subjects.find(s => s.id.split("-")[0] === seg);
         if (tokenMatch) return tokenMatch.id;
       }
-
       const fname = segments[segments.length - 1] || "";
       for (const [segRe, subjRe] of aliasRules) {
         if (segRe.test(fname)) {
@@ -1072,30 +1332,21 @@
       const readEntry = (entry, prefix) => new Promise(resolve => {
         if (!entry) return resolve();
         if (entry.isFile) {
-          entry.file(f => {
-            collected.push({ file: f, relPath: prefix + f.name });
-            resolve();
-          }, () => resolve());
+          entry.file(f => { collected.push({ file: f, relPath: prefix + f.name }); resolve(); }, () => resolve());
         } else if (entry.isDirectory) {
           const reader = entry.createReader();
           const readBatch = () => {
             reader.readEntries(async entries => {
               if (!entries.length) return resolve();
-              for (const child of entries) {
-                await readEntry(child, prefix + entry.name + "/");
-              }
+              for (const child of entries) await readEntry(child, prefix + entry.name + "/");
               readBatch();
             }, () => resolve());
           };
           readBatch();
-        } else {
-          resolve();
-        }
+        } else resolve();
       });
-
       const items = Array.from(dataTransfer.items || []);
-      const hasEntries = items.some(it => typeof it.webkitGetAsEntry === "function");
-      if (hasEntries) {
+      if (items.some(it => typeof it.webkitGetAsEntry === "function")) {
         for (const it of items) {
           const entry = it.webkitGetAsEntry();
           if (entry) await readEntry(entry, "");
@@ -1113,7 +1364,6 @@
       const fallbackId = forcedSubjectId || document.getElementById("local-subject-select").value;
       const toSave = [];
       const counts = {};
-
       for (const { file, relPath } of entries) {
         const cleanPath = String(relPath || file.name);
         if (/(^|[\\/])(\.git|\.ipynb_checkpoints|__MACOSX|\.DS_Store)([\\/]|$)/i.test(cleanPath)) continue;
@@ -1121,10 +1371,13 @@
         if (!low.endsWith(".pdf") && !low.endsWith(".ipynb")) continue;
         const type = low.endsWith(".ipynb") ? "ipynb" : "pdf";
         const subjId = forcedSubjectId || routeFileToSubject(cleanPath, subjects, fallbackId);
+        const cat = /(past[-_]?exam|annale|^exam[-_]|^es\d+[-_])/i.test(cleanPath) ? "past-exam" : "prof";
         toSave.push({
-          id: `${subjId}::${file.name}`,
+          id: `${subjId}::${cat}::${file.name}`,
           subjectId: subjId,
+          category: cat,
           name: file.name,
+          label: file.name,
           relPath: cleanPath,
           type,
           size: file.size,
@@ -1133,17 +1386,12 @@
         });
         counts[subjId] = (counts[subjId] || 0) + 1;
       }
-
-      if (!toSave.length) {
-        toast("Aucun fichier .pdf ou .ipynb trouvé");
-        return;
-      }
-
+      if (!toSave.length) { toast("Aucun fichier .pdf ou .ipynb trouvé"); return; }
       try {
         await saveLocalDocRecords(toSave);
         await loadAllLocalDocs();
         renderLocalDocsModal();
-        renderGrid(document.getElementById("search").value);
+        rerenderCurrentView();
         const summary = Object.entries(counts).map(([k, v]) => `${k}: ${v}`).join(", ");
         toast(`${toSave.length} support(s) rangé(s) (${summary})`);
       } catch (e) {
@@ -1156,20 +1404,26 @@
       const sel = document.getElementById("local-subject-select");
       const prevVal = sel.value;
       sel.innerHTML = subjects.map(s => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.title)}</option>`).join("");
-      if (prevVal && subjects.some(s => s.id === prevVal)) sel.value = prevVal;
+      if (ACTIVE_SUBJECT_ID && subjects.some(s => s.id === ACTIVE_SUBJECT_ID)) sel.value = ACTIVE_SUBJECT_ID;
+      else if (prevVal && subjects.some(s => s.id === prevVal)) sel.value = prevVal;
 
       const listEl = document.getElementById("local-docs-list");
       const clearBtn = document.getElementById("btn-clear-local");
       clearBtn.style.display = LOCAL_DOCS_ALL.length ? "inline-flex" : "none";
 
+      const staticCnt = getStaticEpitaDocs().length;
+      const staticNotice = staticCnt > 0
+        ? `<p style="font-size:13px; color:var(--green); margin:0 0 10px;"><strong>${staticCnt} supports EPITA</strong> sont déjà intégrés directement dans cette version privée.</p>`
+        : "";
+
       if (!LOCAL_DOCS_ALL.length) {
-        listEl.innerHTML = `<p style="font-size:13px; color:var(--muted); text-align:center; margin:8px 0;">Aucun support local importé pour le moment</p>`;
+        listEl.innerHTML = staticNotice + (staticCnt ? "" : `<p style="font-size:13px; color:var(--muted); text-align:center; margin:8px 0;">Aucun support local importé pour le moment</p>`);
         return;
       }
 
       const titleById = new Map(subjects.map(s => [s.id, s.title]));
       const groups = Array.from(LOCAL_DOCS_BY_SUBJECT.entries()).sort((a, b) => (titleById.get(a[0]) || a[0]).localeCompare(titleById.get(b[0]) || b[0], "fr"));
-      listEl.innerHTML = groups.map(([subjId, docs]) => `
+      listEl.innerHTML = staticNotice + groups.map(([subjId, docs]) => `
         <div class="local-group">
           <div class="local-group-title">
             <span>${escapeHtml(titleById.get(subjId) || subjId)}</span>
@@ -1194,10 +1448,19 @@
           await deleteLocalDocById(btn.dataset.delid);
           await loadAllLocalDocs();
           renderLocalDocsModal();
-          renderGrid(document.getElementById("search").value);
+          rerenderCurrentView();
           toast("Fichier local retiré");
         });
       });
+    }
+
+    function openLocalDocsModal() {
+      const cfg = loadGhConfig();
+      document.getElementById("gh-repo-in").value = cfg.repo || "";
+      document.getElementById("gh-branch-in").value = cfg.branch || "main";
+      document.getElementById("gh-token-in").value = cfg.token || "";
+      renderLocalDocsModal();
+      document.getElementById("modal-local-docs").classList.add("open");
     }
 
     // --- Native Zero-Dependency ZIP Reader (STORE + DEFLATE via DecompressionStream) ---
@@ -1264,7 +1527,6 @@
         const files = await readZipEntries(buf);
         fill.style.width = "50%";
 
-        // Find pack.json (at root OR inside a single top-level folder like GitHub Download ZIP)
         let manifestKey = null;
         let prefix = "";
         for (const k of files.keys()) {
@@ -1275,6 +1537,15 @@
             break;
           }
         }
+        if (!manifestKey) {
+          for (const k of files.keys()) {
+            if (k === "epita/pack.json" || k.endsWith("/epita/pack.json")) {
+              manifestKey = k;
+              prefix = k.slice(0, k.length - "pack.json".length);
+              break;
+            }
+          }
+        }
 
         const toSave = [];
         let profCnt = 0, examCnt = 0;
@@ -1283,7 +1554,7 @@
           const pack = JSON.parse(new TextDecoder("utf-8").decode(files.get(manifestKey)));
           const items = Array.isArray(pack.items) ? pack.items : [];
           for (const it of items) {
-            const bytes = files.get(prefix + it.path) || files.get(it.path);
+            const bytes = files.get(prefix + it.path) || files.get(it.path) || files.get(prefix + "epita/" + it.path);
             if (!bytes) continue;
             const mime = it.type === "ipynb" ? "application/json" : "application/pdf";
             const blob = new Blob([bytes], { type: mime });
@@ -1304,7 +1575,6 @@
             });
           }
         } else {
-          // Fallback if user drops an arbitrary ZIP without pack.json
           const subjects = buildUnifiedSubjects();
           const fallbackId = document.getElementById("local-subject-select").value;
           for (const [k, bytes] of files.entries()) {
@@ -1341,10 +1611,10 @@
         await saveLocalDocRecords(toSave);
         await loadAllLocalDocs();
         renderLocalDocsModal();
-        renderGrid(document.getElementById("search").value);
+        rerenderCurrentView();
         fill.style.width = "100%";
-        statusEl.textContent = `${toSave.length} fichiers importés (${profCnt} cours/notebooks prof, ${examCnt} Past-Exams).`;
-        toast(`Pack importé : ${profCnt} cours prof · ${examCnt} Past-Exams`);
+        statusEl.textContent = `${toSave.length} fichiers importés (${profCnt} cours/notebooks EPITA, ${examCnt} Past-Exams).`;
+        toast(`Pack EPITA importé : ${profCnt} cours · ${examCnt} Past-Exams`);
       } catch (err) {
         statusEl.textContent = "Erreur ZIP : " + err.message;
         fill.style.width = "0%";
@@ -1372,7 +1642,7 @@
       const fill = document.getElementById("gh-bar-fill");
 
       if (!repo || !repo.includes("/")) {
-        statusEl.textContent = "Indique un dépôt valide au format owner/repo (ex. Ni-pon/epita-docs-prive).";
+        statusEl.textContent = "Indique un dépôt valide au format owner/repo (ex. Ni-pon/study-prive).";
         return;
       }
       if (!token) {
@@ -1445,7 +1715,7 @@
         }
         await loadAllLocalDocs();
         renderLocalDocsModal();
-        renderGrid(document.getElementById("search").value);
+        rerenderCurrentView();
         fill.style.width = "100%";
         statusEl.textContent = `Synchronisation terminée : ${downloaded} téléchargé(s), ${skipped} déjà à jour.`;
         toast(`Repo privé synchronisé (${downloaded} nouveau(x), ${skipped} à jour)`);
@@ -1455,15 +1725,18 @@
       }
     }
 
+    // --- Init & Event Wiring ---
     window.addEventListener("DOMContentLoaded", async () => {
       try {
         if (location.protocol !== "file:") {
-          const [rDecks, rCourses] = await Promise.all([
+          const [rDecks, rCourses, rEpita] = await Promise.all([
             fetch("decks/manifest.json", { cache: "no-cache" }).catch(() => null),
-            fetch("cours/manifest.json", { cache: "no-cache" }).catch(() => null)
+            fetch("cours/manifest.json", { cache: "no-cache" }).catch(() => null),
+            fetch("epita/pack.json", { cache: "no-cache" }).catch(() => null)
           ]);
           if (rDecks && rDecks.ok) HUB = await rDecks.json();
           if (rCourses && rCourses.ok) COURSES = await rCourses.json();
+          if (rEpita && rEpita.ok) EPITA_STATIC = await rEpita.json();
         }
       } catch (e) {}
 
@@ -1473,30 +1746,80 @@
       document.title = (HUB.title || "Mes Révisions") + " — Hub de Révision";
       const t = localStorage.getItem(THEME_KEY) || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
       applyTheme(t);
-      renderGrid();
 
+      // Home card click / keyboard open
       document.getElementById("subject-grid").addEventListener("click", (e) => {
-        const link = e.target.closest(".local-pdf-open");
-        if (!link) return;
-        e.preventDefault();
-        const rec = LOCAL_DOCS_ALL.find(r => r.id === link.dataset.localid);
-        if (!rec || !rec.blob) return;
-        if (rec.type === "pdf") {
-          const url = URL.createObjectURL(rec.blob);
-          window.open(url, "_blank", "noopener");
-        } else {
-          toast("Ajoute un deck QCM sur cette matière pour lire le notebook dans l'app");
+        if (e.target.closest(".js-stop-prop")) return;
+        const card = e.target.closest("[data-open-subject]");
+        if (card) openSubject(card.dataset.openSubject);
+      });
+      document.getElementById("subject-grid").addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          const card = e.target.closest("[data-open-subject]");
+          if (card) { e.preventDefault(); openSubject(card.dataset.openSubject); }
         }
       });
 
-      document.getElementById("btn-local-docs").addEventListener("click", () => {
-        const cfg = loadGhConfig();
-        document.getElementById("gh-repo-in").value = cfg.repo || "";
-        document.getElementById("gh-branch-in").value = cfg.branch || "main";
-        document.getElementById("gh-token-in").value = cfg.token || "";
-        renderLocalDocsModal();
-        document.getElementById("modal-local-docs").classList.add("open");
+      // Course view delegated clicks
+      document.getElementById("course-view").addEventListener("click", (e) => {
+        if (e.target.closest(".js-back-home")) { e.preventDefault(); closeSubject(); return; }
+        if (e.target.closest(".js-open-local-modal")) { e.preventDefault(); openLocalDocsModal(); return; }
+        const sw = e.target.closest("[data-switch-subject]");
+        if (sw) { e.preventDefault(); openSubject(sw.dataset.switchSubject); return; }
+        const sc = e.target.closest("[data-scroll-to]");
+        if (sc) {
+          e.preventDefault();
+          const el = document.getElementById(sc.dataset.scrollTo);
+          if (el) {
+            if (el.tagName === "DETAILS") el.open = true;
+            el.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+          return;
+        }
+        const link = e.target.closest(".local-pdf-open");
+        if (link) {
+          e.preventDefault();
+          const rec = LOCAL_DOCS_ALL.find(r => r.id === link.dataset.localid);
+          if (!rec || !rec.blob) return;
+          if (rec.type === "pdf") {
+            const url = URL.createObjectURL(rec.blob);
+            window.open(url, "_blank", "noopener");
+          } else {
+            toast("Ajoute un deck QCM sur cette matière pour lire le notebook dans l'app");
+          }
+        }
       });
+
+      // Hash routing (Back/Forward button support)
+      const syncFromHash = () => {
+        const id = decodeURIComponent((location.hash || "").replace(/^#/, ""));
+        if (id) openSubject(id, false);
+        else closeSubject(false);
+      };
+      window.addEventListener("hashchange", syncFromHash);
+      window.addEventListener("popstate", syncFromHash);
+      syncFromHash();
+
+      // Header & filter events
+      document.getElementById("btn-theme").addEventListener("click", () => {
+        applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
+        rerenderCurrentView();
+      });
+      document.getElementById("search").addEventListener("input", (e) => renderGrid(e.target.value));
+      document.getElementById("filter-bar").addEventListener("click", (e) => {
+        const btn = e.target.closest(".filter-btn");
+        if (!btn) return;
+        ACTIVE_FILTER = btn.dataset.filter || "all";
+        document.querySelectorAll(".filter-btn").forEach(b => {
+          const on = b === btn;
+          b.classList.toggle("active", on);
+          b.setAttribute("aria-selected", on ? "true" : "false");
+        });
+        renderGrid(document.getElementById("search").value);
+      });
+
+      // Local Docs Modal
+      document.getElementById("btn-local-docs").addEventListener("click", openLocalDocsModal);
       document.getElementById("btn-close-local").addEventListener("click", () => document.getElementById("modal-local-docs").classList.remove("open"));
       document.getElementById("modal-local-docs").addEventListener("click", (e) => { if (e.target.id === "modal-local-docs") e.target.classList.remove("open"); });
 
@@ -1550,7 +1873,7 @@
           await saveLocalDocRecords(toSave);
           await loadAllLocalDocs();
           renderLocalDocsModal();
-          renderGrid(document.getElementById("search").value);
+          rerenderCurrentView();
           toast(`${toSave.length} fichier(s) ajouté(s)`);
         }
         e.target.value = "";
@@ -1562,10 +1885,7 @@
       dz.addEventListener("drop", async (e) => {
         const droppedFiles = Array.from(e.dataTransfer.files || []);
         const zipFile = droppedFiles.find(f => f.name.toLowerCase().endsWith(".zip"));
-        if (zipFile) {
-          await importZipPack(zipFile);
-          return;
-        }
+        if (zipFile) { await importZipPack(zipFile); return; }
         const entries = await collectFilesFromDataTransfer(e.dataTransfer);
         await importLocalEntries(entries, null);
       });
@@ -1575,26 +1895,11 @@
         await clearAllLocalDocs();
         await loadAllLocalDocs();
         renderLocalDocsModal();
-        renderGrid(document.getElementById("search").value);
+        rerenderCurrentView();
         toast("Supports locaux vidés");
       });
 
-      document.getElementById("btn-theme").addEventListener("click", () => {
-        applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
-        renderGrid(document.getElementById("search").value);
-      });
-      document.getElementById("search").addEventListener("input", (e) => renderGrid(e.target.value));
-      document.getElementById("filter-bar").addEventListener("click", (e) => {
-        const btn = e.target.closest(".filter-btn");
-        if (!btn) return;
-        ACTIVE_FILTER = btn.dataset.filter || "all";
-        document.querySelectorAll(".filter-btn").forEach(b => {
-          const on = b === btn;
-          b.classList.toggle("active", on);
-          b.setAttribute("aria-selected", on ? "true" : "false");
-        });
-        renderGrid(document.getElementById("search").value);
-      });
+      // Global Sync Modal
       document.getElementById("btn-global-sync").addEventListener("click", () => {
         document.getElementById("sync-out").value = encodeSync(exportAll());
         document.getElementById("sync-in").value = "";
@@ -1627,6 +1932,13 @@
           catch (err) { alert("Erreur : " + err.message); }
         };
         r.readAsText(f);
+      });
+
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          document.getElementById("modal-local-docs").classList.remove("open");
+          document.getElementById("modal-sync").classList.remove("open");
+        }
       });
     });
   </script>
