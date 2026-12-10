@@ -307,6 +307,24 @@
           "size_kb": 751,
           "updated_at": "2026-12-10",
           "group": "Évaluation 2 — Grammaires, Chomsky/PDA & LL(1)"
+        },
+        {
+          "id": "guide-comprendre-ch4-grammaires-chomsky-pda",
+          "label": "Guide simple Ch. 4 — Comprendre Grammaires, Chomsky & PDA",
+          "category": "guide",
+          "filename": "Guide_Comprendre_Ch4_Grammaires_Chomsky_PDA.pdf",
+          "path": "cours/thl-ing1/Guide_Comprendre_Ch4_Grammaires_Chomsky_PDA.pdf",
+          "size_kb": 438,
+          "updated_at": "2026-12-10"
+        },
+        {
+          "id": "guide-comprendre-ch5-arbres-ll1",
+          "label": "Guide simple Ch. 5 — Comprendre Arbres & Analyse LL(1)",
+          "category": "guide",
+          "filename": "Guide_Comprendre_Ch5_Arbres_LL1.pdf",
+          "path": "cours/thl-ing1/Guide_Comprendre_Ch5_Arbres_LL1.pdf",
+          "size_kb": 443,
+          "updated_at": "2026-12-10"
         }
       ]
     },
@@ -385,6 +403,24 @@
           "size_kb": 733,
           "updated_at": "2026-12-10",
           "group": "Évaluation 3 — Analyse Ascendante LR & Bison"
+        },
+        {
+          "id": "guide-comprendre-ch4-grammaires-chomsky-pda",
+          "label": "Guide simple Ch. 4 — Comprendre Grammaires, Chomsky & PDA",
+          "category": "guide",
+          "filename": "Guide_Comprendre_Ch4_Grammaires_Chomsky_PDA.pdf",
+          "path": "cours/thl-ing1/Guide_Comprendre_Ch4_Grammaires_Chomsky_PDA.pdf",
+          "size_kb": 438,
+          "updated_at": "2026-12-10"
+        },
+        {
+          "id": "guide-comprendre-ch5-arbres-ll1",
+          "label": "Guide simple Ch. 5 — Comprendre Arbres & Analyse LL(1)",
+          "category": "guide",
+          "filename": "Guide_Comprendre_Ch5_Arbres_LL1.pdf",
+          "path": "cours/thl-ing1/Guide_Comprendre_Ch5_Arbres_LL1.pdf",
+          "size_kb": 443,
+          "updated_at": "2026-12-10"
         }
       ]
     }
