@@ -214,8 +214,8 @@
     {
       "id": "systeme-ing1",
       "title": "Système d'Exploitation (ING1)",
-      "subtitle": "Introduction, Processus & ELF, Mémoire Virtuelle, Scheduling et Filesystems",
-      "updated_at": "2026-12-07",
+      "subtitle": "Introduction, Processus & ELF, Mémoire Virtuelle, Scheduling, Filesystems & Lab Pagination",
+      "updated_at": "2026-12-10",
       "docs": [
         {
           "id": "cours-complet-systeme",
@@ -223,8 +223,8 @@
           "category": "cours",
           "filename": "Cours_Complet_Systeme.pdf",
           "path": "cours/systeme-ing1/Cours_Complet_Systeme.pdf",
-          "size_kb": 2886,
-          "updated_at": "2026-12-07"
+          "size_kb": 2943,
+          "updated_at": "2026-12-09"
         },
         {
           "id": "cours-1-introduction",
@@ -250,8 +250,8 @@
           "category": "cours",
           "filename": "Cours_3_Memory_Management.pdf",
           "path": "cours/systeme-ing1/Cours_3_Memory_Management.pdf",
-          "size_kb": 666,
-          "updated_at": "2026-11-24"
+          "size_kb": 704,
+          "updated_at": "2026-12-09"
         },
         {
           "id": "cours-4-scheduling",
@@ -270,6 +270,15 @@
           "path": "cours/systeme-ing1/Cours_5_Filesystems.pdf",
           "size_kb": 536,
           "updated_at": "2026-11-24"
+        },
+        {
+          "id": "lab-interactif-systeme-memoire",
+          "label": "Lab interactif — Mémoire & Pagination",
+          "category": "guide",
+          "filename": "Lab_Systeme_Memoire.html",
+          "path": "labs/systeme-ing1/index.html",
+          "size_kb": 113,
+          "updated_at": "2026-12-10"
         }
       ]
     },
@@ -291,5 +300,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-08"
+  "updated_at": "2026-12-10"
 }

@@ -1,0 +1,2529 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab Interactif — Système (Mémoire &amp; Pagination, ING1)</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --ink: #0f172a;
+      --ink-2: #334155;
+      --muted: #64748b;
+
+      /* Palette sémantique identique au Cours 3 PDF */
+      --pd: #1d4ed8;
+      --pd-bg: #eff6ff;
+      --pd-border: #bfdbfe;
+
+      --pt: #6d28d9;
+      --pt-bg: #f5f3ff;
+      --pt-border: #ddd6fe;
+
+      --off: #047857;
+      --off-bg: #ecfdf5;
+      --off-border: #a7f3d0;
+
+      --fr: #9f1239;
+      --fr-bg: #fff1f2;
+      --fr-border: #fecdd3;
+
+      --pae: #b45309;
+      --pae-bg: #fffbeb;
+      --pae-border: #fde68a;
+
+      --teal: #0f766e;
+      --teal-bg: #f0fdfa;
+      --teal-border: #99f6e4;
+
+      --radius: 10px;
+      --radius-sm: 6px;
+      --shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --border: #1f2937;
+      --border-strong: #334155;
+      --ink: #f1f5f9;
+      --ink-2: #cbd5e1;
+      --muted: #94a3b8;
+
+      --pd: #60a5fa;
+      --pd-bg: #172554;
+      --pd-border: #1e40af;
+
+      --pt: #a78bfa;
+      --pt-bg: #2e1065;
+      --pt-border: #5b21b6;
+
+      --off: #34d399;
+      --off-bg: #064e3b;
+      --off-border: #047857;
+
+      --fr: #fb7185;
+      --fr-bg: #4c0519;
+      --fr-border: #9f1239;
+
+      --pae: #fbbf24;
+      --pae-bg: #451a03;
+      --pae-border: #b45309;
+
+      --teal: #2dd4bf;
+      --teal-bg: #042f2e;
+      --teal-border: #0f766e;
+
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      font-size: 15px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mono, .num, code {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    code {
+      font-size: 0.88em;
+      background: var(--surface-2);
+      padding: 1px 6px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+    }
+
+    /* Top bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: var(--pd-bg);
+      color: var(--pd);
+      border: 1px solid var(--pd-border);
+      font-weight: 600;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .brand p {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.12s, border-color 0.12s, color 0.12s;
+      white-space: nowrap;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--surface-2);
+      border-color: var(--muted);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn.primary {
+      background: var(--pd);
+      border-color: var(--pd);
+      color: #ffffff;
+    }
+    [data-theme="dark"] .btn.primary {
+      color: #0b1120;
+    }
+    .btn.primary:hover:not(:disabled) {
+      filter: brightness(1.06);
+      background: var(--pd);
+    }
+
+    .btn.active {
+      background: var(--pd-bg);
+      border-color: var(--pd);
+      color: var(--pd);
+      font-weight: 600;
+    }
+
+    .btn.danger {
+      background: var(--fr-bg);
+      border-color: var(--fr-border);
+      color: var(--fr);
+    }
+    .btn.danger:hover:not(:disabled) {
+      border-color: var(--fr);
+    }
+
+    .btn.warn {
+      background: var(--pae-bg);
+      border-color: var(--pae-border);
+      color: var(--pae);
+    }
+
+    .btn.sm { padding: 5px 9px; font-size: 12.5px; }
+
+    /* Navigation tabs */
+    .tabs-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tabs-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .tabs-inner::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 14px;
+      border: none;
+      border-bottom: 2px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.12s, border-color 0.12s;
+    }
+
+    .tab-btn:hover { color: var(--ink); }
+    .tab-btn.active {
+      color: var(--pd);
+      border-bottom-color: var(--pd);
+      font-weight: 600;
+    }
+
+    .tab-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 5px;
+      background: var(--surface-2);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .tab-btn.active .tab-num {
+      background: var(--pd-bg);
+      color: var(--pd);
+    }
+
+    /* Main container */
+    main {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .module { display: none; }
+    .module.active { display: block; }
+
+    .module-head {
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .module-head h2 {
+      margin: 0 0 4px 0;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+
+    .module-head .q-tag {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-2);
+    }
+
+    /* Grid layout */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 350px minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    .grid-even {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    @media (max-width: 920px) {
+      .grid-2, .grid-even { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .card + .card { margin-top: 14px; }
+
+    .card-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-2);
+      margin: 0 0 12px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Controls */
+    .ctrl-group { margin-bottom: 14px; }
+    .ctrl-group:last-child { margin-bottom: 0; }
+
+    .ctrl-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 13px;
+      color: var(--ink-2);
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+
+    .ctrl-val {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      color: var(--pd);
+      font-variant-numeric: tabular-nums;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--pd);
+      cursor: pointer;
+    }
+
+    input[type="text"], input[type="number"], select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 14px;
+    }
+
+    input[type="text"]:focus, select:focus {
+      outline: 2px solid var(--pd-border);
+      border-color: var(--pd);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: var(--surface-2);
+      padding: 3px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      gap: 2px;
+      width: 100%;
+    }
+
+    .segmented button {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 8px;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.12s, color 0.12s;
+    }
+
+    .segmented button.active {
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 600;
+      box-shadow: var(--shadow);
+    }
+
+    /* Color badges */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      border: 1px solid transparent;
+    }
+    .pill.pd { background: var(--pd-bg); color: var(--pd); border-color: var(--pd-border); }
+    .pill.pt { background: var(--pt-bg); color: var(--pt); border-color: var(--pt-border); }
+    .pill.off { background: var(--off-bg); color: var(--off); border-color: var(--off-border); }
+    .pill.fr { background: var(--fr-bg); color: var(--fr); border-color: var(--fr-border); }
+    .pill.pae { background: var(--pae-bg); color: var(--pae); border-color: var(--pae-border); }
+    .pill.teal { background: var(--teal-bg); color: var(--teal); border-color: var(--teal-border); }
+
+    /* Callouts */
+    .banner {
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      font-size: 13.5px;
+      margin-top: 12px;
+    }
+    .banner.info { background: var(--pd-bg); border-color: var(--pd-border); color: var(--ink); }
+    .banner.ok { background: var(--off-bg); border-color: var(--off-border); color: var(--ink); }
+    .banner.warn { background: var(--pae-bg); border-color: var(--pae-border); color: var(--ink); }
+    .banner.err { background: var(--fr-bg); border-color: var(--fr-border); color: var(--ink); }
+
+    .banner strong.tag {
+      display: inline-block;
+      margin-right: 6px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    /* Bit slicer display */
+    .bits-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0;
+    }
+
+    .bit-chunk {
+      flex: 1 1 120px;
+      border-radius: 8px;
+      padding: 8px 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-2);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .bit-chunk.highlight {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.16);
+    }
+
+    .bit-chunk.pd { background: var(--pd-bg); border-color: var(--pd-border); }
+    .bit-chunk.pt { background: var(--pt-bg); border-color: var(--pt-border); }
+    .bit-chunk.off { background: var(--off-bg); border-color: var(--off-border); }
+    .bit-chunk.pae { background: var(--pae-bg); border-color: var(--pae-border); }
+
+    .bit-chunk .chunk-name {
+      font-size: 11.5px;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+    .bit-chunk.pd .chunk-name { color: var(--pd); }
+    .bit-chunk.pt .chunk-name { color: var(--pt); }
+    .bit-chunk.off .chunk-name { color: var(--off); }
+    .bit-chunk.pae .chunk-name { color: var(--pae); }
+
+    .bit-chunk .chunk-bin {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      word-break: break-all;
+      color: var(--ink);
+    }
+
+    .bit-chunk .chunk-val {
+      margin-top: 4px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--ink-2);
+    }
+
+    /* Player bar */
+    .player-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 10px 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+
+    .step-indicator {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-2);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* SVG stage */
+    .svg-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg);
+      padding: 8px;
+    }
+
+    .svg-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .swatch {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      border: 1px solid rgba(0,0,0,0.12);
+    }
+
+    /* KPI tiles */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .kpi {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+
+    .kpi .kpi-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .kpi .kpi-val {
+      font-family: var(--font-mono);
+      font-size: 17px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Mini data tables */
+    table.mini {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    table.mini th, table.mini td {
+      padding: 6px 8px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    table.mini th {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--surface-2);
+    }
+
+    table.mini tr.hl {
+      background: var(--pd-bg);
+      color: var(--pd);
+      font-weight: 600;
+    }
+    table.mini tr.hl-pt {
+      background: var(--pt-bg);
+      color: var(--pt);
+      font-weight: 600;
+    }
+    table.mini tr.hl-fr {
+      background: var(--fr-bg);
+      color: var(--fr);
+      font-weight: 600;
+    }
+    table.mini tr.clickable { cursor: pointer; }
+    table.mini tr.clickable:hover { background: var(--surface-2); }
+
+    /* Formula display */
+    .formula-box {
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      margin-top: 10px;
+      overflow-x: auto;
+      font-size: 14px;
+    }
+
+    /* Quiz panel */
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    @media (max-width: 720px) {
+      .quiz-grid { grid-template-columns: 1fr; }
+    }
+
+    .quiz-field label {
+      display: block;
+      font-size: 12.5px;
+      color: var(--ink-2);
+      margin-bottom: 4px;
+      font-weight: 500;
+    }
+
+    .history-list {
+      max-height: 220px;
+      overflow-y: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg);
+      padding: 6px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+    }
+
+    .history-item {
+      padding: 5px 8px;
+      border-radius: 5px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .history-item:last-child { border-bottom: none; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">MMU</div>
+        <div>
+          <h1>Lab Interactif — Mémoire &amp; Pagination (SYS ING1)</h1>
+          <p>Comprendre les niveaux de pagination, le TLB, CR3, les Page Faults et PAE en manipulant</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="btn sm" id="themeBtn" type="button" title="Basculer thème clair / sombre">Thème sombre</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs-bar" aria-label="Modules du laboratoire">
+    <div class="tabs-inner">
+      <button class="tab-btn active" data-tab="m1" type="button"><span class="tab-num">1</span> Déclic Décimal → 1 niveau</button>
+      <button class="tab-btn" data-tab="m2" type="button"><span class="tab-num">2</span> Traduction Multi-Niveaux</button>
+      <button class="tab-btn" data-tab="m3" type="button"><span class="tab-num">3</span> Coût RAM : 1 vs 2 niveaux</button>
+      <button class="tab-btn" data-tab="m4" type="button"><span class="tab-num">4</span> Cache TLB &amp; CR3</button>
+      <button class="tab-btn" data-tab="m5" type="button"><span class="tab-num">5</span> Magies des Page Faults</button>
+    </div>
+  </nav>
+
+  <main>
+    <!-- ================================================================ -->
+    <!-- MODULE 1 : LE DÉCLIC (DÉCIMAL -> 1 NIVEAU)                       -->
+    <!-- ================================================================ -->
+    <section class="module active" id="m1">
+      <div class="module-head">
+        <div>
+          <h2>1. Le déclic : couper une adresse en (Page | Offset)</h2>
+          <p class="q-tag">Pourquoi l'offset ne change-t-il <strong>jamais</strong>, et pourquoi les 3 derniers chiffres hexadécimaux sont-ils toujours l'offset ?</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <div class="card">
+            <div class="card-title">Mode de numération</div>
+            <div class="segmented" id="m1ModeSeg">
+              <button type="button" class="active" data-mode="dec">Base 10 (pages de 100 o)</button>
+              <button type="button" data-mode="hex">Hexa 4 KiB (1 niveau)</button>
+            </div>
+
+            <div class="ctrl-group" style="margin-top:14px;">
+              <div class="ctrl-label">
+                <span id="m1AddrLabel">Adresse virtuelle (0 à 999)</span>
+                <span class="ctrl-val" id="m1AddrPreview">237</span>
+              </div>
+              <input type="text" id="m1AddrInput" value="237" spellcheck="false" autocomplete="off">
+            </div>
+
+            <div class="ctrl-group">
+              <div class="ctrl-label"><span>Exemples rapides</span></div>
+              <div class="btn-row" id="m1Presets"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <span>Table des pages (1 niveau)</span>
+              <span style="font-weight:400; color:var(--muted); font-size:12px;">Cliquer pour modifier la frame</span>
+            </div>
+            <table class="mini" id="m1Table">
+              <thead>
+                <tr><th>Page virt. (p)</th><th>Frame RAM (f)</th><th>Statut</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div>
+          <div class="card">
+            <div class="card-title">Visualisation directe : Adresse virtuelle → Adresse physique</div>
+            <div class="svg-wrap" id="m1SvgWrap"></div>
+            <div class="legend">
+              <span class="legend-item"><span class="swatch" style="background:var(--pd)"></span>Numéro de page virtuelle (p)</span>
+              <span class="legend-item"><span class="swatch" style="background:var(--off)"></span>Offset (recopié tel quel)</span>
+              <span class="legend-item"><span class="swatch" style="background:var(--fr)"></span>Frame physique (RAM)</span>
+            </div>
+            <div class="formula-box" id="m1Formula"></div>
+            <div class="banner info" id="m1Explain"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- MODULE 2 : TRADUCTION MULTI-NIVEAUX PAS-À-PAS + MINI-QUIZ        -->
+    <!-- ================================================================ -->
+    <section class="module" id="m2">
+      <div class="module-head">
+        <div>
+          <h2>2. Simulateur Multi-Niveaux Pas-à-Pas (x86 32b / PAE / x86-64)</h2>
+          <p class="q-tag">Observe comment <code>CR3</code> et le découpage binaire traversent les tables niveau par niveau — avec l'exercice exact de l'annale EPITA 2027.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <div class="card">
+            <div class="card-title">Architecture &amp; Règle d'or des bits</div>
+            <div class="segmented" id="m2ArchSeg">
+              <button type="button" class="active" data-arch="x86">x86 32b (2 niv.)</button>
+              <button type="button" data-arch="pae">x86 PAE (3 niv.)</button>
+              <button type="button" data-arch="x64">x86-64 (4 niv.)</button>
+            </div>
+            <div class="formula-box" id="m2GoldenRule" style="font-size:13px;"></div>
+
+            <div class="ctrl-group" style="margin-top:14px;">
+              <div class="ctrl-label">
+                <span>Adresse virtuelle (hexadécimal)</span>
+                <span class="ctrl-val" id="m2BitsCount">32 bits</span>
+              </div>
+              <input type="text" id="m2AddrInput" value="0x00543210" spellcheck="false" autocomplete="off">
+            </div>
+
+            <div class="ctrl-group">
+              <div class="ctrl-label"><span>Scénarios d'examen prêts à tester</span></div>
+              <div class="btn-row" id="m2Presets"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">Contenu simulé des tables en RAM</div>
+            <div id="m2TablesPreview"></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="card">
+            <div class="player-bar">
+              <div class="btn-row">
+                <button class="btn sm" id="m2First" type="button" title="Début">⏮</button>
+                <button class="btn sm" id="m2Prev" type="button" title="Étape précédente">◀</button>
+                <button class="btn sm primary" id="m2Play" type="button">▶ Lecture auto</button>
+                <button class="btn sm" id="m2Next" type="button" title="Étape suivante">▶</button>
+                <button class="btn sm" id="m2Last" type="button" title="Fin">⏭</button>
+              </div>
+              <span class="step-indicator" id="m2StepLabel">Étape 1 / 6</span>
+            </div>
+
+            <div class="card-title" style="margin-bottom:6px;">Découpage exact en bits de l'adresse virtuelle</div>
+            <div class="bits-strip" id="m2BitsStrip"></div>
+
+            <div class="svg-wrap" id="m2SvgWrap"></div>
+
+            <div class="legend" id="m2Legend">
+              <span class="legend-item"><span class="swatch" style="background:var(--pae)"></span>CR3 / PDPTE (PAE)</span>
+              <span class="legend-item"><span class="swatch" style="background:var(--pd)"></span>Niveau supérieur (PD / PML4)</span>
+              <span class="legend-item"><span class="swatch" style="background:var(--pt)"></span>Niveau table (PT / PDPT)</span>
+              <span class="legend-item"><span class="swatch" style="background:var(--off)"></span>Offset (12 bits = 3 hexa)</span>
+              <span class="legend-item"><span class="swatch" style="background:var(--fr)"></span>Frame &amp; Adresse physique</span>
+            </div>
+
+            <div class="banner info" id="m2StepExplain"></div>
+
+            <div class="kpi-grid" id="m2Kpis"></div>
+          </div>
+
+          <!-- Mini-quiz entraînement annale x86 32 bits -->
+          <div class="card" id="m2QuizCard">
+            <div class="card-title">
+              <span>Entraînement express — Format Annale EPITA (x86 32 bits, 2 niveaux)</span>
+              <button class="btn sm" id="m2QuizNew" type="button">Nouvelle adresse aléatoire</button>
+            </div>
+            <p style="margin:0 0 8px 0; font-size:13.5px; color:var(--ink-2);" id="m2QuizPrompt"></p>
+            <div class="quiz-grid">
+              <div class="quiz-field">
+                <label for="qPtFrame">1. Frame de la Page Table</label>
+                <input type="text" id="qPtFrame" placeholder="ex: 0xCAFE" autocomplete="off">
+              </div>
+              <div class="quiz-field">
+                <label for="qPhysFrame">2. Frame physique finale</label>
+                <input type="text" id="qPhysFrame" placeholder="ex: 0x0206" autocomplete="off">
+              </div>
+              <div class="quiz-field">
+                <label for="qPhysAddr">3. Adresse physique complète</label>
+                <input type="text" id="qPhysAddr" placeholder="ex: 0x0206210" autocomplete="off">
+              </div>
+            </div>
+            <div class="btn-row" style="margin-top:10px;">
+              <button class="btn primary sm" id="m2QuizCheck" type="button">Vérifier mes 3 réponses</button>
+              <button class="btn sm" id="m2QuizLoad" type="button">Charger cette adresse dans le simulateur ↑</button>
+            </div>
+            <div id="m2QuizFeedback"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- MODULE 3 : COMPARATEUR COÛT RAM (1 NIVEAU VS 2 NIVEAUX)          -->
+    <!-- ================================================================ -->
+    <section class="module" id="m3">
+      <div class="module-head">
+        <div>
+          <h2>3. Pourquoi plusieurs niveaux ? Le coût mémoire en direct</h2>
+          <p class="q-tag">Vérifie numériquement pourquoi une table plate à 1 niveau gaspille des centaines de MiB — et pourquoi réduire la taille des pages <strong>augmente</strong> la taille des tables.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">Paramètres du système (architecture 32 bits)</div>
+
+          <div class="ctrl-group">
+            <div class="ctrl-label">
+              <span>Nombre de processus actifs</span>
+              <span class="ctrl-val" id="m3ProcVal">100</span>
+            </div>
+            <input type="range" id="m3Proc" min="1" max="200" value="100">
+          </div>
+
+          <div class="ctrl-group">
+            <div class="ctrl-label">
+              <span>Pages réellement utilisées / processus</span>
+              <span class="ctrl-val" id="m3UsedVal">16 pages (64 KiB)</span>
+            </div>
+            <input type="range" id="m3Used" min="1" max="4096" value="16">
+          </div>
+
+          <div class="ctrl-group">
+            <div class="ctrl-label">
+              <span>Taille d'une page (et d'une frame)</span>
+              <span class="ctrl-val" id="m3PageSizeVal">4 KiB</span>
+            </div>
+            <div class="segmented" id="m3PageSeg">
+              <button type="button" data-kb="1">1 KiB</button>
+              <button type="button" data-kb="2">2 KiB</button>
+              <button type="button" class="active" data-kb="4">4 KiB</button>
+              <button type="button" data-kb="8">8 KiB</button>
+              <button type="button" data-kb="16">16 KiB</button>
+            </div>
+          </div>
+
+          <div class="ctrl-group">
+            <div class="ctrl-label"><span>Scénarios parlants</span></div>
+            <div class="btn-row">
+              <button class="btn sm" type="button" data-m3preset="small">100 petits processus (10 pages)</button>
+              <button class="btn sm" type="button" data-m3preset="tinyPage">Piège QCM : pages de 1 KiB</button>
+              <button class="btn sm" type="button" data-m3preset="heavy">10 gros processus (3000 pages)</button>
+            </div>
+          </div>
+
+          <div class="banner warn" id="m3QcmNote">
+            <strong class="tag">Réflexe QCM</strong>
+            Essaie de baisser la taille de page de <strong>4 KiB → 1 KiB</strong> : le nombre de pages virtuelles est multiplié par 4, donc la RAM consommée par les structures de pagination <strong>quadruple</strong> !
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">RAM consommée uniquement pour stocker les tables de pages</div>
+          <div class="svg-wrap" id="m3SvgWrap"></div>
+          <div class="kpi-grid" id="m3Kpis"></div>
+          <div class="formula-box" id="m3Formula"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- MODULE 4 : CACHE TLB & REGISTRE CR3                              -->
+    <!-- ================================================================ -->
+    <section class="module" id="m4">
+      <div class="module-head">
+        <div>
+          <h2>4. Le TLB (Translation Lookaside Buffer) &amp; le Flush sur CR3</h2>
+          <p class="q-tag">Observe comment ce cache matériel divise par 3 à 5 les accès RAM — et vérifie ce qui le vide (<code>CR3</code>) vs ce qui ne le vide <strong>pas</strong> (écriture mémoire).</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <div class="card">
+            <div class="card-title">Mode de pagination</div>
+            <div class="segmented" id="m4ArchSeg">
+              <button type="button" class="active" data-levels="2">x86 32b (2 niv. → 3 accès/miss)</button>
+              <button type="button" data-levels="4">x86-64 (4 niv. → 5 accès/miss)</button>
+            </div>
+
+            <div class="ctrl-group" style="margin-top:14px;">
+              <div class="ctrl-label"><span>Déclencher un accès mémoire (Processus <strong id="m4PidLabel">A</strong>)</span></div>
+              <div class="btn-row" id="m4AccessBtns"></div>
+            </div>
+
+            <div class="ctrl-group">
+              <div class="ctrl-label"><span>Tester les 2 pièges classiques d'examen</span></div>
+              <div class="btn-row">
+                <button class="btn sm" id="m4WriteBtn" type="button">Écrire dans la page courante (Write)</button>
+                <button class="btn sm warn" id="m4SwitchBtn" type="button">Context Switch → écrire dans CR3</button>
+                <button class="btn sm" id="m4ResetBtn" type="button">Réinitialiser</button>
+              </div>
+            </div>
+
+            <div class="banner info" id="m4LastEvent">Clique sur un accès mémoire ci-dessus pour observer le comportement du TLB.</div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">Historique des opérations</div>
+            <div class="history-list" id="m4History">
+              <div style="color:var(--muted); padding:8px;">Aucune opération effectuée pour le moment.</div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="card">
+            <div class="card-title">
+              <span>État en direct du TLB (Cache CPU — 4 entrées LRU)</span>
+              <span class="pill pae" id="m4Cr3Badge">CR3 = PD_Proc_A (0x1000)</span>
+            </div>
+            <table class="mini" id="m4TlbTable">
+              <thead>
+                <tr><th>Slot</th><th>Page virtuelle (p)</th><th>Frame physique (f)</th><th>Validité</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+
+            <div class="kpi-grid" id="m4Kpis"></div>
+
+            <div class="banner warn" style="margin-top:14px;">
+              <strong class="tag">Pièges Annales</strong>
+              Le TLB est un <strong>cache matériel du CPU</strong> (rempli automatiquement par la MMU lors d'un miss, <em>pas</em> par le noyau). Il est <strong>totalement vidé (flushed)</strong> quand le noyau écrit dans <code>CR3</code>, mais <strong>jamais</strong> vidé par une simple écriture mémoire.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- MODULE 5 : LES MAGIES DES PAGE FAULTS                            -->
+    <!-- ================================================================ -->
+    <section class="module" id="m5">
+      <div class="module-head">
+        <div>
+          <h2>5. Les « Magies » des Page Faults : On-Demand, Zero-Page, CoW &amp; Swap</h2>
+          <p class="q-tag">Une Page Fault n'est pas toujours un crash ! Parcours les 4 grands scénarios du cours étape par étape.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="segmented" id="m5SceneSeg" style="margin-bottom:14px;">
+          <button type="button" class="active" data-scene="ondemand">On-Demand &amp; Zero-Page</button>
+          <button type="button" data-scene="cow">Copy-on-Write (fork)</button>
+          <button type="button" data-scene="swap">Swapping (Disque)</button>
+          <button type="button" data-scene="segv">Accès illégal (SIGSEGV)</button>
+        </div>
+
+        <div class="player-bar">
+          <div class="btn-row">
+            <button class="btn sm" id="m5First" type="button">⏮</button>
+            <button class="btn sm" id="m5Prev" type="button">◀</button>
+            <button class="btn sm primary" id="m5Next" type="button">Étape suivante ▶</button>
+            <button class="btn sm" id="m5Last" type="button">⏭</button>
+          </div>
+          <span class="step-indicator" id="m5StepLabel">Étape 1 / 4</span>
+        </div>
+
+        <div class="svg-wrap" id="m5SvgWrap"></div>
+        <div class="banner info" id="m5Explain"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ====================================================================
+       * Utilitaires généraux : thème, onglets, KaTeX sécurisé, formatage
+       * ==================================================================== */
+      const rootEl = document.documentElement;
+      const themeBtn = document.getElementById('themeBtn');
+
+      function applyTheme(t) {
+        if (t === 'dark') {
+          rootEl.setAttribute('data-theme', 'dark');
+          themeBtn.textContent = 'Thème clair';
+        } else {
+          rootEl.removeAttribute('data-theme');
+          themeBtn.textContent = 'Thème sombre';
+        }
+        try { localStorage.setItem('sys-mem-lab-theme', t); } catch (_) {}
+      }
+
+      try {
+        const saved = localStorage.getItem('sys-mem-lab-theme');
+        if (saved === 'dark') applyTheme('dark');
+      } catch (_) {}
+
+      themeBtn.addEventListener('click', () => {
+        const cur = rootEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(cur);
+      });
+
+      function renderMath(el, tex, fallbackText) {
+        if (!el) return;
+        if (window.katex && typeof window.katex.render === 'function') {
+          try {
+            window.katex.render(tex, el, { displayMode: false, throwOnError: false });
+            return;
+          } catch (_) {}
+        }
+        el.textContent = fallbackText || tex;
+      }
+
+      function hex(val, minDigits) {
+        const s = BigInt(val).toString(16).toUpperCase();
+        return '0x' + (minDigits ? s.padStart(minDigits, '0') : s);
+      }
+
+      function binPad(val, bits) {
+        return BigInt(val).toString(2).padStart(bits, '0');
+      }
+
+      function group4(binStr) {
+        const rem = binStr.length % 4;
+        const out = [];
+        if (rem > 0) out.push(binStr.slice(0, rem));
+        for (let i = rem; i < binStr.length; i += 4) out.push(binStr.slice(i, i + 4));
+        return out.join(' ');
+      }
+
+      function fmtBytes(bytes) {
+        if (bytes < 1024) return bytes.toFixed(0) + ' o';
+        if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(bytes % 1024 === 0 ? 0 : 1) + ' KiB';
+        if (bytes < 1024 ** 3) return (bytes / (1024 * 1024)).toFixed(2).replace(/\.00$/, '') + ' MiB';
+        return (bytes / (1024 ** 3)).toFixed(2).replace(/\.00$/, '') + ' GiB';
+      }
+
+      // Navigation onglets + nettoyage timers
+      let m2Timer = null;
+      function stopM2Auto() {
+        if (m2Timer) {
+          clearInterval(m2Timer);
+          m2Timer = null;
+        }
+        const playBtn = document.getElementById('m2Play');
+        if (playBtn) playBtn.textContent = '▶ Lecture auto';
+      }
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          stopM2Auto();
+          const target = btn.dataset.tab;
+          document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+          document.querySelectorAll('.module').forEach(m => m.classList.toggle('active', m.id === target));
+        });
+      });
+
+      /* ====================================================================
+       * MODULE 1 : DÉCLIC DÉCIMAL -> BINAIRE 1 NIVEAU
+       * ==================================================================== */
+      const m1State = {
+        mode: 'dec', // 'dec' | 'hex'
+        decAddr: 237,
+        hexAddr: 0x00543210,
+        decMap: [5, 12, 8, 3, 14, 1, 9, -1, 6, 4], // -1 = non mappée
+        hexMap: [
+          { p: 0x00001, f: 0x00A },
+          { p: 0x00002, f: 0x01F },
+          { p: 0x00543, f: 0x206 },
+          { p: 0x00843, f: 0x304 },
+          { p: 0x0150C, f: 0x405 },
+          { p: 0x00C01, f: -1 }
+        ]
+      };
+
+      const m1ModeSeg = document.getElementById('m1ModeSeg');
+      const m1AddrInput = document.getElementById('m1AddrInput');
+      const m1AddrLabel = document.getElementById('m1AddrLabel');
+      const m1AddrPreview = document.getElementById('m1AddrPreview');
+      const m1Presets = document.getElementById('m1Presets');
+      const m1TableBody = document.querySelector('#m1Table tbody');
+      const m1SvgWrap = document.getElementById('m1SvgWrap');
+      const m1Formula = document.getElementById('m1Formula');
+      const m1Explain = document.getElementById('m1Explain');
+
+      function renderM1Presets() {
+        m1Presets.innerHTML = '';
+        const list = m1State.mode === 'dec'
+          ? [
+              { label: '237 (Page 2)', val: '237' },
+              { label: '045 (Page 0)', val: '45' },
+              { label: '599 (Page 5)', val: '599' },
+              { label: '712 (Invalide)', val: '712' }
+            ]
+          : [
+              { label: '0x00543210', val: '0x00543210' },
+              { label: '0x00843ABC', val: '0x00843ABC' },
+              { label: '0x00001040', val: '0x00001040' },
+              { label: '0x00C01050 (Fault)', val: '0x00C01050' }
+            ];
+        list.forEach(item => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'btn sm';
+          b.textContent = item.label;
+          b.addEventListener('click', () => {
+            m1AddrInput.value = item.val;
+            parseM1Input();
+          });
+          m1Presets.appendChild(b);
+        });
+      }
+
+      function parseM1Input() {
+        const raw = m1AddrInput.value.trim();
+        if (m1State.mode === 'dec') {
+          let n = parseInt(raw, 10);
+          if (isNaN(n)) n = 0;
+          n = Math.max(0, Math.min(999, n));
+          m1State.decAddr = n;
+        } else {
+          let clean = raw.replace(/^0x/i, '');
+          let n = parseInt(clean, 16);
+          if (isNaN(n)) n = 0;
+          n = Math.max(0, Math.min(0xFFFFFFFF, n >>> 0));
+          m1State.hexAddr = n;
+        }
+        renderM1();
+      }
+
+      function renderM1() {
+        let pStr, oStr, fStr, physStr, isValid, activePage;
+        m1TableBody.innerHTML = '';
+
+        if (m1State.mode === 'dec') {
+          const addr = m1State.decAddr;
+          const p = Math.floor(addr / 100);
+          const o = addr % 100;
+          activePage = p;
+          const f = m1State.decMap[p];
+          isValid = f >= 0;
+          pStr = String(p);
+          oStr = String(o).padStart(2, '0');
+          m1AddrLabel.textContent = 'Adresse virtuelle (0 à 999)';
+          m1AddrPreview.textContent = String(addr).padStart(3, '0');
+          fStr = isValid ? String(f).padStart(2, '0') : 'INVALIDE';
+          physStr = isValid ? String(f * 100 + o) : 'Page Fault !';
+
+          m1State.decMap.forEach((frame, idx) => {
+            const tr = document.createElement('tr');
+            tr.className = 'clickable' + (idx === p ? ' hl' : '');
+            tr.innerHTML = `<td>Page ${idx}</td><td>${frame >= 0 ? 'Frame ' + String(frame).padStart(2, '0') : '—'}</td><td>${frame >= 0 ? 'Valide' : 'Invalide'}</td>`;
+            tr.addEventListener('click', () => {
+              m1State.decMap[idx] = frame >= 0 ? ((frame + 1) % 16) : 2;
+              renderM1();
+            });
+            m1TableBody.appendChild(tr);
+          });
+
+          renderMath(
+            m1Formula,
+            isValid
+              ? `\\text{Virtuelle } ${pStr}|${oStr} \\;\\xrightarrow{\\text{PT}[${pStr}] = ${fStr}}\\; \\text{Physique } = ${f} \\times 100 + ${o} = \\mathbf{${f * 100 + o}}`
+              : `\\text{Page } ${pStr} \\text{ marquée invalide} \\implies \\mathbf{\\text{Page Fault !}}`,
+            isValid ? `Virtuelle ${pStr}|${oStr} -> Physique = ${f}*100 + ${o} = ${f*100+o}` : `Page ${pStr} invalide -> Page Fault`
+          );
+
+          m1Explain.className = 'banner ' + (isValid ? 'ok' : 'err');
+          m1Explain.innerHTML = isValid
+            ? `<strong class="tag">Déclic</strong>L'adresse <code>${String(addr).padStart(3,'0')}</code> se coupe bêtement en <span class="pill pd">Page ${pStr}</span> + <span class="pill off">Offset ${oStr}</span> (les 2 derniers chiffres, car 100 = 10²). On remplace la page par la <span class="pill fr">Frame ${fStr}</span> sans jamais toucher au <strong>${oStr}</strong> → adresse physique <strong>${physStr}</strong>.`
+            : `<strong class="tag">Page Fault</strong>La page <code>${pStr}</code> est marquée invalide dans la table : le CPU lève une exception <strong>Page Fault</strong> vers le noyau.`;
+        } else {
+          const addr = m1State.hexAddr >>> 0;
+          const p = addr >>> 12;
+          const o = addr & 0xFFF;
+          activePage = p;
+          const found = m1State.hexMap.find(e => e.p === p);
+          const f = found ? found.f : -1;
+          isValid = f >= 0;
+          pStr = hex(p, 5);
+          oStr = hex(o, 3);
+          m1AddrLabel.textContent = 'Adresse virtuelle 32 bits (pages 4 KiB)';
+          m1AddrPreview.textContent = hex(addr, 8);
+          fStr = isValid ? hex(f, 3) : 'INVALIDE';
+          physStr = isValid ? hex((BigInt(f) << 12n) | BigInt(o), 6) : 'Page Fault !';
+
+          m1State.hexMap.forEach((entry) => {
+            const tr = document.createElement('tr');
+            tr.className = 'clickable' + (entry.p === p ? ' hl' : '');
+            tr.innerHTML = `<td>${hex(entry.p, 5)}</td><td>${entry.f >= 0 ? hex(entry.f, 3) : '—'}</td><td>${entry.f >= 0 ? 'Valide' : 'Invalide'}</td>`;
+            tr.addEventListener('click', () => {
+              entry.f = entry.f >= 0 ? ((entry.f + 1) & 0xFFF) : 0x100;
+              renderM1();
+            });
+            m1TableBody.appendChild(tr);
+          });
+
+          renderMath(
+            m1Formula,
+            isValid
+              ? `\\text{Virtuelle } \\texttt{${hex(addr, 8)}} = \\texttt{${pStr}} \\,|\\, \\texttt{${oStr}} \\;\\implies\\; (\\texttt{${fStr}} \\ll 12) \\mid \\texttt{${oStr}} = \\mathbf{\\texttt{${physStr}}}`
+              : `\\text{Page } \\texttt{${pStr}} \\text{ absente de la table} \\implies \\mathbf{\\text{Page Fault !}}`,
+            isValid ? `(${fStr} << 12) | ${oStr} = ${physStr}` : `Page ${pStr} non mappée -> Page Fault`
+          );
+
+          m1Explain.className = 'banner ' + (isValid ? 'ok' : 'err');
+          m1Explain.innerHTML = isValid
+            ? `<strong class="tag">Exactement pareil en Hexa !</strong>Comme 4 KiB = 2¹² octets et qu'un chiffre hexa = 4 bits, les <strong>3 derniers chiffres hexa</strong> (<span class="pill off">${oStr}</span>) sont <strong>toujours</strong> l'offset. Les 5 chiffres de gauche (<span class="pill pd">${pStr}</span>) donnent la <span class="pill fr">Frame ${fStr}</span> → on recolle : <strong><code>${physStr}</code></strong>.`
+            : `<strong class="tag">Page Fault</strong>La page virtuelle <code>${pStr}</code> n'est pas mappée dans cette table d'exemple : clique sur un préréglage ou sur une ligne de la table.`;
+        }
+
+        // Schéma SVG Module 1
+        m1SvgWrap.innerHTML = `
+          <svg viewBox="0 0 820 270" role="img" aria-label="Schéma traduction 1 niveau">
+            <defs>
+              <marker id="arrSlate1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--muted)" />
+              </marker>
+              <marker id="arrPd1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--pd)" />
+              </marker>
+              <marker id="arrOff1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--off)" />
+              </marker>
+              <marker id="arrFr1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--fr)" />
+              </marker>
+            </defs>
+
+            <!-- CPU -->
+            <rect x="16" y="105" width="76" height="62" rx="8" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.5"/>
+            <text x="54" y="140" text-anchor="middle" font-size="14" font-weight="600" fill="var(--ink)">CPU</text>
+
+            <!-- Adresse virtuelle -->
+            <text x="200" y="92" text-anchor="middle" font-size="12" font-weight="600" fill="var(--muted)">Adresse virtuelle</text>
+            <rect x="122" y="106" width="84" height="58" rx="6" fill="var(--pd-bg)" stroke="var(--pd)" stroke-width="1.8"/>
+            <text x="164" y="129" text-anchor="middle" font-size="11" font-weight="600" fill="var(--pd)">Page p</text>
+            <text x="164" y="150" text-anchor="middle" font-size="14" font-weight="600" font-family="var(--font-mono)" fill="var(--ink)">${pStr}</text>
+
+            <rect x="206" y="106" width="74" height="58" rx="6" fill="var(--off-bg)" stroke="var(--off)" stroke-width="1.8"/>
+            <text x="243" y="129" text-anchor="middle" font-size="11" font-weight="600" fill="var(--off)">Offset o</text>
+            <text x="243" y="150" text-anchor="middle" font-size="14" font-weight="600" font-family="var(--font-mono)" fill="var(--ink)">${oStr}</text>
+
+            <!-- Table des pages -->
+            <rect x="330" y="68" width="142" height="156" rx="8" fill="var(--surface)" stroke="var(--pd-border)" stroke-width="1.6"/>
+            <text x="401" y="90" text-anchor="middle" font-size="12" font-weight="600" fill="var(--pd)">Page Table</text>
+            <rect x="342" y="104" width="118" height="24" rx="4" fill="var(--surface-2)"/>
+            <text x="401" y="120" text-anchor="middle" font-size="11" fill="var(--muted)">…</text>
+            <rect x="342" y="134" width="118" height="44" rx="5" fill="${isValid ? 'var(--fr-bg)' : 'var(--pae-bg)'}" stroke="${isValid ? 'var(--fr)' : 'var(--pae)'}" stroke-width="1.6"/>
+            <text x="401" y="152" text-anchor="middle" font-size="11" font-family="var(--font-mono)" fill="var(--ink-2)">Entrée [${pStr}]</text>
+            <text x="401" y="170" text-anchor="middle" font-size="13" font-weight="600" font-family="var(--font-mono)" fill="${isValid ? 'var(--fr)' : 'var(--pae)'}">${isValid ? '→ ' + fStr : 'INVALIDE'}</text>
+            <rect x="342" y="186" width="118" height="24" rx="4" fill="var(--surface-2)"/>
+            <text x="401" y="202" text-anchor="middle" font-size="11" fill="var(--muted)">…</text>
+
+            <!-- Adresse physique -->
+            <text x="606" y="92" text-anchor="middle" font-size="12" font-weight="600" fill="var(--muted)">Adresse physique</text>
+            <rect x="528" y="106" width="84" height="58" rx="6" fill="var(--fr-bg)" stroke="var(--fr)" stroke-width="1.8"/>
+            <text x="570" y="129" text-anchor="middle" font-size="11" font-weight="600" fill="var(--fr)">Frame f</text>
+            <text x="570" y="150" text-anchor="middle" font-size="14" font-weight="600" font-family="var(--font-mono)" fill="var(--ink)">${isValid ? fStr : '—'}</text>
+
+            <rect x="612" y="106" width="74" height="58" rx="6" fill="var(--off-bg)" stroke="var(--off)" stroke-width="1.8"/>
+            <text x="649" y="129" text-anchor="middle" font-size="11" font-weight="600" fill="var(--off)">Offset o</text>
+            <text x="649" y="150" text-anchor="middle" font-size="14" font-weight="600" font-family="var(--font-mono)" fill="var(--ink)">${isValid ? oStr : '—'}</text>
+
+            <!-- RAM -->
+            <rect x="720" y="64" width="86" height="162" rx="8" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.5"/>
+            <text x="763" y="84" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink-2)">RAM</text>
+            <rect x="728" y="96" width="70" height="32" rx="4" fill="var(--surface-2)"/>
+            <rect x="728" y="134" width="70" height="46" rx="4" fill="${isValid ? 'var(--fr-bg)' : 'var(--surface-2)'}" stroke="${isValid ? 'var(--fr)' : 'var(--border)'}" stroke-width="1.5"/>
+            <text x="763" y="154" text-anchor="middle" font-size="11" font-weight="600" font-family="var(--font-mono)" fill="${isValid ? 'var(--fr)' : 'var(--muted)'}">${isValid ? fStr : '—'}</text>
+            <text x="763" y="170" text-anchor="middle" font-size="10" font-family="var(--font-mono)" fill="var(--off)">+${oStr}</text>
+            <rect x="728" y="186" width="70" height="30" rx="4" fill="var(--surface-2)"/>
+
+            <!-- Flèches -->
+            <path d="M 92 136 L 118 136" stroke="var(--muted)" stroke-width="1.8" fill="none" marker-end="url(#arrSlate1)"/>
+            <path d="M 164 164 L 164 200 L 306 200 L 306 156 L 336 156" stroke="var(--pd)" stroke-width="2" fill="none" marker-end="url(#arrPd1)"/>
+            <path d="M 460 156 L 502 156 L 502 135 L 524 135" stroke="var(--fr)" stroke-width="2" fill="none" marker-end="url(#arrFr1)"/>
+            <path d="M 243 106 L 243 36 L 649 36 L 649 100" stroke="var(--off)" stroke-width="2.2" fill="none" marker-end="url(#arrOff1)"/>
+            <rect x="356" y="22" width="184" height="24" rx="12" fill="var(--off-bg)" stroke="var(--off-border)"/>
+            <text x="448" y="38" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--off)">L'offset ne change JAMAIS !</text>
+            <path d="M 686 135 L 722 155" stroke="var(--muted)" stroke-width="1.8" fill="none" marker-end="url(#arrSlate1)"/>
+          </svg>
+        `;
+      }
+
+      m1ModeSeg.querySelectorAll('button').forEach(b => {
+        b.addEventListener('click', () => {
+          m1State.mode = b.dataset.mode;
+          m1ModeSeg.querySelectorAll('button').forEach(x => x.classList.toggle('active', x === b));
+          m1AddrInput.value = m1State.mode === 'dec' ? String(m1State.decAddr) : hex(m1State.hexAddr, 8);
+          renderM1Presets();
+          renderM1();
+        });
+      });
+
+      m1AddrInput.addEventListener('input', parseM1Input);
+
+      /* ====================================================================
+       * MODULE 2 : SIMULATEUR MULTI-NIVEAUX (x86 32b / PAE / x86-64)
+       * ==================================================================== */
+      // Tables fidèles à l'annale EPITA 2027 Q12 !
+      const X86_TABLES = {
+        cr3: 0x00100,
+        pd: {
+          0x0: 0xADDED,
+          0x1: 0xCAFE,
+          0x2: 0xFACE,
+          0x5: 0xFADED,
+          0x150: 0xABBA
+        },
+        pt: {
+          0xADDED: { 0x0: 0x0101, 0x1: 0x0102, 0x3: 0x0103, 0x43: 0x0104, 0x10C: 0x0105, 0x143: 0x0106 },
+          0xCAFE:  { 0x0: 0x0201, 0x1: 0x0202, 0x3: 0x0203, 0x43: 0x0204, 0x10C: 0x0205, 0x143: 0x0206 },
+          0xFACE:  { 0x0: 0x0301, 0x1: 0x0302, 0x3: 0x0303, 0x43: 0x0304, 0x10C: 0x0305, 0x143: 0x0306 },
+          0xFADED: { 0x0: 0x0401, 0x1: 0x0402, 0x3: 0x0403, 0x43: 0x0404, 0x10C: 0x0405, 0x143: 0x0406 },
+          0xABBA:  { 0x0: 0x0501, 0x1: 0x0502, 0x3: 0x0503, 0x43: 0x0504, 0x10C: 0x0505, 0x143: 0x0506 }
+        }
+      };
+
+      // Tables PAE (3 niveaux : 2 | 9 | 9 | 12 -> adresses physiques 36 bits jusqu'à 64 GiB)
+      const PAE_TABLES = {
+        cr3: 0x00020,
+        pdpt: { 0x0: 0x1000A, 0x1: 0x1000B, 0x2: 0x1000C },
+        pd: {
+          0x1000A: { 0x2: 0x20010, 0x4: 0x20020 },
+          0x1000B: { 0x0: 0x20030, 0x5: 0x20040 },
+          0x1000C: { 0x1: 0x20050 }
+        },
+        pt: {
+          0x20010: { 0x143: 0x502060, 0x043: 0x502040 }, // > 4 GiB physique ! (0x5_02060_xxx)
+          0x20020: { 0x043: 0x603040 },
+          0x20030: { 0x010: 0x801020 },
+          0x20040: { 0x001: 0x900010 },
+          0x20050: { 0x020: 0xA00050 }
+        }
+      };
+
+      // Tables x86-64 (4 niveaux : 9 | 9 | 9 | 9 | 12 -> 48 bits canoniques)
+      const X64_TABLES = {
+        cr3: 0x001A00,
+        pml4: { 0x0: 0x1100, 0x1: 0x1200 },
+        pdpt: {
+          0x1100: { 0x0: 0x2100, 0x2: 0x2200 },
+          0x1200: { 0x1: 0x2300 }
+        },
+        pd: {
+          0x2100: { 0x2: 0x3100, 0x4: 0x3200 },
+          0x2200: { 0x1: 0x3300 },
+          0x2300: { 0x0: 0x3400 }
+        },
+        pt: {
+          0x3100: { 0x143: 0x7A206, 0x010: 0x7A100 },
+          0x3200: { 0x043: 0x8B304 },
+          0x3300: { 0x005: 0x9C005 },
+          0x3400: { 0x002: 0xAD002 }
+        }
+      };
+
+      const m2State = {
+        arch: 'x86', // 'x86' | 'pae' | 'x64'
+        addr: 0x00543210n,
+        step: 0 // 0..maxStep
+      };
+
+      function getM2Spec() {
+        if (m2State.arch === 'x86') {
+          return {
+            bits: 32,
+            hexDigits: 8,
+            entryBytes: 4,
+            ruleTex: `\\text{Entrée } = 4\\,\\text{o} \\implies \\frac{4096}{4} = 1024 = 2^{\\mathbf{10}} \\implies \\mathbf{10 \\,|\\, 10 \\,|\\, 12}\\text{ (2 niveaux)}`,
+            ruleFallback: 'Entrée = 4 o -> 4096/4 = 1024 = 2^10 -> 10 | 10 | 12 (2 niveaux)',
+            fields: [
+              { id: 'pd', label: 'Page Directory', bits: 10, shift: 22n, cls: 'pd' },
+              { id: 'pt', label: 'Page Table', bits: 10, shift: 12n, cls: 'pt' },
+              { id: 'off', label: 'Offset', bits: 12, shift: 0n, cls: 'off' }
+            ],
+            presets: [
+              { label: 'Annale 2027 Q12 (0x00543210)', val: '0x00543210' },
+              { label: 'Exemple 2 (0x00843ABC)', val: '0x00843ABC' },
+              { label: 'PD 0x5 (0x0150C123)', val: '0x0150C123' },
+              { label: 'Non mappée (Page Fault)', val: '0x00C01050' }
+            ]
+          };
+        }
+        if (m2State.arch === 'pae') {
+          return {
+            bits: 32,
+            hexDigits: 8,
+            entryBytes: 8,
+            ruleTex: `\\text{Entrée } = 8\\,\\text{o} \\implies \\frac{4096}{8} = 512 = 2^{\\mathbf{9}} \\implies \\mathbf{2 \\,|\\, 9 \\,|\\, 9 \\,|\\, 12}\\text{ (3 niv., 64 GiB RAM)}`,
+            ruleFallback: 'Entrée = 8 o -> 4096/8 = 512 = 2^9 -> 2 | 9 | 9 | 12 (3 niveaux, 64 GiB RAM)',
+            fields: [
+              { id: 'pdpt', label: 'Dir Ptr (PDPTE)', bits: 2, shift: 30n, cls: 'pae' },
+              { id: 'pd', label: 'Directory (PD)', bits: 9, shift: 21n, cls: 'pd' },
+              { id: 'pt', label: 'Table (PT)', bits: 9, shift: 12n, cls: 'pt' },
+              { id: 'off', label: 'Offset', bits: 12, shift: 0n, cls: 'off' }
+            ],
+            presets: [
+              { label: 'PAE > 4 GiB (0x00543210)', val: '0x00543210' },
+              { label: 'PDPTE 1 (0x40010ABC)', val: '0x40010ABC' },
+              { label: 'PDPTE 2 (0x80220040)', val: '0x80220040' },
+              { label: 'Non mappée (Fault)', val: '0xC0001000' }
+            ]
+          };
+        }
+        return {
+          bits: 48,
+          hexDigits: 12,
+          entryBytes: 8,
+          ruleTex: `\\text{Entrée } = 8\\,\\text{o} \\implies \\frac{4096}{8} = 512 = 2^{\\mathbf{9}} \\implies \\mathbf{9\\,|\\,9\\,|\\,9\\,|\\,9\\,|\\,12}\\text{ (4 niv., 256 TiB)}`,
+          ruleFallback: 'Entrée = 8 o -> 4096/8 = 512 = 2^9 -> 9 | 9 | 9 | 9 | 12 (4 niveaux, 256 TiB)',
+          fields: [
+            { id: 'pml4', label: 'PML4', bits: 9, shift: 39n, cls: 'pd' },
+            { id: 'pdpt', label: 'PDPT', bits: 9, shift: 30n, cls: 'pd' },
+            { id: 'pd', label: 'Page Dir.', bits: 9, shift: 21n, cls: 'pt' },
+            { id: 'pt', label: 'Page Table', bits: 9, shift: 12n, cls: 'pt' },
+            { id: 'off', label: 'Offset', bits: 12, shift: 0n, cls: 'off' }
+          ],
+          presets: [
+            { label: 'x86-64 standard (0x000000543210)', val: '0x000000543210' },
+            { label: 'Branche PD 4 (0x000000843ABC)', val: '0x000000843ABC' },
+            { label: 'PML4 = 1 (0x008040002100)', val: '0x008040002100' },
+            { label: 'Non mappée (Fault)', val: '0x000080001000' }
+          ]
+        };
+      }
+
+      function computeM2Walk() {
+        const spec = getM2Spec();
+        const mask = (1n << BigInt(spec.bits)) - 1n;
+        const addr = m2State.addr & mask;
+        const parts = {};
+        spec.fields.forEach(f => {
+          const fMask = (1n << BigInt(f.bits)) - 1n;
+          parts[f.id] = Number((addr >> f.shift) & fMask);
+        });
+
+        const levels = [];
+        let faultAt = -1;
+        let finalFrame = null;
+
+        if (m2State.arch === 'x86') {
+          const pdVal = X86_TABLES.pd[parts.pd];
+          levels.push({ name: 'Page Directory', idx: parts.pd, srcFrame: X86_TABLES.cr3, dst: pdVal, cls: 'pd' });
+          if (pdVal === undefined) {
+            faultAt = 0;
+          } else {
+            const ptTbl = X86_TABLES.pt[pdVal] || {};
+            const ptVal = ptTbl[parts.pt];
+            levels.push({ name: 'Page Table', idx: parts.pt, srcFrame: pdVal, dst: ptVal, cls: 'pt' });
+            if (ptVal === undefined) faultAt = 1;
+            else finalFrame = BigInt(ptVal);
+          }
+        } else if (m2State.arch === 'pae') {
+          const v0 = PAE_TABLES.pdpt[parts.pdpt];
+          levels.push({ name: 'PDPTE (4 ent.)', idx: parts.pdpt, srcFrame: PAE_TABLES.cr3, dst: v0, cls: 'pae' });
+          if (v0 === undefined) {
+            faultAt = 0;
+          } else {
+            const v1 = (PAE_TABLES.pd[v0] || {})[parts.pd];
+            levels.push({ name: 'Page Directory', idx: parts.pd, srcFrame: v0, dst: v1, cls: 'pd' });
+            if (v1 === undefined) {
+              faultAt = 1;
+            } else {
+              const v2 = (PAE_TABLES.pt[v1] || {})[parts.pt];
+              levels.push({ name: 'Page Table', idx: parts.pt, srcFrame: v1, dst: v2, cls: 'pt' });
+              if (v2 === undefined) faultAt = 2;
+              else finalFrame = BigInt(v2);
+            }
+          }
+        } else {
+          const v0 = X64_TABLES.pml4[parts.pml4];
+          levels.push({ name: 'PML4', idx: parts.pml4, srcFrame: X64_TABLES.cr3, dst: v0, cls: 'pd' });
+          if (v0 === undefined) {
+            faultAt = 0;
+          } else {
+            const v1 = (X64_TABLES.pdpt[v0] || {})[parts.pdpt];
+            levels.push({ name: 'PDPT', idx: parts.pdpt, srcFrame: v0, dst: v1, cls: 'pd' });
+            if (v1 === undefined) {
+              faultAt = 1;
+            } else {
+              const v2 = (X64_TABLES.pd[v1] || {})[parts.pd];
+              levels.push({ name: 'Page Dir.', idx: parts.pd, srcFrame: v1, dst: v2, cls: 'pt' });
+              if (v2 === undefined) {
+                faultAt = 2;
+              } else {
+                const v3 = (X64_TABLES.pt[v2] || {})[parts.pt];
+                levels.push({ name: 'Page Table', idx: parts.pt, srcFrame: v2, dst: v3, cls: 'pt' });
+                if (v3 === undefined) faultAt = 3;
+                else finalFrame = BigInt(v3);
+              }
+            }
+          }
+        }
+
+        const physAddr = finalFrame !== null ? ((finalFrame << 12n) | BigInt(parts.off)) : null;
+
+        // Étapes du lecteur :
+        // 0 = Isoler l'offset & découper les bits
+        // 1..levels.length = chaque lecture de niveau (CR3 -> N1 -> ... -> Nk)
+        // levels.length + 1 = Recollage final (frame << 12) | offset & accès RAM
+        const steps = [];
+        steps.push({
+          title: 'Découpage binaire & isolation de l\'offset',
+          highlightField: 'off',
+          activeLevel: -1,
+          ramAccesses: 0,
+          text: `On isole d'abord les <strong>12 bits de droite (= 3 derniers chiffres hexa)</strong> : l'offset est <span class="pill off">${hex(parts.off, 3)}</span>. Il ne sera <strong>jamais modifié</strong>. Les bits de gauche sont découpés selon la règle d'or en indices de tables.`
+        });
+
+        levels.forEach((lv, i) => {
+          const isLast = (i === levels.length - 1);
+          const ok = lv.dst !== undefined;
+          const origin = i === 0 ? `<code>CR3</code> (frame <code>${hex(lv.srcFrame)}</code>)` : `la frame <code>${hex(lv.srcFrame)}</code>`;
+          steps.push({
+            title: `Niveau ${i + 1} — Lecture dans ${lv.name}`,
+            highlightField: spec.fields[i].id,
+            activeLevel: i,
+            ramAccesses: i + 1,
+            isFault: !ok,
+            text: ok
+              ? `<strong>Accès RAM n°${i + 1} :</strong> depuis ${origin}, la MMU lit l'entrée <strong><code>${hex(lv.idx)}</code></strong> de <strong>${lv.name}</strong> → elle obtient ${isLast ? `la <span class="pill fr">frame physique ${hex(lv.dst, 4)}</span>` : `l'adresse de la table suivante à la frame <strong><code>${hex(lv.dst)}</code></strong>`}.`
+              : `<strong>Accès RAM n°${i + 1} — PAGE FAULT !</strong> Dans <strong>${lv.name}</strong> (à ${origin}), l'entrée <code>${hex(lv.idx)}</code> est marquée <strong>invalide</strong>. Le CPU stoppe la traduction, place <code>${hex(addr, spec.hexDigits)}</code> dans <strong><code>CR2</code></strong> et appelle le noyau.`
+          });
+        });
+
+        if (faultAt === -1) {
+          steps.push({
+            title: 'Recollage Frame physique + Offset → Accès RAM final',
+            highlightField: 'all',
+            activeLevel: levels.length,
+            ramAccesses: levels.length + 1,
+            text: `<strong>Accès RAM n°${levels.length + 1} (donnée) :</strong> on colle la <span class="pill fr">frame ${hex(finalFrame, 4)}</span> devant l'<span class="pill off">offset ${hex(parts.off, 3)}</span> : <code>(${hex(finalFrame, 4)} &lt;&lt; 12) | ${hex(parts.off, 3)}</code> = <span class="pill fr">${hex(physAddr, 7)}</span> ! Total sans TLB : <strong>${levels.length + 1} accès RAM</strong>.`
+          });
+        }
+
+        return { spec, addr, parts, levels, faultAt, finalFrame, physAddr, steps };
+      }
+
+      function renderM2Presets() {
+        const spec = getM2Spec();
+        const box = document.getElementById('m2Presets');
+        box.innerHTML = '';
+        spec.presets.forEach(p => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'btn sm';
+          b.textContent = p.label;
+          b.addEventListener('click', () => {
+            stopM2Auto();
+            document.getElementById('m2AddrInput').value = p.val;
+            parseM2Input();
+          });
+          box.appendChild(b);
+        });
+      }
+
+      function renderM2TablesPreview(walk) {
+        const box = document.getElementById('m2TablesPreview');
+        if (m2State.arch === 'x86') {
+          let html = `<div style="font-size:12px; color:var(--muted); margin-bottom:6px;">Page Directory (pointé par <code>CR3 = ${hex(X86_TABLES.cr3)}</code>) :</div>`;
+          html += `<table class="mini" style="margin-bottom:10px;"><thead><tr><th>Indice PD</th><th>Frame de la Page Table</th></tr></thead><tbody>`;
+          Object.entries(X86_TABLES.pd).forEach(([k, v]) => {
+            const hl = Number(k) === walk.parts.pd ? ' class="hl"' : '';
+            html += `<tr${hl}><td>${hex(Number(k))}</td><td>${hex(v)}</td></tr>`;
+          });
+          html += `</tbody></table>`;
+          const activePdFrame = X86_TABLES.pd[walk.parts.pd] || 0xCAFE;
+          const ptEntries = X86_TABLES.pt[activePdFrame] || {};
+          html += `<div style="font-size:12px; color:var(--muted); margin-bottom:6px;">Page Table à la frame <code>${hex(activePdFrame)}</code> :</div>`;
+          html += `<table class="mini"><thead><tr><th>Indice PT</th><th>Frame physique</th></tr></thead><tbody>`;
+          Object.entries(ptEntries).forEach(([k, v]) => {
+            const hl = Number(k) === walk.parts.pt && X86_TABLES.pd[walk.parts.pd] !== undefined ? ' class="hl-pt"' : '';
+            html += `<tr${hl}><td>${hex(Number(k))}</td><td>${hex(v, 4)}</td></tr>`;
+          });
+          html += `</tbody></table>`;
+          box.innerHTML = html;
+        } else if (m2State.arch === 'pae') {
+          box.innerHTML = `
+            <div style="font-size:12.5px; color:var(--ink-2); line-height:1.6;">
+              <div><strong>PDPTE (4 entrées) :</strong> <code>0x0→0x1000A</code>, <code>0x1→0x1000B</code>, <code>0x2→0x1000C</code></div>
+              <div style="margin-top:6px;"><strong>Page Directories (64b) :</strong> <code>0x1000A[0x2]→0x20010</code>, <code>0x1000B[0x0]→0x20030</code>, <code>0x1000C[0x1]→0x20050</code></div>
+              <div style="margin-top:6px;"><strong>Frames physiques 36 bits (jusqu'à 64 GiB) :</strong> <code>0x502060</code> (située à ~20 GiB en RAM !), <code>0x801020</code> (~32 GiB), <code>0xA00050</code> (~40 GiB).</div>
+            </div>
+          `;
+        } else {
+          box.innerHTML = `
+            <div style="font-size:12.5px; color:var(--ink-2); line-height:1.6;">
+              <div><strong>PML4 :</strong> <code>0x0→0x1100</code>, <code>0x1→0x1200</code></div>
+              <div style="margin-top:5px;"><strong>PDPT :</strong> <code>0x1100[0x0]→0x2100</code>, <code>0x1200[0x1]→0x2300</code></div>
+              <div style="margin-top:5px;"><strong>Page Dir. :</strong> <code>0x2100[0x2]→0x3100</code>, <code>0x2100[0x4]→0x3200</code>, <code>0x2300[0x0]→0x3400</code></div>
+              <div style="margin-top:5px;"><strong>Page Tables :</strong> <code>0x3100[0x143]→0x7A206</code>, <code>0x3200[0x43]→0x8B304</code>, <code>0x3400[0x2]→0xAD002</code></div>
+            </div>
+          `;
+        }
+      }
+
+      function renderM2() {
+        const walk = computeM2Walk();
+        const { spec, parts, levels, steps } = walk;
+        if (m2State.step >= steps.length) m2State.step = steps.length - 1;
+        if (m2State.step < 0) m2State.step = 0;
+        const curStep = steps[m2State.step];
+
+        renderMath(document.getElementById('m2GoldenRule'), spec.ruleTex, spec.ruleFallback);
+        document.getElementById('m2BitsCount').textContent = `${spec.bits} bits (${spec.hexDigits} hexa)`;
+        document.getElementById('m2StepLabel').textContent = `Étape ${m2State.step + 1} / ${steps.length}`;
+        document.getElementById('m2First').disabled = m2State.step === 0;
+        document.getElementById('m2Prev').disabled = m2State.step === 0;
+        document.getElementById('m2Next').disabled = m2State.step === steps.length - 1;
+        document.getElementById('m2Last').disabled = m2State.step === steps.length - 1;
+
+        // Découpeur binaire
+        const strip = document.getElementById('m2BitsStrip');
+        strip.innerHTML = '';
+        spec.fields.forEach(f => {
+          const val = parts[f.id];
+          const hl = curStep.highlightField === f.id || curStep.highlightField === 'all';
+          const div = document.createElement('div');
+          div.className = `bit-chunk ${f.cls}` + (hl ? ' highlight' : '');
+          div.innerHTML = `
+            <div class="chunk-name"><span>${f.label}</span><span>${f.bits} bits</span></div>
+            <div class="chunk-bin">${group4(binPad(val, f.bits))}</div>
+            <div class="chunk-val"><strong>${hex(val)}</strong> (${val})</div>
+          `;
+          strip.appendChild(div);
+        });
+
+        // Schéma SVG dynamique
+        const nLv = levels.length;
+        const svgW = 840;
+        const svgH = 235;
+        const cr3X = 16, cr3W = 74;
+        const startX = 114;
+        const endX = 824;
+        const totalCols = nLv + 1; // tables + RAM frame
+        const gap = 22;
+        const boxW = Math.floor((endX - startX - gap * (totalCols - 1)) / totalCols);
+
+        let svg = `<svg viewBox="0 0 ${svgW} ${svgH}" role="img" aria-label="Parcours des tables multi-niveaux">
+          <defs>
+            <marker id="m2Arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--muted)" />
+            </marker>
+            <marker id="m2ArrAct" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--pd)" />
+            </marker>
+            <marker id="m2ArrFr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--fr)" />
+            </marker>
+          </defs>`;
+
+        // CR3 box
+        const cr3Active = m2State.step >= 1;
+        svg += `
+          <rect x="${cr3X}" y="96" width="${cr3W}" height="64" rx="7" fill="var(--pae-bg)" stroke="var(--pae)" stroke-width="${cr3Active ? 2.4 : 1.3}"/>
+          <text x="${cr3X + cr3W / 2}" y="122" text-anchor="middle" font-size="13" font-weight="600" fill="var(--pae)">CR3</text>
+          <text x="${cr3X + cr3W / 2}" y="142" text-anchor="middle" font-size="11" font-family="var(--font-mono)" fill="var(--ink-2)">${hex(levels[0].srcFrame)}</text>
+          <path d="M ${cr3X + cr3W} 128 L ${startX - 4} 128" stroke="${cr3Active ? 'var(--pae)' : 'var(--muted)'}" stroke-width="${cr3Active ? 2.4 : 1.5}" fill="none" marker-end="url(#m2Arr)"/>
+        `;
+
+        // Niveaux de tables
+        levels.forEach((lv, i) => {
+          const x = startX + i * (boxW + gap);
+          const visited = m2State.step >= (i + 1);
+          const current = curStep.activeLevel === i;
+          const isFault = visited && lv.dst === undefined;
+          const colVar = lv.cls === 'pae' ? 'var(--pae)' : lv.cls === 'pt' ? 'var(--pt)' : 'var(--pd)';
+          const bgVar = lv.cls === 'pae' ? 'var(--pae-bg)' : lv.cls === 'pt' ? 'var(--pt-bg)' : 'var(--pd-bg)';
+
+          // Badge index en haut + flèche descendante
+          svg += `
+            <rect x="${x + 12}" y="12" width="${boxW - 24}" height="32" rx="6" fill="${bgVar}" stroke="${colVar}" stroke-width="${current ? 2.4 : 1.2}"/>
+            <text x="${x + boxW / 2}" y="32" text-anchor="middle" font-size="12" font-weight="600" font-family="var(--font-mono)" fill="${colVar}">idx ${hex(lv.idx)}</text>
+            <path d="M ${x + boxW / 2} 44 L ${x + boxW / 2} 72" stroke="${visited ? colVar : 'var(--muted)'}" stroke-width="${current ? 2.4 : 1.5}" fill="none" marker-end="url(#m2Arr)"/>
+          `;
+
+          // Boîte de table
+          svg += `
+            <rect x="${x}" y="76" width="${boxW}" height="122" rx="8" fill="${visited ? 'var(--surface)' : 'var(--surface-2)'}" stroke="${isFault ? 'var(--fr)' : (visited ? colVar : 'var(--border-strong)')}" stroke-width="${current ? 2.6 : 1.5}"/>
+            <text x="${x + boxW / 2}" y="97" text-anchor="middle" font-size="12" font-weight="600" fill="${colVar}">${lv.name}</text>
+            <text x="${x + boxW / 2}" y="114" text-anchor="middle" font-size="10.5" font-family="var(--font-mono)" fill="var(--muted)">@ ${hex(lv.srcFrame)}</text>
+            <rect x="${x + 10}" y="126" width="${boxW - 20}" height="46" rx="5" fill="${isFault ? 'var(--fr-bg)' : (visited ? bgVar : 'var(--bg)')}" stroke="${isFault ? 'var(--fr)' : (visited ? colVar : 'var(--border)')}" stroke-width="1.3"/>
+            <text x="${x + boxW / 2}" y="145" text-anchor="middle" font-size="10.5" font-family="var(--font-mono)" fill="var(--ink-2)">[${hex(lv.idx)}]</text>
+            <text x="${x + boxW / 2}" y="163" text-anchor="middle" font-size="12" font-weight="600" font-family="var(--font-mono)" fill="${isFault ? 'var(--fr)' : 'var(--ink)'}">${visited ? (lv.dst !== undefined ? '→ ' + hex(lv.dst) : 'INVALIDE !') : '…'}</text>
+          `;
+
+          // Flèche vers la colonne suivante
+          const nextX = x + boxW + gap;
+          const arrowOn = visited && lv.dst !== undefined && m2State.step >= (i + 1);
+          svg += `<path d="M ${x + boxW} 148 L ${nextX - 4} 148" stroke="${arrowOn ? colVar : 'var(--border-strong)'}" stroke-width="${arrowOn ? 2.2 : 1.4}" fill="none" marker-end="url(#m2Arr)"/>`;
+        });
+
+        // Colonne finale : Frame physique + Offset
+        const rx = startX + nLv * (boxW + gap);
+        const done = walk.faultAt === -1 && m2State.step === steps.length - 1;
+        svg += `
+          <rect x="${rx + 10}" y="12" width="${boxW - 20}" height="32" rx="6" fill="var(--off-bg)" stroke="var(--off)" stroke-width="${done || m2State.step === 0 ? 2.4 : 1.2}"/>
+          <text x="${rx + boxW / 2}" y="32" text-anchor="middle" font-size="12" font-weight="600" font-family="var(--font-mono)" fill="var(--off)">+${hex(parts.off, 3)}</text>
+          <path d="M ${rx + boxW / 2} 44 L ${rx + boxW / 2} 72" stroke="var(--off)" stroke-width="${done ? 2.4 : 1.5}" fill="none" marker-end="url(#m2Arr)"/>
+
+          <rect x="${rx}" y="76" width="${boxW}" height="122" rx="8" fill="${done ? 'var(--fr-bg)' : 'var(--surface-2)'}" stroke="${done ? 'var(--fr)' : 'var(--border-strong)'}" stroke-width="${done ? 2.6 : 1.5}"/>
+          <text x="${rx + boxW / 2}" y="98" text-anchor="middle" font-size="12" font-weight="600" fill="var(--fr)">Frame 4 KiB</text>
+          <text x="${rx + boxW / 2}" y="122" text-anchor="middle" font-size="11" font-family="var(--font-mono)" fill="var(--ink-2)">${done ? 'Frame ' + hex(walk.finalFrame, 4) : (walk.faultAt >= 0 && m2State.step === steps.length - 1 ? 'Non atteint' : 'En attente…')}</text>
+          <rect x="${rx + 8}" y="136" width="${boxW - 16}" height="46" rx="5" fill="var(--surface)" stroke="${done ? 'var(--fr)' : 'var(--border)'}"/>
+          <text x="${rx + boxW / 2}" y="155" text-anchor="middle" font-size="10.5" fill="var(--muted)">Adresse physique</text>
+          <text x="${rx + boxW / 2}" y="173" text-anchor="middle" font-size="12" font-weight="600" font-family="var(--font-mono)" fill="${done ? 'var(--fr)' : 'var(--muted)'}">${done ? hex(walk.physAddr, 7) : '—'}</text>
+        `;
+
+        svg += `</svg>`;
+        document.getElementById('m2SvgWrap').innerHTML = svg;
+
+        // Bandeau explication
+        const exp = document.getElementById('m2StepExplain');
+        exp.className = 'banner ' + (curStep.isFault ? 'err' : (done ? 'ok' : 'info'));
+        exp.innerHTML = `<strong class="tag">${curStep.title}</strong>${curStep.text}`;
+
+        // KPIs
+        document.getElementById('m2Kpis').innerHTML = `
+          <div class="kpi"><div class="kpi-label">Accès RAM (étape courante)</div><div class="kpi-val">${curStep.ramAccesses} / ${walk.faultAt === -1 ? nLv + 1 : walk.faultAt + 1}</div></div>
+          <div class="kpi"><div class="kpi-label">Offset (inchangé)</div><div class="kpi-val" style="color:var(--off)">${hex(parts.off, 3)}</div></div>
+          <div class="kpi"><div class="kpi-label">Frame physique</div><div class="kpi-val" style="color:var(--fr)">${walk.finalFrame !== null ? hex(walk.finalFrame, 4) : 'Page Fault'}</div></div>
+          <div class="kpi"><div class="kpi-label">Adresse physique</div><div class="kpi-val" style="color:var(--fr)">${walk.physAddr !== null ? hex(walk.physAddr, 7) : '—'}</div></div>
+        `;
+
+        renderM2TablesPreview(walk);
+        document.getElementById('m2QuizCard').style.display = (m2State.arch === 'x86') ? 'block' : 'none';
+      }
+
+      function parseM2Input() {
+        const spec = getM2Spec();
+        const raw = document.getElementById('m2AddrInput').value.trim().replace(/^0x/i, '');
+        if (/^[0-9a-fA-F]+$/.test(raw)) {
+          const mask = (1n << BigInt(spec.bits)) - 1n;
+          m2State.addr = BigInt('0x' + raw) & mask;
+          m2State.step = 0;
+          renderM2();
+        }
+      }
+
+      document.querySelectorAll('#m2ArchSeg button').forEach(b => {
+        b.addEventListener('click', () => {
+          stopM2Auto();
+          m2State.arch = b.dataset.arch;
+          document.querySelectorAll('#m2ArchSeg button').forEach(x => x.classList.toggle('active', x === b));
+          const spec = getM2Spec();
+          document.getElementById('m2AddrInput').value = spec.presets[0].val;
+          m2State.addr = BigInt(spec.presets[0].val);
+          m2State.step = 0;
+          renderM2Presets();
+          renderM2();
+        });
+      });
+
+      document.getElementById('m2AddrInput').addEventListener('input', () => {
+        stopM2Auto();
+        parseM2Input();
+      });
+
+      document.getElementById('m2First').addEventListener('click', () => { stopM2Auto(); m2State.step = 0; renderM2(); });
+      document.getElementById('m2Prev').addEventListener('click', () => { stopM2Auto(); m2State.step--; renderM2(); });
+      document.getElementById('m2Next').addEventListener('click', () => { stopM2Auto(); m2State.step++; renderM2(); });
+      document.getElementById('m2Last').addEventListener('click', () => { stopM2Auto(); m2State.step = 99; renderM2(); });
+      document.getElementById('m2Play').addEventListener('click', () => {
+        if (m2Timer) {
+          stopM2Auto();
+          return;
+        }
+        const walk = computeM2Walk();
+        if (m2State.step >= walk.steps.length - 1) m2State.step = 0;
+        renderM2();
+        document.getElementById('m2Play').textContent = '⏸ Pause';
+        m2Timer = setInterval(() => {
+          const w = computeM2Walk();
+          if (m2State.step >= w.steps.length - 1) {
+            stopM2Auto();
+          } else {
+            m2State.step++;
+            renderM2();
+          }
+        }, 1250);
+      });
+
+      // Mini-quiz Annale Q12
+      const quizState = { pd: 0x1, pt: 0x143, off: 0x210, va: 0x00543210, ptFrame: 0xCAFE, physFrame: 0x0206, physAddr: 0x0206210 };
+
+      function newQuizQuestion() {
+        const pds = Object.keys(X86_TABLES.pd).map(Number);
+        const pd = pds[Math.floor(Math.random() * pds.length)];
+        const ptFrame = X86_TABLES.pd[pd];
+        const pts = Object.keys(X86_TABLES.pt[ptFrame]).map(Number);
+        const pt = pts[Math.floor(Math.random() * pts.length)];
+        const physFrame = X86_TABLES.pt[ptFrame][pt];
+        const offs = [0x010, 0x123, 0x210, 0x456, 0x789, 0xABC, 0xF04];
+        const off = offs[Math.floor(Math.random() * offs.length)];
+        const va = ((pd << 22) | (pt << 12) | off) >>> 0;
+        const physAddr = ((physFrame << 12) | off) >>> 0;
+
+        Object.assign(quizState, { pd, pt, off, va, ptFrame, physFrame, physAddr });
+        document.getElementById('m2QuizPrompt').innerHTML =
+          `En utilisant les tables x86 32 bits affichées à gauche, traduis l'adresse virtuelle <span class="pill pd">${hex(va, 8)}</span> (réponses en hexadécimal) :`;
+        document.getElementById('qPtFrame').value = '';
+        document.getElementById('qPhysFrame').value = '';
+        document.getElementById('qPhysAddr').value = '';
+        document.getElementById('m2QuizFeedback').innerHTML = '';
+      }
+
+      function parseHexGuess(str) {
+        const c = str.trim().replace(/^0x/i, '');
+        if (!/^[0-9a-fA-F]+$/.test(c)) return NaN;
+        return parseInt(c, 16);
+      }
+
+      document.getElementById('m2QuizNew').addEventListener('click', newQuizQuestion);
+      document.getElementById('m2QuizLoad').addEventListener('click', () => {
+        stopM2Auto();
+        document.getElementById('m2AddrInput').value = hex(quizState.va, 8);
+        m2State.addr = BigInt(quizState.va);
+        m2State.step = 0;
+        renderM2();
+      });
+
+      document.getElementById('m2QuizCheck').addEventListener('click', () => {
+        const g1 = parseHexGuess(document.getElementById('qPtFrame').value);
+        const g2 = parseHexGuess(document.getElementById('qPhysFrame').value);
+        const g3 = parseHexGuess(document.getElementById('qPhysAddr').value);
+        const ok1 = g1 === quizState.ptFrame;
+        const ok2 = g2 === quizState.physFrame;
+        const ok3 = g3 === quizState.physAddr;
+
+        const msgs = [];
+        if (ok1 && ok2 && ok3) {
+          document.getElementById('m2QuizFeedback').innerHTML =
+            `<div class="banner ok"><strong class="tag">3 / 3 Parfait !</strong>PD = <code>${hex(quizState.pd)}</code> → PT à <code>${hex(quizState.ptFrame)}</code> ; PT[<code>${hex(quizState.pt)}</code>] → frame <code>${hex(quizState.physFrame, 4)}</code> ; adresse physique = <strong><code>${hex(quizState.physAddr, 7)}</code></strong>.</div>`;
+          return;
+        }
+        msgs.push(ok1 ? `✓ Q1 correcte (<code>${hex(quizState.ptFrame)}</code>)` : `✗ Q1 attendait <code>${hex(quizState.ptFrame)}</code> (car <code>PD[${hex(quizState.pd)}]</code> = <code>${hex(quizState.ptFrame)}</code>)`);
+        if (ok2) {
+          msgs.push(`✓ Q2 correcte (<code>${hex(quizState.physFrame, 4)}</code>)`);
+        } else if (g2 === quizState.pt) {
+          msgs.push(`✗ Q2 : piège classique ! <code>${hex(quizState.pt)}</code> est l'<strong>indice</strong> dans la Page Table, pas la frame physique (qui vaut <code>${hex(quizState.physFrame, 4)}</code>).`);
+        } else {
+          msgs.push(`✗ Q2 attendait <code>${hex(quizState.physFrame, 4)}</code> (valeur lue à <code>PT[${hex(quizState.pt)}]</code>)`);
+        }
+        if (ok3) {
+          msgs.push(`✓ Q3 correcte (<code>${hex(quizState.physAddr, 7)}</code>)`);
+        } else if (g3 === quizState.physFrame) {
+          msgs.push(`✗ Q3 : tu as oublié de recoller l'offset <code>${hex(quizState.off, 3)}</code> à droite ! Réponse : <code>${hex(quizState.physAddr, 7)}</code>.`);
+        } else {
+          msgs.push(`✗ Q3 attendait <code>${hex(quizState.physAddr, 7)}</code> = <code>(${hex(quizState.physFrame, 4)} &lt;&lt; 12) | ${hex(quizState.off, 3)}</code>`);
+        }
+        document.getElementById('m2QuizFeedback').innerHTML =
+          `<div class="banner err">${msgs.join('<br>')}</div>`;
+      });
+
+      /* ====================================================================
+       * MODULE 3 : COMPARATEUR COÛT RAM (1 NIVEAU VS 2 NIVEAUX)
+       * ==================================================================== */
+      const m3State = { procs: 100, usedPages: 16, pageKiB: 4 };
+
+      function renderM3() {
+        const { procs, usedPages, pageKiB } = m3State;
+        const pageBytes = pageKiB * 1024;
+        const entryBytes = 4; // x86 32 bits
+        const totalVirtPages = (4 * 1024 * 1024 * 1024) / pageBytes; // 2^32 / pageSize
+        const entriesPerTable = pageBytes / entryBytes;
+
+        // 1 niveau : table plate complète par processus
+        const oneLevelPerProc = totalVirtPages * entryBytes;
+        const oneLevelTotal = oneLevelPerProc * procs;
+
+        // 2 niveaux : 1 Page Directory (exactement nb_PD_entries * 4 = totalVirtPages/entriesPerTable * 4) + uniquement les PT utilisées
+        const pdEntries = Math.ceil(totalVirtPages / entriesPerTable);
+        const pdBytes = pdEntries * entryBytes;
+        const ptNeeded = Math.max(1, Math.ceil(usedPages / entriesPerTable));
+        const twoLevelPerProc = pdBytes + ptNeeded * pageBytes;
+        const twoLevelTotal = twoLevelPerProc * procs;
+
+        const ratio = oneLevelTotal / twoLevelTotal;
+
+        document.getElementById('m3ProcVal').textContent = `${procs}`;
+        document.getElementById('m3UsedVal').textContent = `${usedPages} pages (${fmtBytes(usedPages * pageBytes)})`;
+        document.getElementById('m3PageSizeVal').textContent = `${pageKiB} KiB`;
+
+        // Barres SVG comparatives
+        const maxVal = Math.max(oneLevelTotal, twoLevelTotal, 1);
+        const barMaxW = 520;
+        const w1 = Math.max(8, Math.round((oneLevelTotal / maxVal) * barMaxW));
+        const w2 = Math.max(8, Math.round((twoLevelTotal / maxVal) * barMaxW));
+
+        document.getElementById('m3SvgWrap').innerHTML = `
+          <svg viewBox="0 0 760 185" role="img" aria-label="Comparaison mémoire 1 niveau vs 2 niveaux">
+            <text x="16" y="34" font-size="13" font-weight="600" fill="var(--ink)">Pagination à 1 niveau (table plate)</text>
+            <text x="16" y="52" font-size="11.5" fill="var(--muted)">${fmtBytes(oneLevelPerProc)} / processus × ${procs} proc.</text>
+            <rect x="16" y="62" width="${w1}" height="28" rx="6" fill="var(--fr)"/>
+            <text x="${26 + w1}" y="81" font-size="14" font-weight="600" font-family="var(--font-mono)" fill="var(--fr)">${fmtBytes(oneLevelTotal)}</text>
+
+            <text x="16" y="122" font-size="13" font-weight="600" fill="var(--ink)">Pagination à 2 niveaux (PD + ${ptNeeded} PT utile${ptNeeded > 1 ? 's' : ''})</text>
+            <text x="16" y="140" font-size="11.5" fill="var(--muted)">${fmtBytes(twoLevelPerProc)} / processus × ${procs} proc.</text>
+            <rect x="16" y="150" width="${w2}" height="28" rx="6" fill="var(--off)"/>
+            <text x="${26 + w2}" y="169" font-size="14" font-weight="600" font-family="var(--font-mono)" fill="var(--off)">${fmtBytes(twoLevelTotal)}</text>
+          </svg>
+        `;
+
+        document.getElementById('m3Kpis').innerHTML = `
+          <div class="kpi"><div class="kpi-label">Pages virtuelles (32b)</div><div class="kpi-val">${totalVirtPages.toLocaleString('fr-FR')}</div></div>
+          <div class="kpi"><div class="kpi-label">Table plate (1 niv.) / proc.</div><div class="kpi-val" style="color:var(--fr)">${fmtBytes(oneLevelPerProc)}</div></div>
+          <div class="kpi"><div class="kpi-label">Multi-niveaux (2 niv.) / proc.</div><div class="kpi-val" style="color:var(--off)">${fmtBytes(twoLevelPerProc)}</div></div>
+          <div class="kpi"><div class="kpi-label">Facteur d'économie</div><div class="kpi-val" style="color:var(--pd)">× ${ratio.toFixed(ratio >= 10 ? 0 : 1)}</div></div>
+        `;
+
+        renderMath(
+          document.getElementById('m3Formula'),
+          `\\text{1 niveau : } \\frac{2^{32}}{${pageKiB}\\,\\text{KiB}} \\times 4\\,\\text{o} = \\mathbf{${fmtBytes(oneLevelPerProc)}}/\\text{proc.} \\quad\\text{vs}\\quad \\text{2 niveaux : } ${fmtBytes(pdBytes)} + ${ptNeeded} \\times ${pageKiB}\\,\\text{KiB} = \\mathbf{${fmtBytes(twoLevelPerProc)}}/\\text{proc.}`,
+          `1 niveau: ${fmtBytes(oneLevelPerProc)}/proc vs 2 niveaux: ${fmtBytes(twoLevelPerProc)}/proc`
+        );
+      }
+
+      document.getElementById('m3Proc').addEventListener('input', e => { m3State.procs = Number(e.target.value); renderM3(); });
+      document.getElementById('m3Used').addEventListener('input', e => { m3State.usedPages = Number(e.target.value); renderM3(); });
+      document.querySelectorAll('#m3PageSeg button').forEach(b => {
+        b.addEventListener('click', () => {
+          m3State.pageKiB = Number(b.dataset.kb);
+          document.querySelectorAll('#m3PageSeg button').forEach(x => x.classList.toggle('active', x === b));
+          renderM3();
+        });
+      });
+
+      document.querySelectorAll('[data-m3preset]').forEach(b => {
+        b.addEventListener('click', () => {
+          const p = b.dataset.m3preset;
+          if (p === 'small') { m3State.procs = 100; m3State.usedPages = 10; m3State.pageKiB = 4; }
+          else if (p === 'tinyPage') { m3State.procs = 100; m3State.usedPages = 10; m3State.pageKiB = 1; }
+          else { m3State.procs = 10; m3State.usedPages = 3000; m3State.pageKiB = 4; }
+          document.getElementById('m3Proc').value = m3State.procs;
+          document.getElementById('m3Used').value = m3State.usedPages;
+          document.querySelectorAll('#m3PageSeg button').forEach(x => x.classList.toggle('active', Number(x.dataset.kb) === m3State.pageKiB));
+          renderM3();
+        });
+      });
+
+      /* ====================================================================
+       * MODULE 4 : CACHE TLB & REGISTRE CR3
+       * ==================================================================== */
+      const m4State = {
+        levels: 2,
+        proc: 'A',
+        tlb: [], // { page, frame } max 4 (LRU: plus récent à la fin)
+        hits: 0,
+        misses: 0,
+        ramWithTlb: 0,
+        ramWithoutTlb: 0,
+        history: []
+      };
+
+      const M4_PAGES = {
+        A: [
+          { label: '0x00543210 (Code)', page: '0x00543', frame: '0x0206' },
+          { label: '0x00543800 (Même page!)', page: '0x00543', frame: '0x0206' },
+          { label: '0x00843ABC (Tas)', page: '0x00843', frame: '0x0304' },
+          { label: '0x0150C123 (Pile)', page: '0x0150C', frame: '0x0405' },
+          { label: '0x00001040 (Data)', page: '0x00001', frame: '0x0102' },
+          { label: '0x00003080 (Libc)', page: '0x00003', frame: '0x0103' }
+        ],
+        B: [
+          { label: '0x00543210 (Proc B)', page: '0x00543', frame: '0x0910' },
+          { label: '0x00843ABC (Proc B)', page: '0x00843', frame: '0x0920' },
+          { label: '0x0150C123 (Proc B)', page: '0x0150C', frame: '0x0930' },
+          { label: '0x00001040 (Proc B)', page: '0x00001', frame: '0x0940' }
+        ]
+      };
+
+      function m4Access(item, isWrite) {
+        const missCost = m4State.levels + 1;
+        const idx = m4State.tlb.findIndex(e => e.page === item.page);
+        const eventEl = document.getElementById('m4LastEvent');
+
+        if (idx >= 0) {
+          // TLB HIT
+          const [entry] = m4State.tlb.splice(idx, 1);
+          m4State.tlb.push(entry);
+          m4State.hits++;
+          m4State.ramWithTlb += 1;
+          m4State.ramWithoutTlb += missCost;
+          m4State.history.unshift({
+            text: `${isWrite ? 'WRITE' : 'READ '} ${item.page} → ${entry.frame}`,
+            badge: 'TLB HIT (1 RAM)',
+            cls: 'off'
+          });
+          eventEl.className = 'banner ok';
+          eventEl.innerHTML = isWrite
+            ? `<strong class="tag">Écriture = TLB conservé !</strong>La page <code>${item.page}</code> reste dans le TLB (<strong>1 seul accès RAM</strong>) : une écriture mémoire ne vide <strong>jamais</strong> le TLB !`
+            : `<strong class="tag">TLB HIT !</strong>La traduction <code>${item.page} → ${entry.frame}</code> était déjà dans le cache CPU : la MMU saute toutes les tables en RAM (<strong>1 seul accès RAM</strong> au lieu de ${missCost}).`;
+        } else {
+          // TLB MISS
+          if (m4State.tlb.length >= 4) m4State.tlb.shift();
+          m4State.tlb.push({ page: item.page, frame: item.frame });
+          m4State.misses++;
+          m4State.ramWithTlb += missCost;
+          m4State.ramWithoutTlb += missCost;
+          m4State.history.unshift({
+            text: `${isWrite ? 'WRITE' : 'READ '} ${item.page} → ${item.frame}`,
+            badge: `TLB MISS (${missCost} RAM)`,
+            cls: 'fr'
+          });
+          eventEl.className = 'banner err';
+          eventEl.innerHTML = `<strong class="tag">TLB MISS !</strong>La MMU parcourt les ${m4State.levels} niveaux en RAM + lit la donnée (<strong>${missCost} accès RAM</strong>), puis <strong>remplit automatiquement le TLB</strong> avec <code>${item.page} → ${item.frame}</code>.`;
+        }
+        renderM4();
+      }
+
+      function renderM4() {
+        document.getElementById('m4PidLabel').textContent = m4State.proc;
+        document.getElementById('m4Cr3Badge').textContent =
+          m4State.proc === 'A' ? 'CR3 = PD_Proc_A (0x1000)' : 'CR3 = PD_Proc_B (0x9000)';
+
+        const btnBox = document.getElementById('m4AccessBtns');
+        btnBox.innerHTML = '';
+        M4_PAGES[m4State.proc].forEach(item => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'btn sm';
+          b.textContent = item.label;
+          b.addEventListener('click', () => m4Access(item, false));
+          btnBox.appendChild(b);
+        });
+
+        const tbody = document.querySelector('#m4TlbTable tbody');
+        tbody.innerHTML = '';
+        for (let i = 0; i < 4; i++) {
+          const e = m4State.tlb[i];
+          const tr = document.createElement('tr');
+          if (e && i === m4State.tlb.length - 1) tr.className = 'hl';
+          tr.innerHTML = `<td>Slot ${i}</td><td>${e ? e.page : '—'}</td><td>${e ? e.frame : '—'}</td><td>${e ? '<span class="pill off">Valide</span>' : '<span style="color:var(--muted)">Vide</span>'}</td>`;
+          tbody.appendChild(tr);
+        }
+
+        const total = m4State.hits + m4State.misses;
+        const rate = total > 0 ? Math.round((m4State.hits / total) * 100) : 0;
+        const speedup = m4State.ramWithTlb > 0 ? (m4State.ramWithoutTlb / m4State.ramWithTlb).toFixed(2) : '1.00';
+
+        document.getElementById('m4Kpis').innerHTML = `
+          <div class="kpi"><div class="kpi-label">Taux de TLB Hit</div><div class="kpi-val" style="color:var(--off)">${rate}% (${m4State.hits}/${total})</div></div>
+          <div class="kpi"><div class="kpi-label">Accès RAM (avec TLB)</div><div class="kpi-val" style="color:var(--pd)">${m4State.ramWithTlb}</div></div>
+          <div class="kpi"><div class="kpi-label">Accès RAM (sans TLB)</div><div class="kpi-val" style="color:var(--fr)">${m4State.ramWithoutTlb}</div></div>
+          <div class="kpi"><div class="kpi-label">Gain de vitesse</div><div class="kpi-val">× ${speedup}</div></div>
+        `;
+
+        const hist = document.getElementById('m4History');
+        if (m4State.history.length === 0) {
+          hist.innerHTML = `<div style="color:var(--muted); padding:8px;">Aucune opération effectuée pour le moment.</div>`;
+        } else {
+          hist.innerHTML = m4State.history.slice(0, 20).map(h =>
+            `<div class="history-item"><span>${h.text}</span><span class="pill ${h.cls}">${h.badge}</span></div>`
+          ).join('');
+        }
+      }
+
+      document.querySelectorAll('#m4ArchSeg button').forEach(b => {
+        b.addEventListener('click', () => {
+          m4State.levels = Number(b.dataset.levels);
+          document.querySelectorAll('#m4ArchSeg button').forEach(x => x.classList.toggle('active', x === b));
+          renderM4();
+        });
+      });
+
+      document.getElementById('m4WriteBtn').addEventListener('click', () => {
+        const list = M4_PAGES[m4State.proc];
+        m4Access(list[0], true);
+      });
+
+      document.getElementById('m4SwitchBtn').addEventListener('click', () => {
+        m4State.proc = m4State.proc === 'A' ? 'B' : 'A';
+        m4State.tlb = [];
+        m4State.history.unshift({
+          text: `MOV CR3, PD_Proc_${m4State.proc}`,
+          badge: 'TLB FLUSH !',
+          cls: 'pae'
+        });
+        const eventEl = document.getElementById('m4LastEvent');
+        eventEl.className = 'banner warn';
+        eventEl.innerHTML = `<strong class="tag">TLB vidé (Flush) !</strong>Le noyau a changé de processus en écrivant dans <code>CR3</code> (désormais Processus ${m4State.proc}). Toutes les anciennes traductions sont purgées pour éviter qu'un processus n'accède aux frames d'un autre !`;
+        renderM4();
+      });
+
+      document.getElementById('m4ResetBtn').addEventListener('click', () => {
+        m4State.tlb = [];
+        m4State.hits = 0;
+        m4State.misses = 0;
+        m4State.ramWithTlb = 0;
+        m4State.ramWithoutTlb = 0;
+        m4State.history = [];
+        document.getElementById('m4LastEvent').className = 'banner info';
+        document.getElementById('m4LastEvent').textContent = 'Simulation réinitialisée. Clique sur un accès mémoire.';
+        renderM4();
+      });
+
+      /* ====================================================================
+       * MODULE 5 : LES MAGIES DES PAGE FAULTS
+       * ==================================================================== */
+      const M5_SCENES = {
+        ondemand: [
+          {
+            title: '1. Appel mmap(2) — Le noyau « ment »',
+            type: 'info',
+            text: `Le programme appelle <code>mmap(NULL, 12 KiB, RW, ...)</code>. Le noyau enregistre la promesse dans <code>vm_area_struct</code>, mais <strong>n'alloue aucune vraie frame</strong> ! Il fait pointer les 3 pages en lecture seule (RO) vers l'unique <strong>Zero-Page</strong>.`,
+            leftTitle: 'Processus (Pages virt.)',
+            left: [{ n: 'Page 0', s: 'RO' }, { n: 'Page 1', s: 'RO' }, { n: 'Page 2', s: 'RO' }],
+            ram: [{ n: 'Zero-Page (00..00)', s: 'RO', hl: 'off' }],
+            links: [[0, 0, 'off'], [1, 0, 'off'], [2, 0, 'off']],
+            cr2: '—',
+            extra: '0 octet neuf alloué !'
+          },
+          {
+            title: '2. Lecture sur Page 1 — Gratuit !',
+            type: 'ok',
+            text: `Le programme <strong>lit</strong> dans la Page 1 : la MMU suit le pointeur vers la Zero-Page et renvoie <code>0</code> sans déclencher aucune Page Fault et sans gaspiller de RAM !`,
+            leftTitle: 'Processus (Lecture Page 1)',
+            left: [{ n: 'Page 0', s: 'RO' }, { n: 'Page 1 [READ]', s: 'RO', hl: 'off' }, { n: 'Page 2', s: 'RO' }],
+            ram: [{ n: 'Zero-Page (00..00)', s: 'RO', hl: 'off' }],
+            links: [[0, 0, 'muted'], [1, 0, 'off'], [2, 0, 'muted']],
+            cr2: '—',
+            extra: 'Lecture = 0 copie'
+          },
+          {
+            title: '3. Écriture sur Page 1 — Page Fault !',
+            type: 'warn',
+            text: `Le programme tente d'<strong>écrire</strong> dans Page 1 (qui est en RO). Le CPU lève une <strong>Page Fault</strong>, note l'adresse fautive dans <code>CR2</code> et passe la main au noyau.`,
+            leftTitle: 'Processus (Écriture Page 1)',
+            left: [{ n: 'Page 0', s: 'RO' }, { n: 'Page 1 [WRITE!]', s: 'RO → FAULT', hl: 'pae' }, { n: 'Page 2', s: 'RO' }],
+            ram: [{ n: 'Zero-Page (00..00)', s: 'RO (protégée)', hl: 'pae' }],
+            links: [[0, 0, 'muted'], [1, 0, 'fr'], [2, 0, 'muted']],
+            cr2: 'Page 1 (CR2)',
+            extra: 'Exception → Noyau'
+          },
+          {
+            title: '4. Réparation transparente — Vraie frame allouée',
+            type: 'ok',
+            text: `Le noyau vérifie <code>vm_area_struct</code> (écriture autorisée !), alloue enfin une <strong>vraie frame physique libre</strong> remplie de zéros, met à jour la Page Table en <strong>RW</strong>, et relance l'instruction du programme.`,
+            leftTitle: 'Processus (Reprise)',
+            left: [{ n: 'Page 0', s: 'RO' }, { n: 'Page 1', s: 'RW', hl: 'fr' }, { n: 'Page 2', s: 'RO' }],
+            ram: [{ n: 'Zero-Page (00..00)', s: 'RO' }, { n: 'Frame #42 (neuve)', s: 'RW', hl: 'fr' }],
+            links: [[0, 0, 'muted'], [1, 1, 'fr'], [2, 0, 'muted']],
+            cr2: 'Traité ✓',
+            extra: 'Seule Page 1 consomme 4 KiB !'
+          }
+        ],
+        cow: [
+          {
+            title: '1. Juste après fork(2) — Partage en Lecture Seule (RO)',
+            type: 'info',
+            text: `Au lieu de copier toute la mémoire du Parent vers le Fils, le noyau fait pointer leurs deux Page Tables vers les <strong>mêmes frames physiques</strong>, marquées en <strong>Read-Only (RO)</strong>.`,
+            cowMode: true,
+            parent: [{ n: 'Page A', s: 'RO' }, { n: 'Page B', s: 'RO' }, { n: 'Page C (x=0)', s: 'RO' }],
+            ram: [{ n: 'Frame A', s: 'RO' }, { n: 'Frame B', s: 'RO' }, { n: 'Frame C (x=0)', s: 'RO', hl: 'off' }],
+            child: [{ n: 'Page A', s: 'RO' }, { n: 'Page B', s: 'RO' }, { n: 'Page C (x=0)', s: 'RO' }],
+            pLinks: [[0, 0], [1, 1], [2, 2]],
+            cLinks: [[0, 0], [1, 1], [2, 2]],
+            cr2: '—',
+            extra: '0 page copiée au fork() !'
+          },
+          {
+            title: '2. Le Parent exécute x++ sur Page C → Page Fault CoW !',
+            type: 'warn',
+            text: `Le Parent tente d'écrire dans <code>x</code> (situé dans Page C, actuellement en RO). Le CPU lève une <strong>Page Fault</strong> vers le noyau avec <code>CR2 = &amp;x</code>.`,
+            cowMode: true,
+            parent: [{ n: 'Page A', s: 'RO' }, { n: 'Page B', s: 'RO' }, { n: 'Page C [x++ !]', s: 'FAULT', hl: 'pae' }],
+            ram: [{ n: 'Frame A', s: 'RO' }, { n: 'Frame B', s: 'RO' }, { n: 'Frame C (x=0)', s: 'RO', hl: 'pae' }],
+            child: [{ n: 'Page A', s: 'RO' }, { n: 'Page B', s: 'RO' }, { n: 'Page C (x=0)', s: 'RO' }],
+            pLinks: [[0, 0], [1, 1], [2, 2, 'fr']],
+            cLinks: [[0, 0], [1, 1], [2, 2]],
+            cr2: '&x (Page C)',
+            extra: 'Noyau détecte CoW'
+          },
+          {
+            title: '3. Duplication ciblée de la seule Page C',
+            type: 'ok',
+            text: `Le noyau copie <strong>uniquement Frame C</strong> dans une nouvelle <strong>Frame C'</strong>, met à jour la Page Table du Parent vers C' en <strong>RW</strong>, et relance <code>x++</code>. Résultat : <strong>même adresse virtuelle <code>&amp;x</code></strong>, mais Parent lit <code>x=1</code> et Fils lit <code>x=0</code> !`,
+            cowMode: true,
+            parent: [{ n: 'Page A', s: 'RO' }, { n: 'Page B', s: 'RO' }, { n: 'Page C (x=1)', s: 'RW', hl: 'fr' }],
+            ram: [{ n: 'Frame A', s: 'RO' }, { n: 'Frame B', s: 'RO' }, { n: 'Frame C (x=0)', s: 'RW', hl: 'off' }, { n: "Frame C' (x=1)", s: 'RW', hl: 'fr' }],
+            child: [{ n: 'Page A', s: 'RO' }, { n: 'Page B', s: 'RO' }, { n: 'Page C (x=0)', s: 'RW', hl: 'off' }],
+            pLinks: [[0, 0], [1, 1], [2, 3, 'fr']],
+            cLinks: [[0, 0], [1, 1], [2, 2, 'off']],
+            cr2: 'Traité ✓',
+            extra: 'Pages A & B toujours partagées !'
+          }
+        ],
+        swap: [
+          {
+            title: '1. RAM presque pleine — Le noyau évince une frame',
+            type: 'info',
+            text: `La RAM manque de place : le noyau choisit la Page 1 (peu utilisée), <strong>copie son contenu sur le disque (backing store / swap)</strong>, libère sa frame physique, et marque son entrée dans la Page Table comme <strong>invalide</strong>.`,
+            leftTitle: 'Processus (Page Table)',
+            left: [{ n: 'Page 0', s: 'Valide' }, { n: 'Page 1', s: 'INVALIDE (swap)', hl: 'pae' }],
+            ram: [{ n: 'Frame #10', s: 'En RAM' }, { n: 'Disque Swap [P1]', s: 'Backing store', hl: 'pae' }],
+            links: [[0, 0, 'off']],
+            cr2: '—',
+            extra: 'Frame physique libérée'
+          },
+          {
+            title: '2. Le processus accède plus tard à Page 1 → Page Fault',
+            type: 'warn',
+            text: `Le processus demande Page 1 : l'entrée est marquée <strong>invalide</strong>, donc le CPU lève une <strong>Page Fault</strong> vers le noyau (et <strong>PAS</strong> un <code>SIGSEGV</code> !).`,
+            leftTitle: 'Processus (Accès Page 1)',
+            left: [{ n: 'Page 0', s: 'Valide' }, { n: 'Page 1 [ACCÈS!]', s: 'FAULT', hl: 'fr' }],
+            ram: [{ n: 'Frame #10', s: 'En RAM' }, { n: 'Disque Swap [P1]', s: 'Contient P1', hl: 'pae' }],
+            links: [[0, 0, 'muted']],
+            cr2: 'Page 1 (CR2)',
+            extra: 'Pas de SIGSEGV !'
+          },
+          {
+            title: '3. Rechargement transparent depuis le disque',
+            type: 'ok',
+            text: `Le noyau lit les données depuis le <em>backing store</em> vers une frame libre (<code>Frame #27</code>), marque l'entrée de Page 1 comme <strong>Valide</strong> et relance l'instruction du programme comme si rien ne s'était passé.`,
+            leftTitle: 'Processus (Reprise)',
+            left: [{ n: 'Page 0', s: 'Valide' }, { n: 'Page 1', s: 'Valide', hl: 'off' }],
+            ram: [{ n: 'Frame #10', s: 'En RAM' }, { n: 'Frame #27 [P1]', s: 'Rechargée ✓', hl: 'off' }],
+            links: [[0, 0, 'muted'], [1, 1, 'off']],
+            cr2: 'Traité ✓',
+            extra: '100 % transparent'
+          }
+        ],
+        segv: [
+          {
+            title: '1. Le processus déréférence un pointeur invalide (ex. NULL)',
+            type: 'warn',
+            text: `Le programme en mode utilisateur tente de lire à l'adresse <code>0x00000000</code> (non mappée). Le <strong>CPU envoie une Page Fault au noyau</strong> (jamais directement au processus) et stocke <code>0x0</code> dans <code>CR2</code>.`,
+            leftTitle: 'Processus utilisateur',
+            left: [{ n: '0x00000000 [READ!]', s: 'Non mappée', hl: 'fr' }, { n: 'Page code', s: 'Valide' }],
+            ram: [{ n: 'vm_area_struct', s: '0x0 absente !', hl: 'fr' }],
+            links: [[0, 0, 'fr']],
+            cr2: '0x00000000',
+            extra: 'CPU → Page Fault → Noyau'
+          },
+          {
+            title: '2. Le noyau vérifie et envoie SIGSEGV au processus',
+            type: 'err',
+            text: `Le noyau constate que <code>0x0</code> n'est autorisée dans aucune <code>vm_area_struct</code> : l'accès est réellement illégal. <strong>Le noyau envoie le signal <code>SIGSEGV</code> au processus</strong> (Segmentation Fault).`,
+            leftTitle: 'Processus tué (SIGSEGV)',
+            left: [{ n: 'SIGSEGV reçu !', s: 'Terminé', hl: 'fr' }, { n: 'Page code', s: 'Libérée' }],
+            ram: [{ n: 'Noyau Linux', s: 'Envoie SIGSEGV', hl: 'fr' }],
+            links: [[0, 0, 'fr']],
+            cr2: '0x00000000',
+            extra: 'Noyau → SIGSEGV → Processus'
+          }
+        ]
+      };
+
+      const m5State = { scene: 'ondemand', step: 0 };
+
+      function renderM5() {
+        const list = M5_SCENES[m5State.scene];
+        if (m5State.step >= list.length) m5State.step = list.length - 1;
+        if (m5State.step < 0) m5State.step = 0;
+        const st = list[m5State.step];
+
+        document.getElementById('m5StepLabel').textContent = `Étape ${m5State.step + 1} / ${list.length}`;
+        document.getElementById('m5First').disabled = m5State.step === 0;
+        document.getElementById('m5Prev').disabled = m5State.step === 0;
+        document.getElementById('m5Next').disabled = m5State.step === list.length - 1;
+        document.getElementById('m5Last').disabled = m5State.step === list.length - 1;
+
+        const colMap = {
+          off: ['var(--off-bg)', 'var(--off)'],
+          fr: ['var(--fr-bg)', 'var(--fr)'],
+          pae: ['var(--pae-bg)', 'var(--pae)'],
+          muted: ['var(--surface)', 'var(--border-strong)']
+        };
+
+        let svg = `<svg viewBox="0 0 820 265" role="img" aria-label="Scénario Page Fault">
+          <defs>
+            <marker id="m5Arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--muted)" />
+            </marker>
+            <marker id="m5ArrFr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--fr)" />
+            </marker>
+            <marker id="m5ArrOff" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--off)" />
+            </marker>
+          </defs>`;
+
+        // Bandeau statut CR2 en haut à droite
+        svg += `
+          <rect x="570" y="10" width="234" height="32" rx="6" fill="var(--surface)" stroke="var(--border-strong)"/>
+          <text x="687" y="30" text-anchor="middle" font-size="12" font-family="var(--font-mono)" fill="var(--ink-2)">CR2: ${st.cr2} · ${st.extra}</text>
+        `;
+
+        if (st.cowMode) {
+          svg += `<text x="115" y="34" text-anchor="middle" font-size="13" font-weight="600" fill="var(--pd)">Parent (Page Table)</text>`;
+          svg += `<text x="410" y="34" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">RAM Physique</text>`;
+          svg += `<text x="705" y="70" text-anchor="middle" font-size="13" font-weight="600" fill="var(--pt)">Fils (Page Table)</text>`;
+
+          st.parent.forEach((b, i) => {
+            const y = 60 + i * 54;
+            const [bg, br] = b.hl ? colMap[b.hl] : ['var(--pd-bg)', 'var(--pd-border)'];
+            svg += `<rect x="24" y="${y}" width="182" height="42" rx="6" fill="${bg}" stroke="${br}" stroke-width="1.6"/>
+              <text x="115" y="${y + 18}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)">${b.n}</text>
+              <text x="115" y="${y + 34}" text-anchor="middle" font-size="11" font-family="var(--font-mono)" fill="var(--muted)">${b.s}</text>`;
+          });
+
+          st.ram.forEach((b, i) => {
+            const y = 52 + i * 52;
+            const [bg, br] = b.hl ? colMap[b.hl] : ['var(--surface)', 'var(--border-strong)'];
+            svg += `<rect x="315" y="${y}" width="190" height="42" rx="6" fill="${bg}" stroke="${br}" stroke-width="1.6"/>
+              <text x="410" y="${y + 18}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)">${b.n}</text>
+              <text x="410" y="${y + 34}" text-anchor="middle" font-size="11" font-family="var(--font-mono)" fill="var(--muted)">${b.s}</text>`;
+          });
+
+          st.child.forEach((b, i) => {
+            const y = 84 + i * 54;
+            const [bg, br] = b.hl ? colMap[b.hl] : ['var(--pt-bg)', 'var(--pt-border)'];
+            svg += `<rect x="614" y="${y}" width="182" height="42" rx="6" fill="${bg}" stroke="${br}" stroke-width="1.6"/>
+              <text x="705" y="${y + 18}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)">${b.n}</text>
+              <text x="705" y="${y + 34}" text-anchor="middle" font-size="11" font-family="var(--font-mono)" fill="var(--muted)">${b.s}</text>`;
+          });
+
+          st.pLinks.forEach(([pi, ri, col]) => {
+            const y1 = 81 + pi * 54, y2 = 73 + ri * 52;
+            const stroke = col === 'fr' ? 'var(--fr)' : 'var(--muted)';
+            const mk = col === 'fr' ? 'm5ArrFr' : 'm5Arr';
+            svg += `<path d="M 206 ${y1} L 311 ${y2}" stroke="${stroke}" stroke-width="${col ? 2.4 : 1.5}" fill="none" marker-end="url(#${mk})"/>`;
+          });
+
+          st.cLinks.forEach(([ci, ri, col]) => {
+            const y1 = 105 + ci * 54, y2 = 73 + ri * 52;
+            const stroke = col === 'off' ? 'var(--off)' : 'var(--muted)';
+            const mk = col === 'off' ? 'm5ArrOff' : 'm5Arr';
+            svg += `<path d="M 614 ${y1} L 509 ${y2}" stroke="${stroke}" stroke-width="${col ? 2.4 : 1.5}" fill="none" marker-end="url(#${mk})"/>`;
+          });
+        } else {
+          svg += `<text x="160" y="36" text-anchor="middle" font-size="13" font-weight="600" fill="var(--pd)">${st.leftTitle}</text>`;
+          svg += `<text x="585" y="70" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">RAM Physique / Noyau / Swap</text>`;
+
+          st.left.forEach((b, i) => {
+            const y = 62 + i * 62;
+            const [bg, br] = b.hl ? colMap[b.hl] : ['var(--pd-bg)', 'var(--pd-border)'];
+            svg += `<rect x="40" y="${y}" width="240" height="48" rx="7" fill="${bg}" stroke="${br}" stroke-width="1.8"/>
+              <text x="160" y="${y + 20}" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">${b.n}</text>
+              <text x="160" y="${y + 38}" text-anchor="middle" font-size="11.5" font-family="var(--font-mono)" fill="var(--muted)">${b.s}</text>`;
+          });
+
+          st.ram.forEach((b, i) => {
+            const y = 90 + i * 68;
+            const [bg, br] = b.hl ? colMap[b.hl] : ['var(--surface)', 'var(--border-strong)'];
+            svg += `<rect x="460" y="${y}" width="250" height="52" rx="7" fill="${bg}" stroke="${br}" stroke-width="1.8"/>
+              <text x="585" y="${y + 22}" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">${b.n}</text>
+              <text x="585" y="${y + 40}" text-anchor="middle" font-size="11.5" font-family="var(--font-mono)" fill="var(--muted)">${b.s}</text>`;
+          });
+
+          st.links.forEach(([li, ri, col]) => {
+            const y1 = 86 + li * 62, y2 = 116 + ri * 68;
+            const stroke = col === 'fr' ? 'var(--fr)' : col === 'off' ? 'var(--off)' : 'var(--muted)';
+            const mk = col === 'fr' ? 'm5ArrFr' : col === 'off' ? 'm5ArrOff' : 'm5Arr';
+            svg += `<path d="M 280 ${y1} L 456 ${y2}" stroke="${stroke}" stroke-width="${col === 'muted' ? 1.4 : 2.4}" fill="none" marker-end="url(#${mk})"/>`;
+          });
+        }
+
+        svg += `</svg>`;
+        document.getElementById('m5SvgWrap').innerHTML = svg;
+
+        const exp = document.getElementById('m5Explain');
+        exp.className = 'banner ' + st.type;
+        exp.innerHTML = `<strong class="tag">${st.title}</strong>${st.text}`;
+      }
+
+      document.querySelectorAll('#m5SceneSeg button').forEach(b => {
+        b.addEventListener('click', () => {
+          m5State.scene = b.dataset.scene;
+          m5State.step = 0;
+          document.querySelectorAll('#m5SceneSeg button').forEach(x => x.classList.toggle('active', x === b));
+          renderM5();
+        });
+      });
+
+      document.getElementById('m5First').addEventListener('click', () => { m5State.step = 0; renderM5(); });
+      document.getElementById('m5Prev').addEventListener('click', () => { m5State.step--; renderM5(); });
+      document.getElementById('m5Next').addEventListener('click', () => { m5State.step++; renderM5(); });
+      document.getElementById('m5Last').addEventListener('click', () => { m5State.step = 99; renderM5(); });
+
+      /* ====================================================================
+       * Initialisation globale (et re-rendu KaTeX dès que le script est prêt)
+       * ==================================================================== */
+      function initAll() {
+        renderM1Presets();
+        renderM1();
+        renderM2Presets();
+        renderM2();
+        newQuizQuestion();
+        renderM3();
+        renderM4();
+        renderM5();
+      }
+
+      initAll();
+      window.addEventListener('load', () => {
+        renderM1();
+        renderM2();
+        renderM3();
+      });
+    })();
+  </script>
+</body>
+</html>
