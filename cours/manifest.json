@@ -283,19 +283,108 @@
       ]
     },
     {
-      "id": "thl-ing1",
-      "title": "Théorie des Langages — THL (ING1)",
-      "subtitle": "Mots, expressions régulières, automates finis (DFA/NFA), Flex & grammaires",
-      "updated_at": "2026-11-25",
+      "id": "thl-eval2",
+      "title": "THL — Entraînement Évaluation 2",
+      "subtitle": "Cours dédiés (Ch. 4 & Ch. 5) + QCM & Flashcards 100 % Grammaires & LL(1)",
+      "updated_at": "2026-12-10",
       "docs": [
         {
-          "id": "condense-cours-thl",
-          "label": "Cours complet expliqué",
+          "id": "cours-4-grammaires-chomsky-pda",
+          "label": "Ch. 4 — Grammaires, Chomsky & PDA",
           "category": "cours",
-          "filename": "Condense_Cours_THL.pdf",
-          "path": "cours/thl-ing1/Condense_Cours_THL.pdf",
-          "size_kb": 809,
-          "updated_at": "2026-11-25"
+          "filename": "Cours_4_Grammaires_Chomsky_PDA.pdf",
+          "path": "cours/thl-ing1/Cours_4_Grammaires_Chomsky_PDA.pdf",
+          "size_kb": 651,
+          "updated_at": "2026-12-10",
+          "group": "Évaluation 2 — Grammaires, Chomsky/PDA & LL(1)"
+        },
+        {
+          "id": "cours-5-arbres-analyse-ll1",
+          "label": "Ch. 5 — Arbres & Analyse LL(1)",
+          "category": "cours",
+          "filename": "Cours_5_Arbres_Analyse_LL1.pdf",
+          "path": "cours/thl-ing1/Cours_5_Arbres_Analyse_LL1.pdf",
+          "size_kb": 751,
+          "updated_at": "2026-12-10",
+          "group": "Évaluation 2 — Grammaires, Chomsky/PDA & LL(1)"
+        }
+      ]
+    },
+    {
+      "id": "thl-ing1",
+      "title": "Théorie des Langages — THL (ING1)",
+      "subtitle": "Cours complet (101 p.) & 6 chapitres aérés regroupés par Éval 1, Éval 2 & Éval 3",
+      "updated_at": "2026-12-10",
+      "docs": [
+        {
+          "id": "cours-complet-thl",
+          "label": "Cours complet (Ch. 1 à 6)",
+          "category": "cours",
+          "filename": "Cours_Complet_THL.pdf",
+          "path": "cours/thl-ing1/Cours_Complet_THL.pdf",
+          "size_kb": 1381,
+          "updated_at": "2026-12-10",
+          "group": "Cours complet (toutes évaluations)"
+        },
+        {
+          "id": "cours-1-mots-langages",
+          "label": "Ch. 1 — Mots & Langages",
+          "category": "cours",
+          "filename": "Cours_1_Mots_Langages.pdf",
+          "path": "cours/thl-ing1/Cours_1_Mots_Langages.pdf",
+          "size_kb": 571,
+          "updated_at": "2026-12-10",
+          "group": "Évaluation 1 — Mots, Regex, Automates & Flex"
+        },
+        {
+          "id": "cours-2-expressions-regulieres",
+          "label": "Ch. 2 — Expressions Régulières",
+          "category": "cours",
+          "filename": "Cours_2_Expressions_Regulieres.pdf",
+          "path": "cours/thl-ing1/Cours_2_Expressions_Regulieres.pdf",
+          "size_kb": 554,
+          "updated_at": "2026-12-10",
+          "group": "Évaluation 1 — Mots, Regex, Automates & Flex"
+        },
+        {
+          "id": "cours-3-automates-flex",
+          "label": "Ch. 3 — Automates Finis & Flex",
+          "category": "cours",
+          "filename": "Cours_3_Automates_Flex.pdf",
+          "path": "cours/thl-ing1/Cours_3_Automates_Flex.pdf",
+          "size_kb": 669,
+          "updated_at": "2026-12-10",
+          "group": "Évaluation 1 — Mots, Regex, Automates & Flex"
+        },
+        {
+          "id": "cours-4-grammaires-chomsky-pda",
+          "label": "Ch. 4 — Grammaires, Chomsky & PDA",
+          "category": "cours",
+          "filename": "Cours_4_Grammaires_Chomsky_PDA.pdf",
+          "path": "cours/thl-ing1/Cours_4_Grammaires_Chomsky_PDA.pdf",
+          "size_kb": 651,
+          "updated_at": "2026-12-10",
+          "group": "Évaluation 2 — Grammaires, Chomsky/PDA & LL(1)"
+        },
+        {
+          "id": "cours-5-arbres-analyse-ll1",
+          "label": "Ch. 5 — Arbres & Analyse LL(1)",
+          "category": "cours",
+          "filename": "Cours_5_Arbres_Analyse_LL1.pdf",
+          "path": "cours/thl-ing1/Cours_5_Arbres_Analyse_LL1.pdf",
+          "size_kb": 751,
+          "updated_at": "2026-12-10",
+          "group": "Évaluation 2 — Grammaires, Chomsky/PDA & LL(1)"
+        },
+        {
+          "id": "cours-6-analyse-lr-bison",
+          "label": "Ch. 6 — Analyse LR & Bison",
+          "category": "cours",
+          "filename": "Cours_6_Analyse_LR_Bison.pdf",
+          "path": "cours/thl-ing1/Cours_6_Analyse_LR_Bison.pdf",
+          "size_kb": 733,
+          "updated_at": "2026-12-10",
+          "group": "Évaluation 3 — Analyse Ascendante LR & Bison"
         }
       ]
     }
