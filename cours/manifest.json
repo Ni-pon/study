@@ -37,8 +37,8 @@
     {
       "id": "cpxa-ing1",
       "title": "CPXA — Complexité des Algorithmes (ING1)",
-      "subtitle": "Cours guidé Partie 1, Fiche Boucles, Corrections TDs 1, 2, 3, 5 & Lab interactif",
-      "updated_at": "2026-12-08",
+      "subtitle": "Cours guidé Partie 1, 6 Fiches Méthodes Examen 1, Corrections TDs 1, 2, 3, 5 & Lab interactif",
+      "updated_at": "2026-12-11",
       "docs": [
         {
           "id": "cours-cpxa-partie1",
@@ -48,6 +48,16 @@
           "path": "cours/cpxa-ing1/Cours_CPXA_Partie1.pdf",
           "size_kb": 889,
           "updated_at": "2026-12-07"
+        },
+        {
+          "id": "fiches-methodes-complet-cpxa",
+          "label": "Recueil complet des 6 Fiches Méthodes",
+          "category": "guide",
+          "filename": "Fiches_Methodes_Complet_CPXA.pdf",
+          "path": "cours/cpxa-ing1/Fiches_Methodes_Complet_CPXA.pdf",
+          "size_kb": 1315,
+          "updated_at": "2026-12-11",
+          "group": "Fiches Méthodes — Examen 1"
         },
         {
           "id": "corrections-tds-cpxa-td1-2-3-5",
@@ -60,12 +70,63 @@
         },
         {
           "id": "fiche-methode-boucles-cpxa",
-          "label": "Fiche Méthode — Compter les boucles",
+          "label": "Fiche 2 — Compter les boucles",
           "category": "guide",
           "filename": "Fiche_Methode_Boucles_CPXA.pdf",
           "path": "cours/cpxa-ing1/Fiche_Methode_Boucles_CPXA.pdf",
           "size_kb": 633,
-          "updated_at": "2026-12-08"
+          "updated_at": "2026-12-08",
+          "group": "Fiches Méthodes — Examen 1"
+        },
+        {
+          "id": "fiche-methode-maths-arbres-cpxa",
+          "label": "Fiche 1 — Outils Maths & Arbres",
+          "category": "guide",
+          "filename": "Fiche_Methode_Maths_Arbres_CPXA.pdf",
+          "path": "cours/cpxa-ing1/Fiche_Methode_Maths_Arbres_CPXA.pdf",
+          "size_kb": 562,
+          "updated_at": "2026-12-11",
+          "group": "Fiches Méthodes — Examen 1"
+        },
+        {
+          "id": "fiche-methode-notations-analyse-cpxa",
+          "label": "Fiche 3 — Notations O, Θ, Ω & Analyse de Code",
+          "category": "guide",
+          "filename": "Fiche_Methode_Notations_Analyse_CPXA.pdf",
+          "path": "cours/cpxa-ing1/Fiche_Methode_Notations_Analyse_CPXA.pdf",
+          "size_kb": 602,
+          "updated_at": "2026-12-11",
+          "group": "Fiches Méthodes — Examen 1"
+        },
+        {
+          "id": "fiche-methode-quicksort-selection-borne-cpxa",
+          "label": "Fiche 6 — QuickSort, Sélection & Borne inférieure",
+          "category": "guide",
+          "filename": "Fiche_Methode_QuickSort_Selection_Borne_CPXA.pdf",
+          "path": "cours/cpxa-ing1/Fiche_Methode_QuickSort_Selection_Borne_CPXA.pdf",
+          "size_kb": 622,
+          "updated_at": "2026-12-11",
+          "group": "Fiches Méthodes — Examen 1"
+        },
+        {
+          "id": "fiche-methode-recurrences-mastertheorem-cpxa",
+          "label": "Fiche 4 — Récurrences & Master Theorem",
+          "category": "guide",
+          "filename": "Fiche_Methode_Recurrences_MasterTheorem_CPXA.pdf",
+          "path": "cours/cpxa-ing1/Fiche_Methode_Recurrences_MasterTheorem_CPXA.pdf",
+          "size_kb": 508,
+          "updated_at": "2026-12-11",
+          "group": "Fiches Méthodes — Examen 1"
+        },
+        {
+          "id": "fiche-methode-tas-heapsort-cpxa",
+          "label": "Fiche 5 — Tas (Heaps) & HeapSort",
+          "category": "guide",
+          "filename": "Fiche_Methode_Tas_HeapSort_CPXA.pdf",
+          "path": "cours/cpxa-ing1/Fiche_Methode_Tas_HeapSort_CPXA.pdf",
+          "size_kb": 574,
+          "updated_at": "2026-12-11",
+          "group": "Fiches Méthodes — Examen 1"
         },
         {
           "id": "lab-interactif-cpxa",
@@ -425,5 +486,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-10"
+  "updated_at": "2026-12-11"
 }
