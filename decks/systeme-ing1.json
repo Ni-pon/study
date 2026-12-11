@@ -959,7 +959,7 @@
         "clavier",
         "annale"
       ],
-      "question": "Que se passe-t-il lorsqu'on appuie sur une touche du clavier pendant qu'un processus utilisateur s'exécute ? (Past-exam : 2026-s5-sys-01, 2027-s5-sys-01, 2027-s5-sys-02)",
+      "question": "Que se passe-t-il lorsqu'on appuie sur une touche du clavier pendant qu'un processus utilisateur s'exécute ?",
       "choices": [
         {
           "text": "Une interruption matérielle est émise, le processus est mis en pause et le noyau traite l'événement en mode noyau.",
@@ -983,7 +983,8 @@
         }
       ],
       "explanation": "Touche clavier = *hardware interrupt* asynchrone → pause du processus userland → traitement par le *handler* en Ring 0.",
-      "source": "Cours 1 — Interrupt Handler — Past-exam : 2026-s5-sys-01, 2027-s5-sys-01, 2027-s5-sys-02"
+      "source": "Cours 1 — Interrupt Handler",
+      "past_exam": "2026-s5-sys-01, 2027-s5-sys-01, 2027-s5-sys-02"
     },
     {
       "id": "qcm-ch1-07",
@@ -994,7 +995,7 @@
         "boucle-infinie",
         "annale"
       ],
-      "question": "Quel mécanisme empêche un programme bloqué dans une boucle infinie (`while(1)`) de geler tout le système ? (Past-exam : 2026-s5-sys-01, 2027-s5-sys-01)",
+      "question": "Quel mécanisme empêche un programme bloqué dans une boucle infinie (`while(1)`) de geler tout le système ?",
       "choices": [
         {
           "text": "L'interruption horloge matérielle (*Timer Interrupt* du PIT)",
@@ -1018,7 +1019,8 @@
         }
       ],
       "explanation": "Seule une **interruption matérielle d'horloge** (*Timer Interrupt*) garantit que le noyau reprend périodiquement le contrôle du CPU.",
-      "source": "Cours 1 — Timer Interrupt — Past-exam : 2026-s5-sys-01, 2027-s5-sys-01"
+      "source": "Cours 1 — Timer Interrupt",
+      "past_exam": "2026-s5-sys-01, 2027-s5-sys-01"
     },
     {
       "id": "qcm-ch1-11",
@@ -1029,7 +1031,7 @@
         "exceptions",
         "annale"
       ],
-      "question": "Comment le CPU notifie-t-il le noyau (*kernel*) des fautes et des événements qui surviennent ? (Past-exam : 2026-s5-sys-01, 2027-s5-sys-01)",
+      "question": "Comment le CPU notifie-t-il le noyau (*kernel*) des fautes et des événements qui surviennent ?",
       "choices": [
         {
           "text": "Par des interruptions matérielles (*Interrupts*)",
@@ -1053,7 +1055,8 @@
         }
       ],
       "explanation": "**Méthode — Distinguer les deux sens de communication :**\n\n- **Matériel / CPU $\\rightarrow$ Noyau** : uniquement via des **Interrupts** (événements matériels asynchrones : clavier, disque, timer) et des **Exceptions** (fautes synchrones du code : division par zéro, *page fault*, instruction illégale).\n- **Noyau $\\rightarrow$ Processus userland** : via des **Signaux** POSIX (ex. `SIGSEGV`, `SIGTERM`).\n\n**Piège d'annale** : en `2026-s5-sys-01` seule *Interrupts* était proposée ; en `2027-s5-sys-01`, *Interrupts* ET *Exceptions* étaient toutes les deux cochables.",
-      "source": "Cours 1 — Interruptions & Exceptions — Past-exam : 2026-s5-sys-01, 2027-s5-sys-01"
+      "source": "Cours 1 — Interruptions & Exceptions",
+      "past_exam": "2026-s5-sys-01, 2027-s5-sys-01"
     },
     {
       "id": "qcm-ch1-12",
@@ -1064,7 +1067,7 @@
         "kernel",
         "annale"
       ],
-      "question": "Que se passe-t-il si une interruption matérielle est émise pendant qu'un processus utilisateur est actif ? (Past-exam : 2026-s5-sys-01, 2027-s5-sys-01, 2027-s5-sys-02)",
+      "question": "Que se passe-t-il si une interruption matérielle est émise pendant qu'un processus utilisateur est actif ?",
       "choices": [
         {
           "text": "Le processus utilisateur est interrompu et l'interruption est traitée en espace noyau.",
@@ -1088,7 +1091,8 @@
         }
       ],
       "explanation": "**Mécanisme de l'Interrupt Handler :**\n\n1. Un périphérique émet un signal électrique d'interruption asynchrone au CPU.\n2. Le CPU **interrompt immédiatement** le processus userland en cours (sauvegarde du contexte minimal) et passe en **mode noyau (Ring 0)**.\n3. Le noyau exécute la routine d'interruption (*Interrupt Handler*), puis rend la main au processus (ou à un autre via le scheduler).\n\n**Piège à retenir** : le processus utilisateur n'est ni consulté par un signal, ni laissé actif jusqu'au prochain tick d'horloge.",
-      "source": "Cours 1 — Interrupt Handler — Past-exam : 2026-s5-sys-01, 2027-s5-sys-01, 2027-s5-sys-02"
+      "source": "Cours 1 — Interrupt Handler",
+      "past_exam": "2026-s5-sys-01, 2027-s5-sys-01, 2027-s5-sys-02"
     },
     {
       "id": "qcm-ch1-13",
@@ -1238,7 +1242,7 @@
         "piège",
         "annale"
       ],
-      "question": "Parmi les affirmations suivantes sur les privilèges CPU et les noyaux, laquelle est exacte ? (Past-exam : 2026-s5-sys-01, 2027-s5-sys-01, 2027-s5-sys-02)",
+      "question": "Parmi les affirmations suivantes sur les privilèges CPU et les noyaux, laquelle est exacte ?",
       "choices": [
         {
           "text": "Sur architecture x86, Ring 2 dispose de plus de privilèges que Ring 3.",
@@ -1262,7 +1266,8 @@
         }
       ],
       "explanation": "Retenir les 3 règles clés : ordre des anneaux (`Ring 0 > Ring 1 > Ring 2 > Ring 3`), `root` reste en Ring 3, et le noyau monolithique privilégie la performance.",
-      "source": "Cours 1 — CPU and privilege & Kernel types — Past-exam : 2026-s5-sys-01, 2027-s5-sys-01, 2027-s5-sys-02"
+      "source": "Cours 1 — CPU and privilege & Kernel types",
+      "past_exam": "2026-s5-sys-01, 2027-s5-sys-01, 2027-s5-sys-02"
     },
     {
       "id": "qcm-ch1-02",
@@ -1274,7 +1279,7 @@
         "malloc",
         "annale"
       ],
-      "question": "Quels services sont directement fournis par le noyau (*kernel*) ? (Past-exam : 2026-s5-sys-01, 2027-s5-sys-01, 2027-s5-sys-02)",
+      "question": "Quels services sont directement fournis par le noyau (*kernel*) ?",
       "choices": [
         {
           "text": "La gestion de la mémoire et l'allocation mémoire système",
@@ -1298,7 +1303,8 @@
         }
       ],
       "explanation": "Le noyau gère la mémoire, les drivers, les processus, le FS et les syscalls, mais `malloc(3)` est en userland et le CPU exécute les instructions.",
-      "source": "Cours 1 — Kernel roles — Past-exam : 2026-s5-sys-01, 2027-s5-sys-01, 2027-s5-sys-02"
+      "source": "Cours 1 — Kernel roles",
+      "past_exam": "2026-s5-sys-01, 2027-s5-sys-01, 2027-s5-sys-02"
     },
     {
       "id": "qcm-ch1-03",
@@ -1309,7 +1315,7 @@
         "microkernel",
         "annale"
       ],
-      "question": "Quelle description correspond exactement à l'architecture d'un **noyau monolithique** ? (Past-exam : 2026-s5-sys-01, 2027-s5-sys-01)",
+      "question": "Quelle description correspond exactement à l'architecture d'un **noyau monolithique** ?",
       "choices": [
         {
           "text": "Les services système et drivers tournent tous en mode noyau ; user et kernel partagent le même espace mémoire avec des droits d'accès distincts.",
@@ -1333,7 +1339,8 @@
         }
       ],
       "explanation": "Ne pas confondre monolithique (tout en Ring 0, rapide) et micro-noyau (services déportés en userland, plus isolé).",
-      "source": "Cours 1 — Kernel types — Past-exam : 2026-s5-sys-01, 2027-s5-sys-01"
+      "source": "Cours 1 — Kernel types",
+      "past_exam": "2026-s5-sys-01, 2027-s5-sys-01"
     },
     {
       "id": "qcm-ch1-04",
@@ -1345,7 +1352,7 @@
         "crash",
         "annale"
       ],
-      "question": "Une erreur survenant dans un composant noyau provoque-t-elle une panne totale du système ? (Past-exam : 2026-s5-sys-01, 2027-s5-sys-01)",
+      "question": "Une erreur survenant dans un composant noyau provoque-t-elle une panne totale du système ?",
       "choices": [
         {
           "text": "Cela dépend du type d'architecture du noyau (monolithique vs micro-noyau).",
@@ -1369,7 +1376,8 @@
         }
       ],
       "explanation": "L'impact d'une erreur dépend à la fois de la nature de l'erreur et de l'architecture du noyau (monolithique vs micro-noyau).",
-      "source": "Cours 1 — What is a Kernel? — Past-exam : 2026-s5-sys-01, 2027-s5-sys-01"
+      "source": "Cours 1 — What is a Kernel?",
+      "past_exam": "2026-s5-sys-01, 2027-s5-sys-01"
     },
     {
       "id": "qcm-ch1-05",
@@ -1380,7 +1388,7 @@
         "parallélisme",
         "annale"
       ],
-      "question": "Sur une machine équipée d'un **seul cœur CPU**, comment un processus utilisateur et le noyau peuvent-ils s'exécuter ? (Past-exam : 2026-s5-sys-01, 2027-s5-sys-01, 2027-s5-sys-02)",
+      "question": "Sur une machine équipée d'un **seul cœur CPU**, comment un processus utilisateur et le noyau peuvent-ils s'exécuter ?",
       "choices": [
         {
           "text": "En concurrence sur le même cœur, car le CPU bascule sans cesse entre mode utilisateur et mode noyau.",
@@ -1404,7 +1412,8 @@
         }
       ],
       "explanation": "Distinction fondamentale : sur 1 cœur, l'exécution est **concurrente** (*concurrently*), jamais **parallèle** (*in parallel*).",
-      "source": "Cours 1 — Timer Interrupt & Syscalls — Past-exam : 2026-s5-sys-01, 2027-s5-sys-01, 2027-s5-sys-02"
+      "source": "Cours 1 — Timer Interrupt & Syscalls",
+      "past_exam": "2026-s5-sys-01, 2027-s5-sys-01, 2027-s5-sys-02"
     },
     {
       "id": "qcm-ch1-08",
@@ -1415,7 +1424,7 @@
         "interruptions",
         "annale"
       ],
-      "question": "Quels événements déclenchent une **exception / interruption logicielle** (*software interrupt*) ? (Past-exam : 2026-s5-sys-01, 2027-s5-sys-01, 2027-s5-sys-02)",
+      "question": "Quels événements déclenchent une **exception / interruption logicielle** (*software interrupt*) ?",
       "choices": [
         {
           "text": "Une division par zéro exécutée par le programme",
@@ -1444,7 +1453,8 @@
         }
       ],
       "explanation": "Exception logicielle = synchrone et causée par une instruction (div/0, page fault, instruction illégale, syscall). E/S = hardware interrupt ; cache L1 = transparent.",
-      "source": "Cours 1 — Software Exceptions and Hardware Interrupts — Past-exam : 2026-s5-sys-01, 2027-s5-sys-01, 2027-s5-sys-02"
+      "source": "Cours 1 — Software Exceptions and Hardware Interrupts",
+      "past_exam": "2026-s5-sys-01, 2027-s5-sys-01, 2027-s5-sys-02"
     },
     {
       "id": "qcm-ch1-09",
@@ -1455,7 +1465,7 @@
         "API",
         "annale"
       ],
-      "question": "Quelles affirmations concernant les **appels système (*syscalls*)** sont exactes ? (Past-exam : 2026-s5-sys-01, 2027-s5-sys-01)",
+      "question": "Quelles affirmations concernant les **appels système (*syscalls*)** sont exactes ?",
       "choices": [
         {
           "text": "Les syscalls constituent les points d'entrée de l'API du noyau depuis le userland.",
@@ -1479,7 +1489,8 @@
         }
       ],
       "explanation": "Les syscalls vont du userland vers le noyau, dépendent du noyau, et peuvent échouer (d'où la vérification de `errno`).",
-      "source": "Cours 1 — Syscalls — Past-exam : 2026-s5-sys-01, 2027-s5-sys-01"
+      "source": "Cours 1 — Syscalls",
+      "past_exam": "2026-s5-sys-01, 2027-s5-sys-01"
     },
     {
       "id": "qcm-ch1-10",
@@ -1491,7 +1502,7 @@
         "code",
         "annale"
       ],
-      "question": "Dans quel cas précis devez-vous consulter l'**ABI** (*Application Binary Interface*) plutôt que l'API ? (Past-exam : 2026-s5-sys-01, 2027-s5-sys-01)",
+      "question": "Dans quel cas précis devez-vous consulter l'**ABI** (*Application Binary Interface*) plutôt que l'API ?",
       "choices": [
         {
           "text": "Pour vérifier les conventions d'appel binaires (registres utilisés pour les arguments et retours).",
@@ -1515,7 +1526,8 @@
         }
       ],
       "explanation": "Moyen mnémotechnique : **API** = niveau code source ; **ABI** = niveau binaire (*calling conventions* + format ELF).",
-      "source": "Cours 1 — ABI and API — Past-exam : 2026-s5-sys-01, 2027-s5-sys-01"
+      "source": "Cours 1 — ABI and API",
+      "past_exam": "2026-s5-sys-01, 2027-s5-sys-01"
     },
     {
       "id": "qcm-ch1-15",
@@ -1814,7 +1826,7 @@
         "piège",
         "annale"
       ],
-      "question": "Vous trouvez un fichier nommé `hello_world.exe` sans connaître son contenu. Sur quel OS va-t-il s'exécuter ? (Past-exam : 2026-s5-sys-01, 2027-s5-sys-01)",
+      "question": "Vous trouvez un fichier nommé `hello_world.exe` sans connaître son contenu. Sur quel OS va-t-il s'exécuter ?",
       "choices": [
         {
           "text": "On ne peut pas le savoir sans inspecter les premiers octets réels du fichier.",
@@ -1838,7 +1850,8 @@
         }
       ],
       "explanation": "Sous Unix, seule l'inspection des premiers octets (`#!` ou `0x7F ELF`) détermine la nature exécutable d'un fichier.",
-      "source": "Cours 2 — What can be executed? — Past-exam : 2026-s5-sys-01, 2027-s5-sys-01"
+      "source": "Cours 2 — What can be executed?",
+      "past_exam": "2026-s5-sys-01, 2027-s5-sys-01"
     },
     {
       "id": "qcm-ch2-03",
@@ -1849,7 +1862,7 @@
         "segments",
         "annale"
       ],
-      "question": "Dans un fichier ELF, que désigne précisément une entrée de la **Program Header Table** ? (Past-exam : 2026-s5-sys-01, 2027-s5-sys-01, 2027-s5-sys-02)",
+      "question": "Dans un fichier ELF, que désigne précisément une entrée de la **Program Header Table** ?",
       "choices": [
         {
           "text": "Un segment ELF (utilisé par le loader pour charger le programme en mémoire)",
@@ -1873,7 +1886,8 @@
         }
       ],
       "explanation": "Règle d'or ELF : **Program Header → Segment (chargement/exécution)** ; **Section Header → Section (linking)**.",
-      "source": "Cours 2 — ELF Segments — Past-exam : 2026-s5-sys-01, 2027-s5-sys-01, 2027-s5-sys-02"
+      "source": "Cours 2 — ELF Segments",
+      "past_exam": "2026-s5-sys-01, 2027-s5-sys-01, 2027-s5-sys-02"
     },
     {
       "id": "qcm-ch2-07",
@@ -1918,7 +1932,7 @@
         "architecture",
         "annale"
       ],
-      "question": "Un fichier au format **ELF** possède-t-il exactement la même structure binaire sur une architecture **32 bits** et sur une architecture **64 bits** ? (Past-exam : 2027-s5-sys-02)",
+      "question": "Un fichier au format **ELF** possède-t-il exactement la même structure binaire sur une architecture **32 bits** et sur une architecture **64 bits** ?",
       "choices": [
         {
           "text": "Faux : la taille des adresses, des offsets et des structures (`Elf32_Ehdr` vs `Elf64_Ehdr`) diffère entre 32 bits et 64 bits.",
@@ -1942,7 +1956,8 @@
         }
       ],
       "explanation": "**ELF 32 bits vs 64 bits (Cours 2 §3.1 & §3.3) :**\n\n- Dans `man 5 elf`, les structures sont paramétrées par `N` (`ElfN_Ehdr`, `ElfN_Addr`, `ElfN_Off`) : `N = 32` en 32 bits et `N = 64` en 64 bits.\n- Les tailles des champs d'adresses (`e_entry`) et d'offsets (`e_phoff`, `e_shoff`) doublent en 64 bits (et l'ordre même de certains champs dans les Program Headers diffère).\n- **Réponse exacte à l'annale `2027-s5-sys-02` Q8** : **Faux**.",
-      "source": "Cours 2 — ELF & ELF Header — Past-exam : 2027-s5-sys-02"
+      "source": "Cours 2 — ELF & ELF Header",
+      "past_exam": "2027-s5-sys-02"
     },
     {
       "id": "qcm-ch2-12",
@@ -2057,7 +2072,7 @@
         "ABI",
         "annale"
       ],
-      "question": "Quelles affirmations sont exactes à propos du format **ELF** ? (Past-exam : 2026-s5-sys-01, 2027-s5-sys-01, 2027-s5-sys-02)",
+      "question": "Quelles affirmations sont exactes à propos du format **ELF** ?",
       "choices": [
         {
           "text": "ELF fait partie de l'ABI (*Application Binary Interface*).",
@@ -2081,7 +2096,8 @@
         }
       ],
       "explanation": "ELF = format binaire de l'ABI, propre à un OS, différent en 32/64 bits, et utilisé pour exécutables, `.o` et `.so`.",
-      "source": "Cours 2 — ELF & ELF Header — Past-exam : 2026-s5-sys-01, 2027-s5-sys-01, 2027-s5-sys-02"
+      "source": "Cours 2 — ELF & ELF Header",
+      "past_exam": "2026-s5-sys-01, 2027-s5-sys-01, 2027-s5-sys-02"
     },
     {
       "id": "qcm-ch2-04",
@@ -2093,7 +2109,7 @@
         "piège",
         "annale"
       ],
-      "question": "Concernant l'organisation interne d'un fichier ELF, quelle affirmation est exacte ? (Past-exam : 2026-s5-sys-01, 2027-s5-sys-01)",
+      "question": "Concernant l'organisation interne d'un fichier ELF, quelle affirmation est exacte ?",
       "choices": [
         {
           "text": "Il n'existe qu'un seul ELF Header au début du fichier, et les Section Headers servent uniquement au linking.",
@@ -2117,7 +2133,8 @@
         }
       ],
       "explanation": "Un seul ELF Header par fichier ; les Sections (`.text`, `.data`, `.bss`, `.rodata`) servent au *linker*, pas au *loader*.",
-      "source": "Cours 2 — Format ELF & ELF Sections — Past-exam : 2026-s5-sys-01, 2027-s5-sys-01"
+      "source": "Cours 2 — Format ELF & ELF Sections",
+      "past_exam": "2026-s5-sys-01, 2027-s5-sys-01"
     },
     {
       "id": "qcm-ch2-05",
@@ -2129,7 +2146,7 @@
         "dynamique",
         "annale"
       ],
-      "question": "Quelles affirmations sont exactes concernant l'édition de liens **statique** et **dynamique** ? (Past-exam : 2027-s5-sys-02)",
+      "question": "Quelles affirmations sont exactes concernant l'édition de liens **statique** et **dynamique** ?",
       "choices": [
         {
           "text": "Un exécutable ELF lié statiquement est plus portable qu'un exécutable lié dynamiquement.",
@@ -2153,7 +2170,8 @@
         }
       ],
       "explanation": "Statique = plus gros mais plus portable ; dynamique = lié au *run time*, mémoire partagée et mises à jour de sécurité facilitées.",
-      "source": "Cours 2 — Program Loading — Past-exam : 2027-s5-sys-02"
+      "source": "Cours 2 — Program Loading",
+      "past_exam": "2027-s5-sys-02"
     },
     {
       "id": "qcm-ch2-06",
@@ -2200,7 +2218,7 @@
         "arbre",
         "annale"
       ],
-      "question": "Quelles affirmations sur le cycle de vie des processus sous Linux sont exactes ? (Past-exam : 2027-s5-sys-02)",
+      "question": "Quelles affirmations sur le cycle de vie des processus sous Linux sont exactes ?",
       "choices": [
         {
           "text": "Les processus sont organisés sous forme d'un arbre dont la racine est `init` (PID 1).",
@@ -2224,7 +2242,8 @@
         }
       ],
       "explanation": "Arbre enraciné en `init` (PID 1) ; `fork()` retourne `0` au fils et `child_pid` au parent ; espaces mémoire isolés par défaut.",
-      "source": "Cours 2 — init & fork(2) — Past-exam : 2027-s5-sys-02"
+      "source": "Cours 2 — init & fork(2)",
+      "past_exam": "2027-s5-sys-02"
     },
     {
       "id": "qcm-ch2-10",
@@ -2665,7 +2684,7 @@
         "malloc",
         "annale"
       ],
-      "question": "Quel est le moyen le plus direct pour un processus utilisateur de demander de la mémoire supplémentaire au noyau ? (Past-exam : 2027-s5-sys-02)",
+      "question": "Quel est le moyen le plus direct pour un processus utilisateur de demander de la mémoire supplémentaire au noyau ?",
       "choices": [
         {
           "text": "L'appel système `mmap(2)`",
@@ -2689,7 +2708,8 @@
         }
       ],
       "explanation": "Repère utile : section `(2)` du manuel = syscall noyau (`mmap(2)`), section `(3)` = fonction de bibliothèque userland (`malloc(3)`).",
-      "source": "Cours 3 — mmap(2) — Past-exam : 2027-s5-sys-02"
+      "source": "Cours 3 — mmap(2)",
+      "past_exam": "2027-s5-sys-02"
     },
     {
       "id": "qcm-ch3-11",
@@ -2700,7 +2720,7 @@
         "on-demand",
         "annale"
       ],
-      "question": "Un processus utilisateur peut-il demander au noyau **plus de mémoire** que la quantité de RAM physiquement installée sur la machine ? (Past-exam : 2026-s5-sys-01, 2027-s5-sys-01)",
+      "question": "Un processus utilisateur peut-il demander au noyau **plus de mémoire** que la quantité de RAM physiquement installée sur la machine ?",
       "choices": [
         {
           "text": "Vrai : la mémoire virtuelle, l'on-demand paging et le swap permettent d'allouer davantage de mémoire virtuelle que de RAM physique.",
@@ -2724,7 +2744,8 @@
         }
       ],
       "explanation": "**Réponse d'annale : Vrai (`2026-s5-sys-01` Q11, `2027-s5-sys-01` Q2) :**\n\n- Grâce à la **mémoire virtuelle**, l'**on-demand paging** (allocation optimiste : aucune frame physique n'est donnée avant un accès effectif) et le **swapping** (stockage temporaire de pages sur disque), un processus peut demander plus de mémoire que la RAM physique installée.\n- **Revers de la médaille** : si tous les processus touchent réellement toute la mémoire promise et saturent RAM + swap, le noyau déclenche l'**OOM Killer**.",
-      "source": "Cours 3 — Virtual Memory, On-Demand Paging & OOM — Past-exam : 2026-s5-sys-01, 2027-s5-sys-01"
+      "source": "Cours 3 — Virtual Memory, On-Demand Paging & OOM",
+      "past_exam": "2026-s5-sys-01, 2027-s5-sys-01"
     },
     {
       "id": "qcm-ch3-12",
@@ -2735,7 +2756,7 @@
         "fragmentation",
         "annale"
       ],
-      "question": "La **segmentation** (introduite en 1985 avec le mode protégé de l'i386) peut-elle provoquer de la **fragmentation externe** ? (Past-exam : 2027-s5-sys-02)",
+      "question": "La **segmentation** (introduite en 1985 avec le mode protégé de l'i386) peut-elle provoquer de la **fragmentation externe** ?",
       "choices": [
         {
           "text": "Vrai : comme elle alloue des zones contiguës de taille variable, la mémoire libre se morcelle en trous trop petits pour un nouveau processus.",
@@ -2759,7 +2780,8 @@
         }
       ],
       "explanation": "**Segmentation vs Pagination — Fragmentation (Cours 3 §3.1–3.2) :**\n\n- **Segmentation (`base + limit`)** : chaque processus reçoit une zone **contiguë** de taille variable $\\Rightarrow$ au fil des créations/suppressions, l'espace libre se fragmente en petits trous inutilisables (**fragmentation externe**).\n- **Pagination** : pages et frames de taille fixe (ex. $4\\text{ KiB}$) $\\Rightarrow$ plus aucune fragmentation externe, mais possible **fragmentation interne** (espace inutilisé à la fin d'une page).\n\n**Réponse d'annale `2027-s5-sys-02` Q14** : **Vrai**.",
-      "source": "Cours 3 — Segmentation & External Fragmentation — Past-exam : 2027-s5-sys-02"
+      "source": "Cours 3 — Segmentation & External Fragmentation",
+      "past_exam": "2027-s5-sys-02"
     },
     {
       "id": "qcm-ch3-13",
@@ -2770,7 +2792,7 @@
         "adresses-virtuelles",
         "annale"
       ],
-      "question": "Sur un système utilisant la **pagination**, quel type d'adresses mémoire les processus utilisateur manipulent-ils directement ? (Past-exam : 2027-s5-sys-02)",
+      "question": "Sur un système utilisant la **pagination**, quel type d'adresses mémoire les processus utilisateur manipulent-ils directement ?",
       "choices": [
         {
           "text": "Uniquement des adresses virtuelles, la traduction vers la RAM physique étant assurée de façon transparente par la MMU.",
@@ -2794,7 +2816,8 @@
         }
       ],
       "explanation": "**Principe fondamental de la mémoire virtuelle (Cours 3 §3.2) :**\n\n- Sous pagination, un processus utilisateur **ne manipule que des adresses virtuelles** (`&x`, pointeurs `malloc`, adresses de fonctions).\n- La **MMU** traduit matériellement chaque adresse virtuelle en adresse physique grâce aux tables de pages maintenues par le noyau.\n- **Réponse d'annale `2027-s5-sys-02` Q18** : **Vrai** (*user processes manipulate virtual addresses*).",
-      "source": "Cours 3 — Virtual Memory — Past-exam : 2027-s5-sys-02"
+      "source": "Cours 3 — Virtual Memory",
+      "past_exam": "2027-s5-sys-02"
     },
     {
       "id": "qcm-ch3-16",
@@ -2874,7 +2897,7 @@
         "fragmentation",
         "annale"
       ],
-      "question": "Quelles affirmations concernant la **pagination** (*paging*) sont exactes ? (Past-exam : 2026-s5-sys-01, 2027-s5-sys-01)",
+      "question": "Quelles affirmations concernant la **pagination** (*paging*) sont exactes ?",
       "choices": [
         {
           "text": "Les pages ont une taille fixe égale à la taille des frames physiques.",
@@ -2903,7 +2926,8 @@
         }
       ],
       "explanation": "Pagination : taille page = taille frame, fragmentation **interne** (pas externe), et pages plus petites ⇒ tables plus grosses.",
-      "source": "Cours 3 — Virtual Memory & Page Table — Past-exam : 2026-s5-sys-01, 2027-s5-sys-01"
+      "source": "Cours 3 — Virtual Memory & Page Table",
+      "past_exam": "2026-s5-sys-01, 2027-s5-sys-01"
     },
     {
       "id": "qcm-ch3-02",
@@ -2914,7 +2938,7 @@
         "MMU",
         "annale"
       ],
-      "question": "Quelles affirmations sur les **adresses virtuelles** sont exactes ? (Past-exam : 2026-s5-sys-01, 2027-s5-sys-01)",
+      "question": "Quelles affirmations sur les **adresses virtuelles** sont exactes ?",
       "choices": [
         {
           "text": "Elles sont utilisées par la MMU pour parcourir les structures de pagination.",
@@ -2938,7 +2962,8 @@
         }
       ],
       "explanation": "Un processus ne manipule que des adresses virtuelles ; leur traduction par la MMU via les tables de pages est coûteuse (d'où le TLB).",
-      "source": "Cours 3 — MMU & TLB — Past-exam : 2026-s5-sys-01, 2027-s5-sys-01"
+      "source": "Cours 3 — MMU & TLB",
+      "past_exam": "2026-s5-sys-01, 2027-s5-sys-01"
     },
     {
       "id": "qcm-ch3-04",
@@ -2949,7 +2974,7 @@
         "context-switch",
         "annale"
       ],
-      "question": "Quelles affirmations concernant le registre **`CR3`** sont exactes ? (Past-exam : 2027-s5-sys-02)",
+      "question": "Quelles affirmations concernant le registre **`CR3`** sont exactes ?",
       "choices": [
         {
           "text": "Il pointe vers la racine des structures de pagination utilisées par le CPU.",
@@ -2973,7 +2998,8 @@
         }
       ],
       "explanation": "`CR3` est géré exclusivement par le noyau, pointe vers la racine des tables de pages, et change à chaque *context switch* entre processus.",
-      "source": "Cours 3 — 2-level pagination & Cours 4 — Past-exam : 2027-s5-sys-02"
+      "source": "Cours 3 — 2-level pagination & Cours 4",
+      "past_exam": "2027-s5-sys-02"
     },
     {
       "id": "qcm-ch3-05",
@@ -2985,7 +3011,7 @@
         "piège",
         "annale"
       ],
-      "question": "Quelles affirmations concernant le **TLB** (*Translation Lookaside Buffer*) sont exactes ? (Past-exam : 2026-s5-sys-01, 2027-s5-sys-01, 2027-s5-sys-02)",
+      "question": "Quelles affirmations concernant le **TLB** (*Translation Lookaside Buffer*) sont exactes ?",
       "choices": [
         {
           "text": "C'est un cache intégré au CPU/MMU qui accélère la traduction d'adresses.",
@@ -3009,7 +3035,8 @@
         }
       ],
       "explanation": "TLB = cache CPU matériel, vidé automatiquement lors d'une écriture dans `CR3`.",
-      "source": "Cours 3 — TLB — Past-exam : 2026-s5-sys-01, 2027-s5-sys-01, 2027-s5-sys-02"
+      "source": "Cours 3 — TLB",
+      "past_exam": "2026-s5-sys-01, 2027-s5-sys-01, 2027-s5-sys-02"
     },
     {
       "id": "qcm-ch3-07",
@@ -3021,7 +3048,7 @@
         "piège",
         "annale"
       ],
-      "question": "Lorsqu'un processus utilisateur tente d'accéder à une adresse mémoire illégale, quels événements se produisent exactement ? (Past-exam : 2027-s5-sys-02)",
+      "question": "Lorsqu'un processus utilisateur tente d'accéder à une adresse mémoire illégale, quels événements se produisent exactement ?",
       "choices": [
         {
           "text": "Le CPU lève une *Page Fault* vers le noyau.",
@@ -3045,7 +3072,8 @@
         }
       ],
       "explanation": "Séquence immuable : **Processus (accès illégal) → CPU lève Page Fault → Noyau intercepte → Noyau envoie `SIGSEGV` au processus**.",
-      "source": "Cours 3 — Page Fault — Past-exam : 2027-s5-sys-02"
+      "source": "Cours 3 — Page Fault",
+      "past_exam": "2027-s5-sys-02"
     },
     {
       "id": "qcm-ch3-08",
@@ -3056,7 +3084,7 @@
         "mmap",
         "annale"
       ],
-      "question": "Avec le mécanisme d'**On-Demand Paging**, à quels moments le mapping effectif de nouvelles pages physiques a-t-il lieu ? (Past-exam : 2027-s5-sys-02)",
+      "question": "Avec le mécanisme d'**On-Demand Paging**, à quels moments le mapping effectif de nouvelles pages physiques a-t-il lieu ?",
       "choices": [
         {
           "text": "Lors du premier accès mémoire en lecture sur la zone promise",
@@ -3080,7 +3108,8 @@
         }
       ],
       "explanation": "En *on-demand paging* (allocation paresseuse), un processus peut demander plus que la RAM physique : le mapping n'a lieu qu'au premier accès (lecture ou écriture).",
-      "source": "Cours 3 — On-Demand Paging & Zero-Page — Past-exam : 2027-s5-sys-02"
+      "source": "Cours 3 — On-Demand Paging & Zero-Page",
+      "past_exam": "2027-s5-sys-02"
     },
     {
       "id": "qcm-ch3-09",
@@ -3091,7 +3120,7 @@
         "page-fault",
         "annale"
       ],
-      "question": "Que fait exactement le noyau lorsqu'une page mémoire est évincée vers le disque (**swapped out**) ? (Past-exam : 2027-s5-sys-02)",
+      "question": "Que fait exactement le noyau lorsqu'une page mémoire est évincée vers le disque (**swapped out**) ?",
       "choices": [
         {
           "text": "Le contenu de la page est copié sur le stockage secondaire (*backing store*).",
@@ -3115,7 +3144,8 @@
         }
       ],
       "explanation": "Swap out = copie sur le *backing store* + entrée marquée invalide. Au prochain accès : Page Fault transparente → rechargement en RAM.",
-      "source": "Cours 3 — Page Fault Magic : Swapping — Past-exam : 2027-s5-sys-02"
+      "source": "Cours 3 — Page Fault Magic : Swapping",
+      "past_exam": "2027-s5-sys-02"
     },
     {
       "id": "qcm-ch3-14",
@@ -3126,7 +3156,7 @@
         "calcul",
         "annale"
       ],
-      "question": "En x86 32 bits sans PAE (pages de 4 KiB), on traduit `0x543210` (`0x00543210`). Le *Page Directory* contient `0x0 -> 0xADDED`, `0x1 -> 0xCAFE`, `0x5 -> 0xFADED`. Dans la *Page Table* à la frame `0xCAFE`, on lit `0x43 -> 0x0204` et `0x143 -> 0x0206`. Dans quelle frame se trouve la **Page Table** et quelle **frame physique** contient les données ? (Past-exam : 2027-s5-sys-02)",
+      "question": "En x86 32 bits sans PAE (pages de 4 KiB), on traduit `0x543210` (`0x00543210`). Le *Page Directory* contient `0x0 -> 0xADDED`, `0x1 -> 0xCAFE`, `0x5 -> 0xFADED`. Dans la *Page Table* à la frame `0xCAFE`, on lit `0x43 -> 0x0204` et `0x143 -> 0x0206`. Dans quelle frame se trouve la **Page Table** et quelle **frame physique** contient les données ?",
       "choices": [
         {
           "text": "Page Table à la frame `0xCAFE`, et données dans la frame physique `0x0206`.",
@@ -3150,7 +3180,8 @@
         }
       ],
       "explanation": "**Résolution pas à pas (Annale `2027-s5-sys-02` Q12 — Parties 1 & 2) :**\n\n1. **Isoler l'offset (12 bits = 3 derniers chiffres hexa)** : `0x00543 | 210` $\\Rightarrow$ Offset = `0x210`.\n2. **Convertir les 20 bits restants (`0x00543`) en binaire et couper en `10 | 10`** :\n   - `0=0000`, `0=0000`, `5=0101`, `4=0100`, `3=0011`.\n   - `0000 0000 01` | `01 0100 0011`.\n   - **PD index** = `00 0000 0001`$_2$ = **`0x1`**.\n   - **PT index** = `01 | 0100 | 0011`$_2$ = **`0x143`**.\n3. **Lire les deux tables** :\n   - **Q1** : `Page Directory[0x1]` = **`0xCAFE`** (frame de la Page Table).\n   - **Q2** : `Page Table @ 0xCAFE [0x143]` = **`0x0206`** (frame physique des données).\n   - *(Et Q3 : adresse physique finale = `(0x0206 << 12) | 0x210` = `0x0206210`.)*",
-      "source": "Cours 3 — Pagination 2 niveaux (Q12 Parties 1 & 2) — Past-exam : 2027-s5-sys-02"
+      "source": "Cours 3 — Pagination 2 niveaux (Q12 Parties 1 & 2)",
+      "past_exam": "2027-s5-sys-02"
     },
     {
       "id": "qcm-ch3-18",
@@ -3342,7 +3373,7 @@
         "calcul",
         "annale"
       ],
-      "question": "En x86 32 bits (sans PAE, pages de 4 KiB), on traduit l'adresse virtuelle `0x00543210`. Dans le *Page Directory*, l'entrée `0x1` vaut `0xCAFE` et l'entrée `0x5` vaut `0xFADED`. Dans la *Page Table* à la frame `0xCAFE`, l'entrée `0x143` vaut `0x0206` et l'entrée `0x43` vaut `0x0204`. Quelle est l'**adresse physique** finale ? (Past-exam : 2027-s5-sys-02)",
+      "question": "En x86 32 bits (sans PAE, pages de 4 KiB), on traduit l'adresse virtuelle `0x00543210`. Dans le *Page Directory*, l'entrée `0x1` vaut `0xCAFE` et l'entrée `0x5` vaut `0xFADED`. Dans la *Page Table* à la frame `0xCAFE`, l'entrée `0x143` vaut `0x0206` et l'entrée `0x43` vaut `0x0204`. Quelle est l'**adresse physique** finale ?",
       "choices": [
         {
           "text": "`0x0206210`",
@@ -3366,7 +3397,8 @@
         }
       ],
       "explanation": "Méthode : 3 derniers chiffres hex = offset (`0x210`). Les 20 bits restants (`0x00543`) se coupent en 10 bits PD (`0x1` → `0xCAFE`) + 10 bits PT (`0x143` → `0x0206`). Adresse physique = `0x0206210`.",
-      "source": "Cours 3 — 2-level pagination (exercice annales) — Past-exam : 2027-s5-sys-02"
+      "source": "Cours 3 — 2-level pagination (exercice annales)",
+      "past_exam": "2027-s5-sys-02"
     },
     {
       "id": "qcm-ch3-10",
@@ -3378,7 +3410,7 @@
         "limites",
         "annale"
       ],
-      "question": "Sur une machine x86 32 bits avec **PAE** activé, quelle affirmation décrit correctement ses capacités et ses limites ? (Past-exam : 2027-s5-sys-02)",
+      "question": "Sur une machine x86 32 bits avec **PAE** activé, quelle affirmation décrit correctement ses capacités et ses limites ?",
       "choices": [
         {
           "text": "La RAM physique adressable dépasse 4 GiB (jusqu'à 64 GiB), mais chaque processus reste limité à 4 GiB d'espace virtuel.",
@@ -3402,7 +3434,8 @@
         }
       ],
       "explanation": "PAE : virtuel = $4\\text{ GiB}$ ($2^{32}$) par processus ; physique = $64\\text{ GiB}$ ($2^{36}$) ; 3 niveaux (`2 + 9 + 9 + 12` bits) ; plus complexe et lent.",
-      "source": "Cours 3 — PAE on x86 — Past-exam : 2027-s5-sys-02"
+      "source": "Cours 3 — PAE on x86",
+      "past_exam": "2027-s5-sys-02"
     },
     {
       "id": "qcm-ch3-15",
@@ -3414,7 +3447,7 @@
         "pagination",
         "annale"
       ],
-      "question": "Pour le sujet de rédaction sur **PAE** (*Page Address Extension* sur x86 32 bits), quelles caractéristiques exactes (en notation binaire IEC) doivent impérativement figurer dans la réponse ? (Past-exam : 2027-s5-sys-02)",
+      "question": "Pour le sujet de rédaction sur **PAE** (*Page Address Extension* sur x86 32 bits), quelles caractéristiques exactes (en notation binaire IEC) doivent impérativement figurer dans la réponse ?",
       "choices": [
         {
           "text": "Espace virtuel = $2^{32} = 4\\text{ GiB}$ par processus ; espace physique = $2^{36} = 64\\text{ GiB}$ ; entrées de 64 bits (8 octets) ; découpage 3 niveaux `2 | 9 | 9 | 12`.",
@@ -3438,7 +3471,8 @@
         }
       ],
       "explanation": "**Check-list complète du Write-up PAE (`2027-s5-sys-02` Q11, Cours 3 §5.2) :**\n\n- **Espace virtuel (IEC)** : inchangé à $2^{32}\\text{ o} = \\mathbf{4\\text{ GiB}}$ par processus (les adresses restent sur 32 bits).\n- **Espace physique (IEC)** : étendu à $2^{36}\\text{ o} = \\mathbf{64\\text{ GiB}}$ (adresses physiques sur 36 bits stockées dans des entrées de 64 bits).\n- **Mécanisme** : entrées de $8\\text{ o}$ $\\Rightarrow 4096/8 = 512 = 2^9$ entrées par table $\\Rightarrow$ découpage en **3 niveaux `2 | 9 | 9 | 12`** (`PDPTE` de 4 entrées + `PD` + `PT` + `Offset`).\n- **Limitations** : 1 processus reste limité à $4\\text{ GiB}$ virtuels ; 3 niveaux $\\Rightarrow$ 4 accès RAM sur TLB miss ; tables 2× plus lourdes par entrée.",
-      "source": "Cours 3 — Page Address Extension (PAE) — Past-exam : 2027-s5-sys-02"
+      "source": "Cours 3 — Page Address Extension (PAE)",
+      "past_exam": "2027-s5-sys-02"
     },
     {
       "id": "qcm-ch3-20",
@@ -3588,7 +3622,7 @@
         "wait-queue",
         "annale"
       ],
-      "question": "Lorsqu'une tâche bloquée en attente d'une opération d'I/O voit cette opération se terminer, dans quelle file est-elle placée ? (Past-exam : 2027-s5-sys-02)",
+      "question": "Lorsqu'une tâche bloquée en attente d'une opération d'I/O voit cette opération se terminer, dans quelle file est-elle placée ?",
       "choices": [
         {
           "text": "Dans la *ready queue* (file des tâches prêtes)",
@@ -3612,7 +3646,8 @@
         }
       ],
       "explanation": "Transition fondamentale : `Waiting` $\\xrightarrow{\\text{I/O or event completion}}$ **`Ready`** (*ready queue*).",
-      "source": "Cours 4 — Task State Machine & Less naive approach — Past-exam : 2027-s5-sys-02"
+      "source": "Cours 4 — Task State Machine & Less naive approach",
+      "past_exam": "2027-s5-sys-02"
     },
     {
       "id": "qcm-ch4-11",
@@ -3623,7 +3658,7 @@
         "transitions",
         "annale"
       ],
-      "question": "Dans le diagramme de la **Task State Machine** vu en cours, quels sont les **5 états** d'une tâche et quelles transitions la font entrer puis démarrer sur le CPU ? (Past-exam : 2027-s5-sys-02)",
+      "question": "Dans le diagramme de la **Task State Machine** vu en cours, quels sont les **5 états** d'une tâche et quelles transitions la font entrer puis démarrer sur le CPU ?",
       "choices": [
         {
           "text": "États : `New`, `Ready`, `Running`, `Blocked` (`Waiting`), `Terminated` ; transitions : `New` $\\xrightarrow{\\text{admitted}}$ `Ready` $\\xrightarrow{\\text{scheduler dispatch}}$ `Running`.",
@@ -3647,7 +3682,8 @@
         }
       ],
       "explanation": "**Diagramme complet de la Task State Machine (`2027-s5-sys-02` Q21, Cours 4 §2.4) :**\n\n- **5 états** : `New`, `Ready`, `Running`, `Blocked` (ou `Waiting`), `Terminated`.\n- **6 transitions exactes** :\n  1. `New` $\\xrightarrow{\\text{admitted}}$ `Ready`\n  2. `Ready` $\\xrightarrow{\\text{scheduler dispatch}}$ `Running`\n  3. `Running` $\\xrightarrow{\\text{interrupt}}$ `Ready`\n  4. `Running` $\\xrightarrow{\\text{I/O or event wait}}$ `Blocked`\n  5. `Blocked` $\\xrightarrow{\\text{I/O or event completion}}$ `Ready`\n  6. `Running` $\\xrightarrow{\\text{exit}}$ `Terminated`",
-      "source": "Cours 4 — Task State Machine — Past-exam : 2027-s5-sys-02"
+      "source": "Cours 4 — Task State Machine",
+      "past_exam": "2027-s5-sys-02"
     },
     {
       "id": "qcm-ch4-13",
@@ -3763,7 +3799,7 @@
         "registres",
         "annale"
       ],
-      "question": "Quelles affirmations sur les processus, threads et registres sous Linux sont exactes ? (Past-exam : 2027-s5-sys-02)",
+      "question": "Quelles affirmations sur les processus, threads et registres sous Linux sont exactes ?",
       "choices": [
         {
           "text": "Un processus peut être vu comme un groupe de threads partageant un espace mémoire.",
@@ -3787,7 +3823,8 @@
         }
       ],
       "explanation": "Un processus = arbre issu de `init` (PID 1), peut avoir plusieurs threads, et possède ses propres registres sauvegardés dans sa `task_struct`.",
-      "source": "Cours 4 — Vocabulary & Kernel representation — Past-exam : 2027-s5-sys-02"
+      "source": "Cours 4 — Vocabulary & Kernel representation",
+      "past_exam": "2027-s5-sys-02"
     },
     {
       "id": "qcm-ch4-02",
@@ -3832,7 +3869,7 @@
         "CPU-bound",
         "annale"
       ],
-      "question": "Dans un système interactif, comment caractériser les tâches **I/O-bound** et **CPU-bound**, et quelles priorités leur attribuer ? (Past-exam : 2027-s5-sys-02)",
+      "question": "Dans un système interactif, comment caractériser les tâches **I/O-bound** et **CPU-bound**, et quelles priorités leur attribuer ?",
       "choices": [
         {
           "text": "Les tâches I/O-bound ont de courts bursts CPU et de longues I/O ; elles doivent recevoir une priorité plus élevée que les CPU-bound.",
@@ -3856,7 +3893,8 @@
         }
       ],
       "explanation": "I/O-bound = courts bursts CPU + longues I/O → **haute priorité** en interactif. CPU-bound = longs bursts CPU + courtes I/O → **basse priorité**.",
-      "source": "Cours 4 — Types of Tasks — Past-exam : 2027-s5-sys-02"
+      "source": "Cours 4 — Types of Tasks",
+      "past_exam": "2027-s5-sys-02"
     },
     {
       "id": "qcm-ch4-05",
@@ -3867,7 +3905,7 @@
         "transitions",
         "annale"
       ],
-      "question": "Dans la *Task State Machine*, quelle transition fait passer une tâche de l'état **Running** à l'état **Ready** ? (Past-exam : 2027-s5-sys-02)",
+      "question": "Dans la *Task State Machine*, quelle transition fait passer une tâche de l'état **Running** à l'état **Ready** ?",
       "choices": [
         {
           "text": "`interrupt` (préemption lorsque son quantum est écoulé)",
@@ -3891,7 +3929,8 @@
         }
       ],
       "explanation": "`Running` → `Ready` = `interrupt` ; `Ready` → `Running` = `dispatch` ; `Running` → `Waiting` = `I/O or event wait`.",
-      "source": "Cours 4 — Task State Machine — Past-exam : 2027-s5-sys-02"
+      "source": "Cours 4 — Task State Machine",
+      "past_exam": "2027-s5-sys-02"
     },
     {
       "id": "qcm-ch4-07",
@@ -3903,7 +3942,7 @@
         "CFS",
         "annale"
       ],
-      "question": "Quelles affirmations sur les algorithmes d'ordonnancement sont exactes ? (Past-exam : 2027-s5-sys-02)",
+      "question": "Quelles affirmations sur les algorithmes d'ordonnancement sont exactes ?",
       "choices": [
         {
           "text": "Le temps de réponse de Round-Robin (RR) est plus court que celui de FCFS.",
@@ -3927,7 +3966,8 @@
         }
       ],
       "explanation": "RR a un meilleur temps de réponse que FCFS, un petit quantum augmente l'*overhead*, Linux utilise des files multi-priorités, et CFS privilégie l'interactivité.",
-      "source": "Cours 4 — FCFS, RR, Multiple Priority Queues & CFS — Past-exam : 2027-s5-sys-02"
+      "source": "Cours 4 — FCFS, RR, Multiple Priority Queues & CFS",
+      "past_exam": "2027-s5-sys-02"
     },
     {
       "id": "qcm-ch4-08",
@@ -4042,7 +4082,7 @@
         "io",
         "annale"
       ],
-      "question": "Dans la **Task State Machine**, quelle séquence exacte d'états et de transitions décrit une tâche en cours d'exécution qui attend une lecture disque, reprend son exécution puis se termine ? (Past-exam : 2027-s5-sys-02)",
+      "question": "Dans la **Task State Machine**, quelle séquence exacte d'états et de transitions décrit une tâche en cours d'exécution qui attend une lecture disque, reprend son exécution puis se termine ?",
       "choices": [
         {
           "text": "`Running` $\\xrightarrow{\\text{I/O or event wait}}$ `Blocked` $\\xrightarrow{\\text{I/O or event completion}}$ `Ready` $\\xrightarrow{\\text{scheduler dispatch}}$ `Running` $\\xrightarrow{\\text{exit}}$ `Terminated`.",
@@ -4066,7 +4106,8 @@
         }
       ],
       "explanation": "**Parcours complet avec I/O (`2027-s5-sys-02` Q21, Cours 4 §2.4) :**\n\n1. La tâche lance une I/O $\\Rightarrow$ `Running` $\\xrightarrow{\\text{I/O or event wait}}$ **`Blocked`** (elle entre dans la *wait queue*).\n2. Le disque termine $\\Rightarrow$ `Blocked` $\\xrightarrow{\\text{I/O or event completion}}$ **`Ready`** (jamais directement `Running` !).\n3. Le scheduler la réélit $\\Rightarrow$ `Ready` $\\xrightarrow{\\text{scheduler dispatch}}$ **`Running`**.\n4. Fin du programme $\\Rightarrow$ `Running` $\\xrightarrow{\\text{exit}}$ **`Terminated`**.",
-      "source": "Cours 4 — Task State Machine (I/O & exit) — Past-exam : 2027-s5-sys-02"
+      "source": "Cours 4 — Task State Machine (I/O & exit)",
+      "past_exam": "2027-s5-sys-02"
     },
     {
       "id": "qcm-ch4-17",
@@ -4425,7 +4466,7 @@
         "piège",
         "annale"
       ],
-      "question": "Parmi les informations suivantes, laquelle n'est **JAMAIS** stockée dans l'**inode** d'un fichier Unix/Linux ? (Past-exam : 2027-s5-sys-02)",
+      "question": "Parmi les informations suivantes, laquelle n'est **JAMAIS** stockée dans l'**inode** d'un fichier Unix/Linux ?",
       "choices": [
         {
           "text": "Le nom du fichier",
@@ -4449,7 +4490,8 @@
         }
       ],
       "explanation": "Piège classique d'annales : **l'inode ne contient PAS le nom du fichier** (un même inode peut d'ailleurs avoir plusieurs noms via des *hard links* !).",
-      "source": "Cours 5 — Filesystem : Inodes — Past-exam : 2027-s5-sys-02"
+      "source": "Cours 5 — Filesystem : Inodes",
+      "past_exam": "2027-s5-sys-02"
     },
     {
       "id": "qcm-ch5-11",
@@ -4460,7 +4502,7 @@
         "unix",
         "annale"
       ],
-      "question": "Lorsque l'on dit « *Everything is a file* » sous Unix/Linux, que signifie exactement cette philosophie ? (Past-exam : 2027-s5-sys-02)",
+      "question": "Lorsque l'on dit « *Everything is a file* » sous Unix/Linux, que signifie exactement cette philosophie ?",
       "choices": [
         {
           "text": "De très nombreuses ressources (fichiers, pipes, sockets, périphériques, `/proc/`) sont abstraites sous forme d'objets de type fichier (*file-like objects*).",
@@ -4484,7 +4526,8 @@
         }
       ],
       "explanation": "**Philosophie Unix « Everything is a file » (`2027-s5-sys-02` Q27, Cours 5 §5.1) :**\n\n- **Faux** de dire « *everything is actually a file* ».\n- **Vrai** de dire « ***everything is abstracted through file-like objects*** » : vrais fichiers disque, Unix sockets, named pipes, *char/block devices*, partitions, `procfs` (`/proc/`) et `sysfs` (`/sys/`) sont tous manipulables via des descripteurs de fichiers et des opérations unifiées (`open`, `read`, `write`, `close`).",
-      "source": "Cours 5 — Virtual File System — Past-exam : 2027-s5-sys-02"
+      "source": "Cours 5 — Virtual File System",
+      "past_exam": "2027-s5-sys-02"
     },
     {
       "id": "qcm-ch5-13",
@@ -4634,7 +4677,7 @@
         "inode",
         "annale"
       ],
-      "question": "Quelles affirmations décrivent correctement un **répertoire** (*directory*) sur un système de fichiers Unix ? (Past-exam : 2027-s5-sys-02)",
+      "question": "Quelles affirmations décrivent correctement un **répertoire** (*directory*) sur un système de fichiers Unix ?",
       "choices": [
         {
           "text": "Il traduit des noms de fichiers en numéros d'inodes.",
@@ -4658,7 +4701,8 @@
         }
       ],
       "explanation": "Un répertoire Unix = un fichier avec son propre inode, dont les données mappent `nom → numéro d'inode`.",
-      "source": "Cours 5 — Filesystem : Directories — Past-exam : 2027-s5-sys-02"
+      "source": "Cours 5 — Filesystem : Directories",
+      "past_exam": "2027-s5-sys-02"
     },
     {
       "id": "qcm-ch5-07",
@@ -4670,7 +4714,7 @@
         "piège",
         "annale"
       ],
-      "question": "Laquelle de ces affirmations distingue correctement les **hard links** et les **soft links (symlinks)** ? (Past-exam : 2027-s5-sys-02)",
+      "question": "Laquelle de ces affirmations distingue correctement les **hard links** et les **soft links (symlinks)** ?",
       "choices": [
         {
           "text": "Un hard link associe un nom de fichier à un numéro d'inode sur le même FS ; un soft link associe un nom à un autre nom/chemin.",
@@ -4694,7 +4738,8 @@
         }
       ],
       "explanation": "Hard link = `nom → inode` (même FS uniquement). Soft link / symlink = `nom → chemin/nom` (peut traverser les FS).",
-      "source": "Cours 5 — Directories & Filesystem Summary — Past-exam : 2027-s5-sys-02"
+      "source": "Cours 5 — Directories & Filesystem Summary",
+      "past_exam": "2027-s5-sys-02"
     },
     {
       "id": "qcm-ch5-08",
@@ -4739,7 +4784,7 @@
         "everything-is-a-file",
         "annale"
       ],
-      "question": "Quelles affirmations concernant le **Virtual File System (VFS)** sous Linux sont exactes ? (Past-exam : 2027-s5-sys-02)",
+      "question": "Quelles affirmations concernant le **Virtual File System (VFS)** sous Linux sont exactes ?",
       "choices": [
         {
           "text": "« Everything is a file » signifie que les ressources sont abstraites sous forme d'objets *file-like*.",
@@ -4763,7 +4808,8 @@
         }
       ],
       "explanation": "VFS abstrait fichiers, pipes nommés, sockets, périphériques, partitions et `/proc/` ; le comportement de `read`/`write` s'adapte à chaque type.",
-      "source": "Cours 5 — Virtual File System — Past-exam : 2027-s5-sys-02"
+      "source": "Cours 5 — Virtual File System",
+      "past_exam": "2027-s5-sys-02"
     },
     {
       "id": "qcm-ch5-10",
@@ -4775,7 +4821,7 @@
         "VFS",
         "annale"
       ],
-      "question": "Quelles affirmations sur les **File Descriptors** et **`/proc/` (`procfs`)** sont exactes ? (Past-exam : 2027-s5-sys-02)",
+      "question": "Quelles affirmations sur les **File Descriptors** et **`/proc/` (`procfs`)** sont exactes ?",
       "choices": [
         {
           "text": "Un file descriptor est un indice dans la table de descripteurs du processus, dont les entrées pointent vers la table globale des fichiers ouverts.",
@@ -4799,7 +4845,8 @@
         }
       ],
       "explanation": "FD = indice par processus pointant vers la *system-wide open-file table*, utilisable sur tout objet *file-like* dont `procfs` généré à la volée.",
-      "source": "Cours 5 — procfs & File Descriptors — Past-exam : 2027-s5-sys-02"
+      "source": "Cours 5 — procfs & File Descriptors",
+      "past_exam": "2027-s5-sys-02"
     },
     {
       "id": "qcm-ch5-12",
@@ -4810,7 +4857,7 @@
         "vfs",
         "annale"
       ],
-      "question": "Quelles affirmations sont exactes concernant un **file descriptor** sous Linux ? (Past-exam : 2027-s5-sys-02)",
+      "question": "Quelles affirmations sont exactes concernant un **file descriptor** sous Linux ?",
       "choices": [
         {
           "text": "C'est l'indice d'une entrée dans la *File Descriptor Table* propre au processus.",
@@ -4834,7 +4881,8 @@
         }
       ],
       "explanation": "**Trois propriétés exactes du File Descriptor (`2027-s5-sys-02` Q28, Cours 1 §6.1 & Cours 5 §5.1) :**\n\n1. Indice dans la **per-process File Descriptor Table**.\n2. Représente un objet supportant des **opérations *file-like***.\n3. Chaque entrée pointe vers la **system-wide open-file table** du noyau.\n\n**Piège classique** : il ne représente PAS toujours un fichier sur un *block device* (ex. pipe, socket, `procfs`, terminal).",
-      "source": "Cours 5 — File Descriptors — Past-exam : 2027-s5-sys-02"
+      "source": "Cours 5 — File Descriptors",
+      "past_exam": "2027-s5-sys-02"
     },
     {
       "id": "qcm-ch5-15",
