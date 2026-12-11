@@ -346,8 +346,8 @@
     {
       "id": "thl-eval2",
       "title": "THL — Entraînement Évaluation 2",
-      "subtitle": "Cours dédiés (Ch. 4 & Ch. 5) + QCM & Flashcards 100 % Grammaires & LL(1)",
-      "updated_at": "2026-12-10",
+      "subtitle": "Cours Ch. 4 & Ch. 5, Guides simples, Guide Code C, Corrigé TP2 + QCM & Flashcards 100 % Éval 2",
+      "updated_at": "2026-12-11",
       "docs": [
         {
           "id": "cours-4-grammaires-chomsky-pda",
@@ -386,6 +386,24 @@
           "path": "cours/thl-ing1/Guide_Comprendre_Ch5_Arbres_LL1.pdf",
           "size_kb": 442,
           "updated_at": "2026-12-10"
+        },
+        {
+          "id": "guide-methode-parser-ll1-c",
+          "label": "Guide méthode — Implémenter un parseur LL(1) en C",
+          "category": "guide",
+          "filename": "Guide_Methode_Parser_LL1_C.pdf",
+          "path": "cours/thl-ing1/Guide_Methode_Parser_LL1_C.pdf",
+          "size_kb": 386,
+          "updated_at": "2026-12-11"
+        },
+        {
+          "id": "tp2-guide-corrige-ll1-c",
+          "label": "TP2 — Parsing LL(1) en C (Corrigé Q1 à Q11)",
+          "category": "tp",
+          "filename": "TP2_Guide_Corrige.pdf",
+          "path": "cours/thl-ing1/TP2_Guide_Corrige.pdf",
+          "size_kb": 369,
+          "updated_at": "2026-12-11"
         }
       ]
     },
@@ -393,7 +411,7 @@
       "id": "thl-ing1",
       "title": "Théorie des Langages — THL (ING1)",
       "subtitle": "Cours complet (101 p.) & 6 chapitres aérés regroupés par Éval 1, Éval 2 & Éval 3",
-      "updated_at": "2026-12-10",
+      "updated_at": "2026-12-11",
       "docs": [
         {
           "id": "cours-complet-thl",
@@ -482,6 +500,24 @@
           "path": "cours/thl-ing1/Guide_Comprendre_Ch5_Arbres_LL1.pdf",
           "size_kb": 442,
           "updated_at": "2026-12-10"
+        },
+        {
+          "id": "guide-methode-parser-ll1-c",
+          "label": "Guide méthode — Implémenter un parseur LL(1) en C",
+          "category": "guide",
+          "filename": "Guide_Methode_Parser_LL1_C.pdf",
+          "path": "cours/thl-ing1/Guide_Methode_Parser_LL1_C.pdf",
+          "size_kb": 386,
+          "updated_at": "2026-12-11"
+        },
+        {
+          "id": "tp2-guide-corrige-ll1-c",
+          "label": "TP2 — Parsing LL(1) en C (Corrigé Q1 à Q11)",
+          "category": "tp",
+          "filename": "TP2_Guide_Corrige.pdf",
+          "path": "cours/thl-ing1/TP2_Guide_Corrige.pdf",
+          "size_kb": 369,
+          "updated_at": "2026-12-11"
         }
       ]
     }

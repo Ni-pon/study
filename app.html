@@ -117,7 +117,6 @@
     .badge.requeue { background: var(--red-soft); color: var(--red); border-color: var(--red-border); }
     .badge.multi { background: var(--teal-soft); color: var(--teal); border-color: transparent; }
     .badge.mastered { background: var(--green-soft); color: var(--green); border-color: var(--green-border); }
-    .badge.annale { background: var(--amber-soft); color: var(--amber); border-color: var(--amber-border); }
     .diff-dots { font-size: 0.74rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text-muted); letter-spacing: 0.02em; white-space: nowrap; }
     .diff-dots.d1 { background: var(--green-soft); color: var(--green); border-color: var(--green-border); }
     .diff-dots.d2 { background: var(--amber-soft); color: var(--amber); border-color: var(--amber-border); }
@@ -167,7 +166,6 @@
     .explanation-box.ko { border-color: var(--red-border); background: var(--red-soft); }
     .explanation-title { font-weight: 800; font-size: 0.95rem; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
     .source-tag { margin-top: 10px; font-size: 0.82rem; color: var(--text-muted); font-style: italic; }
-    .past-exam-tag { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; padding: 3px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber-border); }
 
     /* Flashcard Surface */
     .fc-prompt { font-size: 1.15rem; font-weight: 600; min-height: 92px; display: flex; flex-direction: column; justify-content: center; padding: 8px 0; }
@@ -1069,20 +1067,11 @@
       session.requeuedIds.add(cur.id);
     }
 
-    function keepCardInView() {
-      const card = document.querySelector("#app-root .card");
-      if (!card) return;
-      const rect = card.getBoundingClientRect();
-      if (rect.top < 12) {
-        window.scrollTo({ top: Math.max(0, window.scrollY + rect.top - 16), behavior: "smooth" });
-      }
-    }
-
     function nextInSession() {
       session.index += 1;
       prepareCurrentCard();
       render();
-      keepCardInView();
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     // --- UI Rendering ---
@@ -1535,16 +1524,12 @@
       } else if (st.mastery >= 3) {
         statusBadge = `<span class="badge mastered">✓ Maîtrisé</span>`;
       }
-      const hasPastExam = Boolean(item.past_exam);
-      const annaleBadge = hasPastExam ? `<span class="badge annale">Annale</span>` : "";
-      const visibleTags = (item.tags || []).filter(t => !(hasPastExam && t.toLowerCase() === "annale")).slice(0, 3);
-      const tagsHtml = visibleTags.map(t => `<span class="badge">#${escapeHtml(t)}</span>`).join("");
+      const tagsHtml = (item.tags || []).slice(0, 3).map(t => `<span class="badge">#${escapeHtml(t)}</span>`).join("");
       return `
         <div class="card-meta">
           <div class="badges">
             <span class="badge chapter">${escapeHtml(chapterTitle(item.chapter))}</span>
             ${statusBadge}
-            ${annaleBadge}
             ${extraHtml}
             ${tagsHtml}
           </div>
@@ -1599,7 +1584,6 @@
           <div class="explanation-box ${session.lastWasCorrect && !session.markedUncertain ? "ok" : "ko"}">
             <div class="explanation-title">${verdict}</div>
             <div class="rich-text">${renderRichText(q.explanation || "")}</div>
-            ${q.past_exam ? `<div><span class="past-exam-tag">Past-exam : ${escapeHtml(q.past_exam)}</span></div>` : ""}
             ${q.source ? `<div class="source-tag">Référence : ${escapeHtml(q.source)}</div>` : ""}
           </div>
           <div class="actions-row">
@@ -1902,9 +1886,9 @@
           });
         });
         const prevBtn = document.getElementById("btn-ex-prev");
-        if (prevBtn) prevBtn.addEventListener("click", () => { exam.index -= 1; render(); keepCardInView(); });
+        if (prevBtn) prevBtn.addEventListener("click", () => { exam.index -= 1; render(); });
         const nextBtn = document.getElementById("btn-ex-next");
-        if (nextBtn) nextBtn.addEventListener("click", () => { exam.index += 1; render(); keepCardInView(); });
+        if (nextBtn) nextBtn.addEventListener("click", () => { exam.index += 1; render(); window.scrollTo({ top: 0, behavior: "smooth" }); });
         const finBtn = document.getElementById("btn-ex-finish");
         if (finBtn) finBtn.addEventListener("click", () => finishExam());
         return;
@@ -1947,7 +1931,6 @@
             <div style="font-size:0.9rem; margin-bottom:4px;"><strong>Ta réponse :</strong> ${chosenTexts}</div>
             ${!r.ok ? `<div style="font-size:0.9rem; color:var(--green); margin-bottom:6px;"><strong>Bonne réponse :</strong> ${rightTexts}</div>` : ""}
             <div style="font-size:0.88rem; color:var(--text-muted);">${renderRichText(r.q.explanation || "")}</div>
-            ${r.q.past_exam ? `<div><span class="past-exam-tag">Past-exam : ${escapeHtml(r.q.past_exam)}</span></div>` : ""}
           </div>`;
       }).join("");
 
@@ -1987,7 +1970,7 @@
       });
       exam.phase = "report";
       render();
-      keepCardInView();
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     // --- Modals: Stats & Sync ---

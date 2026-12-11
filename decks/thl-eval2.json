@@ -4,7 +4,7 @@
   "title": "THL — Entraînement Évaluation 2",
   "subtitle": "Session dédiée 100 % Grammaires, Chomsky/PDA, Ambiguïté & LL(1) (Slides corrigés, Mock Exam 2 & Annales)",
   "language": "fr",
-  "updated_at": "2026-12-09",
+  "updated_at": "2026-12-11",
   "chapters": [
     {
       "id": "g1",
@@ -21,6 +21,10 @@
     {
       "id": "g4",
       "title": "4. Simulation Éval 2 : Mock Exam 2 & Annales (Comptages & Dérivations)"
+    },
+    {
+      "id": "g5",
+      "title": "5. Spécial Code C : Parseur LL(1) & TP2"
     }
   ],
   "flashcards": [
@@ -769,6 +773,95 @@
       "text": "Lors du tracé d'une dérivation LL (suite d'indices de règles), le premier indice est presque toujours {{`0`}} (règle `Z -> S$`), et les erreurs les plus fréquentes en fin de mot sont d'oublier les {{$\\varepsilon$-règles}} qui ferment les non-terminaux encore en attente sur la pile (ex. les deux {{`7`}} finaux dans `01256412577` pour `(n;(n))$`).",
       "explanation": "En écrivant la forme sententielle complète à chaque étape (ex. `(n;(nP)P)$`), chaque non-terminal résiduel saute aux yeux et ne peut plus être oublié.",
       "source": "Mock Exam 2 (Q4) & Exams 2026–2027"
+    },
+    {
+      "type": "basic",
+      "difficulty": 1,
+      "tags": [
+        "tp2",
+        "code-c",
+        "pointeurs"
+      ],
+      "front": "Dans un parseur LL(1) en C (`void S(char **sp)`), pourquoi utilise-t-on un **double pointeur `char **sp`** au lieu d'un simple `char *s`, et que représentent `*sp` et `**sp` ?",
+      "back": "- **`*sp`** est le **curseur** (`char *`) qui pointe vers le caractère courant.\n- **`**sp`** est le **caractère courant** (`char`, le *look-ahead*).\n- On passe **`char **sp`** pour que `*sp += 1` dans `eat()` fasse avancer le **vrai curseur partagé** par toutes les fonctions (avec un simple `char *s`, `s++` ne modifierait qu'une copie locale !).",
+      "explanation": "C passe les arguments par valeur : pour qu'une fonction (`eat`, `S`, `I`...) fasse avancer un pointeur `char *` appartenant à l'appelant, il faut passer son adresse `char **`.",
+      "source": "TP2 — parsing.c & Guide Méthode C (Section 1)",
+      "id": "fc-g5-01",
+      "chapter": "g5"
+    },
+    {
+      "type": "cloze",
+      "difficulty": 1,
+      "tags": [
+        "tp2",
+        "code-c",
+        "erreurs"
+      ],
+      "text": "Dans le TP2, la fonction {{`eat(sp, token)`}} vérifie que `**sp == token` puis avance le curseur (`*sp += 1`) ; en cas d'échec elle signale un {{*terminal mismatch*}} (ou un *trailing terminal* si `token == '\\0'`). La fonction {{`wrong_look_ahead(sp, 'X')`}} s'appelle dans le `default:` d'un `switch` (case vide de la table LL(1)) et signale un {{*lack of viable alternative*}}.",
+      "explanation": "Les deux fonctions de `parsing.c` correspondent exactement aux erreurs syntaxiques LL(1) du Chapitre 5.",
+      "source": "TP2 — parsing.c & Chapitre 5 (Erreurs LL)",
+      "id": "fc-g5-02",
+      "chapter": "g5"
+    },
+    {
+      "type": "cloze",
+      "difficulty": 1,
+      "tags": [
+        "tp2",
+        "code-c",
+        "epsilon",
+        "piege"
+      ],
+      "text": "En C, le marqueur de fin de chaîne `$` de la table LL(1) s'écrit toujours {{`'\\0'`}} (jamais `'$'`). De plus, dans le `case` correspondant à une règle {{$X \\to \\varepsilon$}}, on ne doit {{jamais appeler `eat()`}} : on fait simplement `break;` (en `void`) ou `return acc;` / élément neutre (en `int`).",
+      "explanation": "Le look-ahead d'une $\\varepsilon$-règle appartient à $\\mathrm{Follow}(X)$ : il appartient au parent dans l'arbre syntaxique et sera mangé plus tard par celui-ci.",
+      "source": "TP2 Q3–Q4 & Guide Méthode C (Section 2)",
+      "id": "fc-g5-03",
+      "chapter": "g5"
+    },
+    {
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "tp2",
+        "code-c",
+        "isdigit"
+      ],
+      "front": "Quel est le schéma complet (2 étapes) pour écrire `int I(char **sp)` afin de lire un entier multi-chiffres (`\"0123+45\" -> 123`) en C avec `isdigit` ?",
+      "back": "1. **Garde obligatoire** : `if (!isdigit((unsigned char)**sp)) wrong_look_ahead(sp, 'I');` (un entier exige **au moins 1 chiffre** !).\n2. **Boucle d'accumulation** :\n```c\nint res = 0;\nwhile (isdigit((unsigned char)**sp)) {\n    res = res * 10 + (**sp - '0');\n    eat(sp, **sp);\n}\nreturn res;\n```",
+      "explanation": "Sans la garde avant le `while`, une entrée invalide comme `\"+45\"` ferait 0 tour de boucle et renverrait silencieusement `0` au lieu de déclencher une erreur !",
+      "source": "TP2 Q5 (grammar3.c)",
+      "id": "fc-g5-04",
+      "chapter": "g5"
+    },
+    {
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "tp2",
+        "code-c",
+        "associativite",
+        "piege"
+      ],
+      "text": "Dans un évaluateur récursif à droite, le code naïf échoue sur `-` et `/` : il évalue `10-5-3` comme {{`8`}} (au lieu de `2`) et `8/4*2` comme {{`1`}} (au lieu de `4`). Les deux remèdes propres sont l'{{accumulateur `acc` (`V(sp, acc)`) ou la grammaire étoilée (`while`)}}.",
+      "explanation": "Sur `2/4*8`, le bug passe inaperçu en division entière car $(2/4)\\times 8 = 0$ et $2/(4\\times 8) = 0$. Le test révélateur du TP2 est `8/4*2` ($4 \\neq 1$).",
+      "source": "TP2 Q8, Q10 & Q11",
+      "id": "fc-g5-05",
+      "chapter": "g5"
+    },
+    {
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "tp2",
+        "code-c",
+        "grammaire-etoilee"
+      ],
+      "front": "Comment traduire directement la règle étoilée $S \\to P\\,((+ \\mid -)\\,P)^*$ en C, et pourquoi est-ce plus simple que $U \\to +PU \\mid -PU \\mid \\varepsilon$ ?",
+      "back": "```c\nint S(char **sp) {\n    int res = P(sp);\n    while (**sp == '+' || **sp == '-') {\n        if (**sp == '+') { eat(sp, '+'); res += P(sp); }\n        else             { eat(sp, '-'); res -= P(sp); }\n    }\n    return res;\n}\n```\nPlus besoin de fonction `U()`, plus de règle $\\varepsilon$, et l'associativité est **automatiquement à gauche** !",
+      "explanation": "Chaque étoile $(op\\,X)^*$ devient une boucle `while (**sp == op)` qui accumule directement dans `res` de gauche à droite.",
+      "source": "TP2 Q11 (grammar8.c) & Guide Méthode C (Section 6)",
+      "id": "fc-g5-06",
+      "chapter": "g5"
     }
   ],
   "qcm": [
@@ -2650,6 +2743,450 @@
       ],
       "explanation": "**Méthode :**\n1. Compter les cases ligne par ligne sans oublier `Z` ni la règle 2 de remplissage sur `2: T -> UV` (car `UV ∈ Null*`).\n2. Tracer la dérivation de `-x$` étape par étape.\n\n**1. Comptage de la table (20 cases) :**\n- **Z** (`0: S$`, non annulable) : `x, y, +, -` $\\to$ **4 cases**.\n- **S** (`1: T-T`, non annulable) : `x, y, +, -` $\\to$ **4 cases**.\n- **T** : `3: x` sur `x` (1) ; `2: UV` sur `First(UV) = {y, +}` **et** `Follow(T) = {$, -}` car `UV ->* eps` (4) $\\to$ **5 cases**.\n- **U** : `6: y` sur `y` (1) ; `7: eps` sur `Follow(U) = {$, +, -}` (3) $\\to$ **4 cases**.\n- **V** : `4: +S` sur `+` (1) ; `5: eps` sur `Follow(V) = {$, -}` (2) $\\to$ **3 cases**.\n- Total = $4 + 4 + 5 + 4 + 3 = \\mathbf{20}$.\n\n**2. Dérivation LL de `-x$` :**\n`Z` $\\xrightarrow{0}$ `S$` $\\xrightarrow{1}$ `T-T$` $\\xrightarrow{2}$ `UV-T$` $\\xrightarrow{7}$ `V-T$` $\\xrightarrow{5}$ `-T$` (consomme `-`) $\\xrightarrow{3}$ `-x$` $\\implies$ **`012753`**.",
       "source": "Annale Exam 2 Promo 2026 (Q5 — Question 6 + dérivation nullable)"
+    },
+    {
+      "difficulty": 1,
+      "tags": [
+        "tp2",
+        "code-c",
+        "pointeurs"
+      ],
+      "question": "Dans `parsing.c` (TP2), la fonction `eat` prend `char **sp` et exécute `*sp += 1;`. Que se passerait-il si l'on remplaçait tous les `char **sp` par de simples `char *s` (avec `s += 1;` dans `eat`) ?",
+      "choices": [
+        {
+          "text": "Le programme ne compilerait pas car on ne peut pas incrémenter un `char *` en C.",
+          "correct": false,
+          "feedback": "Faux : `s += 1` est parfaitement valide en C sur un `char *`. Le problème est à l'exécution (passage par valeur)."
+        },
+        {
+          "text": "Le curseur ne progresserait pas chez l'appelant car `eat` n'avancerait qu'une copie locale de `s`.",
+          "correct": true,
+          "feedback": "Exact ! En C, les arguments sont passés par valeur : sans double pointeur `char **`, `eat` avance sa copie locale et l'appelant reste bloqué sur la même lettre !"
+        },
+        {
+          "text": "Le programme fonctionnerait à l'identique mais consommerait deux fois moins de mémoire sur la pile.",
+          "correct": false,
+          "feedback": "Faux : dès la fin de `eat()`, le pointeur `s` dans `S()` pointerait toujours sur le caractère déjà lu (boucle infinie ou erreur immédiate) !"
+        },
+        {
+          "text": "La chaîne d'entrée `argv[1]` serait écrasée en mémoire par des caractères `'\\0'`.",
+          "correct": false,
+          "feedback": "Faux : on ne modifie jamais les caractères pointés (`**sp`), seulement l'adresse du curseur (`*sp`)."
+        }
+      ],
+      "explanation": "**Principe fondamental en C :**\n- `*sp` = adresse du caractère courant (le curseur).\n- `**sp` = le caractère courant (look-ahead).\n- Passer `&cursor` (`char **`) permet à chaque appel `eat(sp, c)` ou `S(sp)` de faire avancer le **même curseur partagé**.",
+      "source": "TP2 — parsing.c & Guide Méthode C (Section 1)",
+      "id": "qcm-g5-01",
+      "chapter": "g5"
+    },
+    {
+      "difficulty": 1,
+      "tags": [
+        "tp2",
+        "code-c",
+        "erreurs"
+      ],
+      "question": "On lance `./grammar0 \"(n))\"` (grammaire $Z \\to S\\$,\\; S \\to (S) \\mid n$). Quelle fonction de `parsing.c` déclenche l'erreur et pour quel type d'erreur LL(1) ?",
+      "choices": [
+        {
+          "text": "`eat(sp, '\\0')` dans `Z()` — erreur de type *trailing terminal* (attend `'\\0'`, lit `')'`).",
+          "correct": true,
+          "feedback": "Exact ! `S()` lit `(n)` puis rend la main à `Z()` avec `**sp == ')'` ; `eat(sp, '\\0')` voit `')'` au lieu de `'\\0'` et signale le caractère en trop !"
+        },
+        {
+          "text": "`wrong_look_ahead(sp, 'S')` dans `S()` — erreur de type *lack of viable alternative*.",
+          "correct": false,
+          "feedback": "Faux : `S()` termine complètement la lecture de `(n)` sans erreur ! C'est `Z()` qui attrape le `')'` surnuméraire ensuite."
+        },
+        {
+          "text": "`eat(sp, ')')` dans `S()` — erreur de type *terminal mismatch* sur la première parenthèse.",
+          "correct": false,
+          "feedback": "Faux : la première parenthèse fermante `)` correspond bien au `(` ouvrant et est mangée normalement par `S()`."
+        },
+        {
+          "text": "Aucune erreur : le parseur s'arrête dès que `S()` a reconnu `(n)` et ignore le `')'` restant.",
+          "correct": false,
+          "feedback": "Faux : c'est précisément le rôle de la règle $Z \\to S\\$$ (`eat(sp, '\\0')`) d'empêcher d'ignorer des caractères restants en fin de chaîne !"
+        }
+      ],
+      "explanation": "**Trace sur `\"(n))\\0\"` :**\n1. `Z` voit `'('` $\\to$ appelle `S`.\n2. `S` mange `'('`, appelle `S` qui mange `'n'`, puis mange le 1er `')'`.\n3. Retour dans `Z` : le curseur est sur le 2e `')'`.\n4. `Z` appelle `eat(sp, '\\0')` $\\to$ affiche `Read token ')', expected token '' instead.` (*trailing terminal*).",
+      "source": "TP2 Q1 (grammar0.c) & Chapitre 5",
+      "id": "qcm-g5-02",
+      "chapter": "g5"
+    },
+    {
+      "difficulty": 1,
+      "tags": [
+        "tp2",
+        "code-c",
+        "epsilon",
+        "piege"
+      ],
+      "question": "Dans la grammaire $G_2$ ($Z \\to S\\$,\\; S \\to IU,\\; U \\to +IU \\mid \\varepsilon,\\; I \\to n$), comment écrire le `case` correspondant à la règle $U \\to \\varepsilon$ dans `void U(char **sp)` ?",
+      "choices": [
+        {
+          "text": "`case '$': break;`",
+          "correct": false,
+          "feedback": "Piège classique ! En C, la fin d'une chaîne n'est jamais le caractère `'$'` mais le caractère nul `'\\0'` !"
+        },
+        {
+          "text": "`case '\\0': eat(sp, '\\0'); break;`",
+          "correct": false,
+          "feedback": "Faux ! Une règle $\\varepsilon$ ne consomme **aucun caractère** : si `U()` mangeait `'\\0'`, le `eat(sp, '\\0')` de `Z()` lirait ensuite hors de la chaîne !"
+        },
+        {
+          "text": "`case '\\0': break;`",
+          "correct": true,
+          "feedback": "Exact ! `$` devient `'\\0'` en C, et sur $U \\to \\varepsilon$ on ne mange rien : `Z()` mangera `'\\0'` juste après !"
+        },
+        {
+          "text": "`case 'n': break;`",
+          "correct": false,
+          "feedback": "Faux : `n` n'appartient pas à $\\mathrm{Follow}(U) = \\{\\$\\}$ ; un `n` juste après un autre `n` (ex. `nn`) doit être rejeté par `default: wrong_look_ahead(sp, 'U')` !"
+        }
+      ],
+      "explanation": "**Règle d'or pour une $\\varepsilon$-règle en C :**\n1. On met dans le `switch` les terminaux de $\\mathrm{Follow}(U)$ (ici `$` = `'\\0'`).\n2. On n'appelle **jamais** `eat()` dans ce `case` : juste `break;` (en `void`) ou `return acc;` (en `int`).",
+      "source": "TP2 Q3–Q4 (grammar2.c)",
+      "id": "qcm-g5-03",
+      "chapter": "g5"
+    },
+    {
+      "difficulty": 1,
+      "tags": [
+        "tp2",
+        "code-c",
+        "switch"
+      ],
+      "question": "On ajoute la règle $S \\to \\{S\\}$ à `grammar0.c` pour obtenir `grammar1.c` ($Z \\to S\\$,\\; S \\to (S) \\mid \\{S\\} \\mid n$). Quels endroits exacts du code C doivent être mis à jour ?",
+      "choices": [
+        {
+          "text": "Uniquement `S()` en ajoutant `case '{': eat(sp, '{'); S(sp); eat(sp, '}'); break;`.",
+          "correct": false,
+          "feedback": "Incomplet ! Si tu oublies `Z()`, alors une entrée commençant par `'{'` comme `\"{n}\"` sera rejetée immédiatement par `wrong_look_ahead(sp, 'Z')` !"
+        },
+        {
+          "text": "`Z()` (accepter `**sp == '{'` car `'{'` entre dans $\\mathrm{First}(Z)$) ET `S()` (ajouter le `case '{':`).",
+          "correct": true,
+          "feedback": "Exact ! $\\mathrm{First}(S) = \\mathrm{First}(Z) = \\{'(', '\\{', 'n'\\}$, donc la condition dans `Z()` ET le `switch` dans `S()` doivent tous deux accepter `'{'`."
+        },
+        {
+          "text": "`Z()`, `S()`, et ajouter un `case '}': break;` dans `S()` pour fermer l'accolade.",
+          "correct": false,
+          "feedback": "Faux : `'}'` est consommé par `eat(sp, '}')` à la fin du `case '{':`, jamais comme début de `S` (car `S` n'est pas annulable)."
+        },
+        {
+          "text": "Uniquement `parsing.c` pour déclarer `'{'` et `'}'` comme nouveaux délimiteurs.",
+          "correct": false,
+          "feedback": "Faux : `parsing.c` est générique et ne connaît aucun symbole de la grammaire."
+        }
+      ],
+      "explanation": "**Réflexe à chaque extension de grammaire :** vérifier quels ensembles $\\mathrm{First}$ et $\\mathrm{Follow}$ changent !\nIci, ajouter $S \\to \\{S\\}$ ajoute `'{'` à $\\mathrm{First}(S)$ **et** donc à $\\mathrm{First}(Z)$ (car $Z \\to S\\$$).",
+      "source": "TP2 Q2 (grammar1.c)",
+      "id": "qcm-g5-04",
+      "chapter": "g5"
+    },
+    {
+      "difficulty": 2,
+      "tags": [
+        "tp2",
+        "code-c",
+        "mock-exam-2"
+      ],
+      "question": "On traduit la table LL(1) du Mock Exam 2 Q4 en C. Sachant que la ligne `I` contient `(2) I -> E` sur `'('` et `'n'`, `(3) I -> ε` sur `')'`, et rien ailleurs, quelle fonction `I(char **sp)` est **strictement exacte** ?",
+      "code": {
+        "language": "text",
+        "content": "Table LL(1) — ligne I :\n   $   (   )   n   ;\nI      2   3   2\navec (2) I -> E   et   (3) I -> eps"
+      },
+      "choices": [
+        {
+          "text": "Option A : `case '(': case 'n': E(sp); break;` / `case ')': break;` / `default: wrong_look_ahead(sp, 'I');`",
+          "correct": true,
+          "feedback": "Exact ! Deux `case` empilés pour la règle (2) `I -> E`, un simple `break;` sans `eat()` pour la règle (3) `I -> ε`, et `wrong_look_ahead` sur les cases vides (`$` et `;`)."
+        },
+        {
+          "text": "Option B : `case '(': eat(sp, '('); E(sp); break;` / `case 'n': eat(sp, 'n'); E(sp); break;` / `case ')': break;`",
+          "correct": false,
+          "feedback": "Faux ! La règle est `I -> E` (pas `I -> (E` ni `I -> nE`) : `I` ne doit PAS manger `'('` ni `'n'`, c'est `E` (ou `S`) qui les consommera !"
+        },
+        {
+          "text": "Option C : `case '(': case 'n': E(sp); break;` / `case ')': eat(sp, ')'); break;` / `default: wrong_look_ahead(sp, 'I');`",
+          "correct": false,
+          "feedback": "Faux ! Sur `I -> ε`, manger `')'` casserait `S -> (I)` juste après lors du `eat(sp, ')')` de `S()` !"
+        },
+        {
+          "text": "Option D : `case '(': case 'n': E(sp); break;` / `default: break;`",
+          "correct": false,
+          "feedback": "Faux ! Avec `default: break;`, des entrées invalides comme `(;n)` ou `(` ne déclencheraient pas `wrong_look_ahead(sp, 'I')` sur `;` ou `'\\0'` !"
+        }
+      ],
+      "explanation": "**Traduction 1-pour-1 d'une ligne de table LL(1) :**\n- On ne mange un terminal `c` avec `eat(sp, 'c')` **que s'il apparaît explicitement dans la partie droite de la règle**.\n- Dans `I -> E`, il n'y a que le non-terminal `E` $\\implies$ on appelle juste `E(sp);`.\n- Dans `I -> ε`, il n'y a rien $\\implies$ `break;`.\n- Cases vides $\\implies$ `default: wrong_look_ahead(sp, 'I');`.",
+      "source": "Mock Exam 2 Q4 & Guide Méthode C (Section 3)",
+      "id": "qcm-g5-05",
+      "chapter": "g5"
+    },
+    {
+      "difficulty": 2,
+      "tags": [
+        "tp2",
+        "code-c",
+        "isdigit",
+        "piege"
+      ],
+      "question": "Un étudiant écrit la fonction suivante pour `I -> integer` (TP2 Q5). Quel est le **bug caché** de ce code ?",
+      "code": {
+        "language": "c",
+        "content": "int I(char **sp) {\n    int res = 0;\n    while (isdigit((unsigned char)**sp)) {\n        res = res * 10 + (**sp - '0');\n        eat(sp, **sp);\n    }\n    return res;\n}"
+      },
+      "choices": [
+        {
+          "text": "La formule `res * 10 + (**sp - '0')` échoue sur les nombres commençant par `0` comme `\"0123\"`.",
+          "correct": false,
+          "feedback": "Faux : sur `\"0123\"`, `res` vaut successivement `0 -> 1 -> 12 -> 123`, ce qui est parfaitement correct."
+        },
+        {
+          "text": "Il manque une garde `if (!isdigit(...)) wrong_look_ahead(sp, 'I');` avant le `while`, donc `\"+45\"` ou `\"2++3\"` renvoie silencieusement `0` au lieu d'échouer !",
+          "correct": true,
+          "feedback": "Exact ! Sur `\"2++3\"`, le second `I()` voit `'+'`, fait 0 tour de `while` et renvoie `0` au lieu de rejeter la syntaxe invalide (`2 + 0 + 3 = 5`) !"
+        },
+        {
+          "text": "`eat(sp, **sp)` provoque une boucle infinie car `**sp` est évalué après l'incrémentation.",
+          "correct": false,
+          "feedback": "Faux : `**sp` est passé par valeur à `eat()` avant l'entrée dans `eat()`, donc `eat(sp, **sp)` avance toujours le curseur de 1."
+        },
+        {
+          "text": "Il faut soustraire `'1'` au lieu de `'0'` pour convertir un caractère ASCII en entier.",
+          "correct": false,
+          "feedback": "Faux : en ASCII, `'0'` vaut 48, `'1'` vaut 49, ..., `'9'` vaut 57, donc `c - '0'` donne bien la valeur numérique `0..9`."
+        }
+      ],
+      "explanation": "**Piège fréquent en C sur `I -> integer` :**\nUne boucle `while` correspond à **0 ou plusieurs** chiffres (`[0-9]*`), alors qu'un entier exige **1 ou plusieurs** chiffres (`[0-9]+`). Il faut donc **toujours** vérifier `!isdigit((unsigned char)**sp)` avant le `while` !",
+      "source": "TP2 Q5 (grammar3.c)",
+      "id": "qcm-g5-06",
+      "chapter": "g5"
+    },
+    {
+      "difficulty": 2,
+      "tags": [
+        "tp2",
+        "code-c",
+        "ub",
+        "piege"
+      ],
+      "question": "Dans `grammar3.c` ($S \\to IU$), pourquoi vaut-il mieux écrire `int a = I(sp); int b = U(sp); return a + b;` sur deux instructions séparées plutôt que `return I(sp) + U(sp);` ?",
+      "choices": [
+        {
+          "text": "Parce que `return I(sp) + U(sp);` est une erreur de syntaxe en C standard (C99/C11).",
+          "correct": false,
+          "feedback": "Faux : cela compile sans erreur, mais son comportement dépend du compilateur !"
+        },
+        {
+          "text": "Parce qu'en C l'ordre d'évaluation des opérandes de `+` n'est pas spécifié : le compilateur peut appeler `U(sp)` avant `I(sp)`, ce qui casse la lecture du curseur `sp` !",
+          "correct": true,
+          "feedback": "Exact ! `I(sp)` et `U(sp)` modifient toutes les deux `*sp` (effet de bord) : si le compilateur évalue `U(sp)` en premier, le curseur est encore sur le chiffre et `U()` échoue !"
+        },
+        {
+          "text": "Parce que `I(sp) + U(sp)` additionne deux pointeurs au lieu de deux entiers.",
+          "correct": false,
+          "feedback": "Faux : `I` et `U` renvoient bien des `int`, pas des pointeurs."
+        },
+        {
+          "text": "Uniquement pour la lisibilité : le standard C garantit toujours l'évaluation de gauche à droite de `+`.",
+          "correct": false,
+          "feedback": "Faux ! Contrairement à `&&`, `||` et `,`, les opérateurs `+`, `-`, `*`, `/` en C n'ont **aucun ordre d'évaluation garanti** entre opérande gauche et droit !"
+        }
+      ],
+      "explanation": "**Point C critique (hors-piège assuré) :**\nEn C, `f() + g()` ou `f() * g()` peut évaluer `g()` avant `f()`. Dès que deux fonctions partagent un état mutable (ici le curseur `*sp`), il faut **impérativement** les séquencer via des instructions séparées (`int a = I(sp); int b = U(sp);`).",
+      "source": "Guide Méthode C (Section 4) & TP2 Q6–Q7",
+      "id": "qcm-g5-07",
+      "chapter": "g5"
+    },
+    {
+      "difficulty": 2,
+      "tags": [
+        "tp2",
+        "code-c",
+        "follow",
+        "table"
+      ],
+      "question": "Dans `grammar4.c` ($Z \\to S\\$,\\; S \\to PU,\\; U \\to +PU \\mid \\varepsilon,\\; P \\to IV,\\; V \\to *IV \\mid \\varepsilon,\\; I \\to \\text{int}$), que doit renvoyer `V(char **sp)` sur les look-aheads `'+'` et `'\\0'` ?",
+      "choices": [
+        {
+          "text": "`return 0;` sur `'+'` et `'\\0'` (comme `U()`), car c'est une règle $\\varepsilon$.",
+          "correct": false,
+          "feedback": "Piège mortel ! Si `V()` renvoie `0`, alors `P() = I() * V()` multiplierait chaque nombre par `0` et renverrait toujours `0` !"
+        },
+        {
+          "text": "`return 1;` sur `'+'` et `'\\0'` (élément neutre de la multiplication, car $\\mathrm{Follow}(V) = \\{'+', '\\$'\\}$).",
+          "correct": true,
+          "feedback": "Exact ! $\\mathrm{Follow}(V) = \\mathrm{Follow}(P) = \\mathrm{First}(U) \\cup \\mathrm{Follow}(S) = \\{'+', '\\$'\\}$, et l'élément neutre de `*` est `1` !"
+        },
+        {
+          "text": "`return 1;` uniquement sur `'\\0'`, et `wrong_look_ahead(sp, 'V')` sur `'+'`.",
+          "correct": false,
+          "feedback": "Faux ! Sur `\"2*3+4\"`, après `3`, `V()` voit `'+'` : il doit terminer le produit en renvoyant `1` pour que `U()` puisse ensuite manger le `'+'` !"
+        },
+        {
+          "text": "`eat(sp, '+'); return 1;` sur `'+'` et `return 1;` sur `'\\0'`.",
+          "correct": false,
+          "feedback": "Faux ! `V -> ε` ne doit jamais manger `'+'` : c'est `U()` qui consommera `'+'` juste après le retour de `P()`."
+        }
+      ],
+      "explanation": "**À comparer systématiquement :**\n- `U -> ε` (somme) : renvoie **`0`** (neutre de `+`) sur $\\mathrm{Follow}(U) = \\{'\\0'\\}$ (puis `')'` en Q9).\n- `V -> ε` (produit) : renvoie **`1`** (neutre de `*`) sur $\\mathrm{Follow}(V) = \\{'+', '\\0'\\}$ (puis `'-'` en Q8 et `')'` en Q9).",
+      "source": "TP2 Q7 (grammar4.c & TP 2 - Tables.png)",
+      "id": "qcm-g5-08",
+      "chapter": "g5"
+    },
+    {
+      "difficulty": 2,
+      "tags": [
+        "tp2",
+        "code-c",
+        "parentheses",
+        "first-follow"
+      ],
+      "question": "À la Question 9 du TP2 (`grammar6.c`), on ajoute les parenthèses $I \\to (S)$ à la calculatrice $+, -, *$. Quels changements précis cela implique-t-il dans les fonctions C ?",
+      "choices": [
+        {
+          "text": "Uniquement ajouter le cas `**sp == '('` dans `I()`, rien ne change dans `Z`, `S`, `P`, `U`, `V`.",
+          "correct": false,
+          "feedback": "Faux ! Si `Z`, `S`, `P` n'acceptent pas `'('`, `\"(2+3)*4\"` plante dès `Z()` ; et si `U` et `V` n'acceptent pas `')'`, le `')'` interne fait planter `U()`/`V()` !"
+        },
+        {
+          "text": "Accepter `'('` dans `Z`, `S`, `P`, `I` (propagation de $\\mathrm{First}(I)$) ET ajouter `case ')':` sur les règles $\\varepsilon$ de `U` et `V` (propagation de $\\mathrm{Follow}(S)$).",
+          "correct": true,
+          "feedback": "Exact ! `'('` remonte dans $\\mathrm{First}(I) \\subseteq \\mathrm{First}(P) \\subseteq \\mathrm{First}(S) \\subseteq \\mathrm{First}(Z)$, et `')'` descend dans $\\mathrm{Follow}(S) \\subseteq \\mathrm{Follow}(U), \\mathrm{Follow}(P), \\mathrm{Follow}(V)$ !"
+        },
+        {
+          "text": "Accepter `'('` dans `Z`, `S`, `P`, `I`, et appeler `eat(sp, ')')` dans `U()` et `V()` dès qu'on voit `')'`.",
+          "correct": false,
+          "feedback": "Faux ! `U` et `V` appliquent une $\\varepsilon$-règle sur `')'` sans rien manger ; c'est `I()` (règle $I \\to (S)$) qui appelle `eat(sp, ')')` !"
+        },
+        {
+          "text": "Ajouter `case ')':` dans `Z()` car une expression complète peut se terminer par `')'`.",
+          "correct": false,
+          "feedback": "Faux : le `')'` final est consommé par `I()`, donc `Z()` voit toujours `'\\0'` après le retour de `S()`."
+        }
+      ],
+      "explanation": "**Double propagation lors de l'ajout de $I \\to (S)$ :**\n1. **Vers le haut ($\\mathrm{First}$)** : `'('` entre dans $\\mathrm{First}(I)$, donc dans `P`, `S`, `Z`.\n2. **Vers le bas ($\\mathrm{Follow}$)** : `')'` entre dans $\\mathrm{Follow}(S)$, donc dans `U`, `P` et `V` (règles $\\varepsilon$).",
+      "source": "TP2 Q9 (grammar6.c)",
+      "id": "qcm-g5-09",
+      "chapter": "g5"
+    },
+    {
+      "difficulty": 3,
+      "tags": [
+        "tp2",
+        "code-c",
+        "associativite",
+        "piege"
+      ],
+      "question": "À la Question 10 du TP2 (`grammar7.c`), on teste un évaluateur naïf récursif à droite (associatif à droite) sur les 3 expressions `2/4*8`, `2*8/4` et `8/4*2` en division entière C. Quels résultats renvoie ce code naïf, et quel test **démasque** le bug ?",
+      "choices": [
+        {
+          "text": "Il renvoie `0`, `4`, `1` — seul **`8/4*2`** démasque le bug (attendu `4`, obtenu `1`), alors que `2/4*8` donne `0` dans les deux sens !",
+          "correct": true,
+          "feedback": "Exact ! $2/(4\\times 8) = 0 = (2/4)\\times 8$ et $2\\times(8/4) = 4 = (2\\times 8)/4$, mais $8/(4\\times 2) = 1 \\neq (8/4)\\times 2 = 4$ !"
+        },
+        {
+          "text": "Il renvoie `4`, `4`, `4` — aucun des trois ne démasque le bug car `*` et `/` ont la même priorité.",
+          "correct": false,
+          "feedback": "Faux : même priorité ne veut pas dire associatif ! $(8/4)\\times 2 = 4$ mais $8/(4\\times 2) = 1$."
+        },
+        {
+          "text": "Il renvoie `0`, `1`, `1` — les tests `2*8/4` et `8/4*2` démasquent tous deux le bug.",
+          "correct": false,
+          "feedback": "Faux : sur `2*8/4`, $2\\times(8/4) = 2\\times 2 = 4$ et $(2\\times 8)/4 = 16/4 = 4$, donc `2*8/4` donne bien `4` dans les deux cas !"
+        },
+        {
+          "text": "Il renvoie `4`, `4`, `1` — `2/4*8` et `8/4*2` démasquent tous deux le bug.",
+          "correct": false,
+          "feedback": "Faux : en division entière C, `2 / 4 == 0`, donc `(2 / 4) * 8 == 0` ET `2 / (4 * 8) == 0` !"
+        }
+      ],
+      "explanation": "**Le piège génial de la Question 10 du TP2 :**\n- `2/4*8` : gauche $(2/4)\\times 8 = 0\\times 8 = 0$ ; droite $2/(4\\times 8) = 2/32 = 0$ (bug masqué par la troncature entière !).\n- `2*8/4` : gauche $(2\\times 8)/4 = 4$ ; droite $2\\times(8/4) = 4$ (bug masqué car 8 est multiple de 4 !).\n- `8/4*2` : gauche $(8/4)\\times 2 = \\mathbf{4}$ ; droite $8/(4\\times 2) = \\mathbf{1}$ $\\implies$ **BUG DÉMASQUÉ** !",
+      "source": "TP2 Q10 (grammar7.c)",
+      "id": "qcm-g5-10",
+      "chapter": "g5"
+    },
+    {
+      "difficulty": 3,
+      "tags": [
+        "tp2",
+        "code-c",
+        "accumulateur",
+        "associativite"
+      ],
+      "question": "Pour réparer l'associativité sur `*` et `/` tout en gardant la grammaire LL(1) ($P \\to IV,\\; V \\to *IV \\mid /IV \\mid \\varepsilon$), on utilise un accumulateur `int V(char **sp, int acc)`. Quelle implémentation de `V` calcule correctement `8/4*2 == 4` et `16/4/2 == 2` ?",
+      "code": {
+        "language": "c",
+        "content": "int P(char **sp) {\n    int acc = I(sp);\n    return V(sp, acc);\n}"
+      },
+      "choices": [
+        {
+          "text": "`case '/': eat(sp, '/'); int r = I(sp); return V(sp, acc / r);` et sur $\\varepsilon$ : `return acc;`",
+          "correct": true,
+          "feedback": "Exact ! On effectue `acc / r` AVANT l'appel récursif suivant : sur `16/4/2`, `V(16) -> V(16/4 = 4) -> V(4/2 = 2) -> return 2` !"
+        },
+        {
+          "text": "`case '/': eat(sp, '/'); int r = I(sp); return acc / V(sp, r);` et sur $\\varepsilon$ : `return acc;`",
+          "correct": false,
+          "feedback": "Faux ! Faire `acc / V(sp, r)` calcule au retour de la récursion (donc à droite) : sur `16/4/2`, cela donne `16 / (4 / 2) = 8` au lieu de `2` !"
+        },
+        {
+          "text": "`case '/': eat(sp, '/'); int r = I(sp); return V(sp, acc / r);` et sur $\\varepsilon$ : `return 1;`",
+          "correct": false,
+          "feedback": "Faux ! Si le cas de base renvoie `1` au lieu de `acc`, tout le résultat accumulé est jeté et la fonction renvoie toujours `1` !"
+        },
+        {
+          "text": "`case '/': eat(sp, '/'); int r = I(sp); return V(sp, r / acc);` et sur $\\varepsilon$ : `return acc;`",
+          "correct": false,
+          "feedback": "Faux : `r / acc` inverse dividende et diviseur (`4 / 8 = 0` au lieu de `8 / 4 = 2`) !"
+        }
+      ],
+      "explanation": "**Mécanisme de l'accumulateur (récursion terminale) :**\n1. On calcule **tout de suite** `acc = acc op rhs` (de gauche à droite).\n2. On passe ce nouvel `acc` à l'appel suivant `V(sp, acc / r)`.\n3. Sur le cas de base ($V \\to \\varepsilon$), on renvoie simplement `acc` !",
+      "source": "TP2 Q8 & Q10 — Guide Méthode C (Section 5)",
+      "id": "qcm-g5-11",
+      "chapter": "g5"
+    },
+    {
+      "difficulty": 3,
+      "tags": [
+        "tp2",
+        "code-c",
+        "grammaire-etoilee",
+        "while"
+      ],
+      "question": "À la Question 11 du TP2, on implémente la grammaire étoilée $Z \\to S\\$,\\; S \\to I(/I)^*,\\; I \\to \\text{int}$ avec le code ci-dessous. Quelle est son associativité et que renvoie-t-il sur `\"16/4/2\"` et sur `\"16/\"` ?",
+      "code": {
+        "language": "c",
+        "content": "int S(char **sp) {\n    int res = I(sp);\n    while (**sp == '/') {\n        eat(sp, '/');\n        res /= I(sp);\n    }\n    return res;\n}"
+      },
+      "choices": [
+        {
+          "text": "Associative à droite : renvoie `8` sur `\"16/4/2\"`, et `16` sur `\"16/\"`.",
+          "correct": false,
+          "feedback": "Faux ! La boucle `while` divise `res` au fur et à mesure de gauche à droite (`16/4 = 4`, puis `4/2 = 2`), et `I(sp)` rejette `\"16/\"` !"
+        },
+        {
+          "text": "Associative à gauche : renvoie `2` sur `\"16/4/2\"`, et déclenche `wrong_look_ahead(sp, 'I')` sur `\"16/\"`.",
+          "correct": true,
+          "feedback": "Exact ! La boucle calcule `(16 / 4) / 2 = 2` (associatif à gauche), et sur `\"16/\"`, après `eat(sp, '/')`, `I(sp)` voit `'\\0'` (pas un chiffre) et appelle `wrong_look_ahead(sp, 'I')` !"
+        },
+        {
+          "text": "Associative à gauche : renvoie `2` sur `\"16/4/2\"`, et déclenche `eat()` (*terminal mismatch*) dans `Z()` sur `\"16/\"`.",
+          "correct": false,
+          "feedback": "Faux : on ne sort jamais du `while` sur `\"16/\"` ! Après avoir mangé `'/'`, `S()` appelle `I(sp)` sur `'\\0'`, qui rejette immédiatement via `wrong_look_ahead(sp, 'I')`."
+        },
+        {
+          "text": "Associative à gauche : renvoie `2` sur `\"16/4/2\"`, et provoque une division par zéro sur `\"16/\"`.",
+          "correct": false,
+          "feedback": "Faux (à condition d'avoir bien mis la garde `if (!isdigit(...))` dans `I()` !) : `I(sp)` appelle `wrong_look_ahead` et `exit(1)` avant que `/=` ne s'exécute."
+        }
+      ],
+      "explanation": "**Bilan sur les grammaires étoilées (TP2 Q11) :**\n- `S -> I (/ I)*` se traduit par `int res = I(sp); while (**sp == '/') { eat(sp, '/'); res /= I(sp); }`.\n- La boucle `while` évalue naturellement de **gauche à droite** (`(16/4)/2 = 2`).\n- Sur `\"16/\"`, `eat(sp, '/')` avance sur `'\\0'`, puis `I(sp)` détecte `!isdigit('\\0')` et appelle `wrong_look_ahead(sp, 'I')`.",
+      "source": "TP2 Q11 (grammar8.c)",
+      "id": "qcm-g5-12",
+      "chapter": "g5"
     }
   ]
 }
