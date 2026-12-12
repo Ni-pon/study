@@ -347,7 +347,7 @@
       "id": "thl-eval2",
       "title": "THL — Entraînement Évaluation 2",
       "subtitle": "Cours Ch. 4 & Ch. 5, Guides simples, Guide Code C, Corrigé TP2 + QCM & Flashcards 100 % Éval 2",
-      "updated_at": "2026-12-11",
+      "updated_at": "2026-12-12",
       "docs": [
         {
           "id": "cours-4-grammaires-chomsky-pda",
@@ -384,8 +384,8 @@
           "category": "guide",
           "filename": "Guide_Comprendre_Ch5_Arbres_LL1.pdf",
           "path": "cours/thl-ing1/Guide_Comprendre_Ch5_Arbres_LL1.pdf",
-          "size_kb": 521,
-          "updated_at": "2026-12-11"
+          "size_kb": 549,
+          "updated_at": "2026-12-12"
         },
         {
           "id": "guide-methode-parser-ll1-c",
@@ -411,7 +411,7 @@
       "id": "thl-ing1",
       "title": "Théorie des Langages — THL (ING1)",
       "subtitle": "Cours complet (101 p.) & 6 chapitres aérés regroupés par Éval 1, Éval 2 & Éval 3",
-      "updated_at": "2026-12-11",
+      "updated_at": "2026-12-12",
       "docs": [
         {
           "id": "cours-complet-thl",
@@ -498,8 +498,8 @@
           "category": "guide",
           "filename": "Guide_Comprendre_Ch5_Arbres_LL1.pdf",
           "path": "cours/thl-ing1/Guide_Comprendre_Ch5_Arbres_LL1.pdf",
-          "size_kb": 521,
-          "updated_at": "2026-12-11"
+          "size_kb": 549,
+          "updated_at": "2026-12-12"
         },
         {
           "id": "guide-methode-parser-ll1-c",
@@ -522,5 +522,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-11"
+  "updated_at": "2026-12-12"
 }
