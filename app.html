@@ -117,6 +117,7 @@
     .badge.requeue { background: var(--red-soft); color: var(--red); border-color: var(--red-border); }
     .badge.multi { background: var(--teal-soft); color: var(--teal); border-color: transparent; }
     .badge.mastered { background: var(--green-soft); color: var(--green); border-color: var(--green-border); }
+    .badge.annale { background: var(--amber-soft); color: var(--amber); border-color: var(--amber-border); }
     .diff-dots { font-size: 0.74rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text-muted); letter-spacing: 0.02em; white-space: nowrap; }
     .diff-dots.d1 { background: var(--green-soft); color: var(--green); border-color: var(--green-border); }
     .diff-dots.d2 { background: var(--amber-soft); color: var(--amber); border-color: var(--amber-border); }
@@ -166,6 +167,7 @@
     .explanation-box.ko { border-color: var(--red-border); background: var(--red-soft); }
     .explanation-title { font-weight: 800; font-size: 0.95rem; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
     .source-tag { margin-top: 10px; font-size: 0.82rem; color: var(--text-muted); font-style: italic; }
+    .past-exam-tag { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; padding: 3px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber-border); }
 
     /* Flashcard Surface */
     .fc-prompt { font-size: 1.15rem; font-weight: 600; min-height: 92px; display: flex; flex-direction: column; justify-content: center; padding: 8px 0; }
@@ -239,6 +241,10 @@
     .container.browse-wide { max-width: 1120px; }
     .browse-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
     .browse-btn.active:hover { color: #fff; filter: brightness(0.95); }
+    .past-exam-btn { display: none; border-color: var(--amber-border); color: var(--amber); background: var(--amber-soft); }
+    .past-exam-btn:hover { border-color: var(--amber); color: var(--amber); }
+    .past-exam-btn.active { background: var(--amber); color: #fff; border-color: var(--amber); }
+    .past-exam-btn.active:hover { color: #fff; filter: brightness(0.95); }
 
     .session-strip { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 11px 14px; margin-bottom: 14px; }
     .strip-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 0.84rem; }
@@ -458,6 +464,7 @@
     <section class="controls" id="controls-bar">
       <div class="controls-group">
         <select class="select-input" id="chapter-filter" aria-label="Filtrer par chapitre"></select>
+        <button class="icon-btn past-exam-btn" id="btn-past-exam" title="Afficher uniquement les questions issues des Past-Exams (annales)">Past-Exams</button>
       </div>
       <div class="controls-group">
         <div class="pill-group" id="queue-mode-pills">
@@ -561,6 +568,7 @@
     let progress = null;
     let activeTab = "qcm";
     let selectedChapter = "all";
+    let onlyPastExams = false;
     let queueMode = "smart"; // smart | weak | all
     let orderMode = "progressive"; // progressive | shuffle
     let browseOpen = false;
@@ -969,10 +977,47 @@
     }
 
     // --- Queue Building (Adaptive Spaced Repetition) ---
-    function getItemsForTab(tab) {
+    function isPastExamItem(item) {
+      return Boolean(item && item.past_exam);
+    }
+
+    function getPastExamItemsForTab(tab) {
       const list = tab === "qcm" ? (DECK.qcm || []) : (DECK.flashcards || []);
+      return list.filter(isPastExamItem);
+    }
+
+    function deckHasPastExams(tab) {
+      return getPastExamItemsForTab(tab).length > 0;
+    }
+
+    function getBaseItemsForTab(tab) {
+      const list = tab === "qcm" ? (DECK.qcm || []) : (DECK.flashcards || []);
+      if (onlyPastExams && list.some(isPastExamItem)) {
+        return list.filter(isPastExamItem);
+      }
+      return list;
+    }
+
+    function getItemsForTab(tab) {
+      const list = getBaseItemsForTab(tab);
       if (selectedChapter === "all") return list;
       return list.filter(item => item.chapter === selectedChapter);
+    }
+
+    function extractPastExamPapers(list) {
+      const counts = new Map();
+      (list || []).forEach(it => {
+        if (!it.past_exam) return;
+        String(it.past_exam).split(",").map(s => s.trim()).filter(Boolean).forEach(p => {
+          counts.set(p, (counts.get(p) || 0) + 1);
+        });
+      });
+      return [...counts.entries()].sort((a, b) => a[0].localeCompare(b[0], "fr", { numeric: true }));
+    }
+
+    function matchesPastExamPaper(item, paper) {
+      if (!item || !item.past_exam) return false;
+      return String(item.past_exam).split(",").map(s => s.trim()).includes(paper);
     }
 
     function priorityScore(item) {
@@ -1067,11 +1112,20 @@
       session.requeuedIds.add(cur.id);
     }
 
+    function keepCardInView() {
+      const card = document.querySelector("#app-root .card");
+      if (!card) return;
+      const rect = card.getBoundingClientRect();
+      if (rect.top < 12) {
+        window.scrollTo({ top: Math.max(0, window.scrollY + rect.top - 16), behavior: "smooth" });
+      }
+    }
+
     function nextInSession() {
       session.index += 1;
       prepareCurrentCard();
       render();
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      keepCardInView();
     }
 
     // --- UI Rendering ---
@@ -1080,28 +1134,32 @@
         const st = getItemState(it.id);
         return st.lastSeen === 0 || isDue(st) || st.mastery === 1;
       }).length;
-      document.getElementById("badge-qcm").textContent = countDue(DECK.qcm);
-      document.getElementById("badge-fc").textContent = countDue(DECK.flashcards);
+      document.getElementById("badge-qcm").textContent = countDue(getBaseItemsForTab("qcm"));
+      document.getElementById("badge-fc").textContent = countDue(getBaseItemsForTab("flashcards"));
     }
 
     function populateChapterFilter() {
       const sel = document.getElementById("chapter-filter");
       const prev = selectedChapter;
       const isFc = activeTab === "flashcards";
-      const tabItems = isFc ? (DECK.flashcards || []) : (DECK.qcm || []);
-      const tabLabel = isFc ? "cartes" : "QCM";
+      const tabItems = getBaseItemsForTab(activeTab);
+      const peActive = onlyPastExams && deckHasPastExams(activeTab);
+      const tabLabel = isFc ? "cartes" : (peActive ? "Past-Exams" : "QCM");
       const pct = (items) => {
         if (!items.length) return 0;
         const mastered = items.filter(it => getItemState(it.id).mastery >= 2).length;
         return Math.round((mastered / items.length) * 100);
       };
-      let html = `<option value="all">Tous les chapitres (${pct(tabItems)}% ${tabLabel})</option>`;
+      let html = `<option value="all">Tous les chapitres (${pct(tabItems)}% · ${tabItems.length} ${tabLabel})</option>`;
       (DECK.chapters || []).forEach(ch => {
         const chItems = tabItems.filter(it => it.chapter === ch.id);
-        html += `<option value="${escapeHtml(ch.id)}">${escapeHtml(ch.title)} (${pct(chItems)}%)</option>`;
+        if (peActive && chItems.length === 0) return;
+        html += `<option value="${escapeHtml(ch.id)}">${escapeHtml(ch.title)} (${pct(chItems)}% · ${chItems.length})</option>`;
       });
       sel.innerHTML = html;
-      sel.value = prev;
+      const validValues = new Set([...sel.options].map(o => o.value));
+      selectedChapter = validValues.has(prev) ? prev : "all";
+      sel.value = selectedChapter;
     }
 
     // --- Exercise Browser (Combo C Inverted: Catalogue Left + Moodle Grid Right) & Session Strip ---
@@ -1130,7 +1188,7 @@
     }
 
     function allTabItems() {
-      const raw = activeTab === "qcm" ? (DECK.qcm || []) : (DECK.flashcards || []);
+      const raw = getBaseItemsForTab(activeTab);
       return sortProgressive(raw, raw);
     }
 
@@ -1272,7 +1330,7 @@
         if (selectedChapter !== "all" && item.chapter !== selectedChapter) return false;
         if (browseStatus !== "all" && sk !== browseStatus) return false;
         if (!q) return true;
-        const hay = (plainItemPreview(item) + " " + (item.tags || []).join(" ") + " " + (item.source || "") + " " + chapterTitle(item.chapter)).toLowerCase();
+        const hay = (plainItemPreview(item) + " " + (item.tags || []).join(" ") + " " + (item.source || "") + " " + (item.past_exam || "") + " " + chapterTitle(item.chapter)).toLowerCase();
         return hay.includes(q);
       });
 
@@ -1422,6 +1480,17 @@
         orderBtn.textContent = orderMode === "progressive" ? "↑ Progressif" : "⇄ Aléatoire";
         orderBtn.classList.toggle("active", orderMode === "shuffle");
       }
+      const peBtn = document.getElementById("btn-past-exam");
+      if (peBtn) {
+        const peCount = getPastExamItemsForTab(activeTab).length;
+        if (peCount > 0 && activeTab !== "exam") {
+          peBtn.style.display = "inline-flex";
+          peBtn.classList.toggle("active", onlyPastExams);
+          peBtn.textContent = onlyPastExams ? `✓ Past-Exams (${peCount})` : `Past-Exams (${peCount})`;
+        } else {
+          peBtn.style.display = "none";
+        }
+      }
       if (containerEl) containerEl.classList.toggle("browse-wide", browseOpen && activeTab !== "exam");
 
       if (activeTab === "exam") {
@@ -1488,9 +1557,9 @@
         root.innerHTML = `
           <div class="card empty-state">
             <h2>Aucun élément dans ce filtre</h2>
-            <p>Il n'y a pas encore de ${label} pour ce chapitre.</p>
+            <p>Il n'y a pas encore de ${label} pour cette combinaison de filtres.</p>
             <div class="empty-actions">
-              <button class="btn btn-primary" onclick="selectedChapter='all'; populateChapterFilter(); startSession();">Voir tous les chapitres</button>
+              <button class="btn btn-primary" onclick="selectedChapter='all'; onlyPastExams=false; populateChapterFilter(); updateTabBadges(); startSession();">Réinitialiser les filtres</button>
             </div>
           </div>`;
         return;
@@ -1524,12 +1593,16 @@
       } else if (st.mastery >= 3) {
         statusBadge = `<span class="badge mastered">✓ Maîtrisé</span>`;
       }
-      const tagsHtml = (item.tags || []).slice(0, 3).map(t => `<span class="badge">#${escapeHtml(t)}</span>`).join("");
+      const hasPastExam = Boolean(item.past_exam);
+      const annaleBadge = hasPastExam ? `<span class="badge annale">Annale</span>` : "";
+      const visibleTags = (item.tags || []).filter(t => !(hasPastExam && t.toLowerCase() === "annale")).slice(0, 3);
+      const tagsHtml = visibleTags.map(t => `<span class="badge">#${escapeHtml(t)}</span>`).join("");
       return `
         <div class="card-meta">
           <div class="badges">
             <span class="badge chapter">${escapeHtml(chapterTitle(item.chapter))}</span>
             ${statusBadge}
+            ${annaleBadge}
             ${extraHtml}
             ${tagsHtml}
           </div>
@@ -1584,6 +1657,7 @@
           <div class="explanation-box ${session.lastWasCorrect && !session.markedUncertain ? "ok" : "ko"}">
             <div class="explanation-title">${verdict}</div>
             <div class="rich-text">${renderRichText(q.explanation || "")}</div>
+            ${q.past_exam ? `<div><span class="past-exam-tag">Past-exam : ${escapeHtml(q.past_exam)}</span></div>` : ""}
             ${q.source ? `<div class="source-tag">Référence : ${escapeHtml(q.source)}</div>` : ""}
           </div>
           <div class="actions-row">
@@ -1768,11 +1842,36 @@
       }
 
       if (exam.phase === "config") {
-        let chOpts = `<option value="all">Tous les chapitres (${allQcm.length} QCM)</option>`;
-        (DECK.chapters || []).forEach(ch => {
-          const cnt = allQcm.filter(q => q.chapter === ch.id).length;
-          if (cnt > 0) chOpts += `<option value="${escapeHtml(ch.id)}">${escapeHtml(ch.title)} (${cnt})</option>`;
-        });
+        const peQcm = allQcm.filter(isPastExamItem);
+        const hasPe = peQcm.length > 0;
+        const papers = extractPastExamPapers(peQcm);
+        const defaultSrc = (hasPe && onlyPastExams) ? "past_exam" : "all";
+        const buildSourcePool = (src) => {
+          if (src === "past_exam") return peQcm;
+          if (src && src.startsWith("paper:")) {
+            const paper = src.slice(6);
+            return peQcm.filter(q => matchesPastExamPaper(q, paper));
+          }
+          return allQcm;
+        };
+        const buildChapterOpts = (pool) => {
+          let html = `<option value="all">Tous les chapitres (${pool.length} QCM)</option>`;
+          (DECK.chapters || []).forEach(ch => {
+            const cnt = pool.filter(q => q.chapter === ch.id).length;
+            if (cnt > 0) html += `<option value="${escapeHtml(ch.id)}">${escapeHtml(ch.title)} (${cnt})</option>`;
+          });
+          return html;
+        };
+        const srcFieldHtml = hasPe ? `
+              <div class="exam-option">
+                <label for="exam-source">Source des questions</label>
+                <select id="exam-source" class="select-input" style="width:100%;">
+                  <option value="all"${defaultSrc === "all" ? " selected" : ""}>Toutes les questions (${allQcm.length})</option>
+                  <option value="past_exam"${defaultSrc === "past_exam" ? " selected" : ""}>Past-Exams uniquement (${peQcm.length})</option>
+                  ${papers.map(([p, cnt]) => `<option value="paper:${escapeHtml(p)}">Annale : ${escapeHtml(p)} (${cnt})</option>`).join("")}
+                </select>
+              </div>` : "";
+        const chOpts = buildChapterOpts(buildSourcePool(defaultSrc));
         root.innerHTML = `
           <div class="card">
             <h2 style="margin:0 0 6px;">Mode Examen blanc</h2>
@@ -1780,6 +1879,7 @@
               Enchaîne les questions sans voir la correction immédiate. À la fin, tu obtiens une note sur 20, un bilan par chapitre, et tes erreurs remontent automatiquement dans tes points faibles.
             </p>
             <div class="exam-grid">
+              ${srcFieldHtml}
               <div class="exam-option">
                 <label for="exam-ch">Chapitre</label>
                 <select id="exam-ch" class="select-input" style="width:100%;">${chOpts}</select>
@@ -1802,11 +1902,22 @@
             </div>
             <button class="btn btn-primary btn-block" id="btn-start-exam">Lancer l'examen blanc</button>
           </div>`;
+        const srcSel = document.getElementById("exam-source");
+        if (srcSel) {
+          srcSel.addEventListener("change", () => {
+            const chSel = document.getElementById("exam-ch");
+            const prevCh = chSel.value;
+            chSel.innerHTML = buildChapterOpts(buildSourcePool(srcSel.value));
+            if ([...chSel.options].some(o => o.value === prevCh)) chSel.value = prevCh;
+          });
+        }
         document.getElementById("btn-start-exam").addEventListener("click", () => {
+          const srcVal = srcSel ? srcSel.value : "all";
           const ch = document.getElementById("exam-ch").value;
           const cntVal = document.getElementById("exam-count").value;
           const useTimer = document.getElementById("exam-timer").value === "yes";
-          let pool = ch === "all" ? allQcm : allQcm.filter(q => q.chapter === ch);
+          const basePool = buildSourcePool(srcVal);
+          let pool = ch === "all" ? basePool : basePool.filter(q => q.chapter === ch);
           pool = shuffle(pool);
           if (cntVal !== "all") pool = pool.slice(0, Number(cntVal));
           exam.questions = pool;
@@ -1886,9 +1997,9 @@
           });
         });
         const prevBtn = document.getElementById("btn-ex-prev");
-        if (prevBtn) prevBtn.addEventListener("click", () => { exam.index -= 1; render(); });
+        if (prevBtn) prevBtn.addEventListener("click", () => { exam.index -= 1; render(); keepCardInView(); });
         const nextBtn = document.getElementById("btn-ex-next");
-        if (nextBtn) nextBtn.addEventListener("click", () => { exam.index += 1; render(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+        if (nextBtn) nextBtn.addEventListener("click", () => { exam.index += 1; render(); keepCardInView(); });
         const finBtn = document.getElementById("btn-ex-finish");
         if (finBtn) finBtn.addEventListener("click", () => finishExam());
         return;
@@ -1931,6 +2042,7 @@
             <div style="font-size:0.9rem; margin-bottom:4px;"><strong>Ta réponse :</strong> ${chosenTexts}</div>
             ${!r.ok ? `<div style="font-size:0.9rem; color:var(--green); margin-bottom:6px;"><strong>Bonne réponse :</strong> ${rightTexts}</div>` : ""}
             <div style="font-size:0.88rem; color:var(--text-muted);">${renderRichText(r.q.explanation || "")}</div>
+            ${r.q.past_exam ? `<div><span class="past-exam-tag">Past-exam : ${escapeHtml(r.q.past_exam)}</span></div>` : ""}
           </div>`;
       }).join("");
 
@@ -1970,7 +2082,7 @@
       });
       exam.phase = "report";
       render();
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      keepCardInView();
     }
 
     // --- Modals: Stats & Sync ---
@@ -2148,7 +2260,7 @@
       await hydrateProgressWithMirror();
       const viewStateKey = "st_view_" + DECK.id;
       const saveViewState = () => {
-        try { sessionStorage.setItem(viewStateKey, JSON.stringify({ activeTab, selectedChapter, queueMode, orderMode })); } catch (e) {}
+        try { sessionStorage.setItem(viewStateKey, JSON.stringify({ activeTab, selectedChapter, onlyPastExams, queueMode, orderMode })); } catch (e) {}
       };
       activeTab = (DECK.qcm && DECK.qcm.length > 0) ? "qcm" : "flashcards";
       try {
@@ -2156,10 +2268,16 @@
         if (savedView) {
           if (savedView.activeTab === "qcm" || savedView.activeTab === "flashcards") activeTab = savedView.activeTab;
           if (savedView.selectedChapter) selectedChapter = savedView.selectedChapter;
+          if (typeof savedView.onlyPastExams === "boolean") onlyPastExams = savedView.onlyPastExams;
           if (savedView.queueMode) queueMode = savedView.queueMode;
           if (savedView.orderMode === "progressive" || savedView.orderMode === "shuffle") orderMode = savedView.orderMode;
         }
       } catch (e) {}
+      const initParams = new URLSearchParams(window.location.search);
+      if (initParams.get("past_exam") === "1" && deckHasPastExams("qcm")) {
+        activeTab = "qcm";
+        onlyPastExams = true;
+      }
 
       document.title = `${DECK.title || "Révision"} — Study Trainer`;
       document.getElementById("deck-title").textContent = DECK.title || "Révision";
@@ -2206,6 +2324,18 @@
         selectedChapter = e.target.value;
         saveViewState();
         startSession();
+      });
+
+      document.getElementById("btn-past-exam").addEventListener("click", (e) => {
+        e.currentTarget.blur();
+        onlyPastExams = !onlyPastExams;
+        browseSelectedIds.clear();
+        saveViewState();
+        populateChapterFilter();
+        updateTabBadges();
+        startSession();
+        const cnt = getPastExamItemsForTab(activeTab).length;
+        showToast(onlyPastExams ? `Filtre Past-Exams activé (${cnt} questions d'annales).` : "Filtre Past-Exams désactivé (toutes les questions).");
       });
 
       document.querySelectorAll("#queue-mode-pills .pill-btn").forEach(btn => {
