@@ -140,6 +140,58 @@
       ]
     },
     {
+      "id": "dct-ing1",
+      "title": "DCT — Compétences Transversales (ING1)",
+      "subtitle": "Fiches de révision sans superflu (SMART, Stress, Feedback) + QCM & Flashcards Éval 2",
+      "updated_at": "2026-12-13",
+      "docs": [
+        {
+          "id": "fiche-1-objectifs-smart",
+          "label": "Fiche 1 — Objectifs SMART & Plan d'action",
+          "category": "guide",
+          "filename": "Fiche_1_Objectifs_SMART.pdf",
+          "path": "cours/dct-ing1/Fiche_1_Objectifs_SMART.pdf",
+          "size_kb": 291,
+          "updated_at": "2026-12-13",
+          "group": "Évaluation 2 (14/12) — SMART, Stress & Feedback"
+        },
+        {
+          "id": "fiche-2-gestion-du-stress",
+          "label": "Fiche 2 — Gestion du Stress (Spécial QCM)",
+          "category": "guide",
+          "filename": "Fiche_2_Gestion_du_Stress.pdf",
+          "path": "cours/dct-ing1/Fiche_2_Gestion_du_Stress.pdf",
+          "size_kb": 272,
+          "updated_at": "2026-12-13",
+          "group": "Évaluation 2 (14/12) — SMART, Stress & Feedback"
+        },
+        {
+          "id": "fiche-3-feedback-reperes-retex",
+          "label": "Fiche 3 — Donner un Feedback (& Repères RETEX)",
+          "category": "guide",
+          "filename": "Fiche_3_Feedback_Reperes_RETEX.pdf",
+          "path": "cours/dct-ing1/Fiche_3_Feedback_Reperes_RETEX.pdf",
+          "size_kb": 299,
+          "updated_at": "2026-12-13",
+          "group": "Évaluation 2 (14/12) — SMART, Stress & Feedback"
+        },
+        {
+          "id": "fiches-revision-dct-eval2",
+          "label": "Recueil complet des 3 Fiches (Éval 2)",
+          "category": "guide",
+          "filename": "Fiches_Revision_DCT_Eval2.pdf",
+          "path": "cours/dct-ing1/Fiches_Revision_DCT_Eval2.pdf",
+          "size_kb": 415,
+          "updated_at": "2026-12-13",
+          "group": "Évaluation 2 (14/12) — SMART, Stress & Feedback"
+        }
+      ],
+      "pole": "Compétences Transversales",
+      "code": "DCT",
+      "icon": "book",
+      "color": "teal"
+    },
+    {
       "id": "mana-ing1",
       "title": "MANA — Algèbre Matricielle & Analyse Numérique (ING1)",
       "subtitle": "CM1 à CM4, TD1–TD2, Notebooks, Guide ES2 & TPs Python",
@@ -522,5 +574,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-12"
+  "updated_at": "2026-12-13"
 }

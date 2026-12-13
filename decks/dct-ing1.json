@@ -1,0 +1,2378 @@
+{
+  "schema_version": 1,
+  "id": "dct-ing1",
+  "title": "DCT — Compétences Transversales (ING1)",
+  "subtitle": "Évaluation 2 (14/12) — Objectifs SMART & Plan d'action, Gestion du Stress (QCM) & Donner un Feedback",
+  "language": "fr",
+  "updated_at": "2026-12-13",
+  "chapters": [
+    {
+      "id": "ch1",
+      "title": "1. Objectifs SMART & Plan d'action"
+    },
+    {
+      "id": "ch2",
+      "title": "2. Gestion du Stress (Spécial QCM)"
+    },
+    {
+      "id": "ch3",
+      "title": "3. Donner un Feedback (& Repères RETEX)"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "fc-ch1-01",
+      "chapter": "ch1",
+      "type": "basic",
+      "difficulty": 1,
+      "tags": [
+        "objectifs",
+        "définition"
+      ],
+      "front": "À quoi sert un objectif pour soi (5 apports clés du cours) ?",
+      "back": "Un objectif transforme une intention en direction et en actions concrètes :\n- **Savoir où aller** (direction claire)\n- **Savoir quoi faire** (actions concrètes)\n- **Mesurer ses progrès**\n- **Rester motivé** (étapes franchies)\n- **S'adapter** (ajuster son plan d'action)",
+      "hint": "Direction, action, mesure, motivation, adaptation.",
+      "source": "TD Objectifs SMART — Pour soi"
+    },
+    {
+      "id": "fc-ch1-02",
+      "chapter": "ch1",
+      "type": "basic",
+      "difficulty": 1,
+      "tags": [
+        "objectifs",
+        "entreprise"
+      ],
+      "front": "Quels sont les 5 apports d'un objectif dans le monde professionnel ?",
+      "back": "- **Donner une direction commune**\n- **Prioriser les actions** sur ce qui compte vraiment\n- **Suivre l'avancement** et repérer vite les écarts\n- **Travailler de façon autonome**\n- **Coordonner le travail en équipe** (aligner l'individuel sur le projet/entreprise)",
+      "hint": "Collectif, priorités, suivi, autonomie, coordination.",
+      "source": "TD Objectifs SMART — Monde professionnel"
+    },
+    {
+      "id": "fc-ch1-03",
+      "chapter": "ch1",
+      "type": "cloze",
+      "difficulty": 1,
+      "tags": [
+        "SMART",
+        "acronyme"
+      ],
+      "text": "L'acronyme SMART signifie : **S** = {{Spécifique}}, **M** = {{Mesurable}}, **A** = {{Atteignable}}, **R** = Réalisable / Pertinent, **T** = Temporellement défini.",
+      "explanation": "Les cinq critères agissent comme des filtres successifs pour transformer une intention floue en cible actionnable.",
+      "source": "TD Objectifs SMART & Construction Pas à Pas"
+    },
+    {
+      "id": "fc-ch1-04",
+      "chapter": "ch1",
+      "type": "cloze",
+      "difficulty": 1,
+      "tags": [
+        "SMART",
+        "spécifique"
+      ],
+      "text": "Pour vérifier le critère **S (Spécifique)**, on élimine toute ambiguïté en répondant aux 5 questions : {{Qui ? Quoi ? Où ? Comment ? Pourquoi ?::5 mots interrogatifs}}",
+      "explanation": "Préciser l'action concrète, le périmètre et les livrables attendus permet de savoir exactement quoi faire.",
+      "source": "TD Objectifs SMART — Critère S"
+    },
+    {
+      "id": "fc-ch1-05",
+      "chapter": "ch1",
+      "type": "basic",
+      "difficulty": 1,
+      "tags": [
+        "SMART",
+        "mesurable"
+      ],
+      "front": "Qu'exige le critère **M (Mesurable)** et quelles questions réflexes poser ?",
+      "back": "L'objectif doit être **quantifié ou qualifié** par des indicateurs objectifs pour suivre les progrès sans subjectivité.\n\nQuestions clés : *« Combien ? »* et *« Comment saurai-je que l'objectif est atteint ? »*",
+      "hint": "Remplacer les mots subjectifs comme « plusieurs » ou « mieux » par des seuils vérifiables.",
+      "source": "TD Objectifs SMART & Construction Pas à Pas"
+    },
+    {
+      "id": "fc-ch1-06",
+      "chapter": "ch1",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "SMART",
+        "piège",
+        "A-vs-R"
+      ],
+      "front": "Quelle est la différence précise entre **A (Atteignable)** et **R (Réalisable / Pertinent)** dans le cours DCT ?",
+      "back": "- **A (Atteignable)** = **faisabilité pratique / moyens disponibles** : ai-je le temps, le budget, les compétences, le matériel et le soutien nécessaires ?\n- **R (Réalisable / Pertinent)** = **sens et alignement stratégique** : est-ce utile, prioritaire et cohérent avec le contexte, les valeurs et la vision globale ?",
+      "hint": "A = ressources/faisabilité ; R = cohérence/pertinence/contexte.",
+      "source": "TD Objectifs SMART & Correction Évaluation 1"
+    },
+    {
+      "id": "fc-ch1-07",
+      "chapter": "ch1",
+      "type": "cloze",
+      "difficulty": 1,
+      "tags": [
+        "SMART",
+        "temporel"
+      ],
+      "text": "Pour être **T (Temporellement défini)**, un objectif doit avoir une {{date de début}} et une {{date de fin}} claires, et idéalement des {{jalons intermédiaires}}.",
+      "explanation": "Sans date limite, un objectif reste un simple rêve : l'échéance permet de planifier et oblige à passer à l'action.",
+      "source": "TD Objectifs SMART — Critère T"
+    },
+    {
+      "id": "fc-ch1-08",
+      "chapter": "ch1",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "SMART",
+        "exemple"
+      ],
+      "front": "Dans l'exemple pas-à-pas de Louis, pourquoi « publier plusieurs posts sur Pinterest » échoue-t-il encore sur le critère M ?",
+      "back": "Parce que **« plusieurs » est subjectif** et ne constitue pas un indicateur chiffré. Pour le rendre mesurable, il faut fixer un nombre précis : **au moins 5 posts par semaine** et **au moins 500 contacts**.",
+      "hint": "Cherche le mot vague dans l'énoncé.",
+      "source": "Construction Objectif Pas à Pas — Louis"
+    },
+    {
+      "id": "fc-ch1-09",
+      "chapter": "ch1",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "SMART",
+        "eval1"
+      ],
+      "front": "Dans la Correction Éval 1 (« Rédiger un rapport de 20 pages sur l'IA »), quels critères SMART sont respectés ou non ?",
+      "back": "- **S : Non** (sujet IA trop général)\n- **M : Oui** (longueur chiffrée : 20 pages)\n- **A : Non** (ressources, compétences et temps inconnus)\n- **R : Non** sans contexte **OU Oui** en précisant le cadre d'étudiant en informatique\n- **T : Non** (aucune date de début ni d'échéance)",
+      "hint": "Seul M est indiscutablement Oui ; R dépend de la justification du contexte.",
+      "source": "Correction Évaluation 1 — Question Objectifs 1"
+    },
+    {
+      "id": "fc-ch1-10",
+      "chapter": "ch1",
+      "type": "cloze",
+      "difficulty": 1,
+      "tags": [
+        "plan-action",
+        "5-piliers"
+      ],
+      "text": "Pour transformer un objectif en plan d'action, on détaille 5 piliers : 1. {{Investissement personnel}}, 2. {{Critères de réussite}}, 3. Les moyens, 4. Les difficultés, 5. {{Les bénéfices}}.",
+      "explanation": "À l'Évaluation 1, le professeur demandait explicitement au moins 2 points pour les Moyens, les Difficultés et les Bénéfices.",
+      "source": "TD Objectifs SMART — Plan d'action"
+    },
+    {
+      "id": "fc-ch1-11",
+      "chapter": "ch1",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "plan-action",
+        "investissement"
+      ],
+      "front": "Dans le plan d'action, que doit-on écrire dans **Investissement personnel** (et quelle question se poser) ?",
+      "back": "Question : *« Que vais-je faire concrètement ? »*\n\nOn y décrit ses **actions et son organisation personnelles** : créneaux hebdomadaires (ex. 3h/sem), découpage en étapes (analyse, conception, dev, tests), documentation, recherche autonome avant de solliciter de l'aide.",
+      "hint": "Ce sont TES actions concrètes, pas les outils ni les indicateurs de résultat.",
+      "source": "TD Objectifs SMART & Correction Éval 1 (SAE PPEX)"
+    },
+    {
+      "id": "fc-ch1-12",
+      "chapter": "ch1",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "plan-action",
+        "moyens"
+      ],
+      "front": "Dans le plan d'action, que recouvre le pilier **Les moyens** (question clé + exemples) ?",
+      "back": "Question : *« De quelles ressources ai-je besoin ? Qui peut m'aider ? »*\n\nInclut à la fois les **ressources techniques/connaissances** (cours, doc autorisée, débogueur, Valgrind, CDN) et les **alliés humains** (équipe, assistants, mentors, réseau alumni).",
+      "hint": "Ressources matérielles/connaissances + alliés humains.",
+      "source": "TD Objectifs SMART & Correction Éval 1"
+    },
+    {
+      "id": "fc-ch1-13",
+      "chapter": "ch1",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "plan-action",
+        "criteres"
+      ],
+      "front": "Comment distinguer **Critères de réussite** et **Investissement personnel** dans un plan d'action ?",
+      "back": "- **Investissement personnel** = ce que je fais (ex. consacrer 5h/jour au dev et 2h aux tests).\n- **Critères de réussite** = les **preuves/indicateurs objectifs** montrant que l'objectif est atteint (ex. $\\ge 90\\%$ des tests validés, 0 fuite mémoire, latence $\\le 300\\text{ ms}$, convention signée avant la date limite).",
+      "hint": "Efforts/actions fournis vs résultats mesurables obtenus.",
+      "source": "TD Objectifs SMART & Correction Éval 1"
+    },
+    {
+      "id": "fc-ch1-14",
+      "chapter": "ch1",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "plan-action",
+        "difficultes-benefices"
+      ],
+      "front": "Que doit-on indiquer dans **Les difficultés** et **Les bénéfices** (et combien d'éléments au minimum) ?",
+      "back": "- **Les difficultés** (*« Quels obstacles peuvent apparaître ? »*) : contraintes techniques, délais courts, manque d'expérience, synchronisation d'équipe, cas limites.\n- **Les bénéfices** (*« Qu'est-ce que cet objectif va m'apporter ? »*) : compétences techniques/méthodologiques acquises, valorisation CV/diplôme, amélioration produit.\n\n**Réflexe examen :** fournir **2 éléments minimum** (idéalement 3) par pilier.",
+      "hint": "Obstacles anticipés vs gains personnels/professionnels (minimum 2).",
+      "source": "TD Objectifs SMART & Correction Éval 1"
+    },
+    {
+      "id": "fc-ch1-15",
+      "chapter": "ch1",
+      "type": "basic",
+      "difficulty": 3,
+      "tags": [
+        "SMART",
+        "eval1",
+        "methode"
+      ],
+      "front": "Quel piège faut-il éviter en rédigeant un objectif SMART à partir d'un long scénario (type Robotique EPITA) ?",
+      "back": "Ne pas oublier les **livrables secondaires** et **exigences annexes** mentionnés dans l'énoncé !\n\nDans le sujet Robotique, il fallait inclure non seulement le robot ($< 3$ min avant le 15 décembre), mais aussi les **2 innovations techniques minimum**, le **rapport final détaillé** et la **présentation devant le jury**.",
+      "hint": "Relire chaque phrase de l'énoncé pour lister tous les livrables et seuils.",
+      "source": "Correction Évaluation 1 — Question Objectifs 3"
+    },
+    {
+      "id": "fc-ch2-01",
+      "chapter": "ch2",
+      "type": "cloze",
+      "difficulty": 1,
+      "tags": [
+        "stress",
+        "définition"
+      ],
+      "text": "Le stress n'est pas un ennemi à éliminer : c'est une {{fonction adaptative}} fondamentale qui a permis la survie de l'espèce humaine. L'objectif est d'apprendre à {{mieux vivre avec lui}} (le négocier).",
+      "explanation": "Une vie sans stress est impossible : aucun être humain n'y échappe.",
+      "source": "Démystifier le Stress — Section 1"
+    },
+    {
+      "id": "fc-ch2-02",
+      "chapter": "ch2",
+      "type": "basic",
+      "difficulty": 1,
+      "tags": [
+        "stress",
+        "mythes"
+      ],
+      "front": "Quels sont les **4 mythes (légendes urbaines)** sur le stress déconstruits dans le cours ?",
+      "back": "1. **« On doit gérer le stress »** (non : mieux vivre avec / le négocier)\n2. **« Le stress est mauvais pour la santé »** (nuance : aigu/ponctuel utile, seul le **chronique non maîtrisé** nuit)\n3. **« Moi, je ne stresse pas »** (impossible : mécanisme universel)\n4. **« Le stress, c'est pour les faibles »** (faux : réaction normale d'adaptation)",
+      "hint": "Gérer, santé, « pas moi », faiblesse.",
+      "source": "Démystifier le Stress — Section 1"
+    },
+    {
+      "id": "fc-ch2-03",
+      "chapter": "ch2",
+      "type": "basic",
+      "difficulty": 1,
+      "tags": [
+        "stress",
+        "mythe2"
+      ],
+      "front": "Quelle nuance essentielle le cours apporte-t-il au mythe « Le stress, c'est mauvais pour la santé » ?",
+      "back": "Le **stress aigu et ponctuel** n'est pas mauvais en soi et peut même **sauver la vie** (ex. éviter un accident de voiture). C'est uniquement le **stress chronique et non maîtrisé** qui a des effets néfastes sur la santé.",
+      "hint": "Distinguer aigu/ponctuel vs chronique/non maîtrisé.",
+      "source": "Démystifier le Stress — Mythe 2"
+    },
+    {
+      "id": "fc-ch2-04",
+      "chapter": "ch2",
+      "type": "basic",
+      "difficulty": 1,
+      "tags": [
+        "stress",
+        "evolution"
+      ],
+      "front": "Qu'est-ce que le **biais de négativité** et quelle est son origine évolutive ?",
+      "back": "C'est la programmation de notre cerveau à donner la **priorité aux informations négatives**.\n\nOrigine : pour *Homo Sapiens*, mieux valait surréagir à une **fausse alerte** (stress inutile) que d'ignorer une menace réelle et se faire dévorer.",
+      "hint": "Fausse alerte vs danger mortel chez Homo Sapiens.",
+      "source": "Démystifier le Stress — Section 1"
+    },
+    {
+      "id": "fc-ch2-05",
+      "chapter": "ch2",
+      "type": "cloze",
+      "difficulty": 1,
+      "tags": [
+        "stress",
+        "CINE"
+      ],
+      "text": "La recette universelle du stress repose sur 4 ingrédients résumés par **CINE** : **C** = {{Contrôle (faible)}}, **I** = {{Imprévisibilité}}, **N** = {{Nouveauté}}, **É** = Égo menacé.",
+      "explanation": "Il suffit qu'une situation comporte un ou plusieurs de ces 4 ingrédients pour déclencher une réponse de stress significative.",
+      "source": "Démystifier le Stress — Section 2"
+    },
+    {
+      "id": "fc-ch2-06",
+      "chapter": "ch2",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "stress",
+        "CINE",
+        "etudiants"
+      ],
+      "text": "Chez les étudiants, la **1re source de stress récurrente** identifiée dans le cours est {{l'organisation du temps}}, qui correspond à l'ingrédient {{Contrôle (faible)}} de CINE.",
+      "explanation": "Une présentation orale ou un examen menace plutôt l'Égo, tandis que l'adaptation à de nouvelles technologies relève de la Nouveauté.",
+      "source": "Démystifier le Stress — Section 2"
+    },
+    {
+      "id": "fc-ch2-07",
+      "chapter": "ch2",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "stress",
+        "cerveau",
+        "collectif"
+      ],
+      "front": "Comment notre cerveau traite-t-il les différents types de menaces (réelle, imaginée, distante, imminente) ?",
+      "back": "Il **ne fait pas de distinction fine** entre une menace imminente ou distante, réelle ou imaginée, absolue ou relative : il les traite **de la même manière** (ex. lire une mauvaise nouvelle dans les médias déclenche des hormones de stress).",
+      "hint": "Exemple des médias cité dans le cours.",
+      "source": "Démystifier le Stress — Section 3"
+    },
+    {
+      "id": "fc-ch2-08",
+      "chapter": "ch2",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "stress",
+        "McEwen"
+      ],
+      "front": "Quelles sont les **3 saveurs du stress** distinguées par le Dr Bruce S. McEwen ?",
+      "back": "1. **Stress Positif** : bref, faible intensité, perçu comme un défi (bénéfique au développement).\n2. **Stress Tolérable** : plus intense, événement potentiellement dommageable mais **courte période** ; un **soutien social** atténue les effets et renforce la résilience.\n3. **Stress Toxique** : fréquent, intense, prolongé, **sans soutien** $\\rightarrow$ **charge allostatique** (usure corps/cerveau).",
+      "hint": "Positif, Tolérable (+ soutien), Toxique (sans soutien -> charge allostatique).",
+      "source": "Démystifier le Stress — Section 3"
+    },
+    {
+      "id": "fc-ch2-09",
+      "chapter": "ch2",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "stress",
+        "toxique"
+      ],
+      "text": "Le **stress toxique** (activation fréquente, intense et prolongée sans soutien) mène à une {{charge allostatique}}, c'est-à-dire {{l'usure du corps et du cerveau}}.",
+      "explanation": "Contrairement au stress tolérable qui peut renforcer la résilience grâce au soutien social, le stress toxique est dangereux pour la santé.",
+      "source": "Démystifier le Stress — Section 3"
+    },
+    {
+      "id": "fc-ch2-10",
+      "chapter": "ch2",
+      "type": "basic",
+      "difficulty": 1,
+      "tags": [
+        "stress",
+        "signaux"
+      ],
+      "front": "Quelles sont les **4 grandes catégories de signaux** du stress ?",
+      "back": "1. **Physiques** (transpiration abondante, maux de tête/estomac, épaules tendues, mal de dos)\n2. **Cognitifs** (manque de concentration, décision difficile, trous de mémoire)\n3. **Émotionnels** (irritabilité, impatience, se sentir dépassé, baisse de moral)\n4. **Comportementaux** (consommation d'alcool accrue, isolement social, comportements de fuite)",
+      "hint": "Corps, tête/pensée, émotions, actions.",
+      "source": "Démystifier le Stress — Section 3"
+    },
+    {
+      "id": "fc-ch2-11",
+      "chapter": "ch2",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "stress",
+        "signaux",
+        "piège"
+      ],
+      "front": "À quelle catégorie de signaux appartiennent « trous de mémoire » et « isolement social » ?",
+      "back": "- **Trous de mémoire** (comme manque de concentration et prise de décision difficile) $\\rightarrow$ **Signaux cognitifs**.\n- **Isolement social** (comme fuite et hausse d'alcool) $\\rightarrow$ **Signaux comportementaux**.",
+      "hint": "Ne pas confondre cognitif (fonctions mentales) et comportemental (actes observables).",
+      "source": "Démystifier le Stress — Section 3"
+    },
+    {
+      "id": "fc-ch2-12",
+      "chapter": "ch2",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "stress",
+        "cortisol"
+      ],
+      "text": "En phase de résistance, le **cortisol** produit 3 effets : augmenter le {{métabolisme}}, élever le {{taux de sucre dans le sang}} (énergie), et désactiver partiellement les {{défenses immunitaires}}.",
+      "explanation": "La désactivation partielle des défenses immunitaires explique pourquoi l'on tombe plus facilement malade / se sent plus faible après un gros épisode de stress.",
+      "source": "Démystifier le Stress — Section 3"
+    },
+    {
+      "id": "fc-ch2-13",
+      "chapter": "ch2",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "stress",
+        "resilience",
+        "piège"
+      ],
+      "text": "Selon le cours, l'inverse du stress n'est pas la {{relaxation}}, mais la {{résilience}}, définie comme la capacité d'avoir un {{plan B, plan C, plan D}}.",
+      "explanation": "Le simple fait de préparer des plans de rechange augmente le sentiment de contrôle et baisse les hormones de stress, même sans jamais les exécuter.",
+      "source": "Démystifier le Stress — Stratégie 1"
+    },
+    {
+      "id": "fc-ch2-14",
+      "chapter": "ch2",
+      "type": "basic",
+      "difficulty": 1,
+      "tags": [
+        "stress",
+        "outils"
+      ],
+      "front": "Quelles sont les **3 grandes stratégies** de la boîte à outils pour négocier le stress ?",
+      "back": "1. **Agir sur la Situation** (approche intellectuelle : CINE + résilience/plans B, C, D)\n2. **Agir sur le Corps** (retour au calme physiologique : respiration, cohérence cardiaque, pleine conscience, musique, sport)\n3. **Agir sur les Pensées** (relativiser les 3 distorsions cognitives + planifier des activités agréables)",
+      "hint": "Situation, Corps, Pensées.",
+      "source": "Démystifier le Stress — Section 4"
+    },
+    {
+      "id": "fc-ch2-15",
+      "chapter": "ch2",
+      "type": "cloze",
+      "difficulty": 1,
+      "tags": [
+        "stress",
+        "coherence-cardiaque"
+      ],
+      "text": "La **cohérence cardiaque** consiste à respirer à la cadence de {{5 secondes}} à l'inspiration et {{5 secondes}} à l'expiration, soit {{6}} respirations par minute (app citée : RespiRelax+).",
+      "explanation": "Cette respiration rythmée équilibre le système nerveux.",
+      "source": "Démystifier le Stress — Stratégie 2"
+    },
+    {
+      "id": "fc-ch2-16",
+      "chapter": "ch2",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "stress",
+        "respiration"
+      ],
+      "front": "Comment pratique-t-on la **respiration abdominale** et quel est son rôle ?",
+      "back": "- **Rôle** : agit comme un véritable **frein** sur le système de stress.\n- **Pratique** : dos droit, une main sur le thorax et l'autre sur l'abdomen ; inspirer lentement **par le nez** (le ventre se gonfle) puis expirer lentement **par la bouche** en contractant les abdominaux.",
+      "hint": "Main thorax + main abdomen, nez puis bouche.",
+      "source": "Démystifier le Stress — Stratégie 2"
+    },
+    {
+      "id": "fc-ch2-17",
+      "chapter": "ch2",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "stress",
+        "pleine-conscience"
+      ],
+      "front": "Quel est l'objectif de la **méditation de pleine conscience** et ses **3 bénéfices validés scientifiquement** ?",
+      "back": "**Objectif** : centrer son attention sur le **moment présent** pour se détacher des pensées anxieuses et ruminations.\n\n**3 bénéfices validés :**\n1. Réduction de l'anxiété et du stress\n2. Meilleure régulation des émotions\n3. Amplification des capacités de concentration",
+      "hint": "Anxiété, émotions, concentration.",
+      "source": "Démystifier le Stress — Stratégie 2"
+    },
+    {
+      "id": "fc-ch2-18",
+      "chapter": "ch2",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "stress",
+        "musique",
+        "sport"
+      ],
+      "front": "Pourquoi la **musique relaxante** et l'**activité physique** réduisent-elles le stress ?",
+      "back": "- **Musique** (tempo lent et stable) : accélère la dissipation des hormones de stress. Effet plus puissant si elle est **choisie plutôt que subie** (renforce le sentiment de **Contrôle**).\n- **Activité physique** (marche, yoga, Tai-chi…) : permet de **dépenser l'énergie mobilisée** par la réponse de stress, qui sinon reste emmagasinée dans le corps.",
+      "hint": "Musique choisie = Contrôle ; Sport = dépenser l'énergie mobilisée.",
+      "source": "Démystifier le Stress — Stratégie 2"
+    },
+    {
+      "id": "fc-ch2-19",
+      "chapter": "ch2",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "stress",
+        "distorsions"
+      ],
+      "front": "Quelles sont les **3 distorsions cognitives** citées dans le cours et comment relativiser chacune ?",
+      "back": "1. **Catastrophisme** $\\rightarrow$ demander la **probabilité réelle** du pire scénario et chercher des scénarios plus nuancés/probables.\n2. **Principe du tout ou rien** $\\rightarrow$ **chercher les nuances** (ce qui a marché + ce qui peut être amélioré).\n3. **Divination** $\\rightarrow$ demander les **preuves concrètes** de sa prédiction et **tester son hypothèse**.",
+      "hint": "Catastrophisme, Tout ou rien, Divination.",
+      "source": "Démystifier le Stress — Stratégie 3"
+    },
+    {
+      "id": "fc-ch2-20",
+      "chapter": "ch2",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "stress",
+        "agenda"
+      ],
+      "front": "Pourquoi le cours conseille-t-il d'inscrire des **activités agréables dans son agenda** ?",
+      "back": "Parce que sous l'effet du stress, on reste focalisé sur le problème et on **oublie de prendre soin de soi** en négligeant les activités agréables. Les planifier dans l'agenda garantit qu'on ne les laisse pas de côté quand le stress monte.",
+      "hint": "Focus tunnel sur le problème -> oubli de soi.",
+      "source": "Démystifier le Stress — Stratégie 3"
+    },
+    {
+      "id": "fc-ch3-01",
+      "chapter": "ch3",
+      "type": "basic",
+      "difficulty": 1,
+      "tags": [
+        "feedback",
+        "définition"
+      ],
+      "front": "Qu'est-ce qu'un **Feedback** selon le cours ?",
+      "back": "Un retour sur un **comportement**, une **action** ou une **situation**, destiné à aider une personne ou une équipe à **comprendre l'effet de ce qu'elle fait** et à **progresser**.",
+      "hint": "Comportement/action/situation + effet + progression.",
+      "source": "Retex et Feedback — Définition Feedback"
+    },
+    {
+      "id": "fc-ch3-02",
+      "chapter": "ch3",
+      "type": "basic",
+      "difficulty": 1,
+      "tags": [
+        "feedback",
+        "retex"
+      ],
+      "front": "En quoi le **RETEX** et le **Feedback** sont-ils distincts et complémentaires ?",
+      "back": "- **RETEX** : porte sur l'**expérience collective** ; aide à comprendre ce qui s'est passé, identifier ce qui doit changer et capitaliser sur les bonnes pratiques.\n- **Feedback** : concerne une personne, une interaction ou le fonctionnement d'équipe ; aide à **en parler et progresser ensemble**.",
+      "hint": "Collectif/enseignements vs comportement/progression.",
+      "source": "Retex et Feedback — Complémentarité"
+    },
+    {
+      "id": "fc-ch3-03",
+      "chapter": "ch3",
+      "type": "basic",
+      "difficulty": 1,
+      "tags": [
+        "retex",
+        "repères"
+      ],
+      "front": "Cite 4 choses qu'un **RETEX n'est PAS** (repère utile si le contexte d'examen est un RETEX).",
+      "back": "Un RETEX n'est **pas** :\n- un **procès**\n- une **recherche de coupable** / règlement de comptes\n- un **simple compte rendu chronologique**\n- une réunion listant des problèmes **sans décider de suite**\n- une **évaluation individuelle de la performance**",
+      "hint": "Ni procès, ni coupable, ni évaluation individuelle.",
+      "source": "Pour vous permettre de.txt — Repères RETEX"
+    },
+    {
+      "id": "fc-ch3-04",
+      "chapter": "ch3",
+      "type": "basic",
+      "difficulty": 1,
+      "tags": [
+        "feedback",
+        "moments"
+      ],
+      "front": "À quels moments clés peut-on réaliser un Feedback ?",
+      "back": "- Juste après une action, une réunion ou une présentation\n- À la livraison d'une tâche ou d'une fonctionnalité\n- Après un comportement ayant eu un impact **positif ou négatif** sur l'équipe\n- Lors d'un point régulier (entretien individuel, fin de sprint)\n- Quand une difficulté relationnelle ou un écart se répète",
+      "hint": "À chaud (positif ou négatif), livraison, point régulier, écart répété.",
+      "source": "Retex et Feedback — Quand faire un Feedback"
+    },
+    {
+      "id": "fc-ch3-05",
+      "chapter": "ch3",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "feedback",
+        "deroule"
+      ],
+      "text": "Les **6 étapes du déroulé type** d'un Feedback sont : 1. {{Préparer}}, 2. {{Poser le cadre}}, 3. Décrire les faits, 4. Exprimer l'impact, 5. {{Écouter et échanger}}, 6. Convenir des suites.",
+      "explanation": "On ne saute pas l'étape 2 (vérifier que la personne est disponible) ni l'étape 5 (laisser la personne réagir et recueillir son point de vue).",
+      "source": "Retex et Feedback — Déroulé type"
+    },
+    {
+      "id": "fc-ch3-06",
+      "chapter": "ch3",
+      "type": "basic",
+      "difficulty": 1,
+      "tags": [
+        "feedback",
+        "principes"
+      ],
+      "front": "Quels sont les **4 principes fondamentaux** d'un Feedback réussi ?",
+      "back": "1. **Sans jugement de la personne** (parler du comportement, pas de qui elle est)\n2. **Partir des faits** (concrets, observables, sans généraliser ni prêter d'intentions)\n3. **Exprimer l'impact** (conséquences réelles sur soi, l'équipe ou le projet)\n4. **Définir une suite concrète** (action + point de vérification)",
+      "hint": "Pas de jugement, faits, impact, suite concrète.",
+      "source": "Retex et Feedback — Principes fondamentaux"
+    },
+    {
+      "id": "fc-ch3-07",
+      "chapter": "ch3",
+      "type": "cloze",
+      "difficulty": 1,
+      "tags": [
+        "feedback",
+        "SBI"
+      ],
+      "text": "La méthode **SBI** signifie {{Situation}}, {{Behavior (Comportement)}}, {{Impact}}. Elle sert à donner un feedback court et factuel centré sur un comportement et ses effets.",
+      "explanation": "Le comportement est décrit comme une scène filmée (zéro interprétation), et l'impact utilise le « je » pour le ressenti professionnel.",
+      "source": "Retex et Feedback — Méthode SBI"
+    },
+    {
+      "id": "fc-ch3-08",
+      "chapter": "ch3",
+      "type": "cloze",
+      "difficulty": 1,
+      "tags": [
+        "feedback",
+        "COIN"
+      ],
+      "text": "La méthode **COIN** signifie {{Context}}, {{Observation}}, Impact, {{Next steps}}. Elle sert à structurer un feedback qui débouche sur une action concrète pour l'avenir.",
+      "explanation": "COIN prolonge SBI en ajoutant explicitement les prochaines étapes (action corrective ou bonne pratique à adopter).",
+      "source": "Retex et Feedback — Méthode COIN"
+    },
+    {
+      "id": "fc-ch3-09",
+      "chapter": "ch3",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "feedback",
+        "STAR"
+      ],
+      "text": "La méthode **STAR** signifie {{Situation}}, {{Task (Tâche)}}, {{Action}}, Result (Résultat). Elle sert à valoriser ou analyser une contribution précise en reliant l'action au résultat.",
+      "explanation": "Le résultat doit être concret et quantifiable si possible, directement lié aux actions entreprises.",
+      "source": "Retex et Feedback — Méthode STAR"
+    },
+    {
+      "id": "fc-ch3-10",
+      "chapter": "ch3",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "feedback",
+        "DESC"
+      ],
+      "text": "La méthode **DESC** signifie {{Describe (Décrire)}}, {{Express (Exprimer)}}, {{Specify (Spécifier)}}, Consequences. Elle sert à aborder un sujet sensible ou un désaccord de façon assertive.",
+      "explanation": "On décrit les faits, on exprime son ressenti avec « je », on précise le changement attendu puis on indique les conséquences.",
+      "source": "Retex et Feedback — Méthode DESC"
+    },
+    {
+      "id": "fc-ch3-11",
+      "chapter": "ch3",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "feedback",
+        "AID"
+      ],
+      "text": "La méthode **AID** (notée AIC sur une slide) signifie {{Action}}, {{Impact}}, {{Desired outcome / Développement}}. Elle sert à donner un feedback très rapide, à chaud, qui va droit à l'attente.",
+      "explanation": "En positif : encourager à reproduire l'action. En correctif : proposer ou co-construire des pistes d'amélioration.",
+      "source": "Retex et Feedback — Méthode AID/AIC"
+    },
+    {
+      "id": "fc-ch3-12",
+      "chapter": "ch3",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "feedback",
+        "OSBD"
+      ],
+      "text": "La méthode **OSBD** (notée OBSD sur une slide) signifie {{Observation}}, {{Sentiment}}, {{Besoin}}, Demande. Elle sert à exprimer une difficulté relationnelle sans accuser.",
+      "explanation": "Issue de la Communication Non Violente (CNV), elle reste sur ses propres ressentis et besoins avant de formuler une demande précise, réalisable et négociable.",
+      "source": "Retex et Feedback — Méthode OSBD/OBSD"
+    },
+    {
+      "id": "fc-ch3-13",
+      "chapter": "ch3",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "feedback",
+        "comparaison"
+      ],
+      "front": "Quelle différence principale entre **SBI** et **COIN** ?",
+      "back": "**SBI** (Situation, Behavior, Impact) est court et s'arrête à l'impact du comportement observé.\n\n**COIN** (Context, Observation, Impact, **Next steps**) ajoute une **4e étape tournée vers l'avenir** pour déboucher sur une action concrète ou une bonne pratique.",
+      "hint": "Regarde la lettre finale de COIN.",
+      "source": "Retex et Feedback — Tableau comparatif"
+    },
+    {
+      "id": "fc-ch3-14",
+      "chapter": "ch3",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "feedback",
+        "comparaison"
+      ],
+      "front": "Quand choisir **DESC** plutôt que **OSBD** ?",
+      "back": "- **DESC** : aborder un **sujet sensible ou un désaccord de façon assertive** en spécifiant le **changement attendu** et ses **conséquences**.\n- **OSBD** : exprimer une **difficulté relationnelle sans accuser**, en mettant l'accent sur son **sentiment**, son **besoin** et une **demande négociable**.",
+      "hint": "Assertivité/changement/conséquences vs relationnel/besoin/demande.",
+      "source": "Retex et Feedback — Tableau comparatif"
+    },
+    {
+      "id": "fc-ch3-15",
+      "chapter": "ch3",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "feedback",
+        "redaction"
+      ],
+      "front": "Quelles sont les **3 qualités** d'une bonne **Demande** (en OSBD) ?",
+      "back": "Elle doit être :\n1. **Précise** (action claire et concrète)\n2. **Réalisable** (à la portée de l'interlocuteur)\n3. **Négociable** (ouvrir la discussion, ne pas imposer un ordre unilatéral)",
+      "hint": "P - R - N (pas un ordre rigide !).",
+      "source": "Retex et Feedback — OSBD"
+    },
+    {
+      "id": "fc-ch3-16",
+      "chapter": "ch3",
+      "type": "basic",
+      "difficulty": 3,
+      "tags": [
+        "feedback",
+        "piège"
+      ],
+      "front": "Pourquoi faut-il bannir « tu fais toujours… » et utiliser le « je » dans un Feedback ?",
+      "back": "- « Tu fais **toujours**… » est une **généralisation** qui contredit le principe *partir des faits* et met l'autre sur la défensive.\n- Utiliser le **« je »** (*« je me suis senti bloqué / stressé »*) permet d'exprimer son ressenti ou l'impact **sans accuser ni juger la personne**.",
+      "hint": "Généralisation vs scène filmée ; « tu » accusateur vs « je » factuel.",
+      "source": "Retex et Feedback — Principes & SBI/DESC/OSBD"
+    }
+  ],
+  "qcm": [
+    {
+      "id": "qcm-ch1-01",
+      "chapter": "ch1",
+      "difficulty": 1,
+      "tags": [
+        "SMART",
+        "définition"
+      ],
+      "question": "Dans la méthode SMART présentée en cours, que signifie précisément la lettre **S** ?",
+      "choices": [
+        {
+          "text": "Spécifique : l'objectif est clair, précis et sans ambiguïté (Qui, Quoi, Où, Comment, Pourquoi).",
+          "correct": true,
+          "feedback": "Exact ! Le critère Spécifique élimine tout flou en précisant l'action concrète et les livrables attendus."
+        },
+        {
+          "text": "Stratégique : l'objectif est aligné avec la vision long terme et les priorités de l'entreprise.",
+          "correct": false,
+          "feedback": "Non : l'alignement avec la stratégie et les priorités correspond au critère R (Réalisable / Pertinent), pas à S."
+        },
+        {
+          "text": "Simulable : l'objectif peut être testé sur un prototype avant la livraison finale du projet.",
+          "correct": false,
+          "feedback": "Faux : le terme « Simulable » n'appartient pas à l'acronyme SMART."
+        },
+        {
+          "text": "Suivi : l'objectif comporte un calendrier hebdomadaire de réunions de contrôle d'avancement.",
+          "correct": false,
+          "feedback": "Faux : le suivi chiffré relève de M (Mesurable) et le calendrier avec jalons relève de T (Temporel)."
+        }
+      ],
+      "explanation": "**Méthode :** L'acronyme SMART signifie **S**pécifique, **M**esurable, **A**tteignable, **R**éalisable (Pertinent) et **T**emporel.\n\n- **S (Spécifique)** répond aux questions *Qui ? Quoi ? Où ? Comment ? Pourquoi ?* afin de savoir exactement quelle action mener.",
+      "source": "TD Objectifs SMART — Grille SMART"
+    },
+    {
+      "id": "qcm-ch1-02",
+      "chapter": "ch1",
+      "difficulty": 1,
+      "tags": [
+        "SMART",
+        "objectifs"
+      ],
+      "question": "Un étudiant formule l'objectif suivant : *« M'améliorer en programmation C pour augmenter mes résultats. »* Quel constat principal le cours pose-t-il sur cette formulation ?",
+      "choices": [
+        {
+          "text": "C'est une bonne intention, mais elle est trop vague pour savoir quoi faire, mesurer ses progrès et savoir quand on a réussi.",
+          "correct": true,
+          "feedback": "Exact ! Sans précision, sans mesure ni échéance, on se disperse et la motivation finit par s'essouffler."
+        },
+        {
+          "text": "C'est un objectif déjà spécifique et pertinent, auquel il manque uniquement une date limite pour être SMART.",
+          "correct": false,
+          "feedback": "Faux : « m'améliorer » et « augmenter mes résultats » ne précisent ni les notions de C visées (S), ni le seuil de réussite (M), ni les moyens (A)."
+        },
+        {
+          "text": "C'est un objectif trop ambitieux sur le critère Atteignable car il implique de maîtriser tous les langages système.",
+          "correct": false,
+          "feedback": "Faux : l'énoncé ne parle que du langage C, mais son problème premier est surtout qu'il est trop flou sur tous les critères."
+        },
+        {
+          "text": "C'est un objectif parfaitement mesurable car la mention « augmenter mes résultats » renvoie implicitement aux notes.",
+          "correct": false,
+          "feedback": "Non : « augmenter » sans valeur cible (ex. passer de 10 à 14/20 ou valider 90 % des tests) reste subjectif."
+        }
+      ],
+      "explanation": "**Règle clé :** Exemple de Sarah dans le TD *Définir des objectifs*.\n\n- Une intention floue ne dit pas par où commencer, ne permet pas de mesurer objectivement la progression ni de savoir quand l'objectif est atteint.\n- Elle mène à la dispersion et à l'essoufflement de la motivation.",
+      "source": "TD Définir des objectifs — Cas Sarah"
+    },
+    {
+      "id": "qcm-ch1-03",
+      "chapter": "ch1",
+      "difficulty": 1,
+      "tags": [
+        "SMART",
+        "mesurable"
+      ],
+      "question": "Parmi ces formulations, laquelle respecte clairement le critère **M (Mesurable)** ?",
+      "choices": [
+        {
+          "text": "Réduire le temps de réponse moyen du serveur de 600 ms à moins de 300 ms.",
+          "correct": true,
+          "feedback": "Exact ! On dispose d'une valeur de départ (600 ms) et d'un seuil cible objectif et vérifiable (<= 300 ms)."
+        },
+        {
+          "text": "Améliorer significativement la rapidité d'affichage du serveur web pour les utilisateurs.",
+          "correct": false,
+          "feedback": "Faux : « significativement » est subjectif ; deux personnes pourraient avoir un avis différent sur l'atteinte de l'objectif."
+        },
+        {
+          "text": "Rendre l'application web plus sécurisée et plus agréable à utiliser lors du prochain sprint.",
+          "correct": false,
+          "feedback": "Faux : « plus sécurisée » et « plus agréable » ne contiennent aucun indicateur chiffré ou vérifiable."
+        },
+        {
+          "text": "Publier plusieurs articles techniques sur Pinterest afin de développer l'audience du blog.",
+          "correct": false,
+          "feedback": "Piège du tuto pas-à-pas : le mot « plusieurs » n'est pas une mesure chiffrée !"
+        }
+      ],
+      "explanation": "**Méthode :** Pour vérifier **M (Mesurable)**, posez la question *« Combien ? Comment saurai-je objectivement que c'est atteint ? »*.\n\n- Les mots *plusieurs, mieux, significativement, plus rapide* sont subjectifs.\n- Un seuil chiffré (*de 600 ms à moins de 300 ms*, *95 % des utilisateurs*, *5 posts/semaine*) rend le critère vérifiable sans débat.",
+      "source": "TD Objectifs SMART — Cas performance web"
+    },
+    {
+      "id": "qcm-ch1-04",
+      "chapter": "ch1",
+      "difficulty": 1,
+      "tags": [
+        "SMART",
+        "temporel"
+      ],
+      "question": "Que demande idéalement le critère **T (Temporel)** selon les slides du TD Objectifs SMART ?",
+      "choices": [
+        {
+          "text": "Une date de début, une date de fin claire et, idéalement, des jalons intermédiaires.",
+          "correct": true,
+          "feedback": "Exact ! Le cadre temporel (début, fin et jalons) transforme une envie en projet planifiable."
+        },
+        {
+          "text": "Uniquement le nombre total d'heures de travail prévues, sans fixer de date butoir précise.",
+          "correct": false,
+          "feedback": "Faux : sans date limite claire dans le calendrier, l'objectif risque d'être repoussé indéfiniment."
+        },
+        {
+          "text": "Une durée volontairement très large afin d'éviter toute forme de stress ou d'imprévu.",
+          "correct": false,
+          "feedback": "Faux : une échéance doit être claire et réaliste, pas volontairement floue ou excessive."
+        },
+        {
+          "text": "Uniquement une date de fin globale, les jalons intermédiaires étant réservés au diagramme de Gantt.",
+          "correct": false,
+          "feedback": "Incomplet : le cours précise explicitement date de début + date de fin + idéalement jalons intermédiaires."
+        }
+      ],
+      "explanation": "**Règle du cours :** *« Chaque objectif SMART doit avoir une date de début et une date de fin et, idéalement, des jalons intermédiaires. »*\n\n- Question réflexe : *« Pour quelle date ? Avec quels jalons ? »*",
+      "source": "TD Objectifs SMART — Critère T"
+    },
+    {
+      "id": "qcm-ch1-05",
+      "chapter": "ch1",
+      "difficulty": 1,
+      "tags": [
+        "plan-action",
+        "5-piliers"
+      ],
+      "question": "Quels sont les **5 piliers** enseignés en cours pour clarifier un objectif et le transformer en plan d'action ?",
+      "choices": [
+        {
+          "text": "Investissement personnel, Critères de réussite, Moyens, Difficultés et Bénéfices.",
+          "correct": true,
+          "feedback": "Exact ! Ce sont exactement les 5 rubriques attendues dans les exercices de plan d'action."
+        },
+        {
+          "text": "Spécifique, Mesurable, Atteignable, Réalisable et Temporel.",
+          "correct": false,
+          "feedback": "Confusion : ce sont les 5 critères de formulation SMART, pas les 5 piliers du plan d'action."
+        },
+        {
+          "text": "Contexte, Observation, Impact, Difficultés et Prochaines étapes.",
+          "correct": false,
+          "feedback": "Faux : Contexte, Observation, Impact et Prochaines étapes correspondent à la méthode de feedback COIN."
+        },
+        {
+          "text": "Noter, Estimer, Réserver, Arbitrer et Contrôler.",
+          "correct": false,
+          "feedback": "Faux : c'est la méthode NERAC de gestion du temps (hors périmètre SMART)."
+        }
+      ],
+      "explanation": "**Méthode :** Après avoir formulé un objectif SMART, le plan d'action se décline en **5 piliers** :\n1. **Investissement personnel** (*Que vais-je faire concrètement ?*)\n2. **Critères de réussite** (*Quels indicateurs ?*)\n3. **Les moyens** (*Ressources et alliés* — 2 min.)\n4. **Les difficultés** (*Obstacles possibles* — 2 min.)\n5. **Les bénéfices** (*Apports* — 2 min.)",
+      "source": "TD Objectifs SMART — Plan d'action"
+    },
+    {
+      "id": "qcm-ch1-06",
+      "chapter": "ch1",
+      "difficulty": 2,
+      "tags": [
+        "SMART",
+        "A-vs-R"
+      ],
+      "question": "Louis, freelance travaillant seul sans budget publicitaire, veut passer de 0 à **10 000 nouveaux contacts en un mois**. Quel critère SMART échoue en priorité ici ?",
+      "choices": [
+        {
+          "text": "Atteignable (A), car l'objectif est disproportionné par rapport à ses ressources réelles (temps, budget, équipe).",
+          "correct": true,
+          "feedback": "Exact ! C'est l'exemple du tutoriel pas-à-pas : viser 10 000 contacts seul sans budget n'est pas atteignable (il le ramène à 500)."
+        },
+        {
+          "text": "Mesurable (M), car un nombre de contacts ne constitue pas un indicateur chiffré suffisant.",
+          "correct": false,
+          "feedback": "Faux : « 10 000 contacts » est parfaitement chiffré et donc mesurable."
+        },
+        {
+          "text": "Temporel (T), car une durée d'un mois est trop courte pour être considérée comme une échéance.",
+          "correct": false,
+          "feedback": "Faux : le délai (« en un mois ») est bien défini ; le problème vient de l'adéquation entre cible et moyens."
+        },
+        {
+          "text": "Réalisable / Pertinent (R), car construire une audience n'a aucun lien avec l'ambition de vivre de son blog.",
+          "correct": false,
+          "feedback": "Faux : développer une audience est au contraire très pertinent pour monétiser un blog ; c'est la faisabilité pratique (A) qui bloque."
+        }
+      ],
+      "explanation": "**Distinction A vs R :**\n- **A (Atteignable)** vérifie l'adéquation avec les **ressources disponibles** (temps, budget, compétences, équipe).\n- **R (Pertinent / Réalisable)** vérifie le **sens et l'alignement** avec le projet global.\n\nIci, obtenir des contacts est pertinent (R = Oui), mais 10 000 en 1 mois seul sans budget dépasse ses moyens (A = Non $\\rightarrow$ recalibré à 500).",
+      "source": "Construction Objectif Pas à Pas — Critère A"
+    },
+    {
+      "id": "qcm-ch1-07",
+      "chapter": "ch1",
+      "difficulty": 2,
+      "tags": [
+        "SMART",
+        "eval1"
+      ],
+      "question": "On vous demande d'évaluer l'objectif brut (issu de l'Évaluation 1) : *« Rédiger un rapport de 20 pages sur l'intelligence artificielle. »* Quel critère SMART est **indiscutablement respecté (OUI)** ?",
+      "choices": [
+        {
+          "text": "Mesurable (M), car la longueur attendue du rapport (20 pages) est explicitement chiffrée.",
+          "correct": true,
+          "feedback": "Exact ! Dans les deux grilles de correction officielles de l'Évaluation 1, M est le seul critère indiscutablement à OUI."
+        },
+        {
+          "text": "Spécifique (S), car le support (« rapport ») et le thème (« intelligence artificielle ») sont nommés.",
+          "correct": false,
+          "feedback": "Faux : la correction officielle indique S = Non car « l'intelligence artificielle » reste beaucoup trop général (quel domaine ? quel angle ?)."
+        },
+        {
+          "text": "Atteignable (A), car tout étudiant ingénieur est capable d'écrire 20 pages sur un sujet informatique.",
+          "correct": false,
+          "feedback": "Piège classique ! La correction indique A = Non car on ignore le temps, les ressources, les contraintes et l'accès à l'information."
+        },
+        {
+          "text": "Temporel (T), car un rapport universitaire implique naturellement une remise en fin de semestre.",
+          "correct": false,
+          "feedback": "Faux : un délai implicite ne compte jamais. Sans date de début ni d'échéance écrite, T = Non."
+        }
+      ],
+      "explanation": "**Correction officielle Évaluation 1 :**\n- **S : Non** (sujet IA trop général)\n- **M : Oui** (longueur chiffrée : 20 pages)\n- **A : Non** (ressources, compétences et temps inconnus)\n- **R : Oui ou Non** selon qu'on explicite ou non le contexte étudiant informatique\n- **T : Non** (aucune date)",
+      "source": "Correction Évaluation 1 — Question Objectifs 1"
+    },
+    {
+      "id": "qcm-ch1-08",
+      "chapter": "ch1",
+      "difficulty": 2,
+      "tags": [
+        "plan-action",
+        "piliers"
+      ],
+      "question": "Pour l'objectif *« Obtenir la validation de la SAE PPEX en novembre 2026 »*, dans quel pilier du plan d'action classer : *« L'implémentation valide au moins 90 % des tests fonctionnels et aucune fuite mémoire n'est détectée »* ?",
+      "choices": [
+        {
+          "text": "Critères de réussite, car ce sont les indicateurs concrets prouvant que l'objectif est atteint.",
+          "correct": true,
+          "feedback": "Exact ! Ce sont des signes vérifiables et chiffrés de l'atteinte de l'objectif."
+        },
+        {
+          "text": "Investissement personnel, car cela décrit la charge de travail fournie chaque semaine par l'étudiant.",
+          "correct": false,
+          "feedback": "Faux : l'investissement personnel décrit les actions planifiées (ex. travailler 3h/sem, documenter), pas les seuils de validation finaux."
+        },
+        {
+          "text": "Les moyens, car les tests fonctionnels constituent un outil technique mis à disposition par l'école.",
+          "correct": false,
+          "feedback": "Nuance importante : l'outil de test/débogage est un Moyen, mais le seuil « valider >= 90 % des tests sans erreur mémoire » est un Critère de réussite."
+        },
+        {
+          "text": "Les bénéfices, car obtenir 0 erreur mémoire renforce durablement la maîtrise du langage C.",
+          "correct": false,
+          "feedback": "Faux : le bénéfice serait « mieux maîtriser les pointeurs et la mémoire » ; ici on décrit un indicateur de validation du rendu."
+        }
+      ],
+      "explanation": "**Méthode de classement dans les 5 piliers :**\n- *Ce que je fais* $\\rightarrow$ **Investissement personnel**\n- *Preuve/seuil que c'est réussi* $\\rightarrow$ **Critères de réussite**\n- *Outils, cours, personnes qui aident* $\\rightarrow$ **Moyens**\n- *Obstacles* $\\rightarrow$ **Difficultés**\n- *Ce que j'y gagne* $\\rightarrow$ **Bénéfices**",
+      "source": "Correction Évaluation 1 — Question Objectifs 2 (SAE PPEX)"
+    },
+    {
+      "id": "qcm-ch1-09",
+      "chapter": "ch1",
+      "difficulty": 2,
+      "tags": [
+        "plan-action",
+        "piliers"
+      ],
+      "question": "Toujours pour la validation de la SAE PPEX, quel élément relève correctement du pilier **Investissement personnel** ?",
+      "choices": [
+        {
+          "text": "Planifier 3 heures de travail par semaine en découpant en étapes (analyse, conception, code, tests) et documenter ses choix.",
+          "correct": true,
+          "feedback": "Exact ! Cela répond directement à « Que vais-je faire concrètement ? » par des actions organisées."
+        },
+        {
+          "text": "Disposer des cours de langage C, des outils de compilation et de l'accompagnement des assistants.",
+          "correct": false,
+          "feedback": "Faux : ce sont des ressources et alliés, donc à placer dans le pilier « Les moyens »."
+        },
+        {
+          "text": "Comprendre l'origine d'une erreur de segmentation et gérer des cas limites non anticipés.",
+          "correct": false,
+          "feedback": "Faux : ce sont des obstacles potentiels, donc à placer dans le pilier « Les difficultés »."
+        },
+        {
+          "text": "Acquérir des compétences en programmation système et en débogage réutilisables sur de futurs projets.",
+          "correct": false,
+          "feedback": "Faux : ce sont des apports futurs, donc à placer dans le pilier « Les bénéfices »."
+        }
+      ],
+      "explanation": "**Vérification :** Le pilier **Investissement personnel** répond à *« Que vais-je faire concrètement ? »*. Il contient toujours des **verbes d'action engagés par l'étudiant** (planifier, découper, documenter, rechercher de façon autonome avant de demander aide).",
+      "source": "Correction Évaluation 1 — Question Objectifs 2 (SAE PPEX)"
+    },
+    {
+      "id": "qcm-ch1-10",
+      "chapter": "ch1",
+      "difficulty": 2,
+      "tags": [
+        "SMART",
+        "formulation"
+      ],
+      "question": "Une équipe de 4 élèves doit améliorer une app web dont la latence serveur actuelle est de 600 ms avant la soutenance dans 10 semaines, via la BDD et le CDN. Quelle est la **meilleure formulation SMART** ?",
+      "choices": [
+        {
+          "text": "Réduire le temps moyen de réponse du serveur de l'application web de 600 ms à moins de 300 ms d'ici 10 semaines, en optimisant la base de données et la configuration CDN.",
+          "correct": true,
+          "feedback": "Exact ! On retrouve S (app web + BDD + CDN), M (600 ms -> < 300 ms), A/R (calibré pour 4 élèves sur ce projet) et T (d'ici 10 semaines)."
+        },
+        {
+          "text": "Optimiser le serveur et la base de données de notre projet d'ING1 afin d'offrir une excellente réactivité aux utilisateurs avant la fin du semestre.",
+          "correct": false,
+          "feedback": "Incomplet : aucun chiffre de départ ni seuil cible (M absent), et « fin du semestre » est moins précis que « d'ici 10 semaines »."
+        },
+        {
+          "text": "Ramener le temps de réponse serveur à 0 ms dès la semaine prochaine en réécrivant entièrement le front-end et le back-end.",
+          "correct": false,
+          "feedback": "Faux : 0 ms en 1 semaine n'est ni techniquement atteignable (A), ni cohérent avec le levier indiqué (BDD + CDN)."
+        },
+        {
+          "text": "Améliorer les performances de l'application de gestion de tâches en réduisant sa latence moyenne de moitié grâce au travail de l'équipe.",
+          "correct": false,
+          "feedback": "Incomplet : il manque la valeur de référence/cible explicite, les moyens techniques clés (BDD/CDN) et surtout l'échéance (T absent)."
+        }
+      ],
+      "explanation": "**Formule modèle SMART :**\n`[Verbe précis + périmètre]` + `[indicateurs chiffrés]` + `[leviers techniques]` + `[échéance claire]`.\n\nC'est exactement la formulation modèle présentée dans les slides du TD Objectifs SMART.",
+      "source": "TD Objectifs SMART — Cas performance web"
+    },
+    {
+      "id": "qcm-ch1-11",
+      "chapter": "ch1",
+      "difficulty": 2,
+      "tags": [
+        "SMART",
+        "pertinence"
+      ],
+      "question": "Un étudiant en cybersécurité à l'EPITA se fixe comme objectif d'apprendre la poterie 15h/semaine pendant le mois de ses partiels d'ING1. Quel critère SMART pose le plus directement problème vis-à-vis de son contexte académique ?",
+      "choices": [
+        {
+          "text": "Réalisable / Pertinent (R), car cet objectif n'est pas cohérent avec ses priorités académiques actuelles.",
+          "correct": true,
+          "feedback": "Exact ! R vérifie la pertinence et la cohérence avec les priorités, le contexte et les objectifs globaux du moment."
+        },
+        {
+          "text": "Spécifique (S), car l'activité de poterie est trop abstraite pour être décrite clairement.",
+          "correct": false,
+          "feedback": "Faux : l'activité (« apprendre la poterie ») est identifiée ; le souci majeur est le conflit de priorité avec les partiels."
+        },
+        {
+          "text": "Mesurable (M), car le volume horaire de 15 heures par semaine n'est pas un indicateur chiffré.",
+          "correct": false,
+          "feedback": "Faux : « 15h/semaine » est chiffré, même si le niveau de maîtrise attendu pourrait être précisé."
+        },
+        {
+          "text": "Temporel (T), car la période des partiels ne correspond pas à une fenêtre de temps définie.",
+          "correct": false,
+          "feedback": "Faux : la période (« pendant le mois de ses partiels ») fixe bien un cadre temporel."
+        }
+      ],
+      "explanation": "**Rappel clé sur R (Réalisable / Pertinent) :**\n- Question réflexe : *« Est-ce prioritaire et cohérent avec mon contexte et ma stratégie globale ? »*\n- Un objectif peut être chiffré et daté, mais s'il entre en contradiction directe avec les priorités du contexte, il échoue sur **R**.",
+      "source": "TD Objectifs SMART & Construction Pas à Pas — Critère R"
+    },
+    {
+      "id": "qcm-ch1-12",
+      "chapter": "ch1",
+      "difficulty": 3,
+      "tags": [
+        "SMART",
+        "eval1",
+        "nuance"
+      ],
+      "question": "Dans la correction officielle de l'Évaluation 1 sur *« Rédiger un rapport de 20 pages sur l'IA »*, pourquoi deux réponses différentes (**OUI** ou **NON**) sont-elles acceptées pour le critère **R (Réalisable / Pertinent)** ?",
+      "choices": [
+        {
+          "text": "NON se justifie par l'absence de contexte écrit dans l'énoncé ; OUI se justifie si l'on explicite le cadre d'un étudiant en informatique.",
+          "correct": true,
+          "feedback": "Exact ! C'est la justification argumentée qui fait la validité de la réponse sur R."
+        },
+        {
+          "text": "OUI se justifie si l'étudiant dispose de 2 mois ; NON se justifie s'il ne dispose que d'une semaine.",
+          "correct": false,
+          "feedback": "Attention à la confusion A vs R : le temps et les ressources disponibles relèvent de A (Atteignable), pas de R (Pertinent)."
+        },
+        {
+          "text": "OUI se justifie si le rapport est rédigé en français ; NON se justifie s'il est rédigé en anglais.",
+          "correct": false,
+          "feedback": "Faux : la langue n'intervient pas dans les deux grilles officielles de la correction."
+        },
+        {
+          "text": "Parce que le critère R est facultatif lorsque les critères S et T ne sont déjà pas respectés.",
+          "correct": false,
+          "feedback": "Faux : tous les critères doivent être évalués et justifiés individuellement ; R dépend ici de l'hypothèse de contexte posée."
+        }
+      ],
+      "explanation": "**Subtilité majeure de l'Évaluation 1 :**\nLa correction officielle propose **deux grilles valides** :\n1. **Sans hypothèse de contexte :** R = **Non** (*« Pas de contexte. Rien n'indique la raison d'être de ce rapport ni son utilité académique ou pro »*).\n2. **En explicitant le cadre d'étudiant en informatique :** R = **Oui** (*« Pertinent au vu de l'évolution de l'IA dans un cursus informatique »*).\n\n**Réflexe examen :** Toujours justifier sa réponse en précisant explicitement son raisonnement !",
+      "source": "Correction Évaluation 1 — Question Objectifs 1"
+    },
+    {
+      "id": "qcm-ch1-13",
+      "chapter": "ch1",
+      "difficulty": 3,
+      "tags": [
+        "SMART",
+        "eval1",
+        "robotique"
+      ],
+      "question": "Dans le sujet Robotique EPITA (compétition le 15 décembre, 2 mois de prépa, parcours < 3 min, >= 2 innovations, rapport final + jury, mentorat hebdo, code moteur fourni), quelle erreur ferait perdre des points en formalisant l'objectif SMART ?",
+      "choices": [
+        {
+          "text": "Omettre le rapport final, la présentation devant le jury ou le seuil d'au moins 2 innovations techniques.",
+          "correct": true,
+          "feedback": "Exact ! En notation binaire (acquis / non acquis), oublier des livrables ou exigences chiffrées de l'énoncé rend l'objectif incomplet sur S et M."
+        },
+        {
+          "text": "Citer le mentorat hebdomadaire et le code de départ dans la justification du critère Atteignable (A).",
+          "correct": false,
+          "feedback": "Au contraire ! C'est exactement ce qui est attendu pour justifier A (ressources et soutien disponibles)."
+        },
+        {
+          "text": "Mentionner le lien avec la formation d'ingénieur et l'atout pour le CV dans la justification du critère R.",
+          "correct": false,
+          "feedback": "Au contraire ! Ces deux arguments figurent mot pour mot dans la justification de R de la correction officielle."
+        },
+        {
+          "text": "Utiliser plusieurs verbes d'action précis (« concevoir, programmer et tester ») dès le début de la phrase.",
+          "correct": false,
+          "feedback": "Au contraire ! La correction officielle commence précisément par « Concevoir, programmer et tester, avant le 15 décembre… »."
+        }
+      ],
+      "explanation": "**Piège d'examen :** À l'Éval 1, la notation sur les objectifs était **binaire (acquis / non acquis)**.\n\n- Avant de rédiger, surlignez dans l'énoncé **tous** les livrables (robot + rapport + présentation jury), **tous** les chiffres (< 3 min, >= 2 innovations, 2 mois, 15 déc.) et **toutes** les ressources fournies (mentorat, code moteur, matériel EPITA) pour les répartir proprement dans S, M, A, R, T.",
+      "source": "Correction Évaluation 1 — Question Objectifs 3"
+    },
+    {
+      "id": "qcm-ch1-14",
+      "chapter": "ch1",
+      "difficulty": 3,
+      "tags": [
+        "SMART",
+        "mesurable",
+        "piège"
+      ],
+      "question": "Un étudiant transforme « augmenter le trafic de mon site » en *« publier régulièrement plusieurs posts sur Pinterest avant fin novembre »*. Quels critères restent encore **non satisfaits** ?",
+      "choices": [
+        {
+          "text": "M (car « régulièrement » et « plusieurs » ne sont pas chiffrés) ainsi que A et R (non vérifiables sans cible ni contexte).",
+          "correct": true,
+          "feedback": "Exact ! « Plusieurs » reste subjectif (M = Non), et sans cible chiffrée ni contexte/ressources, A et R ne sont pas encore démontrés."
+        },
+        {
+          "text": "Uniquement T, car « avant fin novembre » n'indique pas la date de début de l'action.",
+          "correct": false,
+          "feedback": "Faux : le défaut le plus flagrant reste l'absence de mesure chiffrée (« régulièrement », « plusieurs »)."
+        },
+        {
+          "text": "Aucun, car préciser le réseau social Pinterest et le mois de novembre suffit à rendre l'objectif SMART.",
+          "correct": false,
+          "feedback": "Faux : S et T ont progressé, mais M (« plusieurs ») échoue clairement et aucune cible de trafic/contacts n'est fixée."
+        },
+        {
+          "text": "Uniquement S, car Pinterest est un moyen de communication et non une action spécifique.",
+          "correct": false,
+          "feedback": "Faux : publier des posts sur Pinterest rend bien l'action plus spécifique ; le blocage majeur porte sur M (non quantifiable)."
+        }
+      ],
+      "explanation": "**Analyse filtre par filtre (tuto Louis) :**\n- **S :** amélioré (publier des posts sur Pinterest).\n- **M :** **NON** — *« régulièrement »* et *« plusieurs »* sont subjectifs $\\rightarrow$ remplacer par *« 5 posts/semaine »* et *« au moins 500 contacts »*.\n- **A & R :** nécessitent de calibrer la cible selon les ressources (500 vs 10 000) et de la relier au but long terme (vivre du blog).",
+      "source": "Construction Objectif Pas à Pas — Louis"
+    },
+    {
+      "id": "qcm-ch1-15",
+      "chapter": "ch1",
+      "difficulty": 3,
+      "tags": [
+        "plan-action",
+        "moyens",
+        "piège"
+      ],
+      "question": "Dans un plan d'action pour intégrer l'authentification 2FA en 2 semaines (95 % d'utilisateurs autonomes), quel duo **Difficulté / Bénéfice** est le plus cohérent avec les attentes du cours ?",
+      "choices": [
+        {
+          "text": "Difficulté : intégrer le 2FA sans casser les fonctions existantes dans un délai court / Bénéfice : sécurité renforcée et compétences en sécurité acquises.",
+          "correct": true,
+          "feedback": "Exact ! On a un vrai obstacle technique/organisationnel d'un côté, et un double gain (produit + compétences personnelles) de l'autre."
+        },
+        {
+          "text": "Difficulté : utiliser Google Authenticator ou Authy / Bénéfice : consacrer 5h par jour au développement et 2h aux tests.",
+          "correct": false,
+          "feedback": "Inversion complète de piliers : Google Authenticator est un Moyen, et consacrer 5h/jour + 2h de tests relève de l'Investissement personnel."
+        },
+        {
+          "text": "Difficulté : 95 % des utilisateurs doivent configurer le 2FA seuls / Bénéfice : disposer de toute l'équipe de développement.",
+          "correct": false,
+          "feedback": "Erreurs de catégories : « 95 % des utilisateurs... » est le Critère de réussite, et l'équipe est un Moyen."
+        },
+        {
+          "text": "Difficulté : manque d'envie de travailler sur la sécurité / Bénéfice : finir le projet sans avoir besoin de rédiger d'instructions.",
+          "correct": false,
+          "feedback": "Faux : le cours souligne au contraire que des instructions UX claires sont une exigence clé de l'intégration 2FA."
+        }
+      ],
+      "explanation": "**Vérification sur le cas 2FA du TD :**\n- **Investissement :** 5h dev + 2h tests/jour, organisation stricte.\n- **Critère de réussite :** 95 % des utilisateurs configurent le 2FA sans assistance.\n- **Moyens :** services existants (Google Authenticator/Authy), équipe, cours précédents.\n- **Difficultés :** délais courts, UX fluide, ne pas casser l'existant.\n- **Bénéfices :** meilleure sécurité + compétences en sécurité.",
+      "source": "TD Objectifs SMART — Cas 2FA"
+    },
+    {
+      "id": "qcm-ch2-01",
+      "chapter": "ch2",
+      "difficulty": 1,
+      "tags": [
+        "stress",
+        "définition",
+        "mythes"
+      ],
+      "question": "Selon le cours *« Démystifier le Stress »*, quelle approche face au stress est la plus juste et la plus saine ?",
+      "choices": [
+        {
+          "text": "Reconnaître le stress comme une fonction adaptative vitale et apprendre à mieux vivre avec lui en le négociant au quotidien.",
+          "correct": true,
+          "feedback": "Exact ! Le stress n'est pas un ennemi à supprimer ; le but est d'apprendre à le négocier quand il devient trop envahissant."
+        },
+        {
+          "text": "Viser une vie totalement sans stress en éliminant systématiquement toute situation nouvelle ou exigeante.",
+          "correct": false,
+          "feedback": "Faux : le cours qualifie une vie sans stress de « mission impossible », car aucun être humain n'y échappe."
+        },
+        {
+          "text": "Considérer toute réaction de stress comme toxique pour la santé et comme un signe de manque de maîtrise personnelle.",
+          "correct": false,
+          "feedback": "Faux : cela cumule les Mythes 2 et 4 ! Le stress aigu est utile et le stress n'est jamais un signe de faiblesse."
+        },
+        {
+          "text": "Ignorer volontairement ses signaux de stress afin de démontrer que l'on ne stresse jamais face aux défis.",
+          "correct": false,
+          "feedback": "Faux : c'est le Mythe 3 (« Moi, je ne stresse pas »), qui méconnaît la nature biologique universelle du stress."
+        }
+      ],
+      "explanation": "**Fondamental du cours :**\n- Le stress n'est **ni bon ni mauvais en soi** : c'est une **fonction adaptative universelle** qui a permis la survie de l'espèce humaine.\n- On ne cherche pas à l'éliminer ni à le « gérer » comme un défaut, mais à **mieux vivre avec lui** et le **négocier**.",
+      "source": "Démystifier le Stress — Section 1"
+    },
+    {
+      "id": "qcm-ch2-02",
+      "chapter": "ch2",
+      "difficulty": 1,
+      "tags": [
+        "stress",
+        "mythes",
+        "sante"
+      ],
+      "question": "Que faut-il répondre à l'affirmation *« Le stress, c'est mauvais pour la santé »* (Mythe 2) ?",
+      "choices": [
+        {
+          "text": "C'est à nuancer : le stress aigu et ponctuel peut sauver la vie, mais le stress chronique et non maîtrisé nuit à la santé.",
+          "correct": true,
+          "feedback": "Exact ! Exemple du cours : éviter un accident de voiture grâce au stress aigu vs effets délétères du stress chronique."
+        },
+        {
+          "text": "C'est totalement vrai : la moindre production d'hormones de stress dégrade immédiatement le système immunitaire.",
+          "correct": false,
+          "feedback": "Faux : un épisode ponctuel aigu est adaptatif et protecteur ; c'est la persistance/chronicité qui pose problème."
+        },
+        {
+          "text": "C'est totalement faux : le stress étant naturel, il ne peut jamais avoir d'effets néfastes même s'il dure des mois.",
+          "correct": false,
+          "feedback": "Faux : le stress chronique et toxique entraîne une charge allostatique dangereuse pour la santé."
+        },
+        {
+          "text": "C'est vrai uniquement pour le stress psychologique, alors que le stress physique est toujours bénéfique.",
+          "correct": false,
+          "feedback": "Faux : la distinction clé du cours porte sur aigu/ponctuel vs chronique/non maîtrisé."
+        }
+      ],
+      "explanation": "**Règle clé (Mythe 2) :**\n- **Stress aigu et ponctuel** $\\rightarrow$ utile, adaptatif, peut sauver la vie (ex. réflexe pour éviter un accident).\n- **Stress chronique et non maîtrisé** $\\rightarrow$ néfaste pour la santé.",
+      "source": "Démystifier le Stress — Mythe 2"
+    },
+    {
+      "id": "qcm-ch2-03",
+      "chapter": "ch2",
+      "difficulty": 1,
+      "tags": [
+        "stress",
+        "evolution"
+      ],
+      "question": "Pourquoi notre cerveau accorde-t-il aujourd'hui encore une attention disproportionnée aux informations négatives ?",
+      "choices": [
+        {
+          "text": "À cause du biais de négativité hérité d'Homo Sapiens : mieux valait surréagir à une fausse alerte que d'ignorer un danger mortel.",
+          "correct": true,
+          "feedback": "Exact ! Les survivants étaient ceux qui déclenchaient une réaction de stress même inutile plutôt que de rater un prédateur."
+        },
+        {
+          "text": "À cause d'un dysfonctionnement récent du cortex frontal lié exclusivement à l'usage intensif des écrans.",
+          "correct": false,
+          "feedback": "Faux : le cours explique ce phénomène par un héritage évolutif millénaire, pas par une anomalie moderne."
+        },
+        {
+          "text": "Parce que le cortisol bloque totalement la mémorisation des événements positifs dès le premier signal de stress.",
+          "correct": false,
+          "feedback": "Faux : le biais de négativité est un mécanisme cognitif évolutif d'attention aux menaces, distinct des effets du cortisol."
+        },
+        {
+          "text": "Parce que le cerveau humain ne réagit qu'aux menaces physiques immédiates et ignore les menaces abstraites.",
+          "correct": false,
+          "feedback": "Exactement l'inverse du cours ! Le cerveau traite de la même manière une menace distante, imaginée ou relative."
+        }
+      ],
+      "explanation": "**Le biais de négativité :**\nChez *Homo Sapiens*, une fausse alerte coûtait peu, tandis qu'ignorer un vrai prédateur était fatal. Ce mécanisme de survie explique pourquoi notre cerveau privilégie encore aujourd'hui les informations négatives.",
+      "source": "Démystifier le Stress — Section 1"
+    },
+    {
+      "id": "qcm-ch2-04",
+      "chapter": "ch2",
+      "difficulty": 1,
+      "tags": [
+        "stress",
+        "CINE"
+      ],
+      "question": "Dans la recette universelle du stress, que représentent les quatre lettres de l'acronyme **CINE** ?",
+      "choices": [
+        {
+          "text": "Contrôle (faible), Imprévisibilité, Nouveauté, Égo menacé.",
+          "correct": true,
+          "feedback": "Exact ! La présence d'un ou plusieurs de ces 4 ingrédients déclenche une réponse de stress significative."
+        },
+        {
+          "text": "Charge mentale, Isolement, Nervosité, Épuisement.",
+          "correct": false,
+          "feedback": "Faux : ce sont plutôt des symptômes ou conséquences, pas les 4 ingrédients déclencheurs de la recette CINE."
+        },
+        {
+          "text": "Conflit, Incertitude, Négativité, Échec.",
+          "correct": false,
+          "feedback": "Piège lexical : retenez bien Contrôle (faible), Imprévisibilité, Nouveauté et Égo menacé."
+        },
+        {
+          "text": "Cortisol, Immunité, Neurotransmetteurs, Énergie.",
+          "correct": false,
+          "feedback": "Faux : cela renvoie à la mécanique physiologique, pas aux caractéristiques situationnelles CINE."
+        }
+      ],
+      "explanation": "**Acronyme CINE à savoir par cœur :**\n- **C** : **C**ontrôle faible\n- **I** : **I**mprévisibilité\n- **N** : **N**ouveauté\n- **É** : **É**go menacé",
+      "source": "Démystifier le Stress — Section 2"
+    },
+    {
+      "id": "qcm-ch2-05",
+      "chapter": "ch2",
+      "difficulty": 1,
+      "tags": [
+        "stress",
+        "McEwen"
+      ],
+      "question": "Quelles sont les **trois saveurs du stress** distinguées par le Dr Bruce S. McEwen ?",
+      "choices": [
+        {
+          "text": "Stress Positif, Stress Tolérable et Stress Toxique.",
+          "correct": true,
+          "feedback": "Exact ! Elles se distinguent par leur intensité, leur durée et la présence ou non de soutien social."
+        },
+        {
+          "text": "Stress Aigu, Stress Passif et Stress Chronique.",
+          "correct": false,
+          "feedback": "Faux : le cours distingue aigu vs chronique au Mythe 2, mais la typologie de McEwen est Positif / Tolérable / Toxique."
+        },
+        {
+          "text": "Stress Individuel, Stress Collectif et Stress Professionnel.",
+          "correct": false,
+          "feedback": "Faux : ce sont des contextes de propagation, pas les 3 saveurs de McEwen."
+        },
+        {
+          "text": "Stress Physique, Stress Cognitif et Stress Émotionnel.",
+          "correct": false,
+          "feedback": "Confusion : ce sont 3 des 4 catégories de signaux du stress (avec les signaux comportementaux)."
+        }
+      ],
+      "explanation": "**Typologie de Bruce S. McEwen :**\n1. **Stress Positif** : bref, faible intensité, défi stimulant.\n2. **Stress Tolérable** : plus intense, courte durée + **soutien social** $\\rightarrow$ augmente la résilience.\n3. **Stress Toxique** : fréquent, intense, prolongé, **sans soutien** $\\rightarrow$ charge allostatique.",
+      "source": "Démystifier le Stress — Section 3"
+    },
+    {
+      "id": "qcm-ch2-06",
+      "chapter": "ch2",
+      "difficulty": 1,
+      "tags": [
+        "stress",
+        "coherence-cardiaque"
+      ],
+      "question": "Quel est le rythme respiratoire exact de la **cohérence cardiaque** présenté dans le cours ?",
+      "choices": [
+        {
+          "text": "5 secondes à l'inspiration et 5 secondes à l'expiration, soit 6 respirations par minute.",
+          "correct": true,
+          "feedback": "Exact ! Le cours cite aussi l'application mobile gratuite RespiRelax+ pour guider cette cadence."
+        },
+        {
+          "text": "4 secondes à l'inspiration, 7 secondes de blocage et 8 secondes à l'expiration.",
+          "correct": false,
+          "feedback": "Piège : la technique 4-7-8 existe ailleurs, mais ce n'est PAS la cohérence cardiaque enseignée dans ce cours (5s / 5s = 6/min)."
+        },
+        {
+          "text": "3 secondes à l'inspiration et 3 secondes à l'expiration, soit 10 respirations par minute.",
+          "correct": false,
+          "feedback": "Faux : 10 cycles/min est trop rapide ; la cohérence cardiaque vise 6 respirations par minute (5s + 5s = 10s par cycle)."
+        },
+        {
+          "text": "10 secondes à l'inspiration et 10 secondes à l'expiration, soit 3 respirations par minute.",
+          "correct": false,
+          "feedback": "Faux : le rythme enseigné est 5 secondes / 5 secondes (6 respirations par minute)."
+        }
+      ],
+      "explanation": "**Calcul simple pour ne jamais oublier :**\n- 1 cycle = $5\\text{ s (inspiration)} + 5\\text{ s (expiration)} = 10\\text{ s}$.\n- En 60 secondes : $60 / 10 = 6$ respirations par minute.\n- Application gratuite mentionnée : **RespiRelax+**.",
+      "source": "Démystifier le Stress — Stratégie 2"
+    },
+    {
+      "id": "qcm-ch2-07",
+      "chapter": "ch2",
+      "difficulty": 2,
+      "tags": [
+        "stress",
+        "CINE",
+        "etudiants"
+      ],
+      "question": "Selon le cours, quelle est la **première source de stress récurrente chez les étudiants** et à quel ingrédient de CINE renvoie-t-elle ?",
+      "choices": [
+        {
+          "text": "L'organisation du temps, qui illustre la difficulté à maintenir un sentiment de Contrôle (C).",
+          "correct": true,
+          "feedback": "Exact ! L'organisation du temps est explicitement citée comme 1re source récurrente de stress étudiant (facteur Contrôle)."
+        },
+        {
+          "text": "Les présentations orales en public, qui illustrent exclusivement le facteur Nouveauté (N).",
+          "correct": false,
+          "feedback": "Double erreur : la 1re source récurrente est l'organisation du temps, et une présentation orale menace surtout l'Égo (É)."
+        },
+        {
+          "text": "Les pannes informatiques de dernière minute, qui illustrent le facteur Imprévisibilité (I).",
+          "correct": false,
+          "feedback": "Faux : un incident soudain relève bien de l'Imprévisibilité, mais la 1re source récurrente chez les étudiants citée dans le cours est l'organisation du temps."
+        },
+        {
+          "text": "La peur d'être jugé lors des examens, qui illustre le facteur Égo menacé (É).",
+          "correct": false,
+          "feedback": "Attention : l'examen menace bien l'Égo (É), mais le cours identifie précisément l'organisation du temps comme la 1re source récurrente chez les étudiants."
+        }
+      ],
+      "explanation": "**Correspondances CINE citées dans le cours :**\n- **Contrôle (C)** : **organisation du temps** (*1re source de stress récurrente chez les étudiants*).\n- **Égo menacé (É)** : présentation orale, examen important, critiques ou jugement externe.\n- **Nouveauté (N)** : adaptation constante à de nouvelles technologies au travail.",
+      "source": "Démystifier le Stress — Section 2"
+    },
+    {
+      "id": "qcm-ch2-08",
+      "chapter": "ch2",
+      "difficulty": 2,
+      "tags": [
+        "stress",
+        "signaux"
+      ],
+      "question": "Un étudiant en période d'examens constate qu'il a des **trous de mémoire**, du mal à prendre des décisions et un manque de concentration. À quelle catégorie appartiennent ces signaux ?",
+      "choices": [
+        {
+          "text": "Signaux cognitifs (liés à l'attention, la mémoire et la décision).",
+          "correct": true,
+          "feedback": "Exact ! Concentration, prise de décision et mémoire relèvent des fonctions cognitives."
+        },
+        {
+          "text": "Signaux émotionnels (liés à l'humeur, l'irritabilité et le moral).",
+          "correct": false,
+          "feedback": "Faux : les signaux émotionnels sont l'irritabilité/impatience, le fait de se sentir dépassé et la baisse de moral importante."
+        },
+        {
+          "text": "Signaux comportementaux (liés aux habitudes, à l'isolement ou la fuite).",
+          "correct": false,
+          "feedback": "Faux : les signaux comportementaux sont la hausse de consommation d'alcool, l'isolement social et les comportements de fuite."
+        },
+        {
+          "text": "Signaux physiques (liés aux douleurs, tensions musculaires et sueurs).",
+          "correct": false,
+          "feedback": "Faux : les signaux physiques sont la transpiration abondante, les maux de tête/estomac, les épaules tendues et le mal de dos."
+        }
+      ],
+      "explanation": "**Les 4 familles de signaux du stress :**\n- **Physiques** : transpiration, maux de tête/estomac, épaules tendues, mal de dos.\n- **Cognitifs** : manque de concentration, décision difficile, trous de mémoire.\n- **Émotionnels** : irritabilité/impatience, se sentir dépassé, baisse de moral.\n- **Comportementaux** : alcool, isolement social, comportements de fuite.",
+      "source": "Démystifier le Stress — Section 3"
+    },
+    {
+      "id": "qcm-ch2-09",
+      "chapter": "ch2",
+      "difficulty": 2,
+      "tags": [
+        "stress",
+        "cortisol"
+      ],
+      "question": "Lorsque le stress persiste (phase de résistance), quels sont les **trois effets principaux du cortisol** cités dans le cours ?",
+      "choices": [
+        {
+          "text": "Augmenter le métabolisme, élever le taux de sucre dans le sang et désactiver partiellement les défenses immunitaires.",
+          "correct": true,
+          "feedback": "Exact ! C'est cette baisse partielle de l'immunité qui explique qu'on soit plus vulnérable après un gros épisode de stress."
+        },
+        {
+          "text": "Ralentir le métabolisme, faire chuter le taux de sucre dans le sang et stimuler les défenses immunitaires.",
+          "correct": false,
+          "feedback": "Exactement l'opposé sur les trois points : le corps mobilise de l'énergie (métabolisme ↑, sucre ↑) au détriment de l'immunité (↓)."
+        },
+        {
+          "text": "Bloquer la transpiration, améliorer la mémoire à court terme et renforcer les défenses immunitaires.",
+          "correct": false,
+          "feedback": "Faux : le stress provoque plutôt transpiration et trous de mémoire, et le cortisol désactive partiellement l'immunité."
+        },
+        {
+          "text": "Augmenter le métabolisme, réduire la tension artérielle et déclencher immédiatement le sommeil réparateur.",
+          "correct": false,
+          "feedback": "Faux : le cortisol mobilise l'organisme pour résister à la menace (métabolisme ↑, glycémie ↑, immunité partiellement désactivée)."
+        }
+      ],
+      "explanation": "**Mécanique du cortisol (phase de résistance) :**\n1. **Augmente le métabolisme**.\n2. **Élève le taux de sucre dans le sang** pour fournir de l'énergie.\n3. **Désactive partiellement les défenses immunitaires** $\\rightarrow$ explique pourquoi l'on est plus faible / vulnérable après un gros pic de stress.",
+      "source": "Démystifier le Stress — Section 3"
+    },
+    {
+      "id": "qcm-ch2-10",
+      "chapter": "ch2",
+      "difficulty": 2,
+      "tags": [
+        "stress",
+        "McEwen",
+        "toxique"
+      ],
+      "question": "Qu'est-ce qui différencie fondamentalement un **stress tolérable** d'un **stress toxique** chez Bruce S. McEwen ?",
+      "choices": [
+        {
+          "text": "Le tolérable est bref et soutenu socialement (résilience), alors que le toxique est prolongé et sans soutien (charge allostatique).",
+          "correct": true,
+          "feedback": "Exact ! Durée/fréquence et présence de soutien social sont les deux pivots qui séparent adaptation résiliente et usure (charge allostatique)."
+        },
+        {
+          "text": "Le tolérable reste toujours de très faible intensité, alors que le toxique résulte d'un unique événement bref mais très intense.",
+          "correct": false,
+          "feedback": "Faux : le stress de faible intensité est le stress Positif ; le stress Tolérable peut être très intense (ex. catastrophe naturelle) mais bref et soutenu."
+        },
+        {
+          "text": "Le tolérable ne déclenche aucune sécrétion hormonale particulière, alors que le toxique active le biais de négativité cérébral.",
+          "correct": false,
+          "feedback": "Faux : toute réponse de stress mobilise des hormones ; la différence repose sur l'activation prolongée sans soutien."
+        },
+        {
+          "text": "Le tolérable concerne uniquement les études et les examens, alors que le toxique ne survient qu'en entreprise sous pression.",
+          "correct": false,
+          "feedback": "Faux : les 3 saveurs s'appliquent à tout être humain, indépendamment du contexte étudiant ou professionnel."
+        }
+      ],
+      "explanation": "**Comparatif McEwen :**\n- **Tolérable** : intense, **courte période**, atténué par le **soutien social** $\\rightarrow$ développe la résilience (*« ce qui ne nous tue pas nous rend plus forts »*).\n- **Toxique** : **fréquent, intense, prolongé**, **absence de soutien** $\\rightarrow$ **charge allostatique** (usure du corps et du cerveau).",
+      "source": "Démystifier le Stress — Section 3"
+    },
+    {
+      "id": "qcm-ch2-11",
+      "chapter": "ch2",
+      "difficulty": 2,
+      "tags": [
+        "stress",
+        "resilience",
+        "piège"
+      ],
+      "question": "Selon la Stratégie 1 du cours (*Agir sur la situation*), quel est **l'inverse du stress** et comment se définit-il concrètement ?",
+      "choices": [
+        {
+          "text": "La résilience, définie comme la capacité de préparer un plan B, un plan C, un plan D face à une situation.",
+          "correct": true,
+          "feedback": "Exact ! Préparer des alternatives redonne du contrôle au cerveau et baisse les hormones de stress, même sans les utiliser."
+        },
+        {
+          "text": "La relaxation, définie comme la capacité à supprimer toute tension musculaire avant chaque examen.",
+          "correct": false,
+          "feedback": "Piège explicite du cours ! Le texte précise mot pour mot : « L'inverse du stress n'est pas la relaxation, mais la résilience. »"
+        },
+        {
+          "text": "L'optimisme, défini comme le fait de se convaincre que le pire scénario ne peut jamais arriver.",
+          "correct": false,
+          "feedback": "Faux : relativiser relève de la Stratégie 3 (pensées), mais l'inverse du stress dans la Stratégie 1 est la résilience (plans de rechange)."
+        },
+        {
+          "text": "L'évitement, défini comme le fait de contourner systématiquement les situations nouvelles ou imprévisibles.",
+          "correct": false,
+          "feedback": "Faux : éviter le stress ne le résout pas et renvoie même aux comportements de fuite (signal comportemental de stress)."
+        }
+      ],
+      "explanation": "**Phrase clé à retenir mot pour mot :**\n*« L'inverse du stress n'est pas la relaxation, mais la résilience. La résilience se définit comme la capacité d'avoir un plan B, un plan C, un plan D, etc. »*\n\n- Effet neurologique : préparer des plans de rechange prouve au cerveau que la menace n'est plus absolue, augmente le **Contrôle** et diminue les hormones de stress, **même si ces plans ne servent jamais**.",
+      "source": "Démystifier le Stress — Stratégie 1"
+    },
+    {
+      "id": "qcm-ch2-12",
+      "chapter": "ch2",
+      "difficulty": 2,
+      "tags": [
+        "stress",
+        "pleine-conscience"
+      ],
+      "question": "Parmi les bénéfices suivants, lesquels correspondent exactement aux **3 bénéfices validés scientifiquement** de la méditation de pleine conscience cités dans le cours ?",
+      "choices": [
+        {
+          "text": "Réduction de l'anxiété et du stress, meilleure régulation des émotions, amplification des capacités de concentration.",
+          "correct": true,
+          "feedback": "Exact ! Centrer son attention sur le moment présent coupe les ruminations et produit ces 3 bénéfices validés."
+        },
+        {
+          "text": "Suppression définitive du cortisol, augmentation du rythme cardiaque et amélioration de la force musculaire.",
+          "correct": false,
+          "feedback": "Faux : la pleine conscience ne supprime pas le cortisol (hormone vitale) et vise le calme mental, pas la force physique."
+        },
+        {
+          "text": "Disparition totale du biais de négativité, gain de 2 heures de sommeil et mémorisation instantanée.",
+          "correct": false,
+          "feedback": "Faux : aucun de ces trois effets irréalistes n'est cité dans le cours."
+        },
+        {
+          "text": "Réduction de l'imprévisibilité, contrôle absolu sur l'équipe et suppression de la charge allostatique en 5 minutes.",
+          "correct": false,
+          "feedback": "Faux : la pleine conscience agit sur l'attention au présent, les émotions et le stress, pas sur l'imprévisibilité externe."
+        }
+      ],
+      "explanation": "**Méditation de pleine conscience :**\n- **Objectif :** centrer son attention sur le **moment présent** pour sortir des pensées anxieuses et **ruminations**.\n- **3 bénéfices validés :**\n  1. Réduction de l'anxiété et du stress.\n  2. Meilleure régulation des émotions.\n  3. Amplification des capacités de concentration.",
+      "source": "Démystifier le Stress — Stratégie 2"
+    },
+    {
+      "id": "qcm-ch2-13",
+      "chapter": "ch2",
+      "difficulty": 2,
+      "tags": [
+        "stress",
+        "musique",
+        "CINE"
+      ],
+      "question": "Pourquoi la **musique relaxante** au tempo lent et stable est-elle plus efficace lorsqu'elle est **choisie plutôt que subie** ?",
+      "choices": [
+        {
+          "text": "Parce que choisir sa propre musique renforce le sentiment de Contrôle, ce qui amplifie l'effet relaxant.",
+          "correct": true,
+          "feedback": "Exact ! Lien direct avec le C de CINE : reprendre du contrôle potentialise la dissipation des hormones de stress."
+        },
+        {
+          "text": "Parce qu'une musique choisie active la sécrétion de cortisol pour brûler plus vite le sucre sanguin.",
+          "correct": false,
+          "feedback": "Faux : la musique relaxante vise au contraire à accélérer la dissipation des hormones de stress."
+        },
+        {
+          "text": "Parce que seule une musique connue permet d'atteindre exactement 6 respirations par minute.",
+          "correct": false,
+          "feedback": "Confusion : 6 respirations/min correspond à la cohérence cardiaque, pas à la musique relaxante."
+        },
+        {
+          "text": "Parce qu'une musique subie déclenche systématiquement une distorsion cognitive de type divination.",
+          "correct": false,
+          "feedback": "Faux : le cours lie directement le choix de la musique au renforcement du sentiment de Contrôle."
+        }
+      ],
+      "explanation": "**Double mécanisme de la musique relaxante :**\n1. **Tempo lent et stable** $\\rightarrow$ augmente la vitesse à laquelle les hormones de stress se dissipent dans le corps.\n2. **Musique choisie vs subie** $\\rightarrow$ renforce le sentiment de **Contrôle** (antidote direct au C de CINE).",
+      "source": "Démystifier le Stress — Stratégie 2"
+    },
+    {
+      "id": "qcm-ch2-14",
+      "chapter": "ch2",
+      "difficulty": 2,
+      "tags": [
+        "stress",
+        "sport"
+      ],
+      "question": "Quel est l'objectif physiologique principal de l'**activité physique** (marche, yoga, Tai-chi…) dans la négociation du stress ?",
+      "choices": [
+        {
+          "text": "Dépenser l'énergie mobilisée par la réponse de stress, qui sinon reste emmagasinée dans le corps.",
+          "correct": true,
+          "feedback": "Exact ! Le stress mobilise de l'énergie (métabolisme et sucre en hausse) ; bouger permet de l'évacuer sainement."
+        },
+        {
+          "text": "Épuiser totalement le corps pour empêcher le cerveau de détecter le moindre ingrédient CINE.",
+          "correct": false,
+          "feedback": "Faux : même une marche ou une activité calme (yoga, Tai-chi) suffit ; il ne s'agit pas de s'épuiser."
+        },
+        {
+          "text": "Remplacer définitivement toutes les autres techniques grâce à une efficacité universelle prouvée sur chacun.",
+          "correct": false,
+          "feedback": "Piège ! Le cours précise que les résultats varient selon les personnes et que ces techniques ne sont PAS universelles."
+        },
+        {
+          "text": "Bloquer la respiration abdominale afin d'augmenter la vigilance en situation d'examen.",
+          "correct": false,
+          "feedback": "Faux : yoga et Tai-chi combinent justement mouvements, respiration et concentration."
+        }
+      ],
+      "explanation": "**Activité physique & stress :**\n- La réponse de stress prépare le corps à l'action en mobilisant de l'énergie.\n- L'exercice (même marcher, yoga, Tai-chi) **dépense cette énergie emmagasinée**.\n- **Nuance importante :** aucune technique n'est miraculeuse ni universelle ; les résultats varient d'une personne à l'autre.",
+      "source": "Démystifier le Stress — Stratégie 2"
+    },
+    {
+      "id": "qcm-ch2-15",
+      "chapter": "ch2",
+      "difficulty": 3,
+      "tags": [
+        "stress",
+        "cerveau",
+        "piège"
+      ],
+      "question": "Un étudiant ressent une montée d'anxiété et une accélération cardiaque simplement en lisant une actualité internationale inquiétante sur son téléphone. Comment le cours explique-t-il ce phénomène ?",
+      "choices": [
+        {
+          "text": "Le cerveau ne distingue pas finement une menace distante ou relative d'une menace imminente et déclenche malgré tout des hormones de stress.",
+          "correct": true,
+          "feedback": "Exact ! C'est l'exemple même de la Section 3 : lire une mauvaise nouvelle dans les médias suffit à activer la cascade hormonale."
+        },
+        {
+          "text": "C'est une réaction anormale qui prouve que l'étudiant souffre déjà de stress toxique et de charge allostatique.",
+          "correct": false,
+          "feedback": "Faux : c'est un fonctionnement normal de notre cerveau biologique face aux menaces perçues, pas forcément un stress toxique."
+        },
+        {
+          "text": "C'est uniquement dû à une menace pour son Égo (É), car l'actualité remet en cause ses compétences techniques.",
+          "correct": false,
+          "feedback": "Faux : une actualité internationale ne menace pas directement ses compétences ; le mécanisme central illustré est l'indifférence du cerveau à la distance/nature de la menace."
+        },
+        {
+          "text": "C'est impossible sur le plan physiologique : seule une menace physique réelle et imminente libère des hormones de stress.",
+          "correct": false,
+          "feedback": "Exactement le contraire du cours : réelle ou imaginée, imminente ou distante, le cerveau traite la menace de la même façon."
+        }
+      ],
+      "explanation": "**Mécanique du cerveau (Section 3) :**\nNotre cerveau ne fait pas de distinction fine entre une menace **imminente/distante**, **réelle/imaginée**, **absolue/relative**.\n- Lire une mauvaise nouvelle dans les médias suffit donc à déclencher la production d'hormones de stress, bien que notre vie ne soit pas en danger immédiat.",
+      "source": "Démystifier le Stress — Section 3"
+    },
+    {
+      "id": "qcm-ch2-16",
+      "chapter": "ch2",
+      "difficulty": 3,
+      "tags": [
+        "stress",
+        "distorsions"
+      ],
+      "question": "Après avoir raté une seule question sur cinq en TD, un étudiant pense : *« Je suis nul, j'ai tout raté, je vais forcément échouer au partiel demain. »* Quelles **distorsions cognitives** cumule-t-il ?",
+      "choices": [
+        {
+          "text": "Le principe du tout ou rien (« j'ai tout raté ») et la divination (« je vais forcément échouer demain »).",
+          "correct": true,
+          "feedback": "Exact ! Ignorer les 4 questions réussies = tout ou rien ; affirmer un futur échec sans preuve = divination."
+        },
+        {
+          "text": "Uniquement le biais de négativité, car les distorsions cognitives ne concernent pas les études.",
+          "correct": false,
+          "feedback": "Faux : les 3 distorsions cognitives de la Stratégie 3 s'appliquent directement aux pensées stressantes du quotidien étudiant."
+        },
+        {
+          "text": "La cohérence cognitive et la charge allostatique.",
+          "correct": false,
+          "feedback": "Faux : ces termes ne désignent pas des distorsions cognitives (catastrophisme, tout ou rien, divination)."
+        },
+        {
+          "text": "Uniquement le catastrophisme, car il n'émet aucune prédiction sur l'examen de demain.",
+          "correct": false,
+          "feedback": "Incomplet/inexact : « je vais forcément échouer demain » est une prédiction tenue pour acquise (divination), et « j'ai tout raté » malgré 4/5 réussites est typique du tout ou rien."
+        }
+      ],
+      "explanation": "**Diagnostic des 3 distorsions cognitives :**\n- **Tout ou rien** : voir un échec total malgré 4 questions réussies $\\rightarrow$ *chercher les nuances*.\n- **Divination** : prédire avec certitude l'échec de demain sans preuve $\\rightarrow$ *demander les preuves concrètes et tester son hypothèse*.\n- **Catastrophisme** : imaginer le pire scénario absolu $\\rightarrow$ *évaluer sa probabilité réelle et les scénarios plus probables*.",
+      "source": "Démystifier le Stress — Stratégie 3"
+    },
+    {
+      "id": "qcm-ch2-17",
+      "chapter": "ch2",
+      "difficulty": 3,
+      "tags": [
+        "stress",
+        "distorsions",
+        "methode"
+      ],
+      "question": "Un étudiant se dit avant sa soutenance : *« Si j'oublie une phrase, le jury va me mettre zéro, je vais redoubler et ruiner ma carrière. »* Quelle question du cours cible le mieux cette distorsion ?",
+      "choices": [
+        {
+          "text": "« Quelle est la probabilité réelle de ce pire scénario, et quels scénarios sont plus nuancés et probables ? » (Catastrophisme)",
+          "correct": true,
+          "feedback": "Exact ! Enchaîner un petit accroc vers la ruine totale est l'archétype du catastrophisme."
+        },
+        {
+          "text": "« Quels éléments positifs ont déjà bien fonctionné dans cette soutenance et lesquels sont améliorables ? » (Tout ou rien)",
+          "correct": false,
+          "feedback": "Hors cible : la soutenance n'a pas encore eu lieu ; ici l'étudiant amplifie vers le pire scénario catastrophe."
+        },
+        {
+          "text": "« Comment supprimer définitivement toute pensée anxieuse et tout stress avant d'entrer dans la salle ? » (Évitement)",
+          "correct": false,
+          "feedback": "Faux : on ne supprime pas le stress par décret ; on nuance la pensée catastrophiste par les probabilités réalistes."
+        },
+        {
+          "text": "« Combien de secondes dois-je bloquer ma respiration entre chaque phrase pour annuler le cortisol ? » (Respiration)",
+          "correct": false,
+          "feedback": "Faux : cela ne répond pas à la distorsion cognitive (et la cohérence cardiaque ne demande pas de bloquer sa respiration)."
+        }
+      ],
+      "explanation": "**Tableau des 3 distorsions (Stratégie 3) :**\n1. **Catastrophisme** $\\rightarrow$ *Quelle est la probabilité réelle de ce pire scénario ? Quels scénarios sont plus nuancés et probables ?*\n2. **Tout ou rien** $\\rightarrow$ *Chercher les nuances (ce qui a marché vs ce qui est améliorable)*.\n3. **Divination** $\\rightarrow$ *Sur quelles preuves concrètes repose ma prédiction ? Et si je testais mon hypothèse ?*",
+      "source": "Démystifier le Stress — Stratégie 3"
+    },
+    {
+      "id": "qcm-ch2-18",
+      "chapter": "ch2",
+      "difficulty": 3,
+      "tags": [
+        "stress",
+        "collectif",
+        "synthese"
+      ],
+      "question": "Lors d'un rush en groupe, la panique gagne toute l'équipe et un membre veut imposer à tous une séance de yoga en affirmant que c'est la seule méthode qui fonctionne. Quelle analyse est la plus fidèle au cours ?",
+      "choices": [
+        {
+          "text": "Le stress se propage effectivement dans un groupe, mais il n'existe pas de technique miracle universelle : chacun doit bâtir sa boîte à outils (ex. CINE + plans B + calme adapté).",
+          "correct": true,
+          "feedback": "Exact ! Double point du cours : contagion collective du stress + personnalisation indispensable des outils (résultats variables du yoga)."
+        },
+        {
+          "text": "Le stress est strictement individuel et ne peut pas se propager en équipe, mais le yoga est universellement prouvé efficace sur 100 % des gens.",
+          "correct": false,
+          "feedback": "Double erreur ! Le cours dit exactement l'inverse sur les deux points : le stress se propage en groupe et le yoga n'est pas universel."
+        },
+        {
+          "text": "Pour stopper la panique collective, il faut annuler toute activité agréable prévue dans l'agenda afin de rester 100 % focalisé sur le problème.",
+          "correct": false,
+          "feedback": "Piège ! Le cours recommande justement de planifier des activités agréables dans son agenda car le stress nous pousse à les négliger."
+        },
+        {
+          "text": "Imposer une musique relaxante choisie par le chef de projet à toute l'équipe est la meilleure façon d'augmenter leur sentiment de contrôle.",
+          "correct": false,
+          "feedback": "Piège subtil : une musique imposée par quelqu'un d'autre est *subie*, pas *choisie*, ce qui réduit son effet sur le sentiment de contrôle."
+        }
+      ],
+      "explanation": "**Synthèse de 3 nuances QCM clés :**\n1. **Contagion collective :** le stress se propage au sein d'un groupe.\n2. **Pas de recette miracle unique :** ce qui marche pour son voisin ne marche pas forcément pour soi (y compris yoga/Tai-chi aux résultats variables).\n3. **Contrôle & soin de soi :** choisir sa propre musique et planifier des activités agréables protègent contre l'épuisement.",
+      "source": "Démystifier le Stress — Sections 2 & 4"
+    },
+    {
+      "id": "qcm-ch3-01",
+      "chapter": "ch3",
+      "difficulty": 1,
+      "tags": [
+        "feedback",
+        "définition"
+      ],
+      "question": "Quel est le but premier d'un **Feedback** selon le support de cours ?",
+      "choices": [
+        {
+          "text": "Partager des observations sur un comportement, une action ou une situation pour aider à comprendre son effet et à progresser.",
+          "correct": true,
+          "feedback": "Exact ! Le feedback peut être positif (renforcer) ou correctif (améliorer), toujours dans une visée de progression."
+        },
+        {
+          "text": "Évaluer la personnalité d'un équipier afin de décider s'il est responsable d'un incident sur le projet.",
+          "correct": false,
+          "feedback": "Faux : un feedback ne juge jamais la personne et ne cherche pas de coupable."
+        },
+        {
+          "text": "Remplacer totalement les réunions de RETEX en se concentrant uniquement sur la chronologie technique d'un bug.",
+          "correct": false,
+          "feedback": "Faux : RETEX et Feedback sont complémentaires ; le RETEX analyse l'expérience collective tandis que le feedback porte sur un comportement ou une interaction."
+        },
+        {
+          "text": "Énumérer tous les reproches accumulés depuis le début du semestre en une seule fois lors de la soutenance finale.",
+          "correct": false,
+          "feedback": "Faux : un feedback se donne au bon moment (souvent proche des faits), sur une situation précise et sans accumulation de non-dits."
+        }
+      ],
+      "explanation": "**Définition officielle :**\n*« Un FEEDBACK est un retour sur un comportement, une action ou une situation, destiné à aider une personne ou une équipe à comprendre l'effet de ce qu'elle fait et à progresser. »*",
+      "source": "Retex et Feedback — Définition Feedback"
+    },
+    {
+      "id": "qcm-ch3-02",
+      "chapter": "ch3",
+      "difficulty": 1,
+      "tags": [
+        "feedback",
+        "retex"
+      ],
+      "question": "Lors d'une fin de sprint, une équipe organise un **RETEX** au cours duquel deux membres échangent un **Feedback**. Comment ces deux démarches s'articulent-elles ?",
+      "choices": [
+        {
+          "text": "Elles sont complémentaires : le RETEX analyse l'expérience collective pour capitaliser/changer, et le Feedback aide à en parler et progresser ensemble.",
+          "correct": true,
+          "feedback": "Exact ! Le RETEX porte sur l'expérience collective, le Feedback sur une personne, une interaction ou le fonctionnement de l'équipe."
+        },
+        {
+          "text": "Elles sont identiques : le Feedback est simplement le nom anglais du RETEX dans les méthodes agiles.",
+          "correct": false,
+          "feedback": "Faux : le nom proche du RETEX en agile est la *Sprint Retrospective* ou l'*After Action Review (AAR)*, pas le Feedback."
+        },
+        {
+          "text": "Elles sont incompatibles : on ne doit jamais donner de Feedback personnel pendant ou après un RETEX.",
+          "correct": false,
+          "feedback": "Faux : le cours souligne explicitement leur complémentarité (et le contexte de l'évaluation du 14/12 peut même prendre la forme d'un RETEX)."
+        },
+        {
+          "text": "Le RETEX sert à attribuer des notes individuelles tandis que le Feedback sert uniquement à féliciter le manager.",
+          "correct": false,
+          "feedback": "Double erreur : un RETEX n'est jamais une évaluation individuelle, et un feedback s'échange entre pairs, managers et collaborateurs."
+        }
+      ],
+      "explanation": "**Complémentarité RETEX / Feedback :**\n- **RETEX** : expérience collective $\\rightarrow$ identifier ce qui doit changer et capitaliser sur les bonnes pratiques (sans chercher de coupable).\n- **Feedback** : comportement / interaction $\\rightarrow$ aider à en parler, comprendre l'impact et progresser ensemble.",
+      "source": "Retex et Feedback — Pourquoi faire un RETEX et un Feedback"
+    },
+    {
+      "id": "qcm-ch3-03",
+      "chapter": "ch3",
+      "difficulty": 1,
+      "tags": [
+        "feedback",
+        "deroule"
+      ],
+      "question": "Dans le **déroulé type en 6 étapes** d'un Feedback, que fait-on juste après avoir préparé les faits et choisi le bon moment/lieu ?",
+      "choices": [
+        {
+          "text": "Poser le cadre : annoncer son intention et vérifier que la personne est disponible pour écouter.",
+          "correct": true,
+          "feedback": "Exact ! Sans cadre posé ni disponibilité vérifiée, l'interlocuteur risque de se fermer dès la première phrase."
+        },
+        {
+          "text": "Convenir immédiatement d'une sanction ou d'un plan d'amélioration avant même d'exposer les faits.",
+          "correct": false,
+          "feedback": "Faux : convenir des suites est la 6e et dernière étape, après les faits, l'impact et l'échange."
+        },
+        {
+          "text": "Exprimer directement son agacement émotionnel avant de rappeler le contexte de la situation.",
+          "correct": false,
+          "feedback": "Faux : on pose d'abord le cadre (2), puis on décrit les faits objectifs (3), puis seulement l'impact (4)."
+        },
+        {
+          "text": "Demander aux autres membres de l'équipe de confirmer publiquement le comportement observé.",
+          "correct": false,
+          "feedback": "Faux : cela transformerait le feedback en procès public !"
+        }
+      ],
+      "explanation": "**Les 6 étapes dans l'ordre exact :**\n1. **Préparer** (bon moment/lieu, faits)\n2. **Poser le cadre** (intention + disponibilité)\n3. **Décrire les faits** (sans interprétation)\n4. **Exprimer l'impact**\n5. **Écouter et échanger** (laisser réagir, reformuler)\n6. **Convenir des suites** (+ point de vérification)",
+      "source": "Retex et Feedback — Déroulé type"
+    },
+    {
+      "id": "qcm-ch3-04",
+      "chapter": "ch3",
+      "difficulty": 1,
+      "tags": [
+        "feedback",
+        "principes"
+      ],
+      "question": "Laquelle de ces phrases enfreint **le plus directement** les principes fondamentaux d'un Feedback ?",
+      "choices": [
+        {
+          "text": "« Tu es vraiment désorganisé, tu arrives toujours en retard parce que tu te fiches du projet. »",
+          "correct": true,
+          "feedback": "Exact ! Elle cumule 3 fautes éliminatoires : jugement de la personne (« désorganisé »), généralisation (« toujours ») et procès d'intention (« tu te fiches »)."
+        },
+        {
+          "text": "« Lors de nos réunions de lundi et mercredi, tu es arrivé 15 minutes après le début, ce qui a retardé la répartition des tâches. »",
+          "correct": false,
+          "feedback": "Au contraire : cette formulation est factuelle, datée et précise l'impact concret."
+        },
+        {
+          "text": "« Quand la Pull Request a été mergée sans tests hier, je me suis senti stressé à l'idée de casser la démo. »",
+          "correct": false,
+          "feedback": "Au contraire : fait précis + ressenti exprimé au « je », c'est très propre."
+        },
+        {
+          "text": "« Lors de la démo de vendredi, ta présentation claire du schéma réseau a permis au jury de comprendre l'architecture du premier coup. »",
+          "correct": false,
+          "feedback": "Au contraire : c'est un excellent feedback positif basé sur des faits et leur impact."
+        }
+      ],
+      "explanation": "**Les 3 pièges concentrés dans la mauvaise phrase :**\n1. **Juger la personne** (*« tu es désorganisé »*).\n2. **Généraliser** (*« toujours »*).\n3. **Prêter des intentions** (*« tu te fiches du projet »*).\n\nUn bon feedback décrit uniquement des **faits observables comme une caméra** et leur **impact réel**.",
+      "source": "Retex et Feedback — Principes fondamentaux"
+    },
+    {
+      "id": "qcm-ch3-05",
+      "chapter": "ch3",
+      "difficulty": 1,
+      "tags": [
+        "feedback",
+        "SBI",
+        "COIN"
+      ],
+      "question": "Dans la méthode **COIN** (*Context, Observation, Impact, Next steps*), qu'apporte la lettre **N** par rapport à la méthode **SBI** ?",
+      "choices": [
+        {
+          "text": "Elle ouvre explicitement la discussion vers une solution, une action corrective ou une bonne pratique pour l'avenir.",
+          "correct": true,
+          "feedback": "Exact ! SBI s'arrête à l'impact, tandis que COIN structure aussi la suite concrète (Next steps)."
+        },
+        {
+          "text": "Elle consiste à noter numériquement la performance de l'interlocuteur sur une échelle de 1 à 5.",
+          "correct": false,
+          "feedback": "Faux : N signifie *Next steps* (prochaines étapes), jamais une notation chiffrée."
+        },
+        {
+          "text": "Elle impose de neutraliser toute expression de ressenti personnel pendant l'entretien.",
+          "correct": false,
+          "feedback": "Faux : le ressenti professionnel peut être exprimé dans l'Impact (avec « je ») ; N concerne les prochaines étapes."
+        },
+        {
+          "text": "Elle demande de nommer les collègues ayant également remarqué le problème.",
+          "correct": false,
+          "feedback": "Faux : on parle en son nom propre de faits observables, pas de rumeurs d'équipe."
+        }
+      ],
+      "explanation": "**Comparaison SBI vs COIN :**\n- **SBI** = Situation $\\rightarrow$ Behavior $\\rightarrow$ Impact (*court et factuel*).\n- **COIN** = Context $\\rightarrow$ Observation $\\rightarrow$ Impact $\\rightarrow$ **Next steps** (*débouche sur une action concrète pour l'avenir*).",
+      "source": "Retex et Feedback — SBI & COIN"
+    },
+    {
+      "id": "qcm-ch3-06",
+      "chapter": "ch3",
+      "difficulty": 2,
+      "tags": [
+        "feedback",
+        "methodes",
+        "choix"
+      ],
+      "question": "Juste après une présentation orale réussie (ou un comportement à ajuster immédiatement), vous disposez de **30 secondes à chaud** pour aller droit au fait et à l'attente. Quelle méthode du cours est la plus adaptée ?",
+      "choices": [
+        {
+          "text": "AID (Action, Impact, Desired outcome / Développement), conçue pour un feedback très rapide, à chaud, qui va droit à l'attente.",
+          "correct": true,
+          "feedback": "Exact ! C'est exactement l'usage optimal indiqué dans le tableau récapitulatif pour AID (parfois notée AIC sur la slide)."
+        },
+        {
+          "text": "STAR (Situation, Task, Action, Result), conçue pour les retours improvisés en 10 secondes sans contexte.",
+          "correct": false,
+          "feedback": "Faux : STAR demande de poser la situation, la tâche, l'action et le résultat pour valoriser/analyser une contribution complète."
+        },
+        {
+          "text": "OSBD (Observation, Sentiment, Besoin, Demande), conçue uniquement pour les félicitations express.",
+          "correct": false,
+          "feedback": "Faux : OSBD sert surtout à exprimer une difficulté relationnelle sans accuser, en explorant ses sentiments et besoins."
+        },
+        {
+          "text": "Les 5M (Ishikawa), conçue pour donner un feedback individuel rapide en sortie de réunion.",
+          "correct": false,
+          "feedback": "Confusion ! Les 5M sont une méthode de RETEX (analyse de causes), pas une méthode de Feedback."
+        }
+      ],
+      "explanation": "**Usage optimal de AID (Action, Impact, Desired outcome / Développement) :**\n- Feedback **très rapide, à chaud**, allant droit au résultat souhaité.\n- En **positif** : encourager à reproduire l'action.\n- En **correctif** : proposer ou co-construire immédiatement une piste d'amélioration.",
+      "source": "Retex et Feedback — Méthode AID & Tableau récapitulatif"
+    },
+    {
+      "id": "qcm-ch3-07",
+      "chapter": "ch3",
+      "difficulty": 2,
+      "tags": [
+        "feedback",
+        "STAR"
+      ],
+      "question": "Vous voulez **valoriser la contribution précise** d'un coéquipier lors d'un rush en reliant clairement sa mission, ce qu'il a entrepris et le résultat quantifiable obtenu. Quelle méthode correspond le mieux ?",
+      "choices": [
+        {
+          "text": "STAR (Situation, Task, Action, Result).",
+          "correct": true,
+          "feedback": "Exact ! Le tableau du cours définit STAR comme la méthode idéale pour valoriser ou analyser une contribution en reliant action et résultat."
+        },
+        {
+          "text": "DESC (Describe, Express, Specify, Consequences).",
+          "correct": false,
+          "feedback": "Faux : DESC est destinée à aborder un sujet sensible ou un désaccord de façon assertive."
+        },
+        {
+          "text": "OSBD (Observation, Sentiment, Besoin, Demande).",
+          "correct": false,
+          "feedback": "Faux : OSBD cible avant tout une difficulté relationnelle centrée sur ses propres ressentis et besoins."
+        },
+        {
+          "text": "KSS (Keep, Start, Stop).",
+          "correct": false,
+          "feedback": "Confusion : KSS est une méthode de rétrospective RETEX, pas une méthode de Feedback."
+        }
+      ],
+      "explanation": "**Méthode STAR :**\n- **S (Situation)** : moment, lieu, contexte.\n- **T (Tâche)** : objectif spécifique, mission, contraintes.\n- **A (Action)** : actions/paroles précises sans jugement.\n- **R (Résultat)** : impact concret et quantifiable lié directement aux actions.",
+      "source": "Retex et Feedback — Méthode STAR"
+    },
+    {
+      "id": "qcm-ch3-08",
+      "chapter": "ch3",
+      "difficulty": 2,
+      "tags": [
+        "feedback",
+        "DESC"
+      ],
+      "question": "Vous devez aborder un **désaccord fort ou un sujet sensible de façon assertive**, en précisant le changement attendu puis ses conséquences. Quelle méthode utilisez-vous ?",
+      "choices": [
+        {
+          "text": "DESC (Describe, Express, Specify, Consequences).",
+          "correct": true,
+          "feedback": "Exact ! Décrire les faits -> Exprimer son ressenti -> Spécifier le changement attendu -> indiquer les Conséquences."
+        },
+        {
+          "text": "SBI (Situation, Behavior, Impact).",
+          "correct": false,
+          "feedback": "Insuffisant ici : SBI est court et factuel mais ne précise ni le changement attendu ni ses conséquences."
+        },
+        {
+          "text": "STAR (Situation, Task, Action, Result).",
+          "correct": false,
+          "feedback": "Faux : STAR vise à analyser ou valoriser une contribution passée en reliant action et résultat."
+        },
+        {
+          "text": "AAR (After Action Review).",
+          "correct": false,
+          "feedback": "Confusion : AAR est une méthode de RETEX collectif (prévu / réel / écart / enseignements), pas de Feedback."
+        }
+      ],
+      "explanation": "**Méthode DESC (sujet sensible / désaccord assertif) :**\n1. **D**escribe : décrire les faits observables.\n2. **E**xpress : exprimer son ressenti avec « je ».\n3. **S**pecify : préciser le changement attendu.\n4. **C**onsequences : indiquer les conséquences (positives d'un changement / négatives du statu quo).",
+      "source": "Retex et Feedback — Méthode DESC & Tableau récapitulatif"
+    },
+    {
+      "id": "qcm-ch3-09",
+      "chapter": "ch3",
+      "difficulty": 2,
+      "tags": [
+        "feedback",
+        "OSBD"
+      ],
+      "question": "Dans la méthode **OSBD** (Observation, Sentiment, Besoin, Demande), quelle formulation illustre correctement l'étape **Demande** ?",
+      "choices": [
+        {
+          "text": "« Serais-tu d'accord pour m'envoyer un message sur Discord dès que tu es bloqué plus d'une heure, qu'on en discute ensemble ? »",
+          "correct": true,
+          "feedback": "Exact ! La demande est précise, réalisable et négociable (porte ouverte à la discussion)."
+        },
+        {
+          "text": "« Tu dois impérativement arrêter d'être silencieux et changer ton attitude dès demain, c'est non négociable. »",
+          "correct": false,
+          "feedback": "Faux : c'est un ordre accusateur et vague (« changer ton attitude »), pas une demande précise et négociable."
+        },
+        {
+          "text": "« Je me suis senti inquiet quand nous n'avons pas eu de nouvelles pendant trois jours. »",
+          "correct": false,
+          "feedback": "Erreur d'étape : cette phrase correspond à l'Observation + Sentiment, pas à la Demande."
+        },
+        {
+          "text": "« J'ai besoin de visibilité sur l'avancement du module réseau pour planifier l'intégration. »",
+          "correct": false,
+          "feedback": "Erreur d'étape : cette phrase formule correctement le **Besoin (B)**, il manque encore la **Demande (D)** concrète."
+        }
+      ],
+      "explanation": "**Règle OSBD sur la Demande (D) :**\nUne bonne demande doit réunir **3 qualités** :\n1. **Précise** (action concrète identifiable)\n2. **Réalisable**\n3. **Négociable** (laisser la porte ouverte au dialogue pour trouver un accord mutuellement satisfaisant).",
+      "source": "Retex et Feedback — Méthode OSBD"
+    },
+    {
+      "id": "qcm-ch3-10",
+      "chapter": "ch3",
+      "difficulty": 2,
+      "tags": [
+        "feedback",
+        "faits"
+      ],
+      "question": "Laquelle de ces formulations respecte réellement le critère **« décrire les faits comme une caméra le filmerait »** ?",
+      "choices": [
+        {
+          "text": "« Lors de la revue de code d'hier à 14h, la branche a été fusionnée alors que 3 tests unitaires étaient en échec. »",
+          "correct": true,
+          "feedback": "Exact ! Date/heure précises, action observable, chiffre vérifiable : zéro jugement, zéro adjectif subjectif."
+        },
+        {
+          "text": "« Hier après-midi, tu as été négligent et tu as bâclé la revue de code pour partir plus tôt. »",
+          "correct": false,
+          "feedback": "Faux : « négligent », « bâclé » sont des jugements subjectifs, et « pour partir plus tôt » prête une intention."
+        },
+        {
+          "text": "« Tu fais tout le temps passer la vitesse avant la qualité du code sur ce projet. »",
+          "correct": false,
+          "feedback": "Faux : « tout le temps » est une généralisation et la phrase interprète les priorités de la personne."
+        },
+        {
+          "text": "« Ton comportement lors de la revue d'hier manquait clairement de professionnalisme. »",
+          "correct": false,
+          "feedback": "Faux : « manquait de professionnalisme » est un jugement vague qui ne dit pas quel geste ou parole précis a été observé."
+        }
+      ],
+      "explanation": "**Test de la caméra :**\nDemandons-nous : *« Une caméra aurait-elle filmé/enregistré exactement ces mots ou ces actes ? »*\n- Une caméra filme : *« fusionné à 14h avec 3 tests en échec »*.\n- Une caméra ne filme JAMAIS : *« négligent »*, *« bâclé »*, *« manque de professionnalisme »* ou *« pour partir plus tôt »*.",
+      "source": "Retex et Feedback — SBI / DESC / Principes"
+    },
+    {
+      "id": "qcm-ch3-11",
+      "chapter": "ch3",
+      "difficulty": 2,
+      "tags": [
+        "feedback",
+        "impact"
+      ],
+      "question": "Pourquoi le cours insiste-t-il autant sur l'étape **Exprimer l'impact** dans presque toutes les méthodes (SBI, COIN, AID) ?",
+      "choices": [
+        {
+          "text": "Pour montrer les conséquences concrètes (sur soi, l'équipe, le client ou le projet) afin que la personne comprenne pourquoi cela compte.",
+          "correct": true,
+          "feedback": "Exact ! Sans l'impact, le fait décrit peut sembler anodin ou tatillon ; expliquer l'effet réel donne du sens au changement."
+        },
+        {
+          "text": "Pour culpabiliser l'interlocuteur en montrant la gravité morale de son erreur devant l'équipe.",
+          "correct": false,
+          "feedback": "Faux : le feedback est factuel, respectueux et sans recherche de coupable."
+        },
+        {
+          "text": "Pour remplacer la description des faits lorsque l'on ne se souvient plus de la date précise de l'événement.",
+          "correct": false,
+          "feedback": "Faux : l'impact ne remplace jamais les faits ; il vient toujours *après* une observation concrète."
+        },
+        {
+          "text": "Uniquement pour les feedbacks négatifs, car un feedback positif n'a pas besoin d'expliquer l'impact.",
+          "correct": false,
+          "feedback": "Piège ! Expliquer l'impact d'un comportement positif est essentiel pour que la personne sache *pourquoi* le reproduire."
+        }
+      ],
+      "explanation": "**Principe fondamental n°3 :**\n*« On ne s'arrête pas au comportement, on explique ses conséquences réelles sur soi (en utilisant le 'je'), l'équipe, le client ou le projet, pour que la personne comprenne pourquoi cela compte. »*",
+      "source": "Retex et Feedback — Principes & SBI/COIN/AID"
+    },
+    {
+      "id": "qcm-ch3-12",
+      "chapter": "ch3",
+      "difficulty": 3,
+      "tags": [
+        "feedback",
+        "diagnostic"
+      ],
+      "question": "Lors d'un point post-sprint, un étudiant dit à son binôme : *« Mardi pendant la démo, tu as présenté les 3 fonctionnalités sans mentionner les limites connues. Le client a cru que tout était prêt pour la prod et nous a demandé une livraison vendredi, ce qui m'a mis sous pression. »* Que manque-t-il pour en faire un **feedback COIN complet** ?",
+      "choices": [
+        {
+          "text": "Les Next steps (N) : ouvrir le dialogue et convenir ensemble d'une action concrète et d'un suivi pour la prochaine démo.",
+          "correct": true,
+          "feedback": "Exact ! Contexte (mardi démo), Observation (pas mentionné les limites) et Impact (client + pression) sont présents — il s'agit d'un SBI, il manque le N de COIN + l'écoute !"
+        },
+        {
+          "text": "L'Observation (O), car il n'explique pas ce qui s'est passé pendant la démo de mardi.",
+          "correct": false,
+          "feedback": "Faux : l'observation factuelle (« présenté les 3 fonctionnalités sans mentionner les limites connues ») est bien présente."
+        },
+        {
+          "text": "L'Impact (I), car il ne précise pas les conséquences sur le client ni sur son propre ressenti.",
+          "correct": false,
+          "feedback": "Faux : l'impact sur le client (attente de livraison vendredi) et sur lui (« m'a mis sous pression ») est bien exprimé."
+        },
+        {
+          "text": "Le Contexte (C), car il manque le lieu géographique exact et le nom complet du client.",
+          "correct": false,
+          "feedback": "Faux : « Mardi pendant la démo » situe déjà clairement l'action dans le temps et le contexte."
+        }
+      ],
+      "explanation": "**Vérification COIN lettre par lettre :**\n- **C (Contexte)** : *Mardi pendant la démo* $\\rightarrow$ OK.\n- **O (Observation)** : *présenté les 3 fonctionnalités sans mentionner les limites connues* $\\rightarrow$ OK.\n- **I (Impact)** : *client demande livraison vendredi + mise sous pression* $\\rightarrow$ OK.\n- **N (Next steps)** : **ABSENT !** Il faut écouter la réaction du binôme puis convenir d'une pratique (ex. valider ensemble une slide « limites connues » avant chaque démo).",
+      "source": "Retex et Feedback — Méthodes SBI vs COIN"
+    },
+    {
+      "id": "qcm-ch3-13",
+      "chapter": "ch3",
+      "difficulty": 3,
+      "tags": [
+        "feedback",
+        "DESC",
+        "OSBD"
+      ],
+      "question": "Un étudiant veut exprimer une **difficulté relationnelle** à un équipier qui l'interrompt sans cesse, en restant centré sur ses propres ressentis et besoins sans accuser. Quel énoncé suit fidèlement **OSBD** dans le bon ordre ?",
+      "choices": [
+        {
+          "text": "« Mardi, tu m'as interrompu 3 fois (O). Je me suis senti peu écouté (S). J'ai besoin d'aller au bout de mes idées (B). Peux-tu noter tes questions pour la fin jeudi ? (D) »",
+          "correct": true,
+          "feedback": "Exact ! Observation datée sans jugement -> Sentiment au « je » -> Besoin clair -> Demande précise, réalisable et négociable."
+        },
+        {
+          "text": "« Tu es trop impatient en réunion (O). Tu m'énerves vraiment quand tu fais ça (S). Tu dois me laisser finir (B). Sinon je ne viendrai plus aux points d'équipe (D). »",
+          "correct": false,
+          "feedback": "Faux sur les 4 étapes : jugement (« impatient »), « tu » accusateur, ordre imposé et menace au lieu d'une demande négociable."
+        },
+        {
+          "text": "« Je me suis senti frustré mardi (S) parce que j'avais besoin de finir ma démo (B). La prochaine fois prépare mieux tes questions (D) car tu as parlé trop fort (O). »",
+          "correct": false,
+          "feedback": "Double défaut : l'ordre OSBD n'est pas respecté (on commence toujours par les faits O), et « prépare mieux » reste vague et peu négociable."
+        },
+        {
+          "text": "« Mardi en réunion tu m'as interrompu 3 fois (O), ce qui a ralenti la discussion de 15 minutes (I) et nous a empêchés de valider le schéma technique prévu (R). »",
+          "correct": false,
+          "feedback": "Hors méthode demandée : c'est une structure factuelle type SBI, sans Sentiment, sans Besoin ni Demande."
+        }
+      ],
+      "explanation": "**Structure OSBD parfaite :**\n1. **O (Observation)** : fait précis, daté, comptable (*mardi, interrompu 3 fois*).\n2. **S (Sentiment)** : ressenti exprimé au « je » (*je me suis senti peu écouté*).\n3. **B (Besoin)** : ce qui est nécessaire pour avancer (*aller au bout de mes explications*).\n4. **D (Demande)** : précise, réalisable, négociable (*peux-tu noter tes questions pour la fin jeudi ?*).",
+      "source": "Retex et Feedback — Méthode OSBD"
+    },
+    {
+      "id": "qcm-ch3-14",
+      "chapter": "ch3",
+      "difficulty": 3,
+      "tags": [
+        "feedback",
+        "positif"
+      ],
+      "question": "Parmi ces quatre feedbacks **positifs**, lequel est le plus conforme aux exigences du cours (et le plus utile pour faire progresser le destinataire) ?",
+      "choices": [
+        {
+          "text": "« Jeudi sur les 4 fuites mémoire, ton script Valgrind a permis de livrer à 22h avec 0 fuite : continue à proposer cet outil ! »",
+          "correct": true,
+          "feedback": "Exact ! Contexte + tâche + action précise + résultat quantifiable + encouragement à reproduire (STAR/AID positif)."
+        },
+        {
+          "text": "« Franchement bravo, tu es vraiment un développeur brillant et super efficace sur ce projet, surtout ne change absolument rien ! »",
+          "correct": false,
+          "feedback": "Piège classique ! Ce compliment porte sur la personne (« brillant ») et non sur un comportement précis : il n'indique ni ce qui a fonctionné ni quel impact cela a eu."
+        },
+        {
+          "text": "« Très bon travail sur le projet cette semaine, c'était nettement plus sérieux et mieux organisé que ce que tu fais d'habitude. »",
+          "correct": false,
+          "feedback": "Double défaut : trop vague (aucun fait précis) et petite pique implicite (« mieux que d'habitude ») qui gâche la valorisation."
+        },
+        {
+          "text": "« Super boulot sur Valgrind, même si tes messages de commits manquent encore de clarté et que tu arrives parfois en retard. »",
+          "correct": false,
+          "feedback": "Faux : mélanger un compliment flou avec deux reproches imprécis brouille le message et affaiblit à la fois le positif et le correctif."
+        }
+      ],
+      "explanation": "**Un bon feedback positif suit les mêmes règles qu'un feedback correctif :**\n- Citer **un comportement précis et daté** (pas un compliment générique sur la personne).\n- Expliquer **l'impact concret / quantifiable**.\n- **Encourager à reproduire** cette pratique à l'avenir.",
+      "source": "Retex et Feedback — STAR & AID positif"
+    },
+    {
+      "id": "qcm-ch3-15",
+      "chapter": "ch3",
+      "difficulty": 3,
+      "tags": [
+        "feedback",
+        "retex",
+        "examen"
+      ],
+      "question": "Lors d'un examen dont le contexte est un **RETEX post-incident en production**, on vous demande de rédiger un **feedback** à un coéquipier qui a déployé un correctif non testé en urgence. Quelle posture devez-vous adopter ?",
+      "choices": [
+        {
+          "text": "Poser le cadre, décrire le déploiement non testé sans accuser, expliquer l'impact, écouter son avis et convenir d'une règle.",
+          "correct": true,
+          "feedback": "Exact ! On respecte les 6 étapes du déroulé Feedback, les 4 principes fondamentaux et l'esprit « sans recherche de coupable » du contexte RETEX."
+        },
+        {
+          "text": "Démontrer en priorité que le coéquipier est l'unique coupable de l'incident afin de clore le RETEX le plus vite possible.",
+          "correct": false,
+          "feedback": "Faute éliminatoire ! Ni le RETEX ni le Feedback ne sont une recherche de coupable ou un procès."
+        },
+        {
+          "text": "Rédiger un diagramme des 5M et une matrice KISS complète sans adresser aucun retour direct au coéquipier concerné.",
+          "correct": false,
+          "feedback": "Hors sujet pour l'évaluation du 14/12 : le prof précise que même dans un contexte RETEX, on évalue votre capacité à donner un Feedback, pas à formuler un RETEX."
+        },
+        {
+          "text": "Envoyer le feedback à froid deux mois plus tard par e-mail collectif en copie de la direction pour assurer la traçabilité.",
+          "correct": false,
+          "feedback": "Faux : un feedback individuel se prépare au bon moment et dans un lieu adapté (pas en public devant la direction), avec écoute et échange direct."
+        }
+      ],
+      "explanation": "**Réflexe examen du 14/12 :**\n- Si l'énoncé pose un **contexte RETEX**, utilisez ce contexte pour situer les faits (**C / S**), mais rédigez bien un **Feedback structuré** (ex. **COIN**, **DESC** ou **OSBD** selon la nature du cas).\n- Vérifiez toujours la présence des **4 piliers** : 0 jugement, faits précis, impact exprimé (avec « je »), écoute + suite concrète négociable.",
+      "source": "Consignes Évaluation 14/12 & Retex et Feedback"
+    }
+  ]
+}
