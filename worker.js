@@ -1,10 +1,9 @@
-// Cloudflare Pages Function — POST /api/run
-// Compiles and runs C CodeRunner unit tests via Wandbox (gcc-head-c)
-// Automatically detected by Cloudflare Pages when connected to the GitHub repo.
+// Cloudflare Worker with Static Assets
+// Serves static study hub files at the edge and handles POST /api/run (C gcc via Wandbox)
 
 const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Methods": "POST, OPTIONS",
+  "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
   "Access-Control-Allow-Headers": "Content-Type",
 };
 
@@ -16,10 +15,6 @@ function jsonResponse(data, status = 200) {
       ...CORS_HEADERS,
     },
   });
-}
-
-export async function onRequestOptions() {
-  return new Response(null, { status: 204, headers: CORS_HEADERS });
 }
 
 function buildCombinedCSource(preamble, userCode, tests) {
@@ -81,9 +76,9 @@ async function compileOnWandbox(source) {
   throw new Error(lastErr);
 }
 
-export async function onRequestPost(context) {
+async function handleApiRun(request) {
   try {
-    const payload = await context.request.json();
+    const payload = await request.json();
     const language = String(payload?.language || "c").toLowerCase();
     if (language !== "c") {
       return jsonResponse(
@@ -147,3 +142,25 @@ export async function onRequestPost(context) {
     );
   }
 }
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+
+    if (url.pathname === "/api/health") {
+      return jsonResponse({ ok: true, service: "study-worker" });
+    }
+
+    if (url.pathname === "/api/run") {
+      if (request.method === "OPTIONS") {
+        return new Response(null, { status: 204, headers: CORS_HEADERS });
+      }
+      if (request.method === "POST") {
+        return handleApiRun(request);
+      }
+      return jsonResponse({ ok: false, error: "Method not allowed" }, 405);
+    }
+
+    return env.ASSETS.fetch(request);
+  },
+};
