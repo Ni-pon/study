@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.10.0/styles/github-dark.min.css" crossorigin="anonymous" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/highlight.js@11.10.0/lib/highlight.min.js" crossorigin="anonymous"></script>
+
   <style>
     :root {
       --bg: #f7f4ee;
@@ -433,6 +434,1583 @@
       .kbd-hint { display: none; }
       .icon-btn { padding: 7px 10px; font-size: 0.82rem; }
     }
+  
+/* ==========================================================================
+   EXACT EPITA Moodle Theme (moodle.epita.fr / moodle-exam.epita.fr — Boost)
+   Active whenever body has class .moodle-mode (QCM & Examen tabs)
+   ========================================================================== */
+
+:root {
+  --m-primary: #102d69;
+  --m-primary-hover: #0a1f4b;
+  --m-link: #102d69;
+  --m-page-bg: #ffffff;
+  --m-drawer-bg: #f8f9fa;
+  --m-border: #dee2e6;
+  --m-info-bg: #f8f9fa;
+  --m-info-border: #cad0d7;
+  --m-info-text: #1d2125;
+  --m-info-muted: #495057;
+  --m-form-bg: #e6f2f5;
+  --m-form-border: #b3d9e0;
+  --m-form-text: #000d0f;
+  --m-outcome-bg: #fdf3e4;
+  --m-outcome-border: #fbe6ca;
+  --m-outcome-text: #90682f;
+  --m-specfb-bg: #fff3bf;
+  --m-specfb-text: #1d2125;
+  --m-code-pink: #e83e8c;
+  --m-btn-sec-bg: #ced4da;
+  --m-btn-sec-hover: #b8c1ca;
+  --m-btn-sec-text: #1d2125;
+  --m-input-bg: #ffffff;
+  --m-input-border: #8f959e;
+  --m-input-text: #1d2125;
+  --m-ok: #357a32;
+  --m-ok-soft: #d4edda;
+  --m-ko: #ca3120;
+  --m-ko-soft: #f8d7da;
+  --m-partial: #b45309;
+  --m-partial-soft: #fff3cd;
+  --m-qn-bg: #ffffff;
+  --m-qn-border: #bbbbbb;
+  --m-qn-answered: #cccccc;
+  --m-qn-ok-bg: #ccffcc;
+  --m-qn-partial-bg: #ffffaa;
+  --m-qn-ko-bg: #ffcccc;
+  --m-cr-pass-bg: #aaffaa;
+  --m-cr-pass-border: #5cb85c;
+  --m-cr-fail-bg: #ffcccc;
+  --m-cr-fail-border: #d9534f;
+  --m-cr-table-bg: #ffffff;
+  --m-cr-table-head: #f8f8ff;
+  --m-cr-table-border: #cccccc;
+  --m-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --m-mono: SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+[data-theme="dark"] {
+  --m-primary: #3b82f6;
+  --m-primary-hover: #2563eb;
+  --m-link: #60a5fa;
+  --m-page-bg: #121519;
+  --m-drawer-bg: #181c22;
+  --m-border: #2d333d;
+  --m-info-bg: #1c2128;
+  --m-info-border: #374151;
+  --m-info-text: #e6edf3;
+  --m-info-muted: #9aa4b2;
+  --m-form-bg: #14252e;
+  --m-form-border: #244353;
+  --m-form-text: #e6f2f5;
+  --m-outcome-bg: #292014;
+  --m-outcome-border: #543e1c;
+  --m-outcome-text: #f3d299;
+  --m-specfb-bg: #453610;
+  --m-specfb-text: #fde68a;
+  --m-code-pink: #f472b6;
+  --m-btn-sec-bg: #2c323b;
+  --m-btn-sec-hover: #39414d;
+  --m-btn-sec-text: #e6edf3;
+  --m-input-bg: #0f1216;
+  --m-input-border: #4b5563;
+  --m-input-text: #f1f5f9;
+  --m-ok: #4ade80;
+  --m-ok-soft: rgba(74, 222, 128, 0.14);
+  --m-ko: #f87171;
+  --m-ko-soft: rgba(248, 113, 113, 0.14);
+  --m-partial: #fbbf24;
+  --m-partial-soft: rgba(251, 191, 36, 0.14);
+  --m-qn-bg: #1f242c;
+  --m-qn-border: #4b5563;
+  --m-qn-answered: #4b5563;
+  --m-qn-ok-bg: #143d22;
+  --m-qn-partial-bg: #42350e;
+  --m-qn-ko-bg: #441919;
+  --m-cr-pass-bg: #133b22;
+  --m-cr-pass-border: #22c55e;
+  --m-cr-fail-bg: #3e1717;
+  --m-cr-fail-border: #ef4444;
+  --m-cr-table-bg: #181c22;
+  --m-cr-table-head: #222730;
+  --m-cr-table-border: #374151;
+}
+
+/* ==========================================================================
+   FULL MOODLE PAGE TAKEOVER (QCM & Examen modes)
+   ========================================================================== */
+body.moodle-mode,
+body.moodle-mode .app-shell,
+body.moodle-mode .main-pane {
+  background: var(--m-page-bg) !important;
+  color: var(--m-info-text);
+  font-family: var(--m-font);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+/* Hide Study Trainer chrome when inside Moodle QCM/Exam mode */
+body.moodle-mode .topbar,
+body.moodle-mode .tabs,
+body.moodle-mode #controls-bar,
+body.moodle-mode #progress-wrap,
+body.moodle-mode #session-strip-slot {
+  display: none !important;
+}
+
+body.moodle-mode .container {
+  max-width: 100% !important;
+  padding: 0 0 64px !important;
+}
+
+/* Authentic Moodle Top Navbar (fixed-top white bar, 60px, bottom border) */
+.moodle-navbar {
+  display: none;
+  position: sticky;
+  top: 0;
+  z-index: 45;
+  height: 60px;
+  background: var(--m-page-bg);
+  border-bottom: 1px solid var(--m-border);
+  padding: 0 20px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+body.moodle-mode .moodle-navbar {
+  display: flex;
+}
+
+.m-nav-left {
+  display: flex;
+  align-items: stretch;
+  height: 100%;
+  gap: 24px;
+  min-width: 0;
+}
+
+.m-navbar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--m-primary);
+  text-decoration: none;
+  white-space: nowrap;
+  letter-spacing: -0.01em;
+}
+
+.m-navbar-brand:hover {
+  color: var(--m-primary-hover);
+}
+
+.m-primary-nav {
+  display: flex;
+  align-items: stretch;
+  height: 100%;
+  gap: 4px;
+}
+
+.m-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 12px;
+  height: 100%;
+  border: none;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  color: var(--m-info-muted);
+  font-size: 0.92rem;
+  font-weight: 400;
+  cursor: pointer;
+  text-decoration: none;
+  transition: color 0.12s, background 0.12s;
+  white-space: nowrap;
+}
+
+.m-nav-link:hover {
+  background: rgba(16, 45, 105, 0.04);
+  color: var(--m-info-text);
+}
+
+.m-nav-link.active {
+  color: var(--m-info-text);
+  font-weight: 600;
+  border-bottom-color: var(--m-primary);
+}
+
+.m-nav-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.m-nav-util {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--m-info-muted);
+  font-size: 0.84rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.m-nav-util:hover,
+.m-nav-util.active {
+  background: var(--m-drawer-bg);
+  border-color: var(--m-border);
+  color: var(--m-info-text);
+}
+
+/* Discreet collapsible training options bar (hidden by default for 100% Moodle purity) */
+.moodle-options-bar {
+  display: none;
+  background: var(--m-drawer-bg);
+  border-bottom: 1px solid var(--m-border);
+  padding: 10px 24px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.85rem;
+}
+
+body.moodle-mode .moodle-options-bar.open {
+  display: flex;
+}
+
+.m-opt-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.m-opt-select {
+  background: var(--m-input-bg);
+  color: var(--m-input-text);
+  border: 1px solid var(--m-info-border);
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-size: 0.84rem;
+}
+
+/* Moodle Page Container (white canvas + centered region + right nav drawer) */
+.moodle-canvas {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 20px 28px 40px;
+}
+
+.app-shell.docs-open .moodle-canvas {
+  padding: 16px 18px 36px;
+}
+
+/* Moodle #page-header (Fil d'Ariane + Pink Quiz Icon + H1) */
+.moodle-page-header {
+  margin-bottom: 20px;
+}
+
+.moodle-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+  font-size: 0.875rem;
+  color: var(--m-info-muted);
+}
+
+.moodle-breadcrumb li + li::before {
+  content: "/";
+  padding: 0 8px;
+  color: #6a737b;
+}
+
+.moodle-breadcrumb a {
+  color: var(--m-link);
+  text-decoration: none;
+}
+
+.moodle-breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.moodle-activity-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.moodle-quiz-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 6px;
+  background: #fdf0f6;
+  border: 1px solid #f6d5e5;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+[data-theme="dark"] .moodle-quiz-icon {
+  background: rgba(219, 26, 116, 0.16);
+  border-color: rgba(219, 26, 116, 0.35);
+}
+
+.moodle-quiz-icon svg {
+  width: 28px;
+  height: 28px;
+}
+
+.moodle-quiz-icon svg path {
+  fill: #db1a74;
+}
+
+.moodle-activity-head h1 {
+  margin: 0;
+  font-family: var(--m-font);
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: var(--m-info-text);
+  line-height: 1.25;
+}
+
+/* 2-Column Moodle Layout: Region Main + Right Drawer "Navigation du test" */
+.moodle-page-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 270px;
+  gap: 24px;
+  align-items: start;
+}
+
+.app-shell.docs-open .moodle-page-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.moodle-main-col {
+  min-width: 0;
+}
+
+/* Sticky Quiz Timer (exact Moodle #quiz-timer-wrapper) */
+.moodle-timer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  position: sticky;
+  top: 68px;
+  z-index: 30;
+  margin-bottom: 14px;
+  pointer-events: none;
+}
+
+.moodle-timer-bar > * {
+  pointer-events: auto;
+}
+
+.moodle-timer-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border: 1px solid #ca3120;
+  border-radius: 3px;
+  background: var(--m-page-bg);
+  color: var(--m-info-text);
+  font-size: 0.9rem;
+}
+
+.moodle-timer-box .time-val {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.moodle-timer-box.urgent {
+  background: #ca3120;
+  color: #ffffff;
+}
+
+.moodle-timer-box.hidden-timer {
+  display: none;
+}
+
+/* Authentic Moodle Bootstrap Buttons */
+.m-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 0.5rem;
+  border: 1px solid transparent;
+  font-family: var(--m-font);
+  font-size: 0.9375rem;
+  font-weight: 400;
+  cursor: pointer;
+  line-height: 1.5;
+  transition: background-color 0.14s, border-color 0.14s;
+}
+
+.m-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.m-btn-primary {
+  background: var(--m-primary);
+  color: #ffffff;
+  border-color: var(--m-primary);
+}
+
+.m-btn-primary:hover:not(:disabled) {
+  background: var(--m-primary-hover);
+  border-color: var(--m-primary-hover);
+}
+
+.m-btn-secondary {
+  background: var(--m-btn-sec-bg);
+  color: var(--m-btn-sec-text);
+  border-color: var(--m-btn-sec-bg);
+}
+
+.m-btn-secondary:hover:not(:disabled) {
+  background: var(--m-btn-sec-hover);
+  border-color: var(--m-btn-sec-hover);
+}
+
+.m-btn-sm {
+  padding: 4px 10px;
+  font-size: 0.84rem;
+  border-radius: 0.35rem;
+}
+
+.m-btn-link {
+  background: transparent;
+  border: none;
+  color: var(--m-link);
+  padding: 2px 0;
+  font-family: var(--m-font);
+  font-size: 0.9rem;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.m-btn-link:hover {
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   EXACT MOODLE .que QUESTION BLOCK
+   ========================================================================== */
+.que {
+  display: flex;
+  gap: 1.15rem;
+  align-items: flex-start;
+  margin-bottom: 1.85rem;
+}
+
+.que .info {
+  flex-shrink: 0;
+  width: 7.4em;
+  padding: 0.5em;
+  background: var(--m-info-bg);
+  border: 1px solid var(--m-info-border);
+  border-radius: 2px;
+  color: var(--m-info-text);
+  font-size: 0.9375rem;
+  line-height: 1.35;
+}
+
+.que .info h3.no {
+  margin: 0;
+  font-size: 0.85em;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--m-info-text);
+}
+
+.que .info h3.no .qno {
+  font-size: 1.5em;
+  font-weight: 700;
+}
+
+.que .info > div {
+  font-size: 0.8em;
+  margin-top: 0.7em;
+  color: var(--m-info-text);
+}
+
+.que .info .state.st-correct { color: var(--m-ok); }
+.que .info .state.st-partial { color: var(--m-partial); }
+.que .info .state.st-wrong { color: var(--m-ko); }
+
+.m-flag-btn {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 4px;
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--m-link);
+  font-size: 1em;
+  text-align: left;
+  cursor: pointer;
+  line-height: 1.3;
+  font-family: var(--m-font);
+}
+
+.m-flag-btn:hover {
+  text-decoration: underline;
+}
+
+.m-flag-btn.flagged {
+  color: var(--m-ko);
+}
+
+.m-flag-btn svg {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  fill: currentColor;
+}
+
+.que .content {
+  flex: 1;
+  min-width: 0;
+}
+
+.que .formulation {
+  position: relative;
+  padding: 0.75rem 1.25rem 1rem;
+  margin-bottom: 1rem;
+  background: var(--m-form-bg);
+  border: 1px solid var(--m-form-border);
+  border-radius: 0.5rem;
+  color: var(--m-form-text);
+}
+
+.m-qtext {
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--m-form-text);
+}
+
+.m-qtext p {
+  margin: 0 0 0.65rem;
+}
+
+.m-qtext p:last-child {
+  margin-bottom: 0;
+}
+
+.m-qtext h3,
+.m-qtext h4 {
+  margin: 0 0 0.55rem;
+  font-weight: 700;
+  color: var(--m-form-text);
+  line-height: 1.3;
+}
+
+.m-qtext h3 { font-size: 1.15rem; }
+.m-qtext h4 { font-size: 1.05rem; }
+
+/* Single-input numerical / shortanswer exact Moodle ablock */
+.m-single-ablock {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 0.75rem;
+}
+
+.m-single-ablock label {
+  font-size: 0.9375rem;
+  color: var(--m-form-text);
+}
+
+.m-inline-select {
+  display: inline-block;
+  width: auto;
+  max-width: 100%;
+  padding: 0.25rem 1.6rem 0.25rem 0.55rem;
+  border-radius: 0.35rem;
+  border: 1px solid var(--m-input-border);
+  background: var(--m-input-bg);
+  color: var(--m-input-text);
+  font-size: 0.92rem;
+  line-height: 1.4;
+  vertical-align: middle;
+}
+
+.m-inline-select.field-ok { border-color: var(--m-ok); background: var(--m-ok-soft); }
+.m-inline-select.field-ko { border-color: var(--m-ko); background: var(--m-ko-soft); }
+
+/* True/False exact Moodle radio rows (no a./b. letters) */
+.m-tf-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-top: 0.35rem;
+}
+
+.m-tf-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  font-size: 0.9375rem;
+}
+
+.m-tf-row.locked { cursor: default; }
+
+.m-tf-row input[type="radio"] {
+  width: 14px;
+  height: 14px;
+  accent-color: var(--m-primary);
+  margin: 0;
+}
+
+/* Description block ("Information") subtle styling */
+.que.description .info h3.no {
+  font-size: 0.95em;
+}
+
+.m-qnbutton.qn-info .qn-num {
+  font-style: italic;
+  font-family: Georgia, serif;
+  font-size: 0.95rem;
+}
+
+.m-qnbutton.qn-info .qn-bar {
+  background: #e9ecef;
+}
+
+/* Moodle 4.x quizreviewsummary striped table */
+.m-review-meta-table tbody tr:nth-child(odd) th,
+.m-review-meta-table tbody tr:nth-child(odd) td {
+  background: var(--m-info-bg);
+}
+
+.m-review-meta-table th {
+  text-align: left;
+  width: 170px;
+}
+
+.m-qtext ul {
+  margin: 0.45rem 0 0.75rem;
+  padding-left: 1.5rem;
+}
+
+.m-qtext li {
+  margin-bottom: 0.25rem;
+}
+
+/* Exact Moodle EPITA inline <code>: plain pink monospace, NO grey box! */
+.m-qtext code,
+.m-choice-content code,
+.que .outcome code {
+  font-family: var(--m-mono);
+  font-size: 0.875em;
+  color: var(--m-code-pink);
+  background: transparent;
+  border: none;
+  padding: 0;
+  border-radius: 0;
+}
+
+/* Moodle grammar block (one numbered rule per line, left-aligned!) */
+.m-grammar-lines {
+  margin: 0.7rem 0 0.9rem 0.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.m-grammar-line {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/* Moodle clean <pre> code inside formulation (like Flex in THL Exam 1 Q12) */
+.que .formulation .code-block {
+  margin: 0.75rem 0 0.95rem;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+}
+
+.que .formulation .code-block-header {
+  display: none;
+}
+
+.que .formulation .code-block pre {
+  padding: 0.25rem 0;
+  margin: 0;
+  background: transparent;
+  font-family: var(--m-mono);
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: var(--m-form-text);
+  overflow-x: auto;
+}
+
+.que .formulation .code-block code {
+  color: var(--m-form-text) !important;
+  font-family: var(--m-mono);
+}
+
+/* Media / Images / SVGs: clean Moodle presentation (top of formulation above <hr>) */
+.m-media-top {
+  margin: 0 0 0.85rem;
+}
+
+.m-media-top hr {
+  border: none;
+  border-top: 1px solid rgba(0, 0, 0, 0.12);
+  margin: 0.85rem 0 0.85rem;
+}
+
+[data-theme="dark"] .m-media-top hr {
+  border-top-color: rgba(255, 255, 255, 0.14);
+}
+
+.m-media-img-wrap {
+  display: inline-block;
+  max-width: 100%;
+  cursor: zoom-in;
+}
+
+.m-media-img-wrap img,
+.m-media-img-wrap svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+[data-theme="dark"] .m-media-img-wrap svg,
+[data-theme="dark"] .m-media-img-wrap img {
+  background: #ffffff;
+  border-radius: 4px;
+  padding: 6px;
+}
+
+/* Lightbox modal */
+.m-lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.78);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 250;
+}
+
+.m-lightbox-backdrop.open {
+  display: flex;
+}
+
+.m-lightbox-inner {
+  background: #ffffff;
+  border-radius: 6px;
+  padding: 18px;
+  max-width: 94vw;
+  max-height: 92vh;
+  overflow: auto;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+}
+
+.m-lightbox-inner img,
+.m-lightbox-inner svg {
+  display: block;
+  max-width: 86vw;
+  max-height: 80vh;
+  width: auto;
+  height: auto;
+}
+
+.m-lightbox-close {
+  float: right;
+  background: #1d2125;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  padding: 4px 10px;
+  font-size: 0.82rem;
+  cursor: pointer;
+  margin-bottom: 8px;
+}
+
+/* Prompt ("Veuillez choisir une réponse.") */
+.m-prompt {
+  margin: 0.85rem 0 0.5rem;
+  font-size: 0.9375rem;
+  color: var(--m-form-text);
+}
+
+/* Markdown Tables */
+.m-md-table-wrap {
+  overflow-x: auto;
+  margin: 0.7rem 0;
+}
+
+.m-md-table {
+  border-collapse: collapse;
+  background: var(--m-cr-table-bg);
+  color: var(--m-info-text);
+  font-size: 0.9rem;
+}
+
+.m-md-table th,
+.m-md-table td {
+  border: 1px solid var(--m-cr-table-border);
+  padding: 6px 10px;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.m-md-table th {
+  background: var(--m-cr-table-head);
+  font-weight: 700;
+}
+
+/* Exact Moodle Multichoice Answer List */
+.m-answer-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.m-choice-row {
+  display: flex;
+  align-items: flex-start;
+  margin: 0.2rem 0;
+  padding: 2px 0;
+  cursor: pointer;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.m-choice-row.locked {
+  cursor: default;
+}
+
+.m-choice-row input[type="radio"],
+.m-choice-row input[type="checkbox"] {
+  margin: 0.32rem 0.55rem 0 0.25rem;
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  accent-color: var(--m-primary);
+  cursor: pointer;
+}
+
+.m-answernumber {
+  min-width: 1.55em;
+  flex-shrink: 0;
+}
+
+.m-choice-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.m-status-icon {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  margin-left: 6px;
+}
+
+.m-status-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.m-status-icon.ok { color: var(--m-ok); }
+.m-status-icon.ko { color: var(--m-ko); }
+.m-status-icon.missed { color: var(--m-ok); opacity: 0.8; }
+
+.m-specificfeedback {
+  display: inline;
+  margin-left: 6px;
+  padding: 0 0.55em;
+  background: var(--m-specfb-bg);
+  color: var(--m-specfb-text);
+  font-size: 0.92em;
+}
+
+.m-clear-choice {
+  margin-top: 0.65rem;
+}
+
+/* Exact Moodle Multianswer / Cloze Inputs (THL Exam 1 Q11/Q12 & Exam 2 Q2) */
+.m-inline-field-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  vertical-align: middle;
+}
+
+.m-input {
+  font-family: var(--m-font);
+  font-size: 0.92rem;
+  padding: 0.28rem 0.55rem;
+  border: 1px solid var(--m-input-border);
+  border-radius: 0.4rem;
+  background: var(--m-input-bg);
+  color: var(--m-input-text);
+  line-height: 1.45;
+  transition: border-color 0.14s, box-shadow 0.14s;
+}
+
+.m-input.mono {
+  font-family: var(--m-mono);
+}
+
+.m-input:focus {
+  outline: none;
+  border-color: var(--m-primary);
+  box-shadow: 0 0 0 0.2rem rgba(16, 45, 105, 0.2);
+}
+
+.m-input:disabled {
+  background: #e9ecef;
+  color: #495057;
+}
+
+[data-theme="dark"] .m-input:disabled {
+  background: #1f242c;
+  color: #cbd5e1;
+}
+
+.m-input.field-ok {
+  border-color: var(--m-ok);
+}
+
+.m-input.field-ko {
+  border-color: var(--m-ko);
+}
+
+.m-subq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+  margin-top: 1rem;
+}
+
+.m-subq-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.m-subq-title {
+  font-weight: 700;
+  font-size: 0.9375rem;
+  margin-bottom: 0.1rem;
+}
+
+.m-subq-answer-line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 0.25rem;
+  font-size: 0.9375rem;
+}
+
+.m-flex-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin-top: 0.85rem;
+}
+
+.m-flex-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.m-flex-prefix {
+  font-family: var(--m-mono);
+  font-size: 0.88rem;
+  white-space: pre;
+}
+
+/* Exact Moodle Match Question Table (MANA) */
+.m-match-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.5rem;
+}
+
+.m-match-table td {
+  padding: 0.45rem 0.5rem;
+  vertical-align: middle;
+}
+
+.m-match-table td.m-match-prompt {
+  width: 46%;
+}
+
+.m-match-table td.m-match-control {
+  width: 54%;
+}
+
+.m-select-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.m-select {
+  flex: 1;
+  max-width: 100%;
+  padding: 0.375rem 0.75rem;
+  border-radius: 0.4rem;
+  border: 1px solid var(--m-input-border);
+  background: var(--m-input-bg);
+  color: var(--m-input-text);
+  font-size: 0.9rem;
+}
+
+.m-select.field-ok { border-color: var(--m-ok); }
+.m-select.field-ko { border-color: var(--m-ko); }
+
+/* ==========================================================================
+   EXACT MOODLE CODERUNNER (Mock Exam 2 & Exam 2 & CPXA 6/11)
+   ========================================================================== */
+.cr-examples {
+  margin: 0.85rem 0 0.95rem;
+}
+
+.cr-examples-label {
+  font-size: 0.92rem;
+  margin-bottom: 0.35rem;
+}
+
+.cr-prompt-head {
+  margin-top: 0.75rem;
+  margin-bottom: 0.4rem;
+  font-size: 0.9375rem;
+}
+
+.cr-penalty-regime {
+  color: var(--m-info-muted);
+  font-size: 0.9em;
+}
+
+.cr-reset-row {
+  margin-bottom: 0.5rem;
+}
+
+.cr-ui-wrapper {
+  position: relative;
+  border: 1px solid #a9a9a9;
+  background: var(--m-input-bg);
+  resize: vertical;
+  overflow: hidden;
+  min-height: 220px;
+}
+
+.cr-ui-wrapper.cr-fullscreen {
+  position: fixed;
+  inset: 14px;
+  z-index: 220;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+}
+
+.cr-ui-wrapper.cr-fullscreen .cr-ace-host,
+.cr-ui-wrapper.cr-fullscreen .cr-textarea {
+  flex: 1;
+  height: auto !important;
+  min-height: 360px;
+}
+
+.cr-fs-corner-btn {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  z-index: 10;
+  width: 26px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #ced4da;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.88);
+  color: #495057;
+  cursor: pointer;
+  font-size: 0.8rem;
+  padding: 0;
+}
+
+.cr-fs-corner-btn:hover {
+  background: #ffffff;
+  color: #1d2125;
+}
+
+[data-theme="dark"] .cr-fs-corner-btn {
+  background: rgba(30, 35, 42, 0.88);
+  border-color: #4b5563;
+  color: #e6edf3;
+}
+
+.cr-ace-host {
+  width: 100%;
+  height: 235px;
+  font-size: 14px;
+}
+
+.cr-textarea {
+  width: 100%;
+  min-height: 220px;
+  padding: 8px 10px;
+  border: none;
+  resize: none;
+  font-family: var(--m-mono);
+  font-size: 13.5px;
+  line-height: 1.45;
+  background: var(--m-input-bg);
+  color: var(--m-input-text);
+  display: block;
+}
+
+.cr-textarea:focus {
+  outline: none;
+}
+
+.cr-im-controls {
+  margin-top: 0.7rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.cr-status-msg {
+  font-size: 0.85rem;
+  color: var(--m-info-muted);
+}
+
+/* Exact Moodle CodeRunner Green / Red Test Results Table (CPXA 6/11 screenshot) */
+.cr-results-wrap {
+  margin-top: 0.85rem;
+  padding: 0.75rem;
+  border-radius: 3px;
+}
+
+.cr-results-wrap.cr-pass {
+  background: var(--m-cr-pass-bg);
+  border: 1px solid var(--m-cr-pass-border);
+}
+
+.cr-results-wrap.cr-fail {
+  background: var(--m-cr-fail-bg);
+  border: 1px solid var(--m-cr-fail-border);
+}
+
+.cr-results-wrap.cr-info {
+  background: var(--m-info-bg);
+  border: 1px solid var(--m-info-border);
+}
+
+.coderunner-test-results {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--m-cr-table-bg);
+  color: var(--m-info-text);
+  font-size: 0.86rem;
+}
+
+.coderunner-test-results th,
+.coderunner-test-results td {
+  border: 1px solid var(--m-cr-table-border);
+  padding: 6px 9px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.coderunner-test-results th {
+  background: var(--m-cr-table-head);
+  font-weight: 700;
+}
+
+.coderunner-test-results td pre {
+  margin: 0;
+  font-family: var(--m-mono);
+  font-size: 0.84rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.coderunner-test-results tbody tr:nth-child(odd) {
+  background: rgba(0, 0, 0, 0.03);
+}
+
+.cr-summary-banner {
+  margin-top: 0.65rem;
+  font-size: 0.93rem;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--m-info-text);
+}
+
+.cr-compile-err {
+  background: #1d2125;
+  color: #fca5a5;
+  font-family: var(--m-mono);
+  font-size: 0.82rem;
+  padding: 10px 12px;
+  border-radius: 4px;
+  white-space: pre-wrap;
+  overflow-x: auto;
+  margin: 0;
+}
+
+/* Diff Viewer (offline fallback / self_check) */
+.cr-diff-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.cr-diff-pane {
+  border: 1px solid var(--m-cr-table-border);
+  background: var(--m-cr-table-bg);
+}
+
+.cr-diff-head {
+  padding: 5px 10px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  background: var(--m-cr-table-head);
+  border-bottom: 1px solid var(--m-cr-table-border);
+}
+
+.cr-diff-body {
+  padding: 6px 0;
+  font-family: var(--m-mono);
+  font-size: 0.8rem;
+  line-height: 1.45;
+  overflow-x: auto;
+}
+
+.cr-diff-line { padding: 0 10px; white-space: pre; }
+.cr-diff-line.add { background: var(--m-ok-soft); color: var(--m-ok); }
+.cr-diff-line.del { background: var(--m-ko-soft); color: var(--m-ko); }
+
+.cr-self-grade {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--m-info-border);
+}
+
+/* Exact Moodle Outcome Box (.que .outcome — Cream/Beige) */
+.que .outcome {
+  padding: 0.75rem 1.25rem;
+  margin-bottom: 0.85rem;
+  background: var(--m-outcome-bg);
+  border: 1px solid var(--m-outcome-border);
+  border-radius: 0.5rem;
+  color: var(--m-outcome-text);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.que .outcome p {
+  margin: 0 0 0.5rem;
+}
+
+.que .outcome p:last-child {
+  margin-bottom: 0;
+}
+
+.que .outcome .m-rightanswer {
+  margin-top: 0.4rem;
+}
+
+.que .outcome .m-outcome-meta {
+  margin-top: 0.6rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid rgba(144, 104, 47, 0.2);
+  font-size: 0.82rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* Per-question check button row inside .formulation (like Moodle immediatefeedback) */
+.m-im-check-row {
+  margin-top: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Page bottom navigation (.submitbtns) */
+.m-submitbtns {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 1rem;
+  margin-top: 0.5rem;
+  border-top: 1px solid var(--m-border);
+}
+
+/* ==========================================================================
+   EXACT MOODLE "NAVIGATION DU TEST" RIGHT BLOCK (#mod_quiz_navblock)
+   ========================================================================== */
+.moodle-nav-block {
+  background: var(--m-page-bg);
+  border: 1px solid var(--m-border);
+  border-radius: 0.5rem;
+  padding: 1rem;
+  position: sticky;
+  top: 76px;
+}
+
+.moodle-nav-title {
+  margin: 0 0 0.85rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--m-info-text);
+}
+
+.m-qn-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 0.95rem;
+}
+
+.m-qnbutton {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 30px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--m-qn-border);
+  border-radius: 3px;
+  background: var(--m-qn-bg);
+  color: var(--m-info-text);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.m-qnbutton:hover {
+  text-decoration: underline;
+  border-color: #666;
+}
+
+.m-qnbutton .qn-num {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  line-height: 1;
+}
+
+.m-qnbutton .qn-bar {
+  width: 100%;
+  height: 15px;
+  background: var(--m-info-bg);
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.m-qnbutton.qn-answered .qn-bar { background: var(--m-qn-answered); }
+.m-qnbutton.qn-ok .qn-bar { background: var(--m-ok); }
+.m-qnbutton.qn-ok { background: var(--m-qn-ok-bg); }
+.m-qnbutton.qn-partial .qn-bar { background: #f0ad4e; }
+.m-qnbutton.qn-partial { background: var(--m-qn-partial-bg); }
+.m-qnbutton.qn-ko .qn-bar { background: var(--m-ko); }
+.m-qnbutton.qn-ko { background: var(--m-qn-ko-bg); }
+
+.m-qnbutton.qn-thispage {
+  border-color: #555;
+  box-shadow: inset 0 0 0 1px #555;
+}
+
+.m-qnbutton.qn-flagged::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 0 9px 9px 0;
+  border-color: transparent #ca3120 transparent transparent;
+}
+
+.moodle-nav-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 0.875rem;
+}
+
+.m-scratchpad {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--m-border);
+}
+
+.m-scratchpad textarea {
+  width: 100%;
+  min-height: 100px;
+  padding: 6px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--m-input-border);
+  background: var(--m-input-bg);
+  color: var(--m-input-text);
+  font-family: var(--m-mono);
+  font-size: 0.8rem;
+  resize: vertical;
+}
+
+/* Moodle Summary & Review Tables */
+.m-summary-card {
+  background: var(--m-page-bg);
+  border: 1px solid var(--m-border);
+  border-radius: 0.5rem;
+  padding: 1.25rem;
+}
+
+.m-summary-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0 1.25rem;
+  font-size: 0.92rem;
+}
+
+.m-summary-table th,
+.m-summary-table td {
+  padding: 0.6rem 0.75rem;
+  border-top: 1px solid var(--m-border);
+  text-align: left;
+}
+
+.m-summary-table th {
+  background: var(--m-info-bg);
+  font-weight: 700;
+}
+
+.m-summary-table tr.clickable-row {
+  cursor: pointer;
+}
+
+.m-summary-table tr.clickable-row:hover {
+  background: rgba(16, 45, 105, 0.04);
+}
+
+.m-review-meta-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1.25rem;
+  border: 1px solid var(--m-border);
+  font-size: 0.9rem;
+}
+
+.m-review-meta-table th {
+  width: 185px;
+  padding: 0.5rem 0.75rem;
+  background: var(--m-info-bg);
+  border-bottom: 1px solid var(--m-border);
+  text-align: right;
+  font-weight: 700;
+}
+
+.m-review-meta-table td {
+  padding: 0.5rem 0.75rem;
+  background: var(--m-page-bg);
+  border-bottom: 1px solid var(--m-border);
+}
+
+/* Responsive */
+@media (max-width: 980px) {
+  .moodle-page-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .moodle-nav-block {
+    position: static;
+  }
+  .moodle-canvas {
+    padding: 16px 14px 36px;
+  }
+}
+
+@media (max-width: 680px) {
+  .moodle-navbar {
+    padding: 0 10px;
+    gap: 8px;
+  }
+  .m-navbar-brand {
+    font-size: 0.98rem;
+  }
+  .m-nav-link {
+    padding: 0 7px;
+    font-size: 0.84rem;
+  }
+  .que {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .que .info {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 14px;
+  }
+  .que .info > div {
+    margin-top: 0;
+  }
+  .cr-diff-grid {
+    grid-template-columns: 1fr;
+  }
+  .m-match-table td {
+    display: block;
+    width: 100% !important;
+    padding: 3px 0;
+  }
+}
+
   </style>
 </head>
 <body>
@@ -556,6 +2134,2878 @@
 
   <div class="toast" id="toast"></div>
 
+  <script>
+/* ==========================================================================
+   Moodle Question Graders & Client-Side CodeRunners
+   Supports: choice, multianswer (Cloze inputs), match, coderunner
+   Runners: grammar (THL JS Earley), python (Pyodide WASM), c (/api/run + diff),
+            js (sandboxed), self_check (static checks + LCS visual diff)
+   ========================================================================== */
+
+(function (global) {
+  "use strict";
+
+  function getQuestionType(q) {
+    if (!q || !q.type) return "choice";
+    const t = String(q.type).toLowerCase();
+    if (t === "cloze_input" || t === "cloze") return "multianswer";
+    if (t === "multichoice" || t === "multichoiceset" || t === "qcm") return "choice";
+    if (t === "info") return "description";
+    return t;
+  }
+
+  function isDescriptionQuestion(q) {
+    return getQuestionType(q) === "description";
+  }
+
+  function getQuestionPoints(q) {
+    if (isDescriptionQuestion(q)) return 0;
+    const p = Number(q && q.points);
+    return Number.isFinite(p) && p > 0 ? p : 1;
+  }
+
+  function formatGradeFr(val) {
+    return Number(val || 0).toFixed(2).replace(".", ",");
+  }
+
+  // --- Field normalization & grading for multianswer ---
+  function normalizeFieldValue(val, mode) {
+    let s = String(val == null ? "" : val).trim();
+    if (mode === "exact") return s;
+    if (mode === "ci") return s.toLowerCase();
+    if (mode === "nospace") return s.replace(/\s+/g, "");
+    if (mode === "nospace_ci") return s.replace(/\s+/g, "").toLowerCase();
+    if (mode === "set") {
+      // Accepts "{a, b}", "a, b", "ab" (if single chars), etc.
+      const stripped = s.replace(/^\{|\}$/g, "").trim();
+      if (!stripped || stripped === "∅" || stripped.toLowerCase() === "empty" || stripped.toLowerCase() === "vide") {
+        return "";
+      }
+      const parts = /[,;\s]/.test(stripped)
+        ? stripped.split(/[,;\s]+/).filter(Boolean)
+        : [...stripped];
+      return [...new Set(parts)].sort().join(",");
+    }
+    return s;
+  }
+
+  function checkSingleField(userVal, field) {
+    const raw = String(userVal == null ? "" : userVal).trim();
+    if (raw === "" && field.expected !== "") return false;
+    const mode = field.mode || "exact";
+    const candidates = [field.expected, ...(Array.isArray(field.accept) ? field.accept : [])]
+      .filter(v => v !== undefined && v !== null);
+
+    if (mode === "number") {
+      const uNum = Number(raw.replace(",", ".").replace(/\s+/g, ""));
+      if (!Number.isFinite(uNum)) return false;
+      const tol = Number.isFinite(Number(field.tolerance)) ? Number(field.tolerance) : 1e-6;
+      return candidates.some(c => {
+        const eNum = Number(String(c).replace(",", "."));
+        return Number.isFinite(eNum) && Math.abs(uNum - eNum) <= tol;
+      });
+    }
+
+    if (mode === "regex") {
+      return candidates.some(pattern => {
+        try {
+          return new RegExp(pattern, field.regexFlags || "").test(raw);
+        } catch (e) {
+          return false;
+        }
+      });
+    }
+
+    const uNorm = normalizeFieldValue(raw, mode);
+    return candidates.some(c => normalizeFieldValue(c, mode) === uNorm);
+  }
+
+  function gradeMultianswer(q, userMap) {
+    const fields = q.fields || [];
+    if (!fields.length) return { fraction: 0, correctCount: 0, total: 0, details: {} };
+    let okCount = 0;
+    const details = {};
+    fields.forEach(f => {
+      const val = userMap ? (userMap[f.id] ?? "") : "";
+      const ok = checkSingleField(val, f);
+      if (ok) okCount += 1;
+      details[f.id] = { ok, userVal: val, expected: f.expected };
+    });
+    return {
+      fraction: okCount / fields.length,
+      correctCount: okCount,
+      total: fields.length,
+      details
+    };
+  }
+
+  function gradeMatch(q, userMap) {
+    const pairs = q.pairs || [];
+    if (!pairs.length) return { fraction: 0, correctCount: 0, total: 0, details: {} };
+    let okCount = 0;
+    const details = {};
+    pairs.forEach((p, idx) => {
+      const val = userMap ? (userMap[idx] ?? "") : "";
+      const ok = val !== "" && val === p.answer;
+      if (ok) okCount += 1;
+      details[idx] = { ok, userVal: val, expected: p.answer };
+    });
+    return {
+      fraction: okCount / pairs.length,
+      correctCount: okCount,
+      total: pairs.length,
+      details
+    };
+  }
+
+  function gradeTrueFalse(q, userVal) {
+    if (userVal !== true && userVal !== false) return { fraction: 0, isCorrect: false };
+    const expected = Boolean(q.answer);
+    const ok = userVal === expected;
+    return { fraction: ok ? 1 : 0, isCorrect: ok };
+  }
+
+  function gradeSingleInput(q, userVal) {
+    const qt = getQuestionType(q);
+    const field = {
+      expected: q.expected !== undefined ? q.expected : q.answer,
+      accept: q.accept || [],
+      mode: q.mode || (qt === "numerical" ? "number" : "ci"),
+      tolerance: q.tolerance,
+      regexFlags: q.regexFlags
+    };
+    const ok = checkSingleField(userVal, field);
+    return { fraction: ok ? 1 : 0, isCorrect: ok, expected: field.expected };
+  }
+
+  function gradeChoice(choices, selectedSet, penaltyMode, allOrNothing) {
+    const correctIndices = choices.map((c, i) => c.correct ? i : -1).filter(i => i >= 0);
+    const isMulti = correctIndices.length > 1;
+    const chosen = selectedSet || new Set();
+    if (!isMulti) {
+      const ok = chosen.size === 1 && correctIndices.length === 1 && chosen.has(correctIndices[0]);
+      return { fraction: ok ? 1 : 0, isCorrect: ok };
+    }
+    const rightPicked = [...chosen].filter(i => choices[i] && choices[i].correct).length;
+    const wrongPicked = [...chosen].filter(i => choices[i] && !choices[i].correct).length;
+    if (penaltyMode && !allOrNothing) {
+      // Authentic Moodle multichoice partial credit with penalty for wrong selections
+      const raw = (rightPicked / correctIndices.length) - (wrongPicked / Math.max(1, choices.length - correctIndices.length));
+      const fraction = Math.max(0, Math.min(1, raw));
+      return { fraction, isCorrect: rightPicked === correctIndices.length && wrongPicked === 0 };
+    }
+    const exact = rightPicked === correctIndices.length && wrongPicked === 0;
+    return { fraction: exact ? 1 : 0, isCorrect: exact };
+  }
+
+  // ========================================================================
+  // 1. THL Grammar Runner (Exact CFG Earley Parser + Right-Linear Validator)
+  // ========================================================================
+  function parseGrammarText(rawText, spec) {
+    const cfg = Object.assign({
+      singleCharSymbols: true,
+      rightLinear: false,
+      leftLinear: false,
+      noEpsilon: false
+    }, spec || {});
+
+    const lines = String(rawText || "").replace(/\r\n/g, "\n").split("\n");
+    const rules = []; // { lhs: 'S', rhs: ['a', 'S'] }  (empty array = epsilon)
+    const nonTerminals = new Set();
+    const terminals = new Set();
+    const errors = [];
+    let currentLhs = null;
+    let axiom = null;
+
+    const isNonTerminal = (ch) => /^[A-Z]$/.test(ch);
+    const isEpsilonToken = (tok) => tok === "" || tok === "ε" || tok === "ϵ" || tok === "eps" || tok === "epsilon" || tok === "''" || tok === '""';
+
+    lines.forEach((rawLine, idx) => {
+      const lineNo = idx + 1;
+      const line = rawLine.replace(/\/\/.*$/, "").replace(/#.*$/, "").trim();
+      if (!line) return;
+
+      let lhs = null;
+      let rhsPart = null;
+
+      if (/^\|/.test(line)) {
+        if (!currentLhs) {
+          errors.push(`Ligne ${lineNo} : branche « | » sans non-terminal précédent.`);
+          return;
+        }
+        lhs = currentLhs;
+        rhsPart = line.slice(1);
+      } else {
+        const m = line.match(/^([^\s\-→:=]+)\s*(?:->|→|::=)\s*([\s\S]*)$/);
+        if (!m) {
+          errors.push(`Ligne ${lineNo} : syntaxe invalide « ${line} » (attendu : X -> corps).`);
+          return;
+        }
+        lhs = m[1].trim();
+        rhsPart = m[2];
+        if (cfg.singleCharSymbols && !isNonTerminal(lhs)) {
+          errors.push(`Ligne ${lineNo} : le non-terminal « ${lhs} » doit être une unique lettre majuscule (ex. S, Q, X).`);
+          return;
+        }
+        currentLhs = lhs;
+      }
+
+      if (!axiom) axiom = lhs;
+      nonTerminals.add(lhs);
+
+      const branches = rhsPart.split("|");
+      branches.forEach(rawBranch => {
+        const b = rawBranch.trim();
+        let symbols = [];
+        if (isEpsilonToken(b)) {
+          symbols = [];
+        } else if (cfg.singleCharSymbols) {
+          // Remove spaces between symbols; recognize "eps"/"epsilon" if standalone
+          const compact = b.replace(/\s+/g, "");
+          if (isEpsilonToken(compact)) {
+            symbols = [];
+          } else {
+            for (const ch of compact) {
+              if (ch === "ε" || ch === "ϵ") continue;
+              symbols.push(ch);
+            }
+          }
+        } else {
+          symbols = b.split(/\s+/).filter(tok => !isEpsilonToken(tok));
+        }
+
+        if (cfg.noEpsilon && symbols.length === 0) {
+          errors.push(`Ligne ${lineNo} : ε-règle interdite (${lhs} -> ε).`);
+        }
+
+        if (cfg.rightLinear) {
+          // Valid right-linear body: u or uY where u in Sigma*, Y in V
+          for (let i = 0; i < symbols.length; i++) {
+            const s = symbols[i];
+            if (isNonTerminal(s) && i !== symbols.length - 1) {
+              errors.push(`Ligne ${lineNo} : règle « ${lhs} -> ${symbols.join("")} » non linéaire à droite (le non-terminal « ${s} » doit être en dernière position).`);
+              break;
+            }
+          }
+        }
+
+        if (cfg.leftLinear) {
+          for (let i = 0; i < symbols.length; i++) {
+            const s = symbols[i];
+            if (isNonTerminal(s) && i !== 0) {
+              errors.push(`Ligne ${lineNo} : règle « ${lhs} -> ${symbols.join("")} » non linéaire à gauche.`);
+              break;
+            }
+          }
+        }
+
+        if (cfg.allowedTerminals && Array.isArray(cfg.allowedTerminals)) {
+          const allowed = new Set(cfg.allowedTerminals);
+          symbols.forEach(s => {
+            if (!isNonTerminal(s) && !allowed.has(s)) {
+              errors.push(`Ligne ${lineNo} : terminal « ${s} » hors alphabet {${cfg.allowedTerminals.join(", ")}}.`);
+            }
+          });
+        }
+
+        symbols.forEach(s => {
+          if (isNonTerminal(s)) nonTerminals.add(s);
+          else terminals.add(s);
+        });
+        rules.push({ lhs, rhs: symbols });
+      });
+    });
+
+    if (!rules.length && !errors.length) {
+      errors.push("Aucune règle de grammaire détectée. Exemple : S -> aS | ε");
+    }
+
+    return { axiom, rules, nonTerminals, terminals, errors };
+  }
+
+  // Compute nullable non-terminals (fixed point) for Aycock-Horspool Earley
+  function computeNullable(rules) {
+    const nullable = new Set();
+    let changed = true;
+    while (changed) {
+      changed = false;
+      for (const r of rules) {
+        if (nullable.has(r.lhs)) continue;
+        if (r.rhs.every(sym => nullable.has(sym))) {
+          nullable.add(r.lhs);
+          changed = true;
+        }
+      }
+    }
+    return nullable;
+  }
+
+  // Exact Earley CFG Recognizer (handles ε-rules, left recursion, cycles, ambiguity)
+  function earleyAccepts(grammar, wordStr) {
+    const { axiom, rules, nonTerminals } = grammar;
+    if (!axiom || !rules.length) return false;
+    const tokens = wordStr === "" || wordStr === "ε" ? [] : [...wordStr];
+    const n = tokens.length;
+    const nullable = computeNullable(rules);
+
+    const rulesByLhs = new Map();
+    for (let i = 0; i < rules.length; i++) {
+      const r = rules[i];
+      if (!rulesByLhs.has(r.lhs)) rulesByLhs.set(r.lhs, []);
+      rulesByLhs.get(r.lhs).push(i);
+    }
+
+    // Add synthetic start rule S' -> axiom
+    const startRuleIdx = rules.length;
+    const allRules = [...rules, { lhs: "__START__", rhs: [axiom] }];
+
+    const charts = Array.from({ length: n + 1 }, () => []);
+    const seen = Array.from({ length: n + 1 }, () => new Set());
+
+    function addState(col, ruleIdx, dot, origin) {
+      const key = `${ruleIdx}|${dot}|${origin}`;
+      if (seen[col].has(key)) return;
+      seen[col].add(key);
+      charts[col].push({ ruleIdx, dot, origin });
+    }
+
+    addState(0, startRuleIdx, 0, 0);
+
+    for (let col = 0; col <= n; col++) {
+      for (let idx = 0; idx < charts[col].length; idx++) {
+        const st = charts[col][idx];
+        const rule = allRules[st.ruleIdx];
+
+        if (st.dot < rule.rhs.length) {
+          const nextSym = rule.rhs[st.dot];
+          if (nonTerminals.has(nextSym)) {
+            // Predictor
+            const prods = rulesByLhs.get(nextSym) || [];
+            for (const pIdx of prods) {
+              addState(col, pIdx, 0, col);
+            }
+            // Aycock-Horspool trick for nullable symbols
+            if (nullable.has(nextSym)) {
+              addState(col, st.ruleIdx, st.dot + 1, st.origin);
+            }
+          } else if (col < n && tokens[col] === nextSym) {
+            // Scanner
+            addState(col + 1, st.ruleIdx, st.dot + 1, st.origin);
+          }
+        } else {
+          // Completer
+          const lhs = rule.lhs;
+          const originChart = charts[st.origin];
+          for (let j = 0; j < originChart.length; j++) {
+            const ost = originChart[j];
+            const orule = allRules[ost.ruleIdx];
+            if (ost.dot < orule.rhs.length && orule.rhs[ost.dot] === lhs) {
+              addState(col, ost.ruleIdx, ost.dot + 1, ost.origin);
+            }
+          }
+        }
+      }
+    }
+
+    return seen[n].has(`${startRuleIdx}|1|0`);
+  }
+
+  function runGrammarRunner(code, cr) {
+    const parsed = parseGrammarText(code, cr.grammarSpec);
+    if (parsed.errors.length > 0) {
+      return {
+        ok: false,
+        passed: 0,
+        total: (cr.tests || []).length,
+        compileError: parsed.errors.join("\n"),
+        results: []
+      };
+    }
+
+    const tests = cr.tests || [];
+    let passed = 0;
+    const results = tests.map(t => {
+      const word = t.input == null ? "" : String(t.input);
+      const displayWord = word === "" ? "ε (mot vide)" : `"${word}"`;
+      const gotBool = earleyAccepts(parsed, word);
+      const expBool = Boolean(t.expected);
+      const pass = gotBool === expBool;
+      if (pass) passed += 1;
+      return {
+        test: t.label || `Mot ${displayWord}`,
+        expected: expBool ? "Accepté" : "Rejeté",
+        got: gotBool ? "Accepté" : "Rejeté",
+        pass
+      };
+    });
+
+    return {
+      ok: passed === tests.length && tests.length > 0,
+      passed,
+      total: tests.length,
+      compileError: null,
+      results
+    };
+  }
+
+  // ========================================================================
+  // 2. Python / NumPy Runner (Pyodide WebAssembly in Browser)
+  // ========================================================================
+  let pyodidePromise = null;
+  const loadedPyPackages = new Set();
+
+  function loadScriptOnce(src) {
+    return new Promise((resolve, reject) => {
+      if (document.querySelector(`script[src="${src}"]`)) return resolve();
+      const s = document.createElement("script");
+      s.src = src;
+      s.async = true;
+      s.onload = () => resolve();
+      s.onerror = () => reject(new Error(`Échec de chargement : ${src}`));
+      document.head.appendChild(s);
+    });
+  }
+
+  async function ensurePyodide(packages, onStatus) {
+    if (!pyodidePromise) {
+      pyodidePromise = (async () => {
+        if (onStatus) onStatus("Chargement de l'environnement Python (Pyodide, 1re fois ~3–5 s)…");
+        await loadScriptOnce("https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js");
+        if (typeof global.loadPyodide !== "function") {
+          throw new Error("Pyodide n'a pas pu être initialisé.");
+        }
+        return await global.loadPyodide({ indexURL: "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/" });
+      })();
+    }
+    const pyodide = await pyodidePromise;
+    const toLoad = (packages || []).filter(p => !loadedPyPackages.has(p));
+    if (toLoad.length > 0) {
+      if (onStatus) onStatus(`Chargement des bibliothèques Python (${toLoad.join(", ")})…`);
+      await pyodide.loadPackage(toLoad);
+      toLoad.forEach(p => loadedPyPackages.add(p));
+    }
+    return pyodide;
+  }
+
+  async function runPythonRunner(code, cr, onStatus) {
+    try {
+      const pyodide = await ensurePyodide(cr.packages || [], onStatus);
+      if (onStatus) onStatus("Exécution des tests Python…");
+
+      const testsJson = JSON.stringify(cr.tests || []);
+      const preamble = String(cr.preamble || "");
+
+      pyodide.globals.set("__st_user_code", String(code || ""));
+      pyodide.globals.set("__st_preamble", preamble);
+      pyodide.globals.set("__st_tests_json", testsJson);
+
+      const runnerPy = `
+import json, io, sys, traceback
+
+_tests = json.loads(__st_tests_json)
+_out = {"compileError": None, "results": []}
+
+_base_ns = {}
+try:
+    if __st_preamble.strip():
+        exec(__st_preamble, _base_ns)
+    exec(__st_user_code, _base_ns)
+except Exception:
+    _out["compileError"] = traceback.format_exc()
+else:
+    for _t in _tests:
+        _ns = dict(_base_ns)
+        _buf = io.StringIO()
+        _old_out = sys.stdout
+        sys.stdout = _buf
+        _got = ""
+        _pass = False
+        _err = None
+        try:
+            exec(_t["code"], _ns)
+            _got = _buf.getvalue().strip()
+            _exp = str(_t.get("expected", "")).strip()
+            _pass = (_got == _exp)
+        except Exception as _e:
+            _err = f"{type(_e).__name__}: {_e}"
+            _got = (_buf.getvalue().strip() + ("\\n" if _buf.getvalue().strip() else "") + _err).strip()
+            _pass = False
+        finally:
+            sys.stdout = _old_out
+        _out["results"].append({
+            "test": _t.get("label") or _t["code"],
+            "expected": str(_t.get("expected", "")).strip(),
+            "got": _got,
+            "pass": bool(_pass)
+        })
+
+json.dumps(_out)
+`;
+      const rawRes = await pyodide.runPythonAsync(runnerPy);
+      const parsed = JSON.parse(rawRes);
+      if (parsed.compileError) {
+        return { ok: false, passed: 0, total: (cr.tests || []).length, compileError: parsed.compileError, results: [] };
+      }
+      const passed = parsed.results.filter(r => r.pass).length;
+      return {
+        ok: passed === parsed.results.length && parsed.results.length > 0,
+        passed,
+        total: parsed.results.length,
+        compileError: null,
+        results: parsed.results
+      };
+    } catch (err) {
+      return {
+        ok: false,
+        passed: 0,
+        total: (cr.tests || []).length,
+        fallback: true,
+        fallbackReason: `Python (Pyodide) indisponible (${err.message}). Bascule en vérification locale + Diff.`,
+        results: []
+      };
+    }
+  }
+
+  // ========================================================================
+  // 3. C Runner (/api/run live gcc + graceful fallback to self_check + diff)
+  // ========================================================================
+  async function runCRunner(code, cr, onStatus) {
+    const endpoint = cr.endpoint || "/api/run";
+    if (onStatus) onStatus("Compilation & exécution C (gcc)…");
+    try {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 12000);
+      const resp = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        signal: controller.signal,
+        body: JSON.stringify({
+          language: cr.language || "c",
+          code: String(code || ""),
+          preamble: cr.preamble || "",
+          tests: cr.tests || []
+        })
+      });
+      clearTimeout(timeout);
+      if (!resp.ok) {
+        throw new Error(`HTTP ${resp.status}`);
+      }
+      const data = await resp.json();
+      if (data.compileError) {
+        return {
+          ok: false,
+          passed: 0,
+          total: (cr.tests || []).length,
+          compileError: data.compileError,
+          results: []
+        };
+      }
+      const results = data.results || [];
+      const passed = results.filter(r => r.pass).length;
+      return {
+        ok: passed === results.length && results.length > 0,
+        passed,
+        total: results.length,
+        compileError: null,
+        results
+      };
+    } catch (err) {
+      return {
+        ok: false,
+        passed: 0,
+        total: (cr.tests || []).length,
+        fallback: true,
+        fallbackReason: `Serveur de compilation C (/api/run) non joignable (${err.name === "AbortError" ? "délai dépassé" : err.message}). Bascule automatique en mode Vérification locale + Diff.`,
+        results: []
+      };
+    }
+  }
+
+  // ========================================================================
+  // 4. Self-Check & Visual Line Diff (LCS)
+  // ========================================================================
+  function runSelfCheck(code, cr) {
+    const checks = (cr.checks || []).map(ch => {
+      let matched = false;
+      try {
+        matched = new RegExp(ch.pattern, ch.flags || "m").test(code);
+      } catch (e) {}
+      const pass = ch.mustMatch === false ? !matched : matched;
+      return {
+        label: ch.label || ch.pattern,
+        pass
+      };
+    });
+    const diff = computeLineDiff(String(code || ""), String(cr.solution || ""));
+    return {
+      mode: "self_check",
+      checks,
+      diff,
+      solution: cr.solution || ""
+    };
+  }
+
+  function computeLineDiff(userText, solText) {
+    const a = userText.replace(/\r\n/g, "\n").split("\n");
+    const b = solText.replace(/\r\n/g, "\n").split("\n");
+    const m = a.length;
+    const n = b.length;
+    // DP LCS table (bounded cleanly for typical student solutions <= 250 lines)
+    if (m * n > 90000) {
+      return {
+        left: a.map(text => ({ text, cls: "" })),
+        right: b.map(text => ({ text, cls: "" }))
+      };
+    }
+    const dp = Array.from({ length: m + 1 }, () => new Uint16Array(n + 1));
+    for (let i = m - 1; i >= 0; i--) {
+      for (let j = n - 1; j >= 0; j--) {
+        if (a[i].trim() === b[j].trim()) dp[i][j] = dp[i + 1][j + 1] + 1;
+        else dp[i][j] = Math.max(dp[i + 1][j], dp[i][j + 1]);
+      }
+    }
+    const left = [];
+    const right = [];
+    let i = 0, j = 0;
+    while (i < m && j < n) {
+      if (a[i].trim() === b[j].trim()) {
+        left.push({ text: "  " + a[i], cls: "" });
+        right.push({ text: "  " + b[j], cls: "" });
+        i++; j++;
+      } else if (dp[i + 1][j] >= dp[i][j + 1]) {
+        left.push({ text: "- " + a[i], cls: "del" });
+        i++;
+      } else {
+        right.push({ text: "+ " + b[j], cls: "add" });
+        j++;
+      }
+    }
+    while (i < m) { left.push({ text: "- " + a[i++], cls: "del" }); }
+    while (j < n) { right.push({ text: "+ " + b[j++], cls: "add" }); }
+    return { left, right };
+  }
+
+  // ========================================================================
+  // 5. Ace Editor Lazy Loader + Fallback Textarea
+  // ========================================================================
+  let aceLoadPromise = null;
+
+  function loadAceOnce() {
+    if (global.ace) return Promise.resolve(global.ace);
+    if (!aceLoadPromise) {
+      aceLoadPromise = loadScriptOnce("https://cdn.jsdelivr.net/npm/ace-builds@1.36.5/src-min-noconflict/ace.js")
+        .then(() => {
+          if (global.ace && global.ace.config) {
+            global.ace.config.set("basePath", "https://cdn.jsdelivr.net/npm/ace-builds@1.36.5/src-min-noconflict/");
+          }
+          return global.ace || null;
+        })
+        .catch(() => null);
+    }
+    return aceLoadPromise;
+  }
+
+  function aceModeForLang(lang) {
+    const l = String(lang || "text").toLowerCase();
+    if (l === "python" || l === "py") return "ace/mode/python";
+    if (l === "c" || l === "cpp" || l === "c++") return "ace/mode/c_cpp";
+    if (l === "js" || l === "javascript") return "ace/mode/javascript";
+    if (l === "sh" || l === "bash") return "ace/mode/sh";
+    if (l === "sql") return "ace/mode/sql";
+    if (l === "asm" || l === "assembly") return "ace/mode/assembly_x86";
+    return "ace/mode/text";
+  }
+
+  function mountCodeEditor(hostEl, opts) {
+    const { value, language, readOnly, onChange } = opts;
+    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+
+    // Immediate textarea fallback while Ace loads (or if offline)
+    const ta = document.createElement("textarea");
+    ta.className = "cr-textarea";
+    ta.value = value || "";
+    ta.readOnly = Boolean(readOnly);
+    ta.spellcheck = false;
+    ta.addEventListener("input", () => onChange && onChange(ta.value));
+    ta.addEventListener("keydown", (e) => {
+      if (e.key === "Tab" && !readOnly) {
+        e.preventDefault();
+        const s = ta.selectionStart;
+        const end = ta.selectionEnd;
+        ta.value = ta.value.slice(0, s) + "  " + ta.value.slice(end);
+        ta.selectionStart = ta.selectionEnd = s + 2;
+        if (onChange) onChange(ta.value);
+      }
+    });
+    hostEl.innerHTML = "";
+    hostEl.appendChild(ta);
+
+    let activeAce = null;
+    const handle = {
+      getValue: () => activeAce ? activeAce.getValue() : ta.value,
+      setValue: (v) => {
+        if (activeAce) activeAce.setValue(v, -1);
+        else ta.value = v;
+      },
+      setTheme: (dark) => {
+        if (activeAce) activeAce.setTheme(dark ? "ace/theme/one_dark" : "ace/theme/textmate");
+      },
+      resize: () => {
+        if (activeAce) activeAce.resize();
+      },
+      destroy: () => {
+        if (activeAce) {
+          try { activeAce.destroy(); } catch (e) {}
+          activeAce = null;
+        }
+      }
+    };
+
+    loadAceOnce().then(ace => {
+      if (!ace || !hostEl.isConnected) return;
+      const curVal = ta.value;
+      const div = document.createElement("div");
+      div.className = "cr-ace-host";
+      hostEl.innerHTML = "";
+      hostEl.appendChild(div);
+      const ed = ace.edit(div);
+      ed.setTheme(isDark ? "ace/theme/one_dark" : "ace/theme/textmate");
+      ed.session.setMode(aceModeForLang(language));
+      ed.setOptions({
+        fontSize: "13.5px",
+        fontFamily: '"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace',
+        showPrintMargin: false,
+        tabSize: 2,
+        useSoftTabs: true,
+        wrap: true,
+        readOnly: Boolean(readOnly)
+      });
+      ed.setValue(curVal, -1);
+      ed.session.on("change", () => {
+        if (onChange) onChange(ed.getValue());
+      });
+      activeAce = ed;
+    });
+
+    return handle;
+  }
+
+  global.MoodleRunners = {
+    getQuestionType,
+    isDescriptionQuestion,
+    getQuestionPoints,
+    formatGradeFr,
+    checkSingleField,
+    gradeMultianswer,
+    gradeMatch,
+    gradeTrueFalse,
+    gradeSingleInput,
+    gradeChoice,
+    parseGrammarText,
+    earleyAccepts,
+    runGrammarRunner,
+    runPythonRunner,
+    runCRunner,
+    runSelfCheck,
+    computeLineDiff,
+    mountCodeEditor
+  };
+})(typeof window !== "undefined" ? window : globalThis);
+
+/* ==========================================================================
+   EXACT EPITA Moodle QCM & Exam UI Controller
+   Replicates moodle.epita.fr / moodle-exam.epita.fr (Boost theme):
+   - Full Moodle white page shell & EPITA top navbar on QCM / Examen
+   - Multiple questions per page (default 4, toggleable to all / 1)
+   - Authentic .que (.info + .formulation + .outcome) with zero non-Moodle pills
+   - Exact CodeRunner, Multianswer (LL(1) / Flex), Match, Multichoice & SVG/Image
+   ========================================================================== */
+
+(function (global) {
+  "use strict";
+
+  const MR = global.MoodleRunners;
+
+  // Exact SVG icons extracted from EPITA Moodle
+  const ICONS = {
+    quizMonologo: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M5.49902 4C4.11831 4 2.99902 5.11929 2.99902 6.5V17.5C2.99902 18.8807 4.11831 20 5.49902 20H18.5007C19.8814 20 21.0007 18.8807 21.0007 17.5V6.5C21.0007 5.11929 19.8814 4 18.5007 4H5.49902ZM3.99902 6.5C3.99902 5.67157 4.6706 5 5.49902 5H18.5007C19.3292 5 20.0007 5.67157 20.0007 6.5V17.5C20.0007 18.3284 19.3292 19 18.5007 19H5.49902C4.6706 19 3.99902 18.3284 3.99902 17.5V6.5ZM15.25 7.39645C15.4452 7.20118 15.7618 7.20118 15.9571 7.39645L16.249 7.6884L16.541 7.39645C16.7362 7.20118 17.0528 7.20118 17.2481 7.39645C17.4433 7.59171 17.4433 7.90829 17.2481 8.10355L16.9561 8.39551L17.2481 8.68746C17.4433 8.88272 17.4433 9.19931 17.2481 9.39457C17.0528 9.58983 16.7362 9.58983 16.541 9.39457L16.249 9.10262L15.9571 9.39457C15.7618 9.58983 15.4452 9.58983 15.25 9.39457C15.0547 9.19931 15.0547 8.88272 15.25 8.68746L15.5419 8.39551L15.25 8.10355C15.0547 7.90829 15.0547 7.59171 15.25 7.39645ZM17.5159 11.7035C17.7111 11.5082 17.7111 11.1916 17.5158 10.9964C17.3205 10.8011 17.0039 10.8012 16.8087 10.9965L15.934 11.8714L15.6905 11.6278C15.4953 11.4326 15.1787 11.4325 14.9834 11.6277C14.7881 11.823 14.7881 12.1395 14.9833 12.3348L15.5804 12.9321C15.6741 13.0259 15.8013 13.0786 15.934 13.0786C16.0666 13.0786 16.1938 13.0259 16.2876 12.9321L17.5159 11.7035ZM17.5159 15.2408C17.7111 15.0455 17.7111 14.729 17.5158 14.5337C17.3205 14.3385 17.0039 14.3385 16.8087 14.5338L15.934 15.4087L15.6905 15.1652C15.4953 14.9699 15.1787 14.9699 14.9834 15.1651C14.7881 15.3603 14.7881 15.6769 14.9833 15.8722L15.5804 16.4695C15.6741 16.5633 15.8013 16.616 15.934 16.616C16.0666 16.616 16.1938 16.5633 16.2876 16.4695L17.5159 15.2408ZM6.50098 8.51733C6.50098 8.24119 6.72483 8.01733 7.00098 8.01733L12.001 8.01733C12.2771 8.01733 12.501 8.24119 12.501 8.51733C12.501 8.79348 12.2771 9.01733 12.001 9.01733L7.00098 9.01733C6.72483 9.01733 6.50098 8.79348 6.50098 8.51733ZM7.00098 15.0017C6.72483 15.0017 6.50098 15.2256 6.50098 15.5017C6.50098 15.7779 6.72483 16.0017 7.00098 16.0017L12.001 16.0017C12.2771 16.0017 12.501 15.7779 12.501 15.5017C12.501 15.2256 12.2771 15.0017 12.001 15.0017L7.00098 15.0017ZM6.50098 12.0312C6.50098 11.7551 6.72483 11.5312 7.00098 11.5312L12.001 11.5313C12.2771 11.5313 12.501 11.7551 12.501 12.0313C12.501 12.3074 12.2771 12.5313 12.001 12.5313L7.00098 12.5312C6.72483 12.5312 6.50098 12.3074 6.50098 12.0312Z"/></svg>`,
+    flagOff: `<svg viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M48 24C48 10.7 37.3 0 24 0S0 10.7 0 24V64 350.5 400v88c0 13.3 10.7 24 24 24s24-10.7 24-24V388l80.3-20.1c41.1-10.3 84.6-5.5 122.5 13.4c44.2 22.1 95.5 24.8 141.7 7.4l34.7-13c12.5-4.7 20.8-16.6 20.8-30V66.1c0-23-24.2-38-44.8-27.7l-9.6 4.8c-46.3 23.2-100.8 23.2-147.1 0c-35.1-17.6-75.4-22-113.5-12.5L48 52V24zm0 77.5l96.6-24.2c27-6.7 55.5-3.6 80.4 8.8c54.9 27.4 118.7 29.7 175 6.8V334.7l-24.4 9.1c-33.7 12.6-71.2 10.7-103.4-5.4c-48.2-24.1-103.3-30.1-155.6-17.1L48 338.5v-237z"/></svg>`,
+    flagOn: `<svg viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M64 32C64 14.3 49.7 0 32 0S0 14.3 0 32V64 368 480c0 17.7 14.3 32 32 32s32-14.3 32-32V352l64.3-16.1c41.1-10.3 84.6-5.5 122.5 13.4c44.2 22.1 95.5 24.8 141.7 7.4l34.7-13c12.5-4.7 20.8-16.6 20.8-30V66.1c0-23-24.2-38-44.8-27.7l-9.6 4.8c-46.3 23.2-100.8 23.2-147.1 0c-35.1-17.6-75.4-22-113.5-12.5L64 48V32z"/></svg>`,
+    checkCircle: `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="8"/><path d="M6.5 10.2l2.3 2.3 4.8-5" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+    crossCircle: `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="8"/><path d="M7.2 7.2l5.6 5.6M12.8 7.2l-5.6 5.6" stroke-linecap="round"/></svg>`,
+    partialCircle: `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="8"/><path d="M6.5 10h7" stroke-linecap="round"/></svg>`
+  };
+
+  let activeEditors = [];
+  const sessionFlags = new Set();
+  let qcmStates = new Map(); // queueIdx -> per-question interactive state
+  let qcmPerPage = 4;        // multiple questions per page like Moodle! (0 = all)
+  let qcmPage = 0;
+  let optionsBarOpen = false;
+  let navOnlyFlagged = false;
+  let scratchpadOpen = false;
+  let timerHidden = false;
+  let currentCtx = null;
+
+  function destroyEditors() {
+    activeEditors.forEach(ed => { try { ed.destroy(); } catch (e) {} });
+    activeEditors = [];
+  }
+
+  function syncEditorsTheme() {
+    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+    activeEditors.forEach(ed => { try { ed.setTheme(isDark); } catch (e) {} });
+  }
+
+  function ctxShuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function getScratchpadKey(deckId) {
+    return "st_moodle_scratch_" + (deckId || "default");
+  }
+  function loadScratchpad(deckId) {
+    try { return sessionStorage.getItem(getScratchpadKey(deckId)) || ""; } catch (e) { return ""; }
+  }
+  function saveScratchpad(deckId, val) {
+    try { sessionStorage.setItem(getScratchpadKey(deckId), val); } catch (e) {}
+  }
+
+  // --- Lightbox for Zooming Diagrams/Images ---
+  function ensureLightbox() {
+    let el = document.getElementById("m-lightbox");
+    if (el) return el;
+    el = document.createElement("div");
+    el.id = "m-lightbox";
+    el.className = "m-lightbox-backdrop";
+    el.innerHTML = `<div class="m-lightbox-inner"><button type="button" class="m-lightbox-close" id="m-lightbox-close">✕ Fermer</button><div id="m-lightbox-content"></div></div>`;
+    document.body.appendChild(el);
+    el.addEventListener("click", (e) => {
+      if (e.target === el || e.target.id === "m-lightbox-close") el.classList.remove("open");
+    });
+    return el;
+  }
+
+  function openLightbox(innerHtml) {
+    const lb = ensureLightbox();
+    document.getElementById("m-lightbox-content").innerHTML = innerHtml;
+    lb.classList.add("open");
+  }
+
+  function bindMediaZoom(container) {
+    container.querySelectorAll(".m-media-img-wrap").forEach(el => {
+      el.addEventListener("click", () => openLightbox(el.innerHTML));
+    });
+  }
+
+  function computeQuestionLabels(list) {
+    let qNum = 0;
+    return (list || []).map(q => {
+      if (MR.isDescriptionQuestion(q)) return { isInfo: true, label: "i", num: null };
+      qNum += 1;
+      return { isInfo: false, label: String(qNum), num: qNum };
+    });
+  }
+
+  function formatDurationFr(sec) {
+    const s = Math.max(0, Math.floor(sec));
+    const h = Math.floor(s / 3600);
+    const m = Math.floor((s % 3600) / 60);
+    const r = s % 60;
+    if (h > 0) return `${h} heure${h > 1 ? "s" : ""} ${m} min ${r} s`;
+    if (m > 0) return `${m} min ${r} s`;
+    return `${r} s`;
+  }
+
+  function renderMediaBlock(media, escapeHtml, withHr) {
+    if (!media) return "";
+    const list = Array.isArray(media) ? media : [media];
+    const items = list.map(m => {
+      if (!m) return "";
+      const style = m.maxWidth ? `style="max-width:${escapeHtml(m.maxWidth)};"` : "";
+      if (m.svg) return `<div class="m-media-img-wrap" ${style} title="Cliquer pour agrandir">${m.svg}</div>`;
+      if (m.src) return `<div class="m-media-img-wrap" ${style} title="Cliquer pour agrandir"><img src="${escapeHtml(m.src)}" alt="${escapeHtml(m.alt || "")}" loading="lazy" /></div>`;
+      return "";
+    }).filter(Boolean);
+    if (!items.length) return "";
+    return `<div class="m-media-top">${items.join("")}${withHr ? "<hr />" : ""}</div>`;
+  }
+
+  function splitMediaByPosition(rawMedia) {
+    if (!rawMedia) return { top: [], after: [] };
+    const list = Array.isArray(rawMedia) ? rawMedia : [rawMedia];
+    const top = [];
+    const after = [];
+    list.forEach(m => {
+      if (!m) return;
+      if (m.position === "after_text" || m.position === "bottom") after.push(m);
+      else top.push(m);
+    });
+    return { top, after };
+  }
+
+  // --- Rich Text with Markdown Tables + Headings (###/####) + Inline [[fieldId]] ---
+  function renderMoodleRichText(raw, ctx, options = {}) {
+    if (!raw) return "";
+    const { renderRichText } = ctx;
+    let text = String(raw);
+
+    const stashedTables = [];
+    const stashedHeadings = [];
+    const lines = text.split("\n");
+    const rebuilt = [];
+    let i = 0;
+    while (i < lines.length) {
+      const hm = lines[i].match(/^\s*(#{3,4})\s+(.+)$/);
+      if (hm) {
+        const tag = hm[1].length === 3 ? "h3" : "h4";
+        const key = `@@MDHDG${stashedHeadings.length}@@`;
+        stashedHeadings.push(`<${tag}>${renderRichText(hm[2].trim(), { inline: true })}</${tag}>`);
+        rebuilt.push(key);
+        i++;
+      } else if (
+        i + 1 < lines.length &&
+        /^\s*\|.+\|\s*$/.test(lines[i]) &&
+        /^\s*\|[\s:\-|]+\|\s*$/.test(lines[i + 1])
+      ) {
+        const tblLines = [lines[i], lines[i + 1]];
+        i += 2;
+        while (i < lines.length && /^\s*\|.+\|\s*$/.test(lines[i])) {
+          tblLines.push(lines[i]);
+          i++;
+        }
+        const splitRow = (r) => r.trim().replace(/^\||\|$/g, "").split("|").map(c => c.trim());
+        const headers = splitRow(tblLines[0]);
+        const bodyRows = tblLines.slice(2).map(splitRow);
+        const ths = headers.map(h => `<th>${renderInlineCell(h)}</th>`).join("");
+        const trs = bodyRows.map(cols => {
+          const tds = cols.map(c => `<td>${renderInlineCell(c)}</td>`).join("");
+          return `<tr>${tds}</tr>`;
+        }).join("");
+        const key = `@@MDTBL${stashedTables.length}@@`;
+        stashedTables.push(`<div class="m-md-table-wrap"><table class="m-md-table"><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table></div>`);
+        rebuilt.push(key);
+      } else {
+        rebuilt.push(lines[i]);
+        i++;
+      }
+    }
+
+    function renderInlineCell(cellStr) {
+      let h = renderRichText(cellStr, { inline: true });
+      if (options.fieldRenderer) {
+        h = h.replace(/\[\[([a-zA-Z0-9_-]+)\]\]/g, (_, fid) => options.fieldRenderer(fid));
+      }
+      return h;
+    }
+
+    let html = renderRichText(rebuilt.join("\n"), options);
+    html = html.replace(/<p>@@MDHDG(\d+)@@<\/p>|@@MDHDG(\d+)@@/g, (_, a, b) => stashedHeadings[Number(a ?? b)]);
+    html = html.replace(/<p>@@MDTBL(\d+)@@<\/p>|@@MDTBL(\d+)@@/g, (_, a, b) => stashedTables[Number(a ?? b)]);
+    if (options.fieldRenderer) {
+      html = html.replace(/\[\[([a-zA-Z0-9_-]+)\]\]/g, (_, fid) => options.fieldRenderer(fid));
+    }
+    return html;
+  }
+
+  // --- Moodle Navbar & Options Bar (mounted once in DOM, synced on render) ---
+  function ensureMoodleChrome() {
+    const mainPane = document.querySelector(".main-pane");
+    if (!mainPane) return;
+    if (!document.getElementById("moodle-navbar")) {
+      const nav = document.createElement("nav");
+      nav.id = "moodle-navbar";
+      nav.className = "moodle-navbar";
+      nav.setAttribute("aria-label", "Navigation du site");
+      mainPane.insertBefore(nav, mainPane.firstChild);
+
+      const optBar = document.createElement("div");
+      optBar.id = "moodle-options-bar";
+      optBar.className = "moodle-options-bar";
+      mainPane.insertBefore(optBar, nav.nextSibling);
+    }
+  }
+
+  function syncMoodleChrome(ctx) {
+    currentCtx = ctx;
+    ensureMoodleChrome();
+    const isMoodle = (ctx.activeTab === "qcm" || ctx.activeTab === "exam") && !ctx.browseOpen;
+    document.body.classList.toggle("moodle-mode", isMoodle);
+    if (!isMoodle) return;
+
+    const nav = document.getElementById("moodle-navbar");
+    const optBar = document.getElementById("moodle-options-bar");
+    const { escapeHtml, DECK, activeTab, selectedChapter, onlyPastExams, queueMode, orderMode } = ctx;
+    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+    const docsOpen = document.getElementById("app-shell").classList.contains("docs-open");
+    const docsCount = document.getElementById("docs-count-pill")?.textContent || "0";
+    const qcmBadge = document.getElementById("badge-qcm")?.textContent || "";
+    const fcBadge = document.getElementById("badge-fc")?.textContent || "";
+
+    const hasHub = Boolean(ctx.HUB_URL);
+    const brandHtml = hasHub
+      ? `<a class="m-navbar-brand" href="${escapeHtml(ctx.HUB_URL)}" title="Retour au Hub">EPITA exam</a>`
+      : `<span class="m-navbar-brand">EPITA exam</span>`;
+    const homeLinkHtml = hasHub
+      ? `<a class="m-nav-link" href="${escapeHtml(ctx.HUB_URL)}">Accueil</a>`
+      : "";
+
+    nav.innerHTML = `
+      <div class="m-nav-left">
+        ${brandHtml}
+        <div class="m-primary-nav">
+          ${homeLinkHtml}
+          <button type="button" class="m-nav-link ${activeTab === "qcm" ? "active" : ""}" data-m-tab="qcm">QCM${qcmBadge ? ` (${escapeHtml(qcmBadge)})` : ""}</button>
+          <button type="button" class="m-nav-link ${activeTab === "flashcards" ? "active" : ""}" data-m-tab="flashcards">Flashcards${fcBadge ? ` (${escapeHtml(fcBadge)})` : ""}</button>
+          <button type="button" class="m-nav-link ${activeTab === "exam" ? "active" : ""}" data-m-tab="exam">Examen blanc</button>
+        </div>
+      </div>
+      <div class="m-nav-right">
+        ${activeTab === "qcm" ? `<button type="button" class="m-nav-util ${optionsBarOpen ? "active" : ""}" id="m-btn-opts">⚙ Options</button>` : ""}
+        <button type="button" class="m-nav-util ${docsOpen ? "active" : ""}" id="m-btn-docs" title="Ouvrir les supports (touche D)">Docs${Number(docsCount) > 0 ? ` (${escapeHtml(docsCount)})` : ""}</button>
+        <button type="button" class="m-nav-util" id="m-btn-stats">Stats</button>
+        <button type="button" class="m-nav-util" id="m-btn-theme">${isDark ? "Clair" : "Sombre"}</button>
+      </div>`;
+
+    nav.querySelectorAll("[data-m-tab]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.mTab;
+        const orig = document.querySelector(`.tab-btn[data-tab="${target}"]`);
+        if (orig) orig.click();
+      });
+    });
+    const bOpts = document.getElementById("m-btn-opts");
+    if (bOpts) bOpts.addEventListener("click", () => { optionsBarOpen = !optionsBarOpen; syncMoodleChrome(ctx); });
+    const bDocs = document.getElementById("m-btn-docs");
+    if (bDocs) bDocs.addEventListener("click", () => document.getElementById("btn-docs")?.click());
+    const bStats = document.getElementById("m-btn-stats");
+    if (bStats) bStats.addEventListener("click", () => document.getElementById("btn-stats")?.click());
+    const bTheme = document.getElementById("m-btn-theme");
+    if (bTheme) bTheme.addEventListener("click", () => { document.getElementById("btn-theme")?.click(); syncMoodleChrome(ctx); });
+
+    // Collapsible training options bar (QCM only)
+    optBar.classList.toggle("open", optionsBarOpen && activeTab === "qcm");
+    if (optionsBarOpen && activeTab === "qcm") {
+      const chSelectOrig = document.getElementById("chapter-filter");
+      const peCount = ctx.getPastExamItemsForTab("qcm").length;
+      optBar.innerHTML = `
+        <div class="m-opt-group">
+          <label>Chapitre : <select class="m-opt-select" id="m-opt-chapter">${chSelectOrig ? chSelectOrig.innerHTML : ""}</select></label>
+          <label>Mode :
+            <select class="m-opt-select" id="m-opt-mode">
+              <option value="smart" ${queueMode === "smart" ? "selected" : ""}>Intelligent (SM-2)</option>
+              <option value="weak" ${queueMode === "weak" ? "selected" : ""}>Points faibles</option>
+              <option value="all" ${queueMode === "all" ? "selected" : ""}>Toutes les questions</option>
+            </select>
+          </label>
+          <label>Par page :
+            <select class="m-opt-select" id="m-opt-perpage">
+              <option value="4" ${qcmPerPage === 4 ? "selected" : ""}>4 questions / page</option>
+              <option value="8" ${qcmPerPage === 8 ? "selected" : ""}>8 questions / page</option>
+              <option value="0" ${qcmPerPage === 0 ? "selected" : ""}>Toutes sur une page</option>
+              <option value="1" ${qcmPerPage === 1 ? "selected" : ""}>1 question / page</option>
+            </select>
+          </label>
+          ${peCount > 0 ? `<button type="button" class="m-btn m-btn-sm ${onlyPastExams ? "m-btn-primary" : "m-btn-secondary"}" id="m-opt-pe">${onlyPastExams ? "✓ " : ""}Past-Exams (${peCount})</button>` : ""}
+        </div>
+        <div class="m-opt-group">
+          <button type="button" class="m-btn m-btn-secondary m-btn-sm" id="m-opt-order">${orderMode === "progressive" ? "↑ Progressif" : "⇄ Aléatoire"}</button>
+          <button type="button" class="m-btn m-btn-secondary m-btn-sm" id="m-opt-browse">Parcourir</button>
+          <button type="button" class="m-btn m-btn-secondary m-btn-sm" id="m-opt-sync">Synchro</button>
+          <button type="button" class="m-btn m-btn-secondary m-btn-sm" id="m-opt-restart">↻ Relancer</button>
+        </div>`;
+
+      const chSel = document.getElementById("m-opt-chapter");
+      if (chSel) {
+        chSel.value = selectedChapter;
+        chSel.addEventListener("change", () => {
+          chSelectOrig.value = chSel.value;
+          chSelectOrig.dispatchEvent(new Event("change"));
+        });
+      }
+      document.getElementById("m-opt-mode")?.addEventListener("change", (e) => {
+        document.querySelector(`#queue-mode-pills .pill-btn[data-mode="${e.target.value}"]`)?.click();
+      });
+      document.getElementById("m-opt-perpage")?.addEventListener("change", (e) => {
+        qcmPerPage = Number(e.target.value);
+        qcmPage = 0;
+        ctx.render();
+      });
+      document.getElementById("m-opt-pe")?.addEventListener("click", () => document.getElementById("btn-past-exam")?.click());
+      document.getElementById("m-opt-order")?.addEventListener("click", () => document.getElementById("btn-order")?.click());
+      document.getElementById("m-opt-browse")?.addEventListener("click", () => ctx.openBrowse());
+      document.getElementById("m-opt-sync")?.addEventListener("click", () => document.getElementById("btn-sync")?.click());
+      document.getElementById("m-opt-restart")?.addEventListener("click", () => document.getElementById("btn-restart")?.click());
+    }
+  }
+
+  function renderPageHeaderHtml(ctx, activityTitle, sectionName) {
+    const { DECK, escapeHtml } = ctx;
+    const courseCode = (DECK.id || "ING1").toUpperCase().replace(/-/g, "_");
+    const firstCrumb = ctx.HUB_URL
+      ? `<a href="${escapeHtml(ctx.HUB_URL)}">${escapeHtml(courseCode)}</a>`
+      : `<span>${escapeHtml(courseCode)}</span>`;
+    return `
+      <header class="moodle-page-header">
+        <ol class="moodle-breadcrumb">
+          <li>${firstCrumb}</li>
+          <li><a href="#" class="js-open-opts">${escapeHtml(sectionName)}</a></li>
+          <li><span>${escapeHtml(activityTitle)}</span></li>
+        </ol>
+        <div class="moodle-activity-head">
+          <div class="moodle-quiz-icon" aria-hidden="true">${ICONS.quizMonologo}</div>
+          <h1>${escapeHtml(activityTitle)}</h1>
+        </div>
+      </header>`;
+  }
+
+  // --- Shared CodeRunner Results / Diff Renderer ---
+  function renderCodeRunnerResultHtml(crResult, crSpec, escapeHtml, showSelfGrade, selfGradeValue) {
+    if (!crResult) return "";
+    if (crResult.running) {
+      return `<div class="cr-results-wrap cr-info"><div class="cr-status-msg">⏳ ${escapeHtml(crResult.statusText || "Exécution en cours…")}</div></div>`;
+    }
+
+    if (crResult.mode === "self_check" || crResult.fallback) {
+      const sc = crResult.selfCheck || crResult;
+      const reasonBanner = crResult.fallbackReason
+        ? `<div style="font-size:0.84rem; margin-bottom:8px; color:var(--m-outcome-text);">${escapeHtml(crResult.fallbackReason)}</div>`
+        : "";
+      const checksHtml = (sc.checks && sc.checks.length)
+        ? `<div style="margin-bottom:8px; display:flex; flex-wrap:wrap; gap:6px;">${sc.checks.map(c =>
+            `<span style="font-size:0.8rem; padding:2px 7px; border-radius:3px; background:${c.pass ? "var(--m-ok-soft)" : "var(--m-ko-soft)"}; color:${c.pass ? "var(--m-ok)" : "var(--m-ko)"};">${c.pass ? "✓" : "✗"} ${escapeHtml(c.label)}</span>`
+          ).join("")}</div>`
+        : "";
+      const diff = sc.diff || { left: [], right: [] };
+      const leftLines = diff.left.map(l => `<div class="cr-diff-line ${l.cls}">${escapeHtml(l.text)}</div>`).join("");
+      const rightLines = diff.right.map(l => `<div class="cr-diff-line ${l.cls}">${escapeHtml(l.text)}</div>`).join("");
+      const selfGradeHtml = showSelfGrade ? `
+        <div class="cr-self-grade">
+          <span style="font-size:0.85rem; font-weight:700;">Auto-évaluation :</span>
+          <button type="button" class="m-btn m-btn-sm ${selfGradeValue === 1 ? "m-btn-primary" : "m-btn-secondary"} js-cr-selfgrade" data-frac="1">✓ Réussi</button>
+          <button type="button" class="m-btn m-btn-sm ${selfGradeValue === 0.5 ? "m-btn-primary" : "m-btn-secondary"} js-cr-selfgrade" data-frac="0.5">~ Partiel</button>
+          <button type="button" class="m-btn m-btn-sm ${selfGradeValue === 0 ? "m-btn-primary" : "m-btn-secondary"} js-cr-selfgrade" data-frac="0">✗ À revoir</button>
+        </div>` : "";
+      return `
+        <div class="cr-results-wrap cr-info">
+          ${reasonBanner}
+          ${checksHtml}
+          <div class="cr-diff-grid">
+            <div class="cr-diff-pane">
+              <div class="cr-diff-head">Votre réponse</div>
+              <div class="cr-diff-body">${leftLines || `<div class="cr-diff-line">(vide)</div>`}</div>
+            </div>
+            <div class="cr-diff-pane">
+              <div class="cr-diff-head">Solution de référence</div>
+              <div class="cr-diff-body">${rightLines || `<div class="cr-diff-line">(non fournie)</div>`}</div>
+            </div>
+          </div>
+          ${selfGradeHtml}
+        </div>`;
+    }
+
+    if (crResult.compileError) {
+      return `
+        <div class="cr-results-wrap cr-fail">
+          <div class="cr-summary-banner" style="margin-top:0; margin-bottom:8px;">
+            <span class="m-status-icon ko" style="margin:0;">${ICONS.crossCircle}</span> Erreur de syntaxe / compilation
+          </div>
+          <pre class="cr-compile-err">${escapeHtml(crResult.compileError)}</pre>
+        </div>`;
+    }
+
+    const rowsHtml = (crResult.results || []).map(r => {
+      const ico = r.pass
+        ? `<span class="m-status-icon ok" style="margin:0;">${ICONS.checkCircle}</span>`
+        : `<span class="m-status-icon ko" style="margin:0;">${ICONS.crossCircle}</span>`;
+      return `
+        <tr class="${r.pass ? "r-pass" : "r-fail"}">
+          <td style="text-align:center; width:34px;">${ico}</td>
+          <td><pre>${escapeHtml(r.test)}</pre></td>
+          <td><pre>${escapeHtml(r.expected)}</pre></td>
+          <td><pre>${escapeHtml(r.got)}</pre></td>
+          <td style="text-align:center; width:34px;">${ico}</td>
+        </tr>`;
+    }).join("");
+
+    const bannerText = crResult.ok
+      ? `Tous les tests ont été réussis ! <span class="m-status-icon ok">${ICONS.checkCircle}</span>`
+      : `Certains tests ont échoué (${crResult.passed} / ${crResult.total} réussis).`;
+
+    return `
+      <div class="cr-results-wrap ${crResult.ok ? "cr-pass" : "cr-fail"}">
+        <div style="overflow-x:auto;">
+          <table class="coderunner-test-results">
+            <thead>
+              <tr>
+                <th></th>
+                <th>Test</th>
+                <th>Résultat attendu</th>
+                <th>Résultat obtenu</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </div>
+        <div class="cr-summary-banner">${bannerText}</div>
+      </div>`;
+  }
+
+  // --- Shared Exact Moodle Question Builder (.que) ---
+  function buildMoodleQuestionHtml(params, ctx) {
+    const {
+      q,
+      displayNumber,
+      qKey,
+      locked,
+      showOutcome,
+      showCheckBtn,
+      checkBtnDisabled,
+      stateText,
+      stateClass,
+      earnedFraction,
+      flagged,
+      shuffledChoices,
+      selectedChoices,
+      tfValue,
+      singleInputValue,
+      singleInputGrade,
+      fieldValues,
+      fieldGrade,
+      matchValues,
+      matchOptions,
+      matchGrade,
+      crResult,
+      crSelfGrade,
+      penaltyLabel,
+      showUncertainBtn
+    } = params;
+
+    const { escapeHtml, renderCodeBlock } = ctx;
+    const qType = MR.getQuestionType(q);
+    const isDesc = qType === "description";
+    const pts = MR.getQuestionPoints(q);
+    const gradeLine = (earnedFraction !== null && earnedFraction !== undefined)
+      ? `Note de ${MR.formatGradeFr(earnedFraction * pts)} sur ${MR.formatGradeFr(pts)}`
+      : `Noté sur ${MR.formatGradeFr(pts)}`;
+
+    const fieldsById = new Map((q.fields || []).map(f => [f.id, f]));
+    const usedInlineFieldIds = new Set();
+
+    const fieldRenderer = (fid) => {
+      const f = fieldsById.get(fid);
+      if (!f) return `[[${escapeHtml(fid)}]]`;
+      usedInlineFieldIds.add(fid);
+      const val = (fieldValues && fieldValues[fid] != null) ? fieldValues[fid] : "";
+      let statusCls = "";
+      let iconHtml = "";
+      if (locked && fieldGrade && fieldGrade.details && fieldGrade.details[fid]) {
+        const d = fieldGrade.details[fid];
+        statusCls = d.ok ? " field-ok" : " field-ko";
+        iconHtml = d.ok
+          ? `<span class="m-status-icon ok">${ICONS.checkCircle}</span>`
+          : `<span class="m-status-icon ko" title="Réponse correcte : ${escapeHtml(f.expected)}">${ICONS.crossCircle}</span>`;
+      }
+      // Inline dropdown <select> (exact Moodle Cloze MULTICHOICE like PBS3 Q1!)
+      if (Array.isArray(f.options) && f.options.length) {
+        const optsHtml = `<option value="">&nbsp;</option>` + f.options.map(o =>
+          `<option value="${escapeHtml(o)}" ${val === String(o) ? "selected" : ""}>${escapeHtml(o)}</option>`
+        ).join("");
+        return `<span class="m-inline-field-wrap"><select class="m-inline-select js-m-field${statusCls}" data-qkey="${escapeHtml(qKey)}" data-fid="${escapeHtml(fid)}" ${locked ? "disabled" : ""}>${optsHtml}</select>${iconHtml}</span>`;
+      }
+      const sizeAttr = f.width ? `style="width:${escapeHtml(f.width)};"` : `size="${Math.max(5, Math.min(20, String(f.expected || "").length + 3))}"`;
+      return `<span class="m-inline-field-wrap"><input type="text" class="m-input mono js-m-field${statusCls}" data-qkey="${escapeHtml(qKey)}" data-fid="${escapeHtml(fid)}" value="${escapeHtml(val)}" ${sizeAttr} ${locked ? "disabled" : ""} autocomplete="off" />${iconHtml}</span>`;
+    };
+
+    const { top: topMedia, after: afterMedia } = splitMediaByPosition(q.media || q.images || q.image);
+    const topMediaHtml = renderMediaBlock(topMedia, escapeHtml, true);
+    const afterMediaHtml = renderMediaBlock(afterMedia, escapeHtml, false);
+
+    // Optional dedicated grammar_lines (1 numbered rule per line, left-aligned!)
+    const grammarLinesHtml = Array.isArray(q.grammar_lines) && q.grammar_lines.length
+      ? `<div class="m-grammar-lines">${q.grammar_lines.map(line =>
+          `<div class="m-grammar-line">${renderMoodleRichText(line, ctx, { inline: true })}</div>`
+        ).join("")}</div>`
+      : "";
+
+    const qTextHtml = renderMoodleRichText(q.question, ctx, {
+      fieldRenderer: qType === "multianswer" ? fieldRenderer : null
+    });
+    const qAfterGrammarHtml = q.question_after
+      ? `<div class="m-qtext" style="margin-top:0.5rem;">${renderMoodleRichText(q.question_after, ctx, {
+          fieldRenderer: qType === "multianswer" ? fieldRenderer : null
+        })}</div>`
+      : "";
+    const codeHtml = q.code ? renderCodeBlock(q.code) : "";
+
+    let promptLine = "";
+    let answerHtml = "";
+
+    if (qType === "choice") {
+      const choices = shuffledChoices || q.choices || [];
+      const isMulti = choices.filter(c => c.correct).length > 1;
+      const letters = "abcdefghijklmnopqrstuvwxyz";
+      promptLine = isMulti ? "Veuillez choisir au moins une réponse." : "Veuillez choisir une réponse.";
+      const chosen = selectedChoices || new Set();
+
+      const rows = choices.map((ch, idx) => {
+        const isSel = chosen.has(idx);
+        let statusIcon = "";
+        let fbHtml = "";
+        if (locked) {
+          if (ch.correct && isSel) {
+            statusIcon = `<span class="m-status-icon ok" title="Correct">${ICONS.checkCircle}</span>`;
+          } else if (!ch.correct && isSel) {
+            statusIcon = `<span class="m-status-icon ko" title="Incorrect">${ICONS.crossCircle}</span>`;
+          } else if (ch.correct && !isSel) {
+            statusIcon = `<span class="m-status-icon missed" title="Bonne réponse">${ICONS.checkCircle}</span>`;
+          }
+          if (ch.feedback && (isSel || ch.correct)) {
+            fbHtml = `<span class="m-specificfeedback">${renderMoodleRichText(ch.feedback, ctx, { inline: true })}</span>`;
+          }
+        }
+        const chMedia = ch.media || ch.image ? renderMediaBlock(ch.media || ch.image, escapeHtml, false) : "";
+        return `
+          <label class="m-choice-row ${idx % 2 === 0 ? "r0" : "r1"} ${locked ? "locked" : ""}" data-qkey="${escapeHtml(qKey)}" data-cidx="${idx}">
+            <input type="${isMulti ? "checkbox" : "radio"}" name="q_${escapeHtml(qKey)}" value="${idx}" ${isSel ? "checked" : ""} ${locked ? "disabled" : ""} />
+            <span class="m-answernumber">${letters[idx] || (idx + 1)}.</span>
+            <span class="m-choice-content">
+              ${renderMoodleRichText(ch.text, ctx, { inline: true })}${statusIcon}${fbHtml}
+              ${chMedia}
+            </span>
+          </label>`;
+      }).join("");
+
+      const clearBtn = (!locked && !isMulti && chosen.size > 0)
+        ? `<div class="m-clear-choice"><button type="button" class="m-btn-link js-clear-choice" data-qkey="${escapeHtml(qKey)}">Effacer mon choix</button></div>`
+        : "";
+
+      answerHtml = `<div class="m-answer-list">${rows}</div>${clearBtn}`;
+    } else if (qType === "truefalse") {
+      promptLine = "Sélectionnez une réponse :";
+      const expected = Boolean(q.answer);
+      const makeTfRow = (boolVal, lbl) => {
+        const isSel = tfValue === boolVal;
+        let iconHtml = "";
+        let fbHtml = "";
+        if (locked) {
+          if (isSel && boolVal === expected) iconHtml = `<span class="m-status-icon ok">${ICONS.checkCircle}</span>`;
+          else if (isSel && boolVal !== expected) iconHtml = `<span class="m-status-icon ko">${ICONS.crossCircle}</span>`;
+          else if (!isSel && boolVal === expected) iconHtml = `<span class="m-status-icon missed">${ICONS.checkCircle}</span>`;
+          const fb = boolVal ? q.true_feedback : q.false_feedback;
+          if (fb && (isSel || boolVal === expected)) fbHtml = `<span class="m-specificfeedback">${renderMoodleRichText(fb, ctx, { inline: true })}</span>`;
+        }
+        return `
+          <label class="m-tf-row ${locked ? "locked" : ""}">
+            <input type="radio" class="js-m-tf" name="tf_${escapeHtml(qKey)}" data-qkey="${escapeHtml(qKey)}" value="${boolVal ? "true" : "false"}" ${isSel ? "checked" : ""} ${locked ? "disabled" : ""} />
+            <span>${lbl}</span>${iconHtml}${fbHtml}
+          </label>`;
+      };
+      answerHtml = `<div class="m-tf-list">${makeTfRow(true, "Vrai")}${makeTfRow(false, "Faux")}</div>`;
+    } else if (qType === "numerical" || qType === "shortanswer") {
+      const val = singleInputValue != null ? singleInputValue : "";
+      let cls = "m-input js-m-single";
+      let iconHtml = "";
+      if (locked && singleInputGrade) {
+        cls += singleInputGrade.isCorrect ? " field-ok" : " field-ko";
+        iconHtml = singleInputGrade.isCorrect
+          ? `<span class="m-status-icon ok">${ICONS.checkCircle}</span>`
+          : `<span class="m-status-icon ko">${ICONS.crossCircle}</span>`;
+      }
+      const sizeAttr = q.width ? `style="width:${escapeHtml(q.width)};"` : `size="${qType === "numerical" ? 24 : 34}"`;
+      const unitHtml = q.unit ? `<span style="font-size:0.9rem;">${escapeHtml(q.unit)}</span>` : "";
+      answerHtml = `
+        <div class="m-single-ablock">
+          <label for="inp_${escapeHtml(qKey)}">Réponse&nbsp;:</label>
+          <input type="text" id="inp_${escapeHtml(qKey)}" class="${cls}" data-qkey="${escapeHtml(qKey)}" value="${escapeHtml(val)}" ${sizeAttr} ${locked ? "disabled" : ""} autocomplete="off" />
+          ${unitHtml}${iconHtml}
+        </div>`;
+    } else if (qType === "description") {
+      promptLine = "";
+      answerHtml = "";
+    } else if (qType === "multianswer") {
+      const remainingFields = (q.fields || []).filter(f => !usedInlineFieldIds.has(f.id));
+      if (remainingFields.length > 0) {
+        const isPrefixStyle = remainingFields.every(f => Boolean(f.prefix));
+        if (isPrefixStyle) {
+          // Exact THL Exam 1 Q12 Flex style: "aBcD | [ input ]"
+          const rows = remainingFields.map(f => {
+            const val = (fieldValues && fieldValues[f.id] != null) ? fieldValues[f.id] : "";
+            let cls = "m-input mono js-m-field";
+            let iconHtml = "";
+            let fbHtml = "";
+            if (locked && fieldGrade && fieldGrade.details && fieldGrade.details[f.id]) {
+              const d = fieldGrade.details[f.id];
+              cls += d.ok ? " field-ok" : " field-ko";
+              iconHtml = d.ok
+                ? `<span class="m-status-icon ok">${ICONS.checkCircle}</span>`
+                : `<span class="m-status-icon ko">${ICONS.crossCircle}</span>`;
+              if (!d.ok) fbHtml = `<span class="m-specificfeedback">Réponse correcte : ${escapeHtml(f.expected)}</span>`;
+            }
+            const sizeAttr = f.width ? `style="width:${escapeHtml(f.width)};"` : `size="${Math.max(14, String(f.expected || "").length + 6)}"`;
+            return `
+              <div class="m-flex-row">
+                <span class="m-flex-prefix">${escapeHtml(f.prefix)}</span>
+                <input type="text" class="${cls}" data-qkey="${escapeHtml(qKey)}" data-fid="${escapeHtml(f.id)}" value="${escapeHtml(val)}" ${sizeAttr} ${locked ? "disabled" : ""} autocomplete="off" />
+                ${iconHtml}${fbHtml}
+              </div>`;
+          }).join("");
+          answerHtml = `<div class="m-flex-list">${rows}</div>`;
+        } else {
+          // Exact Moodle THL Exam 1 Q11 & Exam 2 Q2 sub-questions style:
+          // "Question 1 / [FR] ... / [EN] ... / Réponse / Answer : [ input ]"
+          const blocks = remainingFields.map((f, fIdx) => {
+            const val = (fieldValues && fieldValues[f.id] != null) ? fieldValues[f.id] : "";
+            let cls = "m-input js-m-field";
+            let iconHtml = "";
+            let fbHtml = "";
+            if (locked && fieldGrade && fieldGrade.details && fieldGrade.details[f.id]) {
+              const d = fieldGrade.details[f.id];
+              cls += d.ok ? " field-ok" : " field-ko";
+              iconHtml = d.ok
+                ? `<span class="m-status-icon ok">${ICONS.checkCircle}</span>`
+                : `<span class="m-status-icon ko">${ICONS.crossCircle}</span>`;
+              if (!d.ok) fbHtml = `<span class="m-specificfeedback">La réponse correcte est : ${escapeHtml(f.expected)}</span>`;
+            }
+            const sizeAttr = f.width ? `style="width:${escapeHtml(f.width)};"` : `size="${Math.max(6, Math.min(20, String(f.expected || "").length + 4))}"`;
+            return `
+              <div class="m-subq-block">
+                <div class="m-subq-title">${escapeHtml(f.title || `Question ${fIdx + 1}`)}</div>
+                ${f.label ? `<div class="m-qtext">${renderMoodleRichText(f.label, ctx)}</div>` : ""}
+                <div class="m-subq-answer-line">
+                  <span>Réponse / <em>Answer</em> :</span>
+                  <input type="text" class="${cls}" data-qkey="${escapeHtml(qKey)}" data-fid="${escapeHtml(f.id)}" value="${escapeHtml(val)}" ${sizeAttr} ${locked ? "disabled" : ""} autocomplete="off" />
+                  ${iconHtml}${fbHtml}
+                </div>
+              </div>`;
+          }).join("");
+          answerHtml = `<div class="m-subq-list">${blocks}</div>`;
+        }
+      }
+    } else if (qType === "match") {
+      const pairs = q.pairs || [];
+      const opts = matchOptions || [...new Set([...pairs.map(p => p.answer), ...(q.distractors || [])])];
+      const rows = pairs.map((p, idx) => {
+        const curVal = matchValues ? (matchValues[idx] || "") : "";
+        let cls = "m-select js-m-match";
+        let iconHtml = "";
+        let fbHtml = "";
+        if (locked && matchGrade && matchGrade.details && matchGrade.details[idx]) {
+          const d = matchGrade.details[idx];
+          cls += d.ok ? " field-ok" : " field-ko";
+          iconHtml = d.ok
+            ? `<span class="m-status-icon ok">${ICONS.checkCircle}</span>`
+            : `<span class="m-status-icon ko">${ICONS.crossCircle}</span>`;
+          if (!d.ok) fbHtml = `<div style="margin-top:4px;"><span class="m-specificfeedback" style="margin-left:0;">Réponse correcte : ${escapeHtml(p.answer)}</span></div>`;
+        }
+        const optionsHtml = `<option value="">Choisir…</option>` + opts.map(o =>
+          `<option value="${escapeHtml(o)}" ${curVal === o ? "selected" : ""}>${escapeHtml(o)}</option>`
+        ).join("");
+        return `
+          <tr>
+            <td class="m-match-prompt">${renderMoodleRichText(p.prompt, ctx, { inline: true })}</td>
+            <td class="m-match-control">
+              <div class="m-select-wrap">
+                <select class="${cls}" data-qkey="${escapeHtml(qKey)}" data-pidx="${idx}" ${locked ? "disabled" : ""}>${optionsHtml}</select>
+                ${iconHtml}
+              </div>
+              ${fbHtml}
+            </td>
+          </tr>`;
+      }).join("");
+      answerHtml = `<table class="m-match-table"><tbody>${rows}</tbody></table>`;
+    } else if (qType === "coderunner") {
+      const cr = q.coderunner || {};
+      const examples = cr.examples || [];
+      const exHtml = examples.length ? `
+        <div class="cr-examples">
+          <div class="cr-examples-label">Par exemple :</div>
+          <table class="coderunner-test-results">
+            <thead><tr><th>Test</th><th>Résultat</th></tr></thead>
+            <tbody>${examples.map(ex => `<tr><td><pre>${escapeHtml(ex.test)}</pre></td><td><pre>${escapeHtml(ex.result)}</pre></td></tr>`).join("")}</tbody>
+          </table>
+        </div>` : "";
+      const resultHtml = renderCodeRunnerResultHtml(
+        crResult,
+        cr,
+        escapeHtml,
+        !locked && (crResult && (crResult.mode === "self_check" || crResult.fallback)),
+        crSelfGrade
+      );
+
+      answerHtml = `
+        ${exHtml}
+        <div class="cr-prompt-head">Réponse : <span class="cr-penalty-regime">(régime de pénalités : ${escapeHtml(penaltyLabel || "0 %")})</span></div>
+        ${!locked ? `<div class="cr-reset-row"><button type="button" class="m-btn m-btn-secondary m-btn-sm js-cr-reset" data-qkey="${escapeHtml(qKey)}">Réinitialiser la réponse</button></div>` : ""}
+        <div class="cr-ui-wrapper" id="cr-shell-${escapeHtml(qKey)}">
+          <button type="button" class="cr-fs-corner-btn js-cr-fs" data-qkey="${escapeHtml(qKey)}" title="Plein écran">⛶</button>
+          <div class="cr-editor-host" id="cr-host-${escapeHtml(qKey)}" data-qkey="${escapeHtml(qKey)}"></div>
+        </div>
+        <div class="cr-im-controls">
+          ${!locked ? `<button type="button" class="m-btn m-btn-secondary js-cr-check" data-qkey="${escapeHtml(qKey)}">Vérifier</button>` : ""}
+          ${!locked && cr.solution ? `<button type="button" class="m-btn-link js-cr-diff" data-qkey="${escapeHtml(qKey)}">Voir le diff avec la solution</button>` : ""}
+          <span class="cr-status-msg" id="cr-status-${escapeHtml(qKey)}"></span>
+        </div>
+        <div id="cr-results-${escapeHtml(qKey)}">${resultHtml}</div>`;
+    }
+
+    // Per-question "Vérifier" button inside .formulation (for QCM training mode non-coderunner, exact Moodle immediatefeedback!)
+    let imCheckHtml = "";
+    if (showCheckBtn && !locked && !isDesc && qType !== "coderunner") {
+      imCheckHtml = `
+        <div class="m-im-check-row">
+          <button type="button" class="m-btn m-btn-secondary js-q-validate" data-qkey="${escapeHtml(qKey)}" ${checkBtnDisabled ? "disabled" : ""}>Vérifier</button>
+        </div>`;
+    }
+
+    // Exact Moodle Cream Outcome Box (.outcome)
+    let outcomeHtml = "";
+    if (showOutcome && !isDesc) {
+      let rightSummary = "";
+      if (qType === "choice") {
+        const rightTexts = (shuffledChoices || q.choices || [])
+          .filter(c => c.correct)
+          .map(c => renderMoodleRichText(c.text, ctx, { inline: true }))
+          .join(" ; ");
+        rightSummary = `<div class="m-rightanswer">La réponse correcte est : ${rightTexts}</div>`;
+      } else if (qType === "truefalse") {
+        rightSummary = `<div class="m-rightanswer">La réponse correcte est « ${q.answer ? "Vrai" : "Faux"} ».</div>`;
+      } else if (qType === "numerical" || qType === "shortanswer") {
+        const exp = q.expected !== undefined ? q.expected : q.answer;
+        rightSummary = `<div class="m-rightanswer">La réponse correcte est : ${escapeHtml(exp)}${q.unit ? " " + escapeHtml(q.unit) : ""}</div>`;
+      } else if (qType === "multianswer") {
+        const list = (q.fields || []).map((f, i) => `${f.title || f.prefix || f.id || `Q${i + 1}`} → <strong>${escapeHtml(f.expected)}</strong>`).join(" · ");
+        rightSummary = `<div class="m-rightanswer">Réponses correctes : ${list}</div>`;
+      } else if (qType === "coderunner" && q.coderunner && q.coderunner.solution) {
+        rightSummary = `<div style="margin-top:0.5rem;"><strong>Exemple de réponse :</strong><pre style="margin:0.35rem 0 0; padding:8px 10px; background:rgba(0,0,0,0.04); border-radius:4px; font-family:var(--m-mono); font-size:0.84rem; overflow-x:auto;">${escapeHtml(q.coderunner.solution)}</pre></div>`;
+      }
+
+      const metaLeft = [
+        q.past_exam ? `Past-exam : ${escapeHtml(q.past_exam)}` : "",
+        q.source ? escapeHtml(q.source) : ""
+      ].filter(Boolean).join(" · ");
+
+      const uncertainBtn = showUncertainBtn
+        ? `<button type="button" class="m-btn-link js-q-uncertain" data-qkey="${escapeHtml(qKey)}">J'ai hésité · Marquer à revoir</button>`
+        : "";
+
+      outcomeHtml = `
+        <div class="outcome">
+          ${q.explanation ? `<div class="m-qtext" style="color:inherit;">${renderMoodleRichText(q.explanation, ctx)}</div>` : ""}
+          ${rightSummary}
+          ${(metaLeft || uncertainBtn) ? `<div class="m-outcome-meta"><span>${metaLeft}</span>${uncertainBtn}</div>` : ""}
+        </div>`;
+    }
+
+    const infoInnerHtml = isDesc
+      ? `<h3 class="no">Description</h3>
+         <div class="questionflag">
+           <button type="button" class="m-flag-btn js-toggle-flag ${flagged ? "flagged" : ""}" data-qkey="${escapeHtml(qKey)}" title="Marquer cette question pour référence">
+             ${flagged ? ICONS.flagOn : ICONS.flagOff}
+             <span>${flagged ? "Retirer le marquage" : "Marquer la question"}</span>
+           </button>
+         </div>`
+      : `<h3 class="no">Question <span class="qno">${displayNumber}</span></h3>
+         <div class="state ${stateClass || ""}">${escapeHtml(stateText || "Pas encore répondu")}</div>
+         <div class="grade">${escapeHtml(gradeLine)}</div>
+         <div class="questionflag">
+           <button type="button" class="m-flag-btn js-toggle-flag ${flagged ? "flagged" : ""}" data-qkey="${escapeHtml(qKey)}" title="Marquer cette question pour référence">
+             ${flagged ? ICONS.flagOn : ICONS.flagOff}
+             <span>${flagged ? "Retirer le marquage" : "Marquer la question"}</span>
+           </button>
+         </div>`;
+
+    return `
+      <div class="que ${escapeHtml(qType)}" id="que-${escapeHtml(qKey)}" data-qkey="${escapeHtml(qKey)}">
+        <div class="info">${infoInnerHtml}</div>
+        <div class="content">
+          <div class="formulation">
+            ${topMediaHtml}
+            <div class="m-qtext">${qTextHtml}</div>
+            ${afterMediaHtml}
+            ${grammarLinesHtml}
+            ${codeHtml}
+            ${qAfterGrammarHtml}
+            ${promptLine ? `<div class="m-prompt">${escapeHtml(promptLine)}</div>` : ""}
+            <div class="answer">${answerHtml}</div>
+            ${imCheckHtml}
+          </div>
+          ${outcomeHtml}
+        </div>
+      </div>`;
+  }
+
+  // --- Exact Moodle Right Block "Navigation du test" ---
+  function buildNavSidebarHtml(opts, ctx) {
+    const { items, flaggedCount, linksHtml, deckId } = opts;
+    const { escapeHtml } = ctx;
+    const visibleItems = navOnlyFlagged ? items.filter(it => it.flagged) : items;
+
+    const tiles = visibleItems.map(it => {
+      const cls = [
+        "m-qnbutton",
+        it.statusCls || "",
+        it.isThisPage ? "qn-thispage" : "",
+        it.flagged ? "qn-flagged" : ""
+      ].filter(Boolean).join(" ");
+      return `
+        <button type="button" class="${cls} js-nav-jump" data-nav-idx="${it.index}" title="${escapeHtml(it.title)}">
+          <span class="qn-num">${it.label}</span>
+          <span class="qn-bar"></span>
+        </button>`;
+    }).join("");
+
+    const flagFilterLink = flaggedCount > 0
+      ? `<button type="button" class="m-btn-link js-nav-filter-flags">${navOnlyFlagged ? "Afficher toutes les questions" : `Questions marquées (${flaggedCount})`}</button>`
+      : "";
+
+    const scratchHtml = scratchpadOpen ? `
+      <div class="m-scratchpad">
+        <div style="font-size:0.78rem; font-weight:700; margin-bottom:4px; color:var(--m-info-muted);">Brouillon</div>
+        <textarea id="m-scratchpad-ta" placeholder="First/Follow, trace, calculs…">${escapeHtml(loadScratchpad(deckId))}</textarea>
+      </div>` : "";
+
+    return `
+      <aside class="moodle-nav-block" id="mod_quiz_navblock" aria-label="Navigation du test">
+        <h3 class="moodle-nav-title">Navigation du test</h3>
+        <div class="m-qn-buttons">${tiles || `<span style="font-size:0.84rem; color:var(--m-info-muted);">Aucune question marquée.</span>`}</div>
+        <div class="moodle-nav-links">
+          ${linksHtml || ""}
+          ${flagFilterLink}
+          <button type="button" class="m-btn-link js-toggle-scratch">${scratchpadOpen ? "Masquer le brouillon" : "Ouvrir le brouillon"}</button>
+        </div>
+        ${scratchHtml}
+      </aside>`;
+  }
+
+  function wireNavHelpers(root, deckId, rerender) {
+    root.querySelector(".js-toggle-scratch")?.addEventListener("click", () => {
+      scratchpadOpen = !scratchpadOpen;
+      rerender();
+    });
+    root.querySelector("#m-scratchpad-ta")?.addEventListener("input", (e) => {
+      saveScratchpad(deckId, e.target.value);
+    });
+    root.querySelector(".js-nav-filter-flags")?.addEventListener("click", () => {
+      navOnlyFlagged = !navOnlyFlagged;
+      rerender();
+    });
+    root.querySelector(".js-open-opts")?.addEventListener("click", (e) => {
+      e.preventDefault();
+      optionsBarOpen = !optionsBarOpen;
+      if (currentCtx) syncMoodleChrome(currentCtx);
+    });
+  }
+
+  // --- Wire CodeRunner Ace Editor & Check Button ---
+  function wireCodeRunner(root, q, qKey, stateObj, locked, ctx, onEvaluated) {
+    const cr = q.coderunner || {};
+    const host = root.querySelector(`#cr-host-${CSS.escape(qKey)}`);
+    if (!host) return;
+
+    const initialCode = stateObj.code != null ? stateObj.code : (cr.starter || "");
+    stateObj.code = initialCode;
+
+    const editor = MR.mountCodeEditor(host, {
+      value: initialCode,
+      language: cr.language || (cr.runner === "python" ? "python" : (cr.runner === "c" ? "c" : "text")),
+      readOnly: locked,
+      onChange: (val) => { stateObj.code = val; }
+    });
+    activeEditors.push(editor);
+
+    const shell = root.querySelector(`#cr-shell-${CSS.escape(qKey)}`);
+    const fsBtn = root.querySelector(`.js-cr-fs[data-qkey="${qKey}"]`);
+    if (fsBtn && shell) {
+      fsBtn.addEventListener("click", () => {
+        const isFs = shell.classList.toggle("cr-fullscreen");
+        fsBtn.textContent = isFs ? "✕" : "⛶";
+        fsBtn.title = isFs ? "Quitter plein écran" : "Plein écran";
+        setTimeout(() => editor.resize(), 40);
+      });
+    }
+
+    root.querySelector(`.js-cr-reset[data-qkey="${qKey}"]`)?.addEventListener("click", () => {
+      stateObj.code = cr.starter || "";
+      editor.setValue(stateObj.code);
+    });
+
+    const resEl = root.querySelector(`#cr-results-${CSS.escape(qKey)}`);
+    const checkBtn = root.querySelector(`.js-cr-check[data-qkey="${qKey}"]`);
+
+    function updateResultArea() {
+      if (!resEl) return;
+      resEl.innerHTML = renderCodeRunnerResultHtml(
+        stateObj.result,
+        cr,
+        ctx.escapeHtml,
+        !locked && (stateObj.result && (stateObj.result.mode === "self_check" || stateObj.result.fallback)),
+        stateObj.selfGrade
+      );
+      resEl.querySelectorAll(".js-cr-selfgrade").forEach(btn => {
+        btn.addEventListener("click", () => {
+          stateObj.selfGrade = Number(btn.dataset.frac);
+          updateResultArea();
+          if (onEvaluated) onEvaluated(stateObj.selfGrade);
+        });
+      });
+    }
+
+    if (resEl) {
+      resEl.querySelectorAll(".js-cr-selfgrade").forEach(btn => {
+        btn.addEventListener("click", () => {
+          stateObj.selfGrade = Number(btn.dataset.frac);
+          updateResultArea();
+          if (onEvaluated) onEvaluated(stateObj.selfGrade);
+        });
+      });
+    }
+
+    root.querySelector(`.js-cr-diff[data-qkey="${qKey}"]`)?.addEventListener("click", () => {
+      const sc = MR.runSelfCheck(editor.getValue(), cr);
+      stateObj.result = { mode: "self_check", selfCheck: sc };
+      updateResultArea();
+    });
+
+    if (checkBtn) {
+      checkBtn.addEventListener("click", async () => {
+        const code = editor.getValue();
+        stateObj.code = code;
+        stateObj.attempts = (stateObj.attempts || 0) + 1;
+
+        const runner = cr.runner || "self_check";
+        const setRunning = (msg) => {
+          stateObj.result = { running: true, statusText: msg };
+          updateResultArea();
+        };
+
+        checkBtn.disabled = true;
+        try {
+          if (runner === "grammar") {
+            stateObj.result = MR.runGrammarRunner(code, cr);
+          } else if (runner === "python") {
+            setRunning("Chargement de Python (Pyodide)…");
+            const res = await MR.runPythonRunner(code, cr, setRunning);
+            if (res.fallback) res.selfCheck = MR.runSelfCheck(code, cr);
+            stateObj.result = res;
+          } else if (runner === "c") {
+            setRunning("Compilation & exécution C (gcc)…");
+            const res = await MR.runCRunner(code, cr, setRunning);
+            if (res.fallback) res.selfCheck = MR.runSelfCheck(code, cr);
+            stateObj.result = res;
+          } else {
+            const sc = MR.runSelfCheck(code, cr);
+            stateObj.result = { mode: "self_check", selfCheck: sc };
+          }
+        } finally {
+          checkBtn.disabled = false;
+        }
+        updateResultArea();
+        if (onEvaluated && stateObj.result && !stateObj.result.fallback && stateObj.result.mode !== "self_check") {
+          const frac = stateObj.result.total > 0 ? (stateObj.result.passed / stateObj.result.total) : 0;
+          onEvaluated(frac);
+        }
+      });
+    }
+  }
+
+  // ========================================================================
+  // QCM TRAINING MODE (Multi-question Moodle pages!)
+  // ========================================================================
+  function resetQcmSessionStates(session) {
+    qcmStates = new Map();
+    qcmPage = 0;
+    if (session && Array.isArray(session.queue)) {
+      session.queue.forEach((q, idx) => ensureQcmState(idx, q));
+    }
+  }
+
+  function ensureQcmState(idx, q) {
+    if (qcmStates.has(idx) && qcmStates.get(idx).id === q.id) return qcmStates.get(idx);
+    const qt = MR.getQuestionType(q);
+    const st = {
+      id: q.id,
+      shuffledChoices: qt === "choice" ? ctxShuffle(q.choices || []) : [],
+      selectedChoices: new Set(),
+      tfValue: null,
+      singleInputValue: "",
+      singleInputGrade: null,
+      fieldValues: {},
+      fieldGrade: null,
+      matchValues: {},
+      matchOptions: qt === "match" ? ctxShuffle([...new Set([...(q.pairs || []).map(p => p.answer), ...(q.distractors || [])])]) : [],
+      matchGrade: null,
+      crState: { code: (q.coderunner && q.coderunner.starter) || "", result: null, attempts: 0, selfGrade: null },
+      answered: false,
+      earnedFraction: null,
+      markedUncertain: false
+    };
+    qcmStates.set(idx, st);
+    return st;
+  }
+
+  function hasQcmDraft(q, st) {
+    const qt = MR.getQuestionType(q);
+    if (qt === "description") return false;
+    if (qt === "choice") return st.selectedChoices.size > 0;
+    if (qt === "truefalse") return st.tfValue === true || st.tfValue === false;
+    if (qt === "numerical" || qt === "shortanswer") return String(st.singleInputValue || "").trim() !== "";
+    if (qt === "multianswer") return Object.values(st.fieldValues).some(v => String(v).trim() !== "");
+    if (qt === "match") return Object.values(st.matchValues).some(v => v !== "");
+    if (qt === "coderunner") return Boolean(st.crState.result && !st.crState.result.running);
+    return false;
+  }
+
+  function gradeQcmItem(idx, q, ctx, explicitFraction) {
+    if (MR.isDescriptionQuestion(q)) return;
+    const st = ensureQcmState(idx, q);
+    const qt = MR.getQuestionType(q);
+    let frac = 0;
+
+    if (explicitFraction !== undefined && explicitFraction !== null) {
+      frac = explicitFraction;
+    } else if (qt === "choice") {
+      frac = MR.gradeChoice(st.shuffledChoices, st.selectedChoices, false, Boolean(q.all_or_nothing)).fraction;
+    } else if (qt === "truefalse") {
+      frac = MR.gradeTrueFalse(q, st.tfValue).fraction;
+    } else if (qt === "numerical" || qt === "shortanswer") {
+      st.singleInputGrade = MR.gradeSingleInput(q, st.singleInputValue);
+      frac = st.singleInputGrade.fraction;
+    } else if (qt === "multianswer") {
+      st.fieldGrade = MR.gradeMultianswer(q, st.fieldValues);
+      frac = st.fieldGrade.fraction;
+    } else if (qt === "match") {
+      st.matchGrade = MR.gradeMatch(q, st.matchValues);
+      frac = st.matchGrade.fraction;
+    } else if (qt === "coderunner") {
+      const r = st.crState.result;
+      if (r && (r.mode === "self_check" || r.fallback)) frac = st.crState.selfGrade != null ? st.crState.selfGrade : 0;
+      else if (r && r.total > 0) frac = r.passed / r.total;
+    }
+
+    const wasAlreadyAnswered = st.answered;
+    st.answered = true;
+    st.earnedFraction = frac;
+    const isCorrect = frac >= 0.999;
+
+    // Record SM-2 only on first check (or when CodeRunner improves to correct)
+    if (!wasAlreadyAnswered || (qt === "coderunner" && isCorrect)) {
+      const rating = isCorrect ? 3 : (frac >= 0.5 ? 2 : 1);
+      ctx.recordReview(q.id, rating, true, isCorrect);
+      if (isCorrect) {
+        if (ctx.session.completedIds) ctx.session.completedIds.add(q.id);
+        ctx.session.requeuedIds.delete(q.id);
+      } else {
+        if (ctx.session.completedIds) ctx.session.completedIds.delete(q.id);
+      }
+    }
+    ctx.render();
+  }
+
+  function renderMoodleQCMPage(ctx) {
+    destroyEditors();
+    syncMoodleChrome(ctx);
+
+    const { session, DECK, escapeHtml, render, chapterTitle, selectedChapter, openBrowse, startSession, keepCardInView } = ctx;
+    const root = document.getElementById("app-root");
+    const queue = session.queue || [];
+    const total = queue.length;
+    const perPage = qcmPerPage > 0 ? qcmPerPage : total;
+    const totalPages = Math.max(1, Math.ceil(total / Math.max(1, perPage)));
+    if (qcmPage >= totalPages) qcmPage = totalPages - 1;
+    if (qcmPage < 0) qcmPage = 0;
+
+    const startIdx = qcmPage * perPage;
+    const endIdx = Math.min(total, startIdx + perPage);
+    const pageIndices = [];
+    for (let i = startIdx; i < endIdx; i++) pageIndices.push(i);
+    const thisPageSet = new Set(pageIndices);
+
+    const sectionLabel = selectedChapter === "all" ? "Exercices / Entraînement" : chapterTitle(selectedChapter);
+    const pageTitle = totalPages > 1
+      ? `${DECK.title || "QCM"} (page ${qcmPage + 1} sur ${totalPages})`
+      : (DECK.title || "QCM");
+
+    const qLabels = computeQuestionLabels(queue);
+
+    const questionsHtml = pageIndices.map(idx => {
+      const q = queue[idx];
+      const st = ensureQcmState(idx, q);
+      const qType = MR.getQuestionType(q);
+      const qKey = `qcm_${idx}`;
+      // CodeRunner stays editable so student can iterate & re-check just like Moodle adaptive mode!
+      const locked = st.answered && qType !== "coderunner";
+
+      let stateText = "Pas encore répondu";
+      let stateClass = "";
+      if (st.answered) {
+        if (st.earnedFraction >= 0.999) { stateText = "Correct"; stateClass = "st-correct"; }
+        else if (st.earnedFraction > 0) { stateText = "Partiellement correct"; stateClass = "st-partial"; }
+        else { stateText = "Incorrect"; stateClass = "st-wrong"; }
+      } else if (hasQcmDraft(q, st)) {
+        stateText = "Réponse enregistrée";
+      }
+
+      return buildMoodleQuestionHtml({
+        q,
+        displayNumber: qLabels[idx].label,
+        qKey,
+        locked,
+        showOutcome: st.answered,
+        showCheckBtn: true,
+        checkBtnDisabled: !hasQcmDraft(q, st),
+        stateText,
+        stateClass,
+        earnedFraction: st.answered ? st.earnedFraction : null,
+        flagged: sessionFlags.has(q.id),
+        shuffledChoices: st.shuffledChoices,
+        selectedChoices: st.selectedChoices,
+        tfValue: st.tfValue,
+        singleInputValue: st.singleInputValue,
+        singleInputGrade: st.singleInputGrade,
+        fieldValues: st.fieldValues,
+        fieldGrade: st.fieldGrade,
+        matchValues: st.matchValues,
+        matchOptions: st.matchOptions,
+        matchGrade: st.matchGrade,
+        crResult: st.crState.result,
+        crSelfGrade: st.crState.selfGrade,
+        penaltyLabel: "0 %",
+        showUncertainBtn: st.answered && st.earnedFraction >= 0.999 && !st.markedUncertain
+      }, ctx);
+    }).join("");
+
+    const navItems = queue.map((it, idx) => {
+      const lbl = qLabels[idx];
+      if (lbl.isInfo) {
+        return {
+          index: idx,
+          label: "i",
+          statusCls: "qn-info",
+          isThisPage: thisPageSet.has(idx),
+          flagged: sessionFlags.has(it.id),
+          title: "Information / Description"
+        };
+      }
+      const st = ensureQcmState(idx, it);
+      let statusCls = "";
+      if (st.answered) {
+        statusCls = st.earnedFraction >= 0.999 ? "qn-ok" : (st.earnedFraction > 0 ? "qn-partial" : "qn-ko");
+      } else if (hasQcmDraft(it, st)) {
+        statusCls = "qn-answered";
+      }
+      return {
+        index: idx,
+        label: lbl.label,
+        statusCls,
+        isThisPage: thisPageSet.has(idx),
+        flagged: sessionFlags.has(it.id),
+        title: `Question ${lbl.label}`
+      };
+    });
+
+    const toggleAllLabel = qcmPerPage === 0 ? "Afficher 4 questions par page" : "Afficher toutes les questions sur une page";
+    const navLinks = `
+      <button type="button" class="m-btn-link" id="btn-nav-toggle-all">${toggleAllLabel}</button>
+      <button type="button" class="m-btn-link" id="btn-nav-browse">Parcourir le catalogue…</button>
+      ${ctx.customSelectionActive ? `<button type="button" class="m-btn-link" id="btn-nav-exit-custom">Quitter la sélection ciblée</button>` : ""}`;
+
+    const navHtml = buildNavSidebarHtml({
+      items: navItems,
+      flaggedCount: queue.filter(it => sessionFlags.has(it.id)).length,
+      linksHtml: navLinks,
+      deckId: DECK.id
+    }, ctx);
+
+    const hasUncheckedDrafts = pageIndices.some(idx => {
+      const q = queue[idx];
+      const st = ensureQcmState(idx, q);
+      return !st.answered && MR.getQuestionType(q) !== "coderunner" && hasQcmDraft(q, st);
+    });
+
+    const bottomBtns = `
+      <div class="m-submitbtns">
+        <div>
+          ${qcmPage > 0 ? `<button type="button" class="m-btn m-btn-secondary" id="btn-page-prev">Page précédente</button>` : ""}
+        </div>
+        <div style="display:flex; gap:10px; align-items:center;">
+          ${hasUncheckedDrafts ? `<button type="button" class="m-btn m-btn-secondary" id="btn-check-page">Vérifier cette page</button>` : ""}
+          ${qcmPage < totalPages - 1 ? `<button type="button" class="m-btn m-btn-primary" id="btn-page-next">Page suivante</button>` : ""}
+        </div>
+      </div>`;
+
+    root.innerHTML = `
+      <div class="moodle-canvas">
+        ${renderPageHeaderHtml(ctx, pageTitle, sectionLabel)}
+        <div class="moodle-page-grid">
+          <div class="moodle-main-col">
+            ${questionsHtml}
+            ${bottomBtns}
+          </div>
+          ${navHtml}
+        </div>
+      </div>`;
+
+    bindMediaZoom(root);
+    wireNavHelpers(root, DECK.id, render);
+
+    // Wire each question on this page
+    pageIndices.forEach(idx => {
+      const q = queue[idx];
+      const st = ensureQcmState(idx, q);
+      const qType = MR.getQuestionType(q);
+      const qKey = `qcm_${idx}`;
+      const qEl = root.querySelector(`.que[data-qkey="${qKey}"]`);
+      if (!qEl) return;
+
+      qEl.querySelector(".js-toggle-flag")?.addEventListener("click", () => {
+        if (sessionFlags.has(q.id)) sessionFlags.delete(q.id);
+        else sessionFlags.add(q.id);
+        render();
+      });
+
+      const valBtn = qEl.querySelector(`.js-q-validate[data-qkey="${qKey}"]`);
+      const refreshBtn = () => { if (valBtn) valBtn.disabled = !hasQcmDraft(q, st); };
+
+      if (qType === "choice" && !st.answered) {
+        const isMulti = st.shuffledChoices.filter(c => c.correct).length > 1;
+        qEl.querySelectorAll(".m-choice-row input").forEach(inp => {
+          inp.addEventListener("change", () => {
+            const ci = Number(inp.value);
+            if (isMulti) {
+              if (inp.checked) st.selectedChoices.add(ci);
+              else st.selectedChoices.delete(ci);
+            } else {
+              st.selectedChoices = new Set([ci]);
+            }
+            render();
+          });
+        });
+        qEl.querySelector(".js-clear-choice")?.addEventListener("click", () => {
+          st.selectedChoices = new Set();
+          render();
+        });
+      } else if (qType === "truefalse" && !st.answered) {
+        qEl.querySelectorAll(".js-m-tf").forEach(inp => {
+          inp.addEventListener("change", () => {
+            st.tfValue = inp.value === "true";
+            render();
+          });
+        });
+      } else if ((qType === "numerical" || qType === "shortanswer") && !st.answered) {
+        const inp = qEl.querySelector(".js-m-single");
+        if (inp) {
+          inp.addEventListener("input", () => {
+            st.singleInputValue = inp.value;
+            refreshBtn();
+            const tile = root.querySelector(`.js-nav-jump[data-nav-idx="${idx}"]`);
+            if (tile) tile.classList.toggle("qn-answered", hasQcmDraft(q, st));
+          });
+          inp.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" && hasQcmDraft(q, st)) {
+              e.preventDefault();
+              gradeQcmItem(idx, q, ctx);
+            }
+          });
+        }
+      } else if (qType === "multianswer" && !st.answered) {
+        qEl.querySelectorAll(".js-m-field").forEach(el => {
+          const evName = el.tagName === "SELECT" ? "change" : "input";
+          el.addEventListener(evName, () => {
+            st.fieldValues[el.dataset.fid] = el.value;
+            refreshBtn();
+            const tile = root.querySelector(`.js-nav-jump[data-nav-idx="${idx}"]`);
+            if (tile) tile.classList.toggle("qn-answered", hasQcmDraft(q, st));
+          });
+        });
+      } else if (qType === "match" && !st.answered) {
+        qEl.querySelectorAll(".js-m-match").forEach(sel => {
+          sel.addEventListener("change", () => {
+            st.matchValues[Number(sel.dataset.pidx)] = sel.value;
+            refreshBtn();
+            const tile = root.querySelector(`.js-nav-jump[data-nav-idx="${idx}"]`);
+            if (tile) tile.classList.toggle("qn-answered", hasQcmDraft(q, st));
+          });
+        });
+      } else if (qType === "coderunner") {
+        wireCodeRunner(root, q, qKey, st.crState, false, ctx, (frac) => {
+          // Immediately reflect Moodle adaptive CodeRunner grade in .info & Navigation du test!
+          gradeQcmItem(idx, q, ctx, frac);
+        });
+      }
+
+      if (valBtn) {
+        valBtn.addEventListener("click", () => gradeQcmItem(idx, q, ctx));
+      }
+
+      qEl.querySelector(`.js-q-uncertain[data-qkey="${qKey}"]`)?.addEventListener("click", () => {
+        st.markedUncertain = true;
+        if (session.completedIds) session.completedIds.delete(q.id);
+        ctx.recordReview(q.id, 1, false, false);
+        ctx.showToast("Question ajoutée aux points faibles.");
+        render();
+      });
+    });
+
+    // Navigation clicks: jump to target page + scroll to question!
+    root.querySelectorAll(".js-nav-jump").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const targetIdx = Number(btn.dataset.navIdx);
+        const targetPage = qcmPerPage > 0 ? Math.floor(targetIdx / qcmPerPage) : 0;
+        if (targetPage !== qcmPage) {
+          qcmPage = targetPage;
+          render();
+        }
+        setTimeout(() => {
+          document.getElementById(`que-qcm_${targetIdx}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 30);
+      });
+    });
+
+    document.getElementById("btn-nav-toggle-all")?.addEventListener("click", () => {
+      qcmPerPage = qcmPerPage === 0 ? 4 : 0;
+      qcmPage = 0;
+      render();
+    });
+    document.getElementById("btn-nav-browse")?.addEventListener("click", () => openBrowse());
+    document.getElementById("btn-nav-exit-custom")?.addEventListener("click", () => startSession());
+
+    document.getElementById("btn-page-prev")?.addEventListener("click", () => {
+      qcmPage = Math.max(0, qcmPage - 1);
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+    document.getElementById("btn-page-next")?.addEventListener("click", () => {
+      qcmPage = Math.min(totalPages - 1, qcmPage + 1);
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+    document.getElementById("btn-check-page")?.addEventListener("click", () => {
+      pageIndices.forEach(idx => {
+        const q = queue[idx];
+        const st = ensureQcmState(idx, q);
+        if (!st.answered && !MR.isDescriptionQuestion(q) && MR.getQuestionType(q) !== "coderunner" && hasQcmDraft(q, st)) {
+          const qt = MR.getQuestionType(q);
+          let frac = 0;
+          if (qt === "choice") frac = MR.gradeChoice(st.shuffledChoices, st.selectedChoices, false, Boolean(q.all_or_nothing)).fraction;
+          else if (qt === "truefalse") frac = MR.gradeTrueFalse(q, st.tfValue).fraction;
+          else if (qt === "numerical" || qt === "shortanswer") { st.singleInputGrade = MR.gradeSingleInput(q, st.singleInputValue); frac = st.singleInputGrade.fraction; }
+          else if (qt === "multianswer") { st.fieldGrade = MR.gradeMultianswer(q, st.fieldValues); frac = st.fieldGrade.fraction; }
+          else if (qt === "match") { st.matchGrade = MR.gradeMatch(q, st.matchValues); frac = st.matchGrade.fraction; }
+          st.answered = true;
+          st.earnedFraction = frac;
+          ctx.recordReview(q.id, frac >= 0.999 ? 3 : (frac >= 0.5 ? 2 : 1), true, frac >= 0.999);
+        }
+      });
+      render();
+    });
+  }
+
+  // ========================================================================
+  // EXAM MODE (Authentic EPITA Moodle Exam + Multi-page + Summary + Relecture)
+  // ========================================================================
+  function isExamQuestionAnswered(exam, idx) {
+    const q = exam.questions[idx];
+    const ans = exam.answers[idx];
+    if (!q || !ans) return false;
+    const qt = MR.getQuestionType(q);
+    if (qt === "description") return true;
+    if (qt === "choice") return ans.choices && ans.choices.size > 0;
+    if (qt === "truefalse") return ans.tf === true || ans.tf === false;
+    if (qt === "numerical" || qt === "shortanswer") return String(ans.single || "").trim() !== "";
+    if (qt === "multianswer") return ans.fields && Object.values(ans.fields).some(v => String(v).trim() !== "");
+    if (qt === "match") return ans.matches && Object.values(ans.matches).some(v => v !== "");
+    if (qt === "coderunner") {
+      const starter = (q.coderunner && q.coderunner.starter) || "";
+      return Boolean((ans.cr && ans.cr.result && !ans.cr.result.running) || (ans.cr && ans.cr.code && ans.cr.code.trim() !== starter.trim()));
+    }
+    return false;
+  }
+
+  function evaluateExamQuestion(exam, idx) {
+    const q = exam.questions[idx];
+    const ans = exam.answers[idx] || {};
+    const qt = MR.getQuestionType(q);
+    if (qt === "description") {
+      return { fraction: 1, earned: 0, max: 0, ok: true, isInfo: true };
+    }
+    const pts = MR.getQuestionPoints(q);
+
+    if (qt === "choice") {
+      const choices = exam.shuffledMap[idx] || q.choices || [];
+      const g = MR.gradeChoice(choices, ans.choices || new Set(), exam.penaltyMode, Boolean(q.all_or_nothing));
+      return { fraction: g.fraction, earned: g.fraction * pts, max: pts, ok: g.fraction >= 0.999 };
+    }
+    if (qt === "truefalse") {
+      const g = MR.gradeTrueFalse(q, ans.tf);
+      return { fraction: g.fraction, earned: g.fraction * pts, max: pts, ok: g.isCorrect };
+    }
+    if (qt === "numerical" || qt === "shortanswer") {
+      const g = MR.gradeSingleInput(q, ans.single || "");
+      return { fraction: g.fraction, earned: g.fraction * pts, max: pts, ok: g.isCorrect, singleInputGrade: g };
+    }
+    if (qt === "multianswer") {
+      const g = MR.gradeMultianswer(q, ans.fields || {});
+      return { fraction: g.fraction, earned: g.fraction * pts, max: pts, ok: g.fraction >= 0.999, fieldGrade: g };
+    }
+    if (qt === "match") {
+      const g = MR.gradeMatch(q, ans.matches || {});
+      return { fraction: g.fraction, earned: g.fraction * pts, max: pts, ok: g.fraction >= 0.999, matchGrade: g };
+    }
+    if (qt === "coderunner") {
+      const cr = q.coderunner || {};
+      const st = ans.cr || {};
+      let res = st.result;
+      if (!res && cr.runner === "grammar" && st.code && st.code.trim()) {
+        res = MR.runGrammarRunner(st.code, cr);
+        st.result = res;
+      }
+      let frac = 0;
+      if (res && (res.mode === "self_check" || res.fallback)) frac = st.selfGrade != null ? st.selfGrade : 0;
+      else if (res && res.total > 0) frac = res.passed / res.total;
+      if (exam.penaltyMode && st.attempts > 1 && frac > 0) frac = Math.max(0, frac - 0.1 * (st.attempts - 1));
+      return { fraction: frac, earned: frac * pts, max: pts, ok: frac >= 0.999 };
+    }
+    return { fraction: 0, earned: 0, max: pts, ok: false };
+  }
+
+  function formatHms(sec) {
+    const s = Math.max(0, Math.floor(sec));
+    const h = Math.floor(s / 3600);
+    const m = Math.floor((s % 3600) / 60);
+    const r = s % 60;
+    return `${h}:${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
+  }
+
+  function updateExamClockDom(exam, onAutoSubmit) {
+    const box = document.getElementById("m-quiz-timer-box");
+    const val = document.getElementById("m-quiz-time-left");
+    if (!val) return;
+    if (exam.countdownSec > 0) {
+      const left = Math.max(0, exam.countdownSec - exam.elapsedSec);
+      val.textContent = formatHms(left);
+      if (box) box.classList.toggle("urgent", left <= 120);
+      if (left <= 0 && onAutoSubmit) onAutoSubmit();
+    } else {
+      val.textContent = formatHms(exam.elapsedSec);
+    }
+  }
+
+  function renderMoodleExam(ctx) {
+    destroyEditors();
+    syncMoodleChrome(ctx);
+
+    const { DECK, exam, escapeHtml, chapterTitle, isPastExamItem, extractPastExamPapers, matchesPastExamPaper, onlyPastExams, stopExamTimer, render, showToast } = ctx;
+    const root = document.getElementById("app-root");
+    const allQcm = DECK.qcm || [];
+    if (allQcm.length === 0) {
+      root.innerHTML = `<div class="moodle-canvas"><div class="m-summary-card"><h2>Aucun QCM disponible</h2></div></div>`;
+      return;
+    }
+
+    // --- PHASE 1: CONFIG ---
+    if (exam.phase === "config") {
+      const peQcm = allQcm.filter(isPastExamItem);
+      const hasPe = peQcm.length > 0;
+      const papers = extractPastExamPapers(peQcm);
+      const defaultSrc = (hasPe && onlyPastExams) ? "past_exam" : "all";
+      const buildSourcePool = (src) => {
+        if (src === "past_exam") return peQcm;
+        if (src && src.startsWith("paper:")) return peQcm.filter(q => matchesPastExamPaper(q, src.slice(6)));
+        return allQcm;
+      };
+      const buildChapterOpts = (pool) => {
+        let html = `<option value="all">Tous les chapitres (${pool.length} questions)</option>`;
+        (DECK.chapters || []).forEach(ch => {
+          const cnt = pool.filter(q => q.chapter === ch.id).length;
+          if (cnt > 0) html += `<option value="${escapeHtml(ch.id)}">${escapeHtml(ch.title)} (${cnt})</option>`;
+        });
+        return html;
+      };
+      const srcFieldHtml = hasPe ? `
+        <div class="exam-option">
+          <label for="exam-source">Source des questions</label>
+          <select id="exam-source" class="select-input" style="width:100%;">
+            <option value="all"${defaultSrc === "all" ? " selected" : ""}>Toutes les questions (${allQcm.length})</option>
+            <option value="past_exam"${defaultSrc === "past_exam" ? " selected" : ""}>Past-Exams uniquement (${peQcm.length})</option>
+            ${papers.map(([p, cnt]) => `<option value="paper:${escapeHtml(p)}">Annale : ${escapeHtml(p)} (${cnt})</option>`).join("")}
+          </select>
+        </div>` : "";
+
+      root.innerHTML = `
+        <div class="moodle-canvas">
+          ${renderPageHeaderHtml(ctx, `Examen blanc — ${DECK.title || ""}`, "Évaluations")}
+          <div class="m-summary-card">
+            <p style="margin:0 0 12px; color:var(--m-info-muted);">
+              Simulation en conditions réelles Moodle EPITA : plusieurs questions par page, chronomètre masquable, drapeaux, CodeRunner vérifiable pendant la tentative, écran « Résumé de la tentative » et relecture notée sur 20.
+            </p>
+            <div class="exam-grid">
+              ${srcFieldHtml}
+              <div class="exam-option">
+                <label for="exam-ch">Chapitre</label>
+                <select id="exam-ch" class="select-input" style="width:100%;">${buildChapterOpts(buildSourcePool(defaultSrc))}</select>
+              </div>
+              <div class="exam-option">
+                <label for="exam-count">Nombre de questions</label>
+                <select id="exam-count" class="select-input" style="width:100%;">
+                  <option value="all" selected>Toutes les questions</option>
+                  <option value="10">10 questions</option>
+                  <option value="20">20 questions</option>
+                </select>
+              </div>
+              <div class="exam-option">
+                <label for="exam-perpage">Questions par page</label>
+                <select id="exam-perpage" class="select-input" style="width:100%;">
+                  <option value="4" selected>4 questions par page (Moodle)</option>
+                  <option value="0">Toutes sur une seule page</option>
+                  <option value="1">1 question par page</option>
+                </select>
+              </div>
+              <div class="exam-option">
+                <label for="exam-timer">Temps disponible</label>
+                <select id="exam-timer" class="select-input" style="width:100%;">
+                  <option value="countdown:1800" selected>30 minutes</option>
+                  <option value="countdown:3600">1 heure</option>
+                  <option value="countdown:900">15 minutes</option>
+                  <option value="stopwatch">Chronomètre libre</option>
+                  <option value="none">Sans limite de temps</option>
+                </select>
+              </div>
+              <div class="exam-option">
+                <label for="exam-grading">Régime de pénalités</label>
+                <select id="exam-grading" class="select-input" style="width:100%;">
+                  <option value="standard" selected>0 % (Standard)</option>
+                  <option value="penalty">Pénalité Moodle (QCM multi &amp; réessais)</option>
+                </select>
+              </div>
+            </div>
+            <button type="button" class="m-btn m-btn-primary" id="btn-start-exam">Faire le test maintenant</button>
+          </div>
+        </div>`;
+
+      const srcSel = document.getElementById("exam-source");
+      if (srcSel) {
+        srcSel.addEventListener("change", () => {
+          const chSel = document.getElementById("exam-ch");
+          const prevCh = chSel.value;
+          chSel.innerHTML = buildChapterOpts(buildSourcePool(srcSel.value));
+          if ([...chSel.options].some(o => o.value === prevCh)) chSel.value = prevCh;
+        });
+      }
+
+      document.getElementById("btn-start-exam").addEventListener("click", () => {
+        const srcVal = srcSel ? srcSel.value : "all";
+        const ch = document.getElementById("exam-ch").value;
+        const cntVal = document.getElementById("exam-count").value;
+        const perPageVal = Number(document.getElementById("exam-perpage").value);
+        const timerVal = document.getElementById("exam-timer").value;
+        const gradingVal = document.getElementById("exam-grading").value;
+
+        const basePool = buildSourcePool(srcVal);
+        let pool = ch === "all" ? basePool.slice() : basePool.filter(q => q.chapter === ch);
+        if (cntVal !== "all") pool = ctxShuffle(pool).slice(0, Number(cntVal));
+
+        exam.questions = pool;
+        exam.answers = {};
+        exam.shuffledMap = {};
+        exam.matchOptionsMap = {};
+        exam.flags = new Set();
+        pool.forEach((q, idx) => {
+          const qt = MR.getQuestionType(q);
+          if (qt === "choice") {
+            exam.shuffledMap[idx] = ctxShuffle(q.choices || []);
+            exam.answers[idx] = { choices: new Set() };
+          } else if (qt === "truefalse") {
+            exam.answers[idx] = { tf: null };
+          } else if (qt === "numerical" || qt === "shortanswer") {
+            exam.answers[idx] = { single: "" };
+          } else if (qt === "description") {
+            exam.answers[idx] = {};
+          } else if (qt === "multianswer") {
+            exam.answers[idx] = { fields: {} };
+          } else if (qt === "match") {
+            const allAns = [...new Set([...(q.pairs || []).map(p => p.answer), ...(q.distractors || [])])];
+            exam.matchOptionsMap[idx] = ctxShuffle(allAns);
+            exam.answers[idx] = { matches: {} };
+          } else if (qt === "coderunner") {
+            exam.answers[idx] = { cr: { code: (q.coderunner && q.coderunner.starter) || "", result: null, attempts: 0, selfGrade: null } };
+          }
+        });
+
+        exam.page = 0;
+        exam.perPage = perPageVal;
+        exam.penaltyMode = gradingVal === "penalty";
+        exam.useTimer = timerVal !== "none";
+        exam.countdownSec = timerVal.startsWith("countdown:") ? Number(timerVal.split(":")[1]) : 0;
+        exam.startedAt = Date.now();
+        exam.startedAtStr = new Date().toLocaleString("fr-FR", { dateStyle: "long", timeStyle: "short" });
+        exam.elapsedSec = 0;
+        exam.phase = "running";
+        exam.reviewFilter = "all";
+        navOnlyFlagged = false;
+        timerHidden = false;
+
+        stopExamTimer();
+        if (exam.useTimer) {
+          exam.timerHandle = setInterval(() => {
+            exam.elapsedSec = Math.floor((Date.now() - exam.startedAt) / 1000);
+            updateExamClockDom(exam, () => {
+              showToast("Temps écoulé ! Remise automatique.");
+              finishMoodleExam(ctx);
+            });
+          }, 1000);
+        }
+        render();
+      });
+      return;
+    }
+
+    // --- PHASE 2: RUNNING ---
+    if (exam.phase === "running") {
+      const total = exam.questions.length;
+      const perPage = exam.perPage > 0 ? exam.perPage : total;
+      const totalPages = Math.max(1, Math.ceil(total / Math.max(1, perPage)));
+      if (exam.page >= totalPages) exam.page = totalPages - 1;
+      const startIdx = exam.page * perPage;
+      const endIdx = Math.min(total, startIdx + perPage);
+      const pageIndices = [];
+      for (let i = startIdx; i < endIdx; i++) pageIndices.push(i);
+      const thisPageSet = new Set(pageIndices);
+
+      const pageTitle = totalPages > 1
+        ? `Examen blanc — ${DECK.title || ""} (page ${exam.page + 1} sur ${totalPages})`
+        : `Examen blanc — ${DECK.title || ""}`;
+
+      const timerHtml = exam.useTimer ? `
+        <div class="moodle-timer-bar">
+          <div class="moodle-timer-box ${timerHidden ? "hidden-timer" : ""}" id="m-quiz-timer-box" role="timer">
+            <span>${exam.countdownSec > 0 ? "Temps restant" : "Temps écoulé"}</span>
+            <span class="time-val" id="m-quiz-time-left">${formatHms(exam.countdownSec > 0 ? Math.max(0, exam.countdownSec - exam.elapsedSec) : exam.elapsedSec)}</span>
+          </div>
+          <button type="button" class="m-btn m-btn-secondary m-btn-sm" id="m-toggle-timer">${timerHidden ? "Afficher" : "Cacher"}</button>
+        </div>` : "";
+
+      const exLabels = computeQuestionLabels(exam.questions);
+
+      const questionsHtml = pageIndices.map(idx => {
+        const q = exam.questions[idx];
+        const ans = exam.answers[idx] || {};
+        const answered = isExamQuestionAnswered(exam, idx);
+        return buildMoodleQuestionHtml({
+          q,
+          displayNumber: exLabels[idx].label,
+          qKey: `ex_${idx}`,
+          locked: false,
+          showOutcome: false,
+          showCheckBtn: false,
+          stateText: answered ? "Réponse enregistrée" : "Pas encore répondu",
+          stateClass: "",
+          earnedFraction: null,
+          flagged: exam.flags.has(idx),
+          shuffledChoices: exam.shuffledMap[idx],
+          selectedChoices: ans.choices,
+          tfValue: ans.tf,
+          singleInputValue: ans.single,
+          fieldValues: ans.fields,
+          matchValues: ans.matches,
+          matchOptions: exam.matchOptionsMap[idx],
+          crResult: ans.cr ? ans.cr.result : null,
+          crSelfGrade: ans.cr ? ans.cr.selfGrade : null,
+          penaltyLabel: exam.penaltyMode ? "10 % par réessai" : "0 %"
+        }, ctx);
+      }).join("");
+
+      const bottomBtns = `
+        <div class="m-submitbtns">
+          <div>${exam.page > 0 ? `<button type="button" class="m-btn m-btn-secondary" id="btn-ex-prev">Page précédente</button>` : ""}</div>
+          <div>
+            ${exam.page < totalPages - 1
+              ? `<button type="button" class="m-btn m-btn-primary" id="btn-ex-next">Page suivante</button>`
+              : `<button type="button" class="m-btn m-btn-primary" id="btn-ex-summary">Terminer le test…</button>`}
+          </div>
+        </div>`;
+
+      const navItems = exam.questions.map((q, idx) => {
+        const lbl = exLabels[idx];
+        if (lbl.isInfo) {
+          return {
+            index: idx,
+            label: "i",
+            statusCls: "qn-info",
+            isThisPage: thisPageSet.has(idx),
+            flagged: exam.flags.has(idx),
+            title: "Information / Description"
+          };
+        }
+        return {
+          index: idx,
+          label: lbl.label,
+          statusCls: isExamQuestionAnswered(exam, idx) ? "qn-answered" : "",
+          isThisPage: thisPageSet.has(idx),
+          flagged: exam.flags.has(idx),
+          title: `Question ${lbl.label} — ${isExamQuestionAnswered(exam, idx) ? "Réponse enregistrée" : "Pas encore répondu"}`
+        };
+      });
+
+      const navHtml = buildNavSidebarHtml({
+        items: navItems,
+        flaggedCount: exam.flags.size,
+        linksHtml: `<button type="button" class="m-btn-link" id="btn-nav-summary">Terminer le test…</button>`,
+        deckId: DECK.id
+      }, ctx);
+
+      root.innerHTML = `
+        <div class="moodle-canvas">
+          ${renderPageHeaderHtml(ctx, pageTitle, "Évaluations")}
+          ${timerHtml}
+          <div class="moodle-page-grid">
+            <div class="moodle-main-col">
+              ${questionsHtml}
+              ${bottomBtns}
+            </div>
+            ${navHtml}
+          </div>
+        </div>`;
+
+      bindMediaZoom(root);
+      wireNavHelpers(root, DECK.id, render);
+      updateExamClockDom(exam);
+
+      const togTimer = document.getElementById("m-toggle-timer");
+      if (togTimer) {
+        togTimer.addEventListener("click", () => {
+          timerHidden = !timerHidden;
+          document.getElementById("m-quiz-timer-box")?.classList.toggle("hidden-timer", timerHidden);
+          togTimer.textContent = timerHidden ? "Afficher" : "Cacher";
+        });
+      }
+
+      pageIndices.forEach(idx => {
+        const q = exam.questions[idx];
+        const qKey = `ex_${idx}`;
+        const qType = MR.getQuestionType(q);
+        const ans = exam.answers[idx];
+        const qEl = root.querySelector(`.que[data-qkey="${qKey}"]`);
+        if (!qEl) return;
+
+        qEl.querySelector(".js-toggle-flag")?.addEventListener("click", () => {
+          if (exam.flags.has(idx)) exam.flags.delete(idx);
+          else exam.flags.add(idx);
+          render();
+        });
+
+        if (qType === "choice") {
+          const choices = exam.shuffledMap[idx] || [];
+          const isMulti = choices.filter(c => c.correct).length > 1;
+          qEl.querySelectorAll(".m-choice-row input").forEach(inp => {
+            inp.addEventListener("change", () => {
+              const ci = Number(inp.value);
+              if (isMulti) {
+                if (inp.checked) ans.choices.add(ci);
+                else ans.choices.delete(ci);
+              } else {
+                ans.choices = new Set([ci]);
+              }
+              render();
+            });
+          });
+          qEl.querySelector(".js-clear-choice")?.addEventListener("click", () => {
+            ans.choices = new Set();
+            render();
+          });
+        } else if (qType === "truefalse") {
+          qEl.querySelectorAll(".js-m-tf").forEach(inp => {
+            inp.addEventListener("change", () => {
+              ans.tf = inp.value === "true";
+              render();
+            });
+          });
+        } else if (qType === "numerical" || qType === "shortanswer") {
+          const inp = qEl.querySelector(".js-m-single");
+          if (inp) {
+            inp.addEventListener("input", () => {
+              ans.single = inp.value;
+              const tile = root.querySelector(`.js-nav-jump[data-nav-idx="${idx}"]`);
+              if (tile) tile.classList.toggle("qn-answered", isExamQuestionAnswered(exam, idx));
+            });
+          }
+        } else if (qType === "multianswer") {
+          qEl.querySelectorAll(".js-m-field").forEach(el => {
+            const evName = el.tagName === "SELECT" ? "change" : "input";
+            el.addEventListener(evName, () => {
+              ans.fields[el.dataset.fid] = el.value;
+              const tile = root.querySelector(`.js-nav-jump[data-nav-idx="${idx}"]`);
+              if (tile) tile.classList.toggle("qn-answered", isExamQuestionAnswered(exam, idx));
+            });
+          });
+        } else if (qType === "match") {
+          qEl.querySelectorAll(".js-m-match").forEach(sel => {
+            sel.addEventListener("change", () => {
+              ans.matches[Number(sel.dataset.pidx)] = sel.value;
+              const tile = root.querySelector(`.js-nav-jump[data-nav-idx="${idx}"]`);
+              if (tile) tile.classList.toggle("qn-answered", isExamQuestionAnswered(exam, idx));
+            });
+          });
+        } else if (qType === "coderunner") {
+          wireCodeRunner(root, q, qKey, ans.cr, false, ctx, () => {
+            const tile = root.querySelector(`.js-nav-jump[data-nav-idx="${idx}"]`);
+            if (tile) tile.classList.toggle("qn-answered", isExamQuestionAnswered(exam, idx));
+          });
+        }
+      });
+
+      root.querySelectorAll(".js-nav-jump").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const targetIdx = Number(btn.dataset.navIdx);
+          const targetPage = exam.perPage > 0 ? Math.floor(targetIdx / exam.perPage) : 0;
+          if (targetPage !== exam.page) {
+            exam.page = targetPage;
+            render();
+          }
+          setTimeout(() => {
+            document.getElementById(`que-ex_${targetIdx}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
+          }, 30);
+        });
+      });
+
+      document.getElementById("btn-ex-prev")?.addEventListener("click", () => { exam.page -= 1; render(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+      document.getElementById("btn-ex-next")?.addEventListener("click", () => { exam.page += 1; render(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+      const goSummary = () => { exam.phase = "summary"; render(); window.scrollTo({ top: 0, behavior: "smooth" }); };
+      document.getElementById("btn-ex-summary")?.addEventListener("click", goSummary);
+      document.getElementById("btn-nav-summary")?.addEventListener("click", goSummary);
+      return;
+    }
+
+    // --- PHASE 3: SUMMARY ("Résumé de la tentative") ---
+    if (exam.phase === "summary") {
+      const exLabels = computeQuestionLabels(exam.questions);
+      const unanswered = exam.questions.filter((q, i) => !MR.isDescriptionQuestion(q) && !isExamQuestionAnswered(exam, i)).length;
+      const rowsHtml = exam.questions.map((q, idx) => {
+        const lbl = exLabels[idx];
+        const answered = isExamQuestionAnswered(exam, idx);
+        const flagged = exam.flags.has(idx);
+        return `
+          <tr class="clickable-row js-sum-jump" data-idx="${idx}">
+            <td><strong>${lbl.isInfo ? "i" : lbl.label}</strong> ${flagged ? `<span style="color:var(--m-ko); margin-left:4px;">⚑</span>` : ""}</td>
+            <td>${lbl.isInfo ? "Information" : (answered ? "Réponse enregistrée" : `<span style="color:var(--m-ko);">Pas encore répondu</span>`)}</td>
+          </tr>`;
+      }).join("");
+
+      root.innerHTML = `
+        <div class="moodle-canvas">
+          ${renderPageHeaderHtml(ctx, `Examen blanc — Résumé de la tentative`, "Évaluations")}
+          <div class="m-summary-card">
+            <h2 style="margin:0 0 8px; font-size:1.25rem;">Résumé de la tentative</h2>
+            <table class="m-summary-table">
+              <thead><tr><th>Question</th><th>État</th></tr></thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+            <div style="display:flex; flex-direction:column; align-items:center; gap:12px; margin-top:16px;">
+              <button type="button" class="m-btn m-btn-secondary" id="btn-back-attempt">Retourner à la tentative</button>
+              <button type="button" class="m-btn m-btn-primary" id="btn-submit-exam">Tout envoyer et terminer</button>
+            </div>
+          </div>
+        </div>`;
+
+      root.querySelectorAll(".js-sum-jump").forEach(tr => {
+        tr.addEventListener("click", () => {
+          const idx = Number(tr.dataset.idx);
+          exam.page = exam.perPage > 0 ? Math.floor(idx / exam.perPage) : 0;
+          exam.phase = "running";
+          render();
+          setTimeout(() => document.getElementById(`que-ex_${idx}`)?.scrollIntoView({ behavior: "smooth", block: "start" }), 40);
+        });
+      });
+      document.getElementById("btn-back-attempt").addEventListener("click", () => { exam.phase = "running"; render(); });
+      document.getElementById("btn-submit-exam").addEventListener("click", () => {
+        if (unanswered === 0 || confirm(`Il reste ${unanswered} question(s) sans réponse. Une fois envoyée, vous ne pourrez plus modifier vos réponses pour cette tentative.`)) {
+          finishMoodleExam(ctx);
+        }
+      });
+      return;
+    }
+
+    // --- PHASE 4: REVIEW ("Relecture de tentative") ---
+    const exLabels = computeQuestionLabels(exam.questions);
+    let totalEarned = 0;
+    let totalMax = 0;
+    const evals = exam.questions.map((q, idx) => {
+      const ev = evaluateExamQuestion(exam, idx);
+      totalEarned += ev.earned;
+      totalMax += ev.max;
+      return { q, idx, ev, lbl: exLabels[idx] };
+    });
+
+    const ratio = totalMax > 0 ? (totalEarned / totalMax) : 0;
+    const pct = Math.round(ratio * 100);
+    const note20 = MR.formatGradeFr(ratio * 20);
+
+    const filter = exam.reviewFilter || "all";
+    const visibleEvals = evals.filter(e => {
+      if (filter === "errors") return !e.ev.isInfo && !e.ev.ok;
+      if (filter === "flagged") return exam.flags.has(e.idx);
+      return true;
+    });
+
+    const reviewCardsHtml = visibleEvals.map(({ q, idx, ev, lbl }) => {
+      const ans = exam.answers[idx] || {};
+      const stTxt = ev.fraction >= 0.999 ? "Correct" : (ev.fraction > 0 ? "Partiellement correct" : "Incorrect");
+      const stCls = ev.fraction >= 0.999 ? "st-correct" : (ev.fraction > 0 ? "st-partial" : "st-wrong");
+      return buildMoodleQuestionHtml({
+        q,
+        displayNumber: lbl.label,
+        qKey: `rev_${idx}`,
+        locked: true,
+        showOutcome: !ev.isInfo,
+        showCheckBtn: false,
+        stateText: stTxt,
+        stateClass: stCls,
+        earnedFraction: ev.isInfo ? null : ev.fraction,
+        flagged: exam.flags.has(idx),
+        shuffledChoices: exam.shuffledMap[idx],
+        selectedChoices: ans.choices,
+        tfValue: ans.tf,
+        singleInputValue: ans.single,
+        singleInputGrade: ev.singleInputGrade,
+        fieldValues: ans.fields,
+        fieldGrade: ev.fieldGrade,
+        matchValues: ans.matches,
+        matchOptions: exam.matchOptionsMap[idx],
+        matchGrade: ev.matchGrade,
+        crResult: ans.cr ? ans.cr.result : null,
+        crSelfGrade: ans.cr ? ans.cr.selfGrade : null,
+        penaltyLabel: exam.penaltyMode ? "10 % par réessai" : "0 %"
+      }, ctx);
+    }).join("");
+
+    const navItems = evals.map(({ idx, ev, lbl }) => {
+      if (lbl.isInfo) {
+        return {
+          index: idx,
+          label: "i",
+          statusCls: "qn-info",
+          isThisPage: true,
+          flagged: exam.flags.has(idx),
+          title: "Information / Description"
+        };
+      }
+      return {
+        index: idx,
+        label: lbl.label,
+        statusCls: ev.fraction >= 0.999 ? "qn-ok" : (ev.fraction > 0 ? "qn-partial" : "qn-ko"),
+        isThisPage: true,
+        flagged: exam.flags.has(idx),
+        title: `Question ${lbl.label} — ${MR.formatGradeFr(ev.earned)}/${MR.formatGradeFr(ev.max)}`
+      };
+    });
+
+    const navHtml = buildNavSidebarHtml({
+      items: navItems,
+      flaggedCount: exam.flags.size,
+      linksHtml: `<button type="button" class="m-btn-link" id="btn-nav-new-exam">Terminer la relecture</button>`,
+      deckId: DECK.id
+    }, ctx);
+
+    root.innerHTML = `
+      <div class="moodle-canvas">
+        ${renderPageHeaderHtml(ctx, `Examen blanc — Relecture de tentative`, "Évaluations")}
+        <div class="moodle-page-grid">
+          <div class="moodle-main-col">
+            <table class="m-review-meta-table">
+              <tbody>
+                <tr><th>Statut</th><td>Terminée</td></tr>
+                <tr><th>Commencé</th><td>${escapeHtml(exam.startedAtStr || "")}</td></tr>
+                <tr><th>Terminé</th><td>${escapeHtml(exam.finishedAtStr || "")}</td></tr>
+                ${exam.useTimer ? `<tr><th>Durée</th><td>${formatDurationFr(exam.elapsedSec)}</td></tr>` : ""}
+                <tr><th>Points</th><td>${MR.formatGradeFr(totalEarned)} / ${MR.formatGradeFr(totalMax)}</td></tr>
+                <tr><th>Note</th><td><strong>${note20}</strong> sur 20,00 (<strong>${pct}</strong>%)</td></tr>
+              </tbody>
+            </table>
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:16px;">
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button type="button" class="m-btn m-btn-sm ${filter === "all" ? "m-btn-primary" : "m-btn-secondary"} js-rev-filter" data-rf="all">Toutes (${evals.length})</button>
+                <button type="button" class="m-btn m-btn-sm ${filter === "errors" ? "m-btn-primary" : "m-btn-secondary"} js-rev-filter" data-rf="errors">Erreurs &amp; partielles (${evals.filter(e => !e.ev.ok).length})</button>
+                ${exam.flags.size > 0 ? `<button type="button" class="m-btn m-btn-sm ${filter === "flagged" ? "m-btn-primary" : "m-btn-secondary"} js-rev-filter" data-rf="flagged">Marquées (${exam.flags.size})</button>` : ""}
+              </div>
+              <button type="button" class="m-btn m-btn-primary m-btn-sm" id="btn-new-exam">Nouvelle tentative</button>
+            </div>
+            ${reviewCardsHtml || `<div class="m-summary-card"><p style="margin:0; color:var(--m-ok); font-weight:700;">Aucune question dans ce filtre.</p></div>`}
+          </div>
+          ${navHtml}
+        </div>
+      </div>`;
+
+    bindMediaZoom(root);
+    wireNavHelpers(root, DECK.id, render);
+
+    visibleEvals.forEach(({ q, idx }) => {
+      if (MR.getQuestionType(q) === "coderunner") {
+        const ans = exam.answers[idx] || { cr: {} };
+        wireCodeRunner(root, q, `rev_${idx}`, ans.cr || {}, true, ctx);
+      }
+    });
+
+    root.querySelectorAll(".js-rev-filter").forEach(btn => {
+      btn.addEventListener("click", () => { exam.reviewFilter = btn.dataset.rf; render(); });
+    });
+    root.querySelectorAll(".js-nav-jump").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.dataset.navIdx);
+        const el = document.getElementById(`que-rev_${idx}`);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+        else {
+          exam.reviewFilter = "all";
+          render();
+          setTimeout(() => document.getElementById(`que-rev_${idx}`)?.scrollIntoView({ behavior: "smooth", block: "start" }), 30);
+        }
+      });
+    });
+    const resetExam = () => { exam.phase = "config"; render(); window.scrollTo({ top: 0, behavior: "smooth" }); };
+    document.getElementById("btn-new-exam").addEventListener("click", resetExam);
+    document.getElementById("btn-nav-new-exam")?.addEventListener("click", resetExam);
+  }
+
+  function finishMoodleExam(ctx) {
+    const { exam, stopExamTimer, recordReview, render } = ctx;
+    stopExamTimer();
+    exam.elapsedSec = Math.floor((Date.now() - exam.startedAt) / 1000);
+    exam.finishedAtStr = new Date().toLocaleString("fr-FR", { dateStyle: "long", timeStyle: "short" });
+    exam.questions.forEach((q, idx) => {
+      if (MR.isDescriptionQuestion(q)) return;
+      const ev = evaluateExamQuestion(exam, idx);
+      recordReview(q.id, ev.fraction >= 0.999 ? 3 : (ev.fraction >= 0.5 ? 2 : 1), true, ev.fraction >= 0.999);
+    });
+    exam.phase = "report";
+    render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function focusQcmIndex(idx) {
+    qcmPage = qcmPerPage > 0 ? Math.floor(Math.max(0, idx) / qcmPerPage) : 0;
+    setTimeout(() => {
+      document.getElementById(`que-qcm_${idx}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 40);
+  }
+
+  global.MoodleUI = {
+    resetQcmSessionStates,
+    focusQcmIndex,
+    syncMoodleChrome,
+    renderMoodleQCMPage,
+    renderMoodleExam,
+    finishMoodleExam,
+    syncEditorsTheme,
+    destroyEditors
+  };
+})(typeof window !== "undefined" ? window : globalThis);
+
+  </script>
   <script>
     const EMBEDDED_DECK = null;
     const HUB_URL = "index.html";
@@ -877,8 +5327,8 @@
       // 4. Display math $$...$$
       text = text.replace(/\$\$([\s\S]+?)\$\$/g, (_, tex) => stash(renderMath(tex, true)));
 
-      // 5. Inline math $...$ (avoid matching escaped \$ or currency like $5 )
-      text = text.replace(/(?<!\\)\$(?!\s)([^$\n]+?)(?<!\s)\$/g, (_, tex) => stash(renderMath(tex, false)));
+      // 5. Inline math $...$ (supports escaped \$ inside math, avoids currency like $5 )
+      text = text.replace(/(?<!\\)\$(?!\s)((?:\\.|[^$\\\n])+?)(?<!\s)\$/g, (_, tex) => stash(renderMath(tex, false)));
 
       // 6. Escape remaining HTML
       text = escapeHtml(text);
@@ -1085,6 +5535,9 @@
         revealed: false,
         hintShown: false
       };
+      if (activeTab === "qcm" && window.MoodleUI) {
+        MoodleUI.resetQcmSessionStates(session);
+      }
       prepareCurrentCard();
       render();
     }
@@ -1113,12 +5566,54 @@
     }
 
     function keepCardInView() {
-      const card = document.querySelector("#app-root .card");
+      const card = document.querySelector("#app-root .que, #app-root .card, #app-root .m-summary-card");
       if (!card) return;
       const rect = card.getBoundingClientRect();
       if (rect.top < 12) {
         window.scrollTo({ top: Math.max(0, window.scrollY + rect.top - 16), behavior: "smooth" });
       }
+    }
+
+    function getMoodleCtx() {
+      return {
+        DECK,
+        HUB_URL,
+        session,
+        exam,
+        activeTab,
+        browseOpen,
+        selectedChapter,
+        onlyPastExams,
+        queueMode,
+        orderMode,
+        customSelectionActive,
+        escapeHtml,
+        renderRichText,
+        renderCodeBlock,
+        chapterTitle,
+        difficultyLevel,
+        difficultyName,
+        difficultyLabel,
+        getItemState,
+        isWeak,
+        itemStatusKey,
+        plainItemPreview,
+        allTabItems,
+        getPastExamItemsForTab,
+        isPastExamItem,
+        extractPastExamPapers,
+        matchesPastExamPaper,
+        prepareCurrentCard,
+        recordReview,
+        requeueCurrentItem,
+        nextInSession,
+        keepCardInView,
+        stopExamTimer,
+        showToast,
+        startSession,
+        openBrowse: () => { browseOpen = true; render(); },
+        render
+      };
     }
 
     function nextInSession() {
@@ -1131,6 +5626,7 @@
     // --- UI Rendering ---
     function updateTabBadges() {
       const countDue = (list) => (list || []).filter(it => {
+        if (it.type === "description") return false;
         const st = getItemState(it.id);
         return st.lastSeen === 0 || isDue(st) || st.mastery === 1;
       }).length;
@@ -1168,6 +5664,7 @@
         ? (item.question || "")
         : (item.type === "cloze" ? (item.text || "") : (item.front || ""));
       return String(raw)
+        .replace(/\[\[([a-zA-Z0-9_-]+)\]\]/g, "[…]")
         .replace(/\{\{([^:}]+)(?:::[^}]+)?\}\}/g, "$1")
         .replace(/\$\$?([^$]+)\$\$?/g, "$1")
         .replace(/\*\*([^*]+)\*\*/g, "$1")
@@ -1198,6 +5695,7 @@
       if (idxInQueue >= 0) {
         session.index = idxInQueue;
         prepareCurrentCard();
+        if (activeTab === "qcm" && window.MoodleUI) MoodleUI.focusQcmIndex(idxInQueue);
         render();
         return;
       }
@@ -1211,6 +5709,7 @@
       session.index = 0;
       session.requeuedIds = new Set();
       customSelectionActive = false;
+      if (activeTab === "qcm" && window.MoodleUI) MoodleUI.resetQcmSessionStates(session);
       prepareCurrentCard();
       render();
     }
@@ -1237,6 +5736,7 @@
         revealed: false,
         hintShown: false
       };
+      if (activeTab === "qcm" && window.MoodleUI) MoodleUI.resetQcmSessionStates(session);
       prepareCurrentCard();
       render();
       showToast(`Session ciblée lancée (${picked.length} élément${picked.length > 1 ? "s" : ""}).`);
@@ -1254,7 +5754,7 @@
     function renderSessionStrip() {
       const slot = document.getElementById("session-strip-slot");
       if (!slot) return;
-      if (browseOpen || activeTab === "exam" || !session.queue.length) {
+      if (browseOpen || activeTab === "exam" || activeTab === "qcm" || !session.queue.length) {
         slot.innerHTML = "";
         return;
       }
@@ -1491,16 +5991,20 @@
           peBtn.style.display = "none";
         }
       }
-      if (containerEl) containerEl.classList.toggle("browse-wide", browseOpen && activeTab !== "exam");
+      if (containerEl) {
+        containerEl.classList.toggle("browse-wide", browseOpen && activeTab !== "exam");
+      }
+      if (window.MoodleUI) MoodleUI.syncMoodleChrome(getMoodleCtx());
 
       if (activeTab === "exam") {
         browseOpen = false;
         controls.style.display = "none";
-        progressWrap.style.display = exam.phase === "running" ? "block" : "none";
+        progressWrap.style.display = "none";
         kbdHint.innerHTML = "";
         renderSessionStrip();
         updateBrowseFloatBar();
-        renderExam();
+        if (window.MoodleUI) MoodleUI.renderMoodleExam(getMoodleCtx());
+        else renderExam();
         return;
       }
 
@@ -1537,10 +6041,12 @@
       renderSessionStrip();
 
       if (activeTab === "qcm") {
-        renderQCM(cur);
-        kbdHint.innerHTML = session.answered
-          ? `Raccourcis clavier : <span class="kbd">Espace</span> / <span class="kbd">Entrée</span> question suivante · <span class="kbd">D</span> Docs`
-          : `Raccourcis clavier : <span class="kbd">1</span>–<span class="kbd">4</span> sélectionner · <span class="kbd">Entrée</span> / <span class="kbd">Espace</span> valider · <span class="kbd">D</span> Docs`;
+        if (window.MoodleUI) {
+          MoodleUI.renderMoodleQCMPage(getMoodleCtx());
+          kbdHint.innerHTML = "";
+        } else {
+          renderQCM(cur);
+        }
       } else {
         renderFlashcard(cur);
         kbdHint.innerHTML = session.revealed
@@ -1835,7 +6341,7 @@
 
     function renderExam() {
       const root = document.getElementById("app-root");
-      const allQcm = DECK.qcm || [];
+      const allQcm = (DECK.qcm || []).filter(it => it.type !== "description");
       if (allQcm.length === 0) {
         root.innerHTML = `<div class="card empty-state"><h2>Aucun QCM disponible</h2><p>Cette banque ne contient que des flashcards.</p></div>`;
         return;
@@ -2199,6 +6705,7 @@
       document.documentElement.setAttribute("data-theme", theme);
       document.getElementById("btn-theme").textContent = theme === "dark" ? "Clair" : "Sombre";
       try { localStorage.setItem(THEME_KEY, theme); } catch (e) {}
+      if (window.MoodleUI) MoodleUI.syncEditorsTheme();
     }
 
     // --- Deck Loading (embedded standalone OR dynamic fetch on GitHub Pages) ---
@@ -2906,7 +7413,18 @@
 
       // Keyboard shortcuts (desktop)
       document.addEventListener("keydown", (e) => {
-        if (e.target.tagName === "TEXTAREA" || e.target.tagName === "INPUT" || e.target.tagName === "SELECT") return;
+        if (
+          e.target.tagName === "TEXTAREA" ||
+          e.target.tagName === "INPUT" ||
+          e.target.tagName === "SELECT" ||
+          e.target.isContentEditable ||
+          (e.target.closest && e.target.closest(".ace_editor"))
+        ) return;
+        const lb = document.getElementById("m-lightbox");
+        if (lb && lb.classList.contains("open")) {
+          if (e.key === "Escape") lb.classList.remove("open");
+          return;
+        }
         if (document.querySelector(".modal-backdrop.open")) {
           if (e.key === "Escape") document.querySelectorAll(".modal-backdrop.open").forEach(m => m.classList.remove("open"));
           return;
@@ -2928,16 +7446,10 @@
         const cur = session.queue[session.index];
         if (!cur || activeTab === "exam" || browseOpen) return;
 
-        if (activeTab === "qcm") {
-          const isMulti = session.shuffledChoices.filter(c => c.correct).length > 1;
-          if (!session.answered && /^[1-5]$/.test(e.key)) {
-            const idx = Number(e.key) - 1;
-            if (idx < session.shuffledChoices.length) handleChoiceClick(idx, isMulti);
-          } else if (e.key === " " || e.key === "Enter") {
-            if (session.answered) { e.preventDefault(); nextInSession(); }
-            else if (session.selectedChoiceIndices.size > 0) { e.preventDefault(); validateQCM(); }
-          }
-        } else if (activeTab === "flashcards") {
+      if (activeTab === "qcm") {
+        // Multi-question Moodle page: keep typing/scrolling free of single-card shortcuts
+        return;
+      } else if (activeTab === "flashcards") {
           if (!session.revealed) {
             if (e.key === " " || e.key === "Enter") { e.preventDefault(); session.revealed = true; render(); }
             else if ((e.key === "h" || e.key === "H") && cur.hint) { session.hintShown = true; render(); }
