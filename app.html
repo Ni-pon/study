@@ -4,6 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Mes Révisions EPITA ING1 — Study Trainer</title>
+  <script>
+    if (location.hostname === "ni-pon.github.io" && !location.search.includes("noredirect=1")) {
+      const p = location.pathname.replace(/^\/study(?=\/|$)/, "") || "/";
+      location.replace("https://study.epita.workers.dev" + p + location.search + location.hash);
+    }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet" />

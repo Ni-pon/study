@@ -1,5 +1,7 @@
 # Mes Révisions EPITA ING1
 
+**Accès direct au site :** https://study.epita.workers.dev
+
 Hub de révision centralisant nos **cours condensés PDF**, **guides de TPs / TDs corrigés** et **QCM / Flashcards adaptatifs**.
 
 *(Seuls nos supports rédigés et banques de questions reformulées sont publiés ici ; aucun slide brut ni annale originale.)*
