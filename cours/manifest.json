@@ -256,8 +256,8 @@
     {
       "id": "stats-ing1",
       "title": "Statistiques (ING1)",
-      "subtitle": "Chapitres 1 à 5 — Lois usuelles, estimateurs, tests d'hypothèses & TPs Python",
-      "updated_at": "2026-11-25",
+      "subtitle": "Nouveaux cours détaillés Éval 1 (Ch. 1 à 4), Fiche de révision express, ancien condensé & TPs Python",
+      "updated_at": "2026-12-19",
       "docs": [
         {
           "id": "condense-cours-statistiques",
@@ -269,6 +269,56 @@
           "updated_at": "2026-11-25"
         },
         {
+          "id": "cours-complet-eval1-statistiques",
+          "label": "Cours complet Éval 1 (Ch. 1 à 4)",
+          "category": "cours",
+          "filename": "Cours_Complet_Eval1_Statistiques.pdf",
+          "path": "cours/stats-ing1/Cours_Complet_Eval1_Statistiques.pdf",
+          "size_kb": 921,
+          "updated_at": "2026-12-19",
+          "group": "Évaluation 1 — Chapitres 1 à 4"
+        },
+        {
+          "id": "cours-1-cadre-et-exploration-statistique",
+          "label": "Ch. 1 — Cadre & Exploration statistique",
+          "category": "cours",
+          "filename": "Cours_1_Cadre_et_Exploration_Statistique.pdf",
+          "path": "cours/stats-ing1/Cours_1_Cadre_et_Exploration_Statistique.pdf",
+          "size_kb": 563,
+          "updated_at": "2026-12-19",
+          "group": "Évaluation 1 — Chapitres 1 à 4"
+        },
+        {
+          "id": "cours-2-estimateurs-et-proprietes",
+          "label": "Ch. 2 — Estimateurs & Propriétés",
+          "category": "cours",
+          "filename": "Cours_2_Estimateurs_et_Proprietes.pdf",
+          "path": "cours/stats-ing1/Cours_2_Estimateurs_et_Proprietes.pdf",
+          "size_kb": 537,
+          "updated_at": "2026-12-19",
+          "group": "Évaluation 1 — Chapitres 1 à 4"
+        },
+        {
+          "id": "cours-3-construction-estimateurs-mm-emv",
+          "label": "Ch. 3 — Construction d'estimateurs (MM & EMV)",
+          "category": "cours",
+          "filename": "Cours_3_Construction_Estimateurs_MM_EMV.pdf",
+          "path": "cours/stats-ing1/Cours_3_Construction_Estimateurs_MM_EMV.pdf",
+          "size_kb": 507,
+          "updated_at": "2026-12-19",
+          "group": "Évaluation 1 — Chapitres 1 à 4"
+        },
+        {
+          "id": "cours-4-tests-hypotheses",
+          "label": "Ch. 4 — Tests d'hypothèses",
+          "category": "cours",
+          "filename": "Cours_4_Tests_Hypotheses.pdf",
+          "path": "cours/stats-ing1/Cours_4_Tests_Hypotheses.pdf",
+          "size_kb": 553,
+          "updated_at": "2026-12-19",
+          "group": "Évaluation 1 — Chapitres 1 à 4"
+        },
+        {
           "id": "fiche-complete-de-statistiques-chapitres-1-a-4",
           "label": "Fiche complète (Ch. 1 à 4)",
           "category": "guide",
@@ -276,6 +326,16 @@
           "path": "cours/stats-ing1/Fiche_Complete_de_Statistiques_Chapitres_1_a_4.pdf",
           "size_kb": 419,
           "updated_at": "2026-11-22"
+        },
+        {
+          "id": "fiche-revision-eval1-statistiques",
+          "label": "Fiche de révision express Éval 1 (Ch. 1 à 4, 4 p.)",
+          "category": "guide",
+          "filename": "Fiche_Revision_Eval1_Statistiques.pdf",
+          "path": "cours/stats-ing1/Fiche_Revision_Eval1_Statistiques.pdf",
+          "size_kb": 372,
+          "updated_at": "2026-12-19",
+          "group": "Évaluation 1 — Chapitres 1 à 4"
         },
         {
           "id": "tp1-guide-corrige",
@@ -574,5 +634,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-13"
+  "updated_at": "2026-12-19"
 }
