@@ -328,14 +328,40 @@
     .doc-icon.lab { background: var(--green-soft); color: var(--green); }
     .doc-icon.exam { background: var(--accent-soft); color: var(--accent); }
     .doc-icon.nb { background: rgba(59, 130, 246, 0.12); color: #3b82f6; }
+    .doc-icon.html { background: rgba(139, 92, 246, 0.12); color: #8b5cf6; }
+    .doc-icon.img { background: rgba(14, 165, 233, 0.12); color: #0ea5e9; }
     .doc-row-text { display: flex; flex-direction: column; min-width: 0; }
-    .doc-row-title { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .doc-title-line { display: flex; align-items: center; gap: 7px; min-width: 0; }
+    .doc-row-title { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+    .doc-chapter {
+      font-family: var(--mono); font-size: 10.5px; font-weight: 500;
+      padding: 1px 6px; border-radius: 4px;
+      background: var(--raised); color: var(--text-2);
+      border: 1px solid var(--hairline);
+      white-space: nowrap; flex-shrink: 0;
+    }
     .doc-row-sub { font-family: var(--mono); font-size: 11.5px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .doc-row-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
     .doc-tag { font-family: var(--mono); font-size: 11px; padding: 2px 6px; border-radius: 4px; background: var(--raised); color: var(--text-2); flex-shrink: 0; }
     .doc-tag.exam { background: var(--accent-soft); color: var(--accent); }
     .doc-tag.lab { background: var(--green-soft); color: var(--green); }
+    .doc-tag.qcm { background: rgba(139, 92, 246, 0.12); color: #8b5cf6; }
     .doc-meta { font-family: var(--mono); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+    .epita-cat-group { margin-top: 14px; }
+    .epita-cat-group:first-child { margin-top: 0; }
+    .epita-cat-summary {
+      list-style: none; cursor: pointer; user-select: none;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-family: var(--mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.05em;
+      color: var(--muted); padding: 4px 2px 8px;
+      transition: color 0.12s;
+    }
+    .epita-cat-summary::-webkit-details-marker { display: none; }
+    .epita-cat-summary:hover { color: var(--text); }
+    .epita-cat-left { display: flex; align-items: center; gap: 6px; }
+    .epita-cat-chev { width: 13px; height: 13px; transition: transform 0.14s; flex-shrink: 0; }
+    .epita-cat-group[open] .epita-cat-chev { transform: rotate(90deg); }
 
     .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
     .chip-link {
@@ -473,10 +499,11 @@
       <!-- Tab 1: ZIP Pack -->
       <div class="modal-pane active" id="ltab-zip">
         <div class="dropzone" id="local-dropzone">
-          <div style="font-weight:500; font-size:14px;">Glisser un fichier Pack .zip ici (sans dézipper)</div>
-          <p>Compatible avec <code>Pack_ING1_Prive.zip</code> et avec <code>Code → Download ZIP</code> d'un repo privé. L'index <code>pack.json</code> classe chaque cours et Past-Exam dans sa matière.</p>
+          <div style="font-weight:500; font-size:14px;">Glisser un Pack .zip ou un dossier EPITA ici (sans dézipper)</div>
+          <p>Compatible avec <code>Pack_EPITA_S5.zip</code> (<code>epita-pack</code>), <code>Code → Download ZIP</code> d'un repo privé, ou un ZIP direct de <code>Officiel/ING1/S5/</code> ou d'une matière (<code>THL/</code>, <code>IGAF/</code>…). Supporte <code>.pdf</code>, <code>.ipynb</code>, <code>.html</code> (QCM Moodle) et images.</p>
           <div class="row" style="justify-content:center; margin-top:4px;">
             <label class="btn btn-primary" style="cursor:pointer;">Importer un Pack .zip<input type="file" id="local-zip-in" accept=".zip,application/zip" style="display:none;"></label>
+            <label class="btn" style="cursor:pointer;">Importer un dossier<input type="file" id="local-dir-in" webkitdirectory multiple style="display:none;"></label>
           </div>
         </div>
         <div class="sync-status" id="zip-status"></div>
@@ -514,13 +541,17 @@
         <div style="display:flex; flex-direction:column; gap:10px;">
           <div class="row" style="margin-top:0;">
             <select id="local-subject-select" class="select-input" aria-label="Choisir une matière"></select>
-            <select id="local-cat-select" class="select-input" style="max-width:200px;" aria-label="Choisir une catégorie">
-              <option value="prof">Cours / Notebook EPITA</option>
-              <option value="past-exam">Past-Exam / Annale</option>
+            <select id="local-cat-select" class="select-input" style="max-width:230px;" aria-label="Choisir une catégorie">
+              <option value="cours">Cours &amp; Slides</option>
+              <option value="td">TDs &amp; Exercices</option>
+              <option value="tp">Sujets de TP &amp; Notebooks</option>
+              <option value="qcm">QCM &amp; Évals formatives</option>
+              <option value="annales">Annales &amp; Examens</option>
+              <option value="ref">Docs &amp; Références</option>
             </select>
           </div>
           <div class="row" style="margin-top:0;">
-            <label class="btn btn-primary" style="cursor:pointer;">Ajouter des fichiers .pdf / .ipynb<input type="file" id="local-files-in" accept=".pdf,.ipynb" multiple style="display:none;"></label>
+            <label class="btn btn-primary" style="cursor:pointer;">Ajouter des fichiers (.pdf, .ipynb, .html, images)<input type="file" id="local-files-in" accept=".pdf,.ipynb,.html,.htm,.png,.jpg,.jpeg,.webp" multiple style="display:none;"></label>
           </div>
         </div>
       </div>
@@ -564,12 +595,48 @@
 
     const ICON_DOC = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>`;
     const ICON_NB = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>`;
+    const ICON_HTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>`;
+    const ICON_IMG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>`;
     const ICON_LAB = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v6.5L4.5 18a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 9.5V3"/></svg>`;
     const ICON_EXAM = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>`;
     const ICON_ARROW = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>`;
     const ICON_BACK = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>`;
     const ICON_LOCK = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`;
     const ICON_CHEVRON = `<svg class="ms-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>`;
+    const ICON_CHEVRON_SM = `<svg class="epita-cat-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>`;
+
+    const EPITA_CATEGORIES = [
+      { id: "cours",   title: "Cours & Slides",          tag: "Cours",  cls: "" },
+      { id: "td",      title: "TDs & Exercices",         tag: "TD",     cls: "" },
+      { id: "tp",      title: "Sujets de TP & Notebooks",tag: "TP",     cls: "" },
+      { id: "qcm",     title: "QCM & Évals formatives",  tag: "QCM",    cls: "qcm" },
+      { id: "annales", title: "Annales & Examens",       tag: "Annale", cls: "exam" },
+      { id: "ref",     title: "Docs & Références",       tag: "Réf.",   cls: "" }
+    ];
+    const EPITA_CATEGORY_MAP = new Map(EPITA_CATEGORIES.map(c => [c.id, c]));
+
+    function normalizeEpitaCategory(cat) {
+      const c = String(cat || "").toLowerCase().trim();
+      if (c === "prof" || c === "prerequis") return "cours";
+      if (c === "past-exam" || c === "past_exam" || c === "exam" || c === "annale") return "annales";
+      if (EPITA_CATEGORY_MAP.has(c)) return c;
+      return "cours";
+    }
+
+    const KNOWN_SUBJECT_CATALOG = {
+      "asm-ing1": { title: "Assembleur x86-64 (ING1)", subtitle: "Architecture x86-64, ABI System V, Pile & Syscalls", code: "ASM", pole: "Système et bas niveau", icon: "cpu", color: "orange" },
+      "cpxa-ing1": { title: "CPXA — Complexité des Algorithmes (ING1)", subtitle: "Analyse asymptotique, récurrences, tris & structures", code: "CPXA", pole: "Algorithmique et théorie", icon: "growth", color: "violet" },
+      "dct-ing1": { title: "DCT — Compétences Transversales (ING1)", subtitle: "Communication, méthodologie & gestion de projet", code: "DCT", pole: "Compétences Transversales", icon: "book", color: "teal" },
+      "ethique-ing1": { title: "Éthique & Numérique (ING1)", subtitle: "Enjeux éthiques, sociétaux et réglementaires du numérique", code: "ETH", pole: "Compétences Transversales", icon: "book", color: "amber" },
+      "folo-ing1": { title: "FOLO — Fondements Logiques (ING1)", subtitle: "Logique propositionnelle, prédicats & déduction", code: "FOLO", pole: "Algorithmique et théorie", icon: "automaton", color: "rose" },
+      "igaf-ing1": { title: "IGAF — Intégration & Analyse (ING1)", subtitle: "Intégrales généralisées, suites & séries de fonctions", code: "IGAF", pole: "Maths et modélisation", icon: "matrix", color: "teal" },
+      "mana-ing1": { title: "MANA — Algèbre Matricielle & Analyse Numérique (ING1)", subtitle: "Algèbre linéaire, matrices & méthodes numériques", code: "MANA", pole: "Maths et modélisation", icon: "matrix", color: "sky" },
+      "proba-ing1": { title: "Probabilités — PBS (ING1)", subtitle: "Espaces probabilisés, variables aléatoires & convergences", code: "PROBA", pole: "Maths et modélisation", icon: "bell", color: "teal" },
+      "stats-ing1": { title: "Statistiques — PBS (ING1)", subtitle: "Estimation, intervalles de confiance & tests d'hypothèses", code: "STATS", pole: "Maths et modélisation", icon: "bell", color: "emerald" },
+      "systeme-ing1": { title: "Système d'Exploitation (ING1)", subtitle: "Processus, mémoire virtuelle, scheduling & filesystems", code: "SYS", pole: "Système et bas niveau", icon: "layers", color: "indigo" },
+      "thl-ing1": { title: "Théorie des Langages — THL (ING1)", subtitle: "Expressions régulières, automates, grammaires, LL(1) & LR", code: "THL", pole: "Algorithmique et théorie", icon: "automaton", color: "pink" },
+      "anglais-toeic-test2-listening": { title: "Anglais TOEIC (ING1)", subtitle: "Compréhension, vocabulaire & entraînement TOEIC", code: "TOEIC", pole: "Langues", icon: "audio", color: "amber" }
+    };
 
     const ICONS = {
       cpu: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v5M15 1v5M9 18v5M15 18v5M1 9h5M1 15h5M18 9h5M18 15h5"/></svg>`,
@@ -616,27 +683,38 @@
       "Algorithmique et théorie",
       "Réseau et sécurité",
       "Développement et données",
+      "Compétences Transversales",
       "Langues",
       "Autres matières"
     ];
 
     function inferVisualMeta(subj) {
+      const catDef = KNOWN_SUBJECT_CATALOG[subj.id];
       const hay = ((subj.id || "") + " " + (subj.title || "")).toLowerCase();
-      let def = { code: "", pole: "Autres matières", icon: "book", color: "indigo" };
-      if (/\b(asm|assembleur|x86|archi|microproc)/.test(hay)) def = { code: "ASM", pole: "Système et bas niveau", icon: "cpu", color: "orange" };
-      else if (/\b(sys|system|système|os\b|kernel|posix)/.test(hay)) def = { code: "SYS", pole: "Système et bas niveau", icon: "layers", color: "indigo" };
-      else if (/\b(stat|proba|pbs)/.test(hay)) def = { code: "STATS", pole: "Maths et modélisation", icon: "bell", color: "emerald" };
-      else if (/\b(mana|algebr|algèbr|matric|analyse|math)/.test(hay)) def = { code: "MANA", pole: "Maths et modélisation", icon: "matrix", color: "sky" };
-      else if (/\b(cpxa|complex|algo)/.test(hay)) def = { code: "CPXA", pole: "Algorithmique et théorie", icon: "growth", color: "violet" };
-      else if (/\b(thl|langage|automat|grammair|compil|logique)/.test(hay)) def = { code: "THL", pole: "Algorithmique et théorie", icon: "automaton", color: "pink" };
-      else if (/\b(toeic|anglais|english|langue)/.test(hay)) def = { code: "TOEIC", pole: "Langues", icon: "audio", color: "amber" };
-      else if (/\b(reseau|réseau|net\b|tcp|secu|sécu|crypto)/.test(hay)) def = { code: "NET", pole: "Réseau et sécurité", icon: "network", color: "teal" };
-      else if (/\b(cpp|c\+\+|java|python|sql|bdd|prog|dev|web)/.test(hay)) def = { code: "DEV", pole: "Développement et données", icon: "code", color: "rose" };
-      else {
-        const keys = Object.keys(PALETTES);
-        let h = 0; for (let i = 0; i < hay.length; i++) h = (h * 31 + hay.charCodeAt(i)) >>> 0;
-        def.color = keys[h % keys.length];
-        def.code = (subj.id || "MAT").split("-")[0].slice(0, 5).toUpperCase();
+      let def = catDef
+        ? { code: catDef.code, pole: catDef.pole, icon: catDef.icon, color: catDef.color }
+        : { code: "", pole: "Autres matières", icon: "book", color: "indigo" };
+      if (!catDef) {
+        if (/\b(asm|assembleur|x86|archi|microproc)/.test(hay)) def = { code: "ASM", pole: "Système et bas niveau", icon: "cpu", color: "orange" };
+        else if (/\b(sys|system|système|os\b|kernel|posix)/.test(hay)) def = { code: "SYS", pole: "Système et bas niveau", icon: "layers", color: "indigo" };
+        else if (/\b(proba|probabilit)/.test(hay)) def = { code: "PROBA", pole: "Maths et modélisation", icon: "bell", color: "teal" };
+        else if (/\b(stat|pbs)/.test(hay)) def = { code: "STATS", pole: "Maths et modélisation", icon: "bell", color: "emerald" };
+        else if (/\b(igaf|integr|intégr|fourier)/.test(hay)) def = { code: "IGAF", pole: "Maths et modélisation", icon: "matrix", color: "teal" };
+        else if (/\b(mana|algebr|algèbr|matric|analyse|math)/.test(hay)) def = { code: "MANA", pole: "Maths et modélisation", icon: "matrix", color: "sky" };
+        else if (/\b(cpxa|complex|algo)/.test(hay)) def = { code: "CPXA", pole: "Algorithmique et théorie", icon: "growth", color: "violet" };
+        else if (/\b(folo|logique|predicat|prédicat)/.test(hay)) def = { code: "FOLO", pole: "Algorithmique et théorie", icon: "automaton", color: "rose" };
+        else if (/\b(thl|langage|automat|grammair|compil)/.test(hay)) def = { code: "THL", pole: "Algorithmique et théorie", icon: "automaton", color: "pink" };
+        else if (/\b(ethique|éthique)/.test(hay)) def = { code: "ETH", pole: "Compétences Transversales", icon: "book", color: "amber" };
+        else if (/\b(dct|transversal)/.test(hay)) def = { code: "DCT", pole: "Compétences Transversales", icon: "book", color: "teal" };
+        else if (/\b(toeic|anglais|english|langue)/.test(hay)) def = { code: "TOEIC", pole: "Langues", icon: "audio", color: "amber" };
+        else if (/\b(reseau|réseau|net\b|tcp|secu|sécu|crypto)/.test(hay)) def = { code: "NET", pole: "Réseau et sécurité", icon: "network", color: "teal" };
+        else if (/\b(cpp|c\+\+|java|python|sql|bdd|prog|dev|web)/.test(hay)) def = { code: "DEV", pole: "Développement et données", icon: "code", color: "rose" };
+        else {
+          const keys = Object.keys(PALETTES);
+          let h = 0; for (let i = 0; i < hay.length; i++) h = (h * 31 + hay.charCodeAt(i)) >>> 0;
+          def.color = keys[h % keys.length];
+          def.code = (subj.id || "MAT").split("-")[0].slice(0, 5).toUpperCase();
+        }
       }
       return {
         code: subj.code || def.code,
@@ -687,7 +765,109 @@
     }
 
     function isLabDoc(doc) {
-      return String(doc.path || "").includes("labs/") || String(doc.filename || "").toLowerCase().endsWith(".html");
+      return doc.category === "lab" || String(doc.path || "").includes("labs/") || String(doc.filename || "").toLowerCase().endsWith(".html");
+    }
+
+    function stripAccents(str) {
+      return String(str || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    }
+
+    function detectFileType(filename) {
+      const low = String(filename || "").toLowerCase();
+      if (low.endsWith(".pdf")) return "pdf";
+      if (low.endsWith(".ipynb")) return "ipynb";
+      if (low.endsWith(".html") || low.endsWith(".htm")) return "html";
+      if (/\.(png|jpe?g|webp)$/.test(low)) return "image";
+      return null;
+    }
+
+    function mimeForFile(type, filename) {
+      const low = String(filename || "").toLowerCase();
+      if (type === "pdf" || low.endsWith(".pdf")) return "application/pdf";
+      if (type === "ipynb" || low.endsWith(".ipynb")) return "application/json";
+      if (type === "html" || low.endsWith(".html") || low.endsWith(".htm")) return "text/html; charset=utf-8";
+      if (low.endsWith(".png")) return "image/png";
+      if (low.endsWith(".webp")) return "image/webp";
+      if (low.endsWith(".jpg") || low.endsWith(".jpeg")) return "image/jpeg";
+      return "application/octet-stream";
+    }
+
+    function isIgnoredPath(relPath) {
+      const norm = String(relPath || "").replace(/\\/g, "/");
+      const segs = norm.split("/").filter(Boolean);
+      if (!segs.length) return true;
+      const fname = segs[segs.length - 1];
+      if (fname.startsWith(".") || /^thumbs\.db$/i.test(fname)) return true;
+      for (let i = 0; i < segs.length - 1; i++) {
+        const low = segs[i].toLowerCase();
+        if (low === ".git" || low === ".ipynb_checkpoints" || low === "__macosx" || low === "node_modules" || low === ".ds_store" || low.endsWith("_files")) {
+          return true;
+        }
+      }
+      return false;
+    }
+
+    function extractChapterBadge(relPath) {
+      const segs = String(relPath || "").replace(/\\/g, "/").split("/").filter(Boolean).slice(0, -1);
+      const skipRe = /^(officiel|perso|epita|ing\d+|s[1-9]\d*|cours|course|courses|slides|td|tds|tp|tps|qcm|qcms|annale|annales|past[-_]?exams?|ref|refs|docs?|documentation|pbs|asm|cpxa|dct|ethique|folo|igaf|mana|system|systeme|thl|anglais|probabilite?s?|proba|statistique?s?|stats|[a-z0-9]+-ing\d+)$/;
+      const tokens = [];
+      const seen = new Set();
+      const pushTok = (t) => { if (t && !seen.has(t)) { seen.add(t); tokens.push(t); } };
+
+      for (const raw of segs) {
+        const clean = stripAccents(raw).toLowerCase().trim();
+        if (!clean) continue;
+        if (/^pre[-_\s]?requis/.test(clean)) { pushTok("Prérequis"); continue; }
+        if (skipRe.test(clean)) continue;
+        let m;
+        if ((m = clean.match(/^part(?:ie)?[\s._-]*0*(\d+)\b/))) { pushTok(`Part ${m[1]}`); continue; }
+        if ((m = clean.match(/^(?:ch|chap|chapitre)[\s._-]*0*(\d+)\b/))) { pushTok(`Ch ${m[1]}`); continue; }
+        if ((m = clean.match(/^cm[\s._-]*0*(\d+)\b/))) { pushTok(`CM ${m[1]}`); continue; }
+        if ((m = clean.match(/^(?:semaine|week)[\s._-]*0*(\d+)\b/))) { pushTok(`Sem ${m[1]}`); continue; }
+        if ((m = clean.match(/^tp[\s._-]*0*(\d+)\b/))) { pushTok(`TP ${m[1]}`); continue; }
+        if ((m = clean.match(/^td[\s._-]*0*(\d+)\b/))) { pushTok(`TD ${m[1]}`); continue; }
+        if ((m = clean.match(/^(?:exam|examen)[\s._-]*0*(\d+)\b/))) { pushTok(`Exam ${m[1]}`); continue; }
+        if ((m = clean.match(/^es[\s._-]*0*(\d+)\b/))) { pushTok(`ES ${m[1]}`); continue; }
+        if ((m = clean.match(/^(?:eval|evaluation|partiel)[\s._-]*0*(\d+)\b/))) { pushTok(`Éval ${m[1]}`); continue; }
+        if ((m = clean.match(/^qcm[\s._-]*0*(\d+)\b/))) { pushTok(`QCM ${m[1]}`); continue; }
+        if ((m = clean.match(/^(20\d{2}(?:[-_]20\d{2})?)$/))) { pushTok(m[1].replace("_", "-")); continue; }
+      }
+      return tokens.join(" · ");
+    }
+
+    function detectCategoryFromPath(relPath) {
+      const norm = stripAccents(relPath).replace(/\\/g, "/").toLowerCase();
+      const segs = norm.split("/").filter(Boolean);
+      const dirs = segs.slice(0, -1);
+      const fname = segs[segs.length - 1] || "";
+
+      // 1. Canonical category directory names (deepest first so e.g. IGAF/Part1/Ch02/TD/ wins)
+      for (let i = dirs.length - 1; i >= 0; i--) {
+        const d = dirs[i];
+        if (/^(ref|refs|reference|references|doc|docs|documentation|intranet[-_]?docs|manuels?|manuals?)$/.test(d)) return "ref";
+        if (/^(annales?|past[-_]?exams?|exams?|examens?|partiels?|sujets?[-_]?examens?)$/.test(d)) return "annales";
+        if (/^(qcms?|quiz|quizzes|evals?|evaluations?|moodle|qcm[-_]?moodle)$/.test(d)) return "qcm";
+        if (/^(tps?|tps?[-_]?subjects?|travaux[-_]?pratiques|labs?|notebooks?)$/.test(d)) return "tp";
+        if (/^(tds?|exercices?|exos?|feuilles?[-_]?td)$/.test(d)) return "td";
+        if (/^(cours|courses?|slides|cms?|amphi|pre[-_]?requis|prof|lectures?)$/.test(d)) return "cours";
+      }
+
+      // 2. Prefix-based numbered category folders (e.g. TP1/, TD2/, Exam1_2026/, QCM1/)
+      for (let i = dirs.length - 1; i >= 0; i--) {
+        const d = dirs[i];
+        if (/^(exam|examen|partiel|past[-_]?exam|annale)/.test(d)) return "annales";
+        if (/^(qcm|quiz|eval)/.test(d)) return "qcm";
+        if (/^tp\d+/.test(d)) return "tp";
+        if (/^td\d+/.test(d)) return "td";
+        if (/^(cm\d+|cours\d+|pre[-_]?requis)/.test(d)) return "cours";
+      }
+
+      // 3. Filename fallback
+      if (/(past[-_]?exam|annale|^exam[-_\s\d]|^es\d+[-_]|^partiel)/.test(fname)) return "annales";
+      if (/(^qcm|[-_\s]qcm|quiz|moodle)/.test(fname)) return "qcm";
+      if (/(^|[\s_\-\]])tps?\d*([\s_\-\.]|$)|notebook/.test(fname) || fname.endsWith(".ipynb")) return "tp";
+      if (/(^|[\s_\-\]])tds?\d*([\s_\-\.]|$)|exercice/.test(fname)) return "td";
+      return "cours";
     }
 
     const PROGRESS_IDB_CACHE = new Map();
@@ -812,6 +992,25 @@
           });
         }
       });
+      // Dynamic subject cards for EPITA-only subjects (not yet in HUB or COURSES)
+      getMergedEpitaDocsAll().forEach(rec => {
+        const sid = rec.subjectId;
+        if (!sid || map.has(sid)) return;
+        const catDef = KNOWN_SUBJECT_CATALOG[sid];
+        const fallbackTitle = sid.replace(/-ing\d+$/i, "").replace(/[-_]+/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+        map.set(sid, {
+          id: sid,
+          title: catDef ? catDef.title : fallbackTitle,
+          subtitle: catDef ? catDef.subtitle : "Supports officiels EPITA importés",
+          updated_at: "",
+          pole: catDef ? catDef.pole : "",
+          code: catDef ? catDef.code : "",
+          icon: catDef ? catDef.icon : "",
+          color: catDef ? catDef.color : "",
+          deck: null,
+          docs: []
+        });
+      });
       return Array.from(map.values()).sort((a, b) => a.title.localeCompare(b.title, "fr", { sensitivity: "base" }));
     }
 
@@ -831,24 +1030,33 @@
 
     function getStaticEpitaDocs() {
       const items = (EPITA_STATIC && Array.isArray(EPITA_STATIC.items)) ? EPITA_STATIC.items : [];
-      return items.map(it => ({
-        id: it.id || `${it.subject_id}::${it.category || "prof"}::${it.name}`,
-        subjectId: it.subject_id,
-        category: it.category === "past-exam" ? "past-exam" : "prof",
-        type: it.type || (String(it.name || "").toLowerCase().endsWith(".ipynb") ? "ipynb" : "pdf"),
-        label: it.label || it.name,
-        name: it.name,
-        relPath: it.path,
-        size: it.size || 0,
-        isStatic: true
-      }));
+      return items.map(it => {
+        const cat = normalizeEpitaCategory(it.category);
+        const ftype = it.type || detectFileType(it.name) || "pdf";
+        return {
+          id: it.id || `${it.subject_id}::${cat}::${it.name}`,
+          subjectId: it.subject_id,
+          category: cat,
+          chapter: it.chapter || extractChapterBadge(it.path || ""),
+          type: ftype,
+          label: it.label || it.name,
+          name: it.name,
+          relPath: it.path,
+          size: it.size || 0,
+          isStatic: true
+        };
+      });
     }
 
     function getMergedEpitaDocsAll() {
       const byId = new Map();
       getStaticEpitaDocs().forEach(rec => byId.set(rec.id, rec));
       LOCAL_DOCS_ALL.forEach(rec => byId.set(rec.id, rec));
-      return Array.from(byId.values()).sort((a, b) => (a.name || "").localeCompare(b.name || "", "fr", { numeric: true, sensitivity: "base" }));
+      return Array.from(byId.values()).sort((a, b) => {
+        const ca = (a.chapter || "").localeCompare(b.chapter || "", "fr", { numeric: true, sensitivity: "base" });
+        if (ca !== 0) return ca;
+        return (a.name || "").localeCompare(b.name || "", "fr", { numeric: true, sensitivity: "base" });
+      });
     }
 
     function getEpitaDocsForSubject(subjectId) {
@@ -883,12 +1091,18 @@
     async function loadAllLocalDocs() {
       try {
         const db = await openLocalDocsDB();
-        LOCAL_DOCS_ALL = await new Promise((resolve, reject) => {
+        const raw = await new Promise((resolve, reject) => {
           const tx = db.transaction(LOCAL_DOCS_STORE, "readonly");
           const req = tx.objectStore(LOCAL_DOCS_STORE).getAll();
           req.onsuccess = () => resolve(req.result || []);
           req.onerror = () => reject(req.error);
         });
+        LOCAL_DOCS_ALL = raw.map(rec => ({
+          ...rec,
+          category: normalizeEpitaCategory(rec.category),
+          type: rec.type || detectFileType(rec.name) || "pdf",
+          chapter: rec.chapter || extractChapterBadge(rec.relPath || "")
+        }));
       } catch (e) {
         LOCAL_DOCS_ALL = [];
       }
@@ -955,14 +1169,22 @@
     }
 
     function renderEpitaDocRow(rec, subj) {
-      const isNb = rec.type === "ipynb";
-      const isExam = rec.category === "past-exam";
-      const iconCls = isNb ? "nb" : (isExam ? "exam" : "");
-      const ico = isNb ? ICON_NB : (isExam ? ICON_EXAM : ICON_DOC);
+      const cat = normalizeEpitaCategory(rec.category);
+      const catInfo = EPITA_CATEGORY_MAP.get(cat) || EPITA_CATEGORIES[0];
+      const ftype = rec.type || detectFileType(rec.name) || "pdf";
+      const isNb = ftype === "ipynb";
+      const isHtml = ftype === "html";
+      const isImg = ftype === "image";
+      const isAnnale = cat === "annales";
+
+      const iconCls = isNb ? "nb" : (isHtml ? "html" : (isImg ? "img" : (isAnnale ? "exam" : "")));
+      const ico = isNb ? ICON_NB : (isHtml ? ICON_HTML : (isImg ? ICON_IMG : (isAnnale ? ICON_EXAM : ICON_DOC)));
       const sz = formatSize(Math.max(1, Math.round((rec.size || 0) / 1024)));
-      const tagLabel = isNb ? "Notebook" : (isExam ? "Past-Exam" : "Cours prof");
-      const tag = `<span class="doc-tag ${isExam ? "exam" : ""}">${tagLabel}</span>`;
+      const tagLabel = isNb ? "Notebook" : (isHtml ? "HTML" : (isImg ? "Image" : catInfo.tag));
+      const tagCls = isAnnale ? "exam" : (cat === "qcm" ? "qcm" : catInfo.cls);
+      const tag = `<span class="doc-tag ${tagCls}">${tagLabel}</span>`;
       const disp = rec.label || rec.name;
+      const chapHtml = rec.chapter ? `<span class="doc-chapter">${escapeHtml(rec.chapter)}</span>` : "";
 
       let href = "#";
       let attrs = `class="doc-row local-pdf-open" data-localid="${escapeHtml(rec.id)}"`;
@@ -970,7 +1192,10 @@
         const staticPath = rec.relPath.startsWith("epita/") ? rec.relPath : ("epita/" + rec.relPath);
         href = safeHref(staticPath);
         attrs = `class="doc-row" target="_blank" rel="noopener"`;
-      } else if (subj && subj.deck && !isExam) {
+      } else if (isNb && subj && subj.deck) {
+        href = `${subj.deck.path}&docs=1&doc=${encodeURIComponent(rec.id)}`;
+        attrs = `class="doc-row"`;
+      } else if (ftype === "pdf" && subj && subj.deck && !isAnnale) {
         href = `${subj.deck.path}&docs=1&doc=${encodeURIComponent(rec.id)}`;
         attrs = `class="doc-row"`;
       }
@@ -980,7 +1205,7 @@
           <span class="doc-row-main">
             <span class="doc-icon ${iconCls}">${ico}</span>
             <span class="doc-row-text">
-              <span class="doc-row-title">${escapeHtml(disp)}</span>
+              <span class="doc-title-line"><span class="doc-row-title">${escapeHtml(disp)}</span>${chapHtml}</span>
               <span class="doc-row-sub">${escapeHtml(rec.name)}</span>
             </span>
           </span>
@@ -1021,6 +1246,9 @@
         badge = `<span class="banner-meta">MAJ ${escapeHtml(formatShortDate(s.updated_at))}</span>`;
       }
 
+      const persoPill = (persoCount > 0 || epitaCount === 0)
+        ? `<span class="foot-pill">${persoCount} Perso</span>`
+        : "";
       const epitaPill = epitaCount > 0
         ? `<span class="foot-pill epita">${epitaCount} EPITA</span>`
         : (totalEpitaGlobal === 0 ? `<span class="foot-pill">EPITA privé</span>` : "");
@@ -1043,7 +1271,7 @@
           <div>
             <div class="card-foot-compact">
               <div class="foot-pills">
-                <span class="foot-pill">${persoCount} Perso</span>
+                ${persoPill}
                 ${epitaPill}
               </div>
               <span class="open-cue">Ouvrir ${ICON_ARROW}</span>
@@ -1061,7 +1289,7 @@
       const filtered = enriched.filter(({ subj: s, meta }) => {
         if (!q) return true;
         const hubText = (s.docs || []).map(d => (d.label || "") + " " + (d.filename || "") + " " + (d.group || "")).join(" ");
-        const epitaText = getEpitaDocsForSubject(s.id).map(r => (r.label || "") + " " + (r.name || "")).join(" ");
+        const epitaText = getEpitaDocsForSubject(s.id).map(r => (r.label || "") + " " + (r.name || "") + " " + (r.chapter || "") + " " + (r.category || "")).join(" ");
         return (s.title + " " + s.subtitle + " " + meta.code + " " + meta.pole + " " + hubText + " " + epitaText).toLowerCase().includes(q);
       });
       const cntEl = document.getElementById("cnt-all");
@@ -1111,8 +1339,6 @@
       const vars = subjectStyleVars(meta.palette);
       const { cours, guides, tps, labs } = categorizePersoDocs(subj.docs || []);
       const epitaDocs = getEpitaDocsForSubject(subj.id);
-      const profDocs = epitaDocs.filter(r => r.category !== "past-exam");
-      const examDocs = epitaDocs.filter(r => r.category === "past-exam");
       const hasAnyGlobal = getMergedEpitaDocsAll().length > 0;
 
       let quizHtml = "";
@@ -1178,13 +1404,17 @@
 
       let epitaBody = "";
       if (epitaDocs.length) {
-        if (profDocs.length) {
-          epitaBody += `<div class="sub-heading"><span>Cours officiels &amp; notebooks</span><span>${profDocs.length}</span></div>`;
-          epitaBody += `<div class="doc-list">${profDocs.map(r => renderEpitaDocRow(r, subj)).join("")}</div>`;
-        }
-        if (examDocs.length) {
-          epitaBody += `<div class="sub-heading"><span>Past-Exams &amp; Annales</span><span>${examDocs.length}</span></div>`;
-          epitaBody += `<div class="doc-list">${examDocs.map(r => renderEpitaDocRow(r, subj)).join("")}</div>`;
+        for (const catDef of EPITA_CATEGORIES) {
+          const catDocs = epitaDocs.filter(r => normalizeEpitaCategory(r.category) === catDef.id);
+          if (!catDocs.length) continue;
+          epitaBody += `
+            <details class="epita-cat-group" open>
+              <summary class="epita-cat-summary">
+                <span class="epita-cat-left">${ICON_CHEVRON_SM}<span>${escapeHtml(catDef.title)}</span></span>
+                <span>${catDocs.length}</span>
+              </summary>
+              <div class="doc-list">${catDocs.map(r => renderEpitaDocRow(r, subj)).join("")}</div>
+            </details>`;
         }
       } else {
         epitaBody = renderEpitaEmptyBox(hasAnyGlobal);
@@ -1345,40 +1575,102 @@
 
     // --- Local Docs Routing, Dropzone & Modal Rendering ---
     function routeFileToSubject(relPath, subjects, fallbackId) {
-      const segments = String(relPath || "").toLowerCase().split(/[\\/]+/).filter(Boolean);
+      const norm = stripAccents(relPath).replace(/\\/g, "/").toLowerCase();
+      const segments = norm.split("/").filter(Boolean);
       const dirSegments = segments.slice(0, -1);
-      const subjIds = new Set(subjects.map(s => s.id));
+      const subjIds = new Set([...subjects.map(s => s.id), ...Object.keys(KNOWN_SUBJECT_CATALOG)]);
+
+      // 1. Direct slug match anywhere in directory path
       for (const seg of dirSegments) {
         if (subjIds.has(seg)) return seg;
       }
-      const aliasRules = [
-        [/^(mana|algebr|algèbr|matric|analyse)/, /\b(mana|algebr|algèbr)/],
-        [/^(asm|assembleur|x86)/, /\b(asm|assembleur)/],
-        [/^(sys|system|système|os)$/, /\b(sys|system|système)/],
-        [/^(cpxa|complex)/, /\b(cpxa|complex)/],
-        [/^(thl|langage|automat)/, /\b(thl|langage)/],
-        [/^(pbs|stat|proba)/, /\b(stat|proba|pbs)/],
-        [/^(anglais|english|toeic)/, /\b(anglais|toeic)/],
-        [/^(reseau|réseau|net|secu|sécu)/, /\b(reseau|réseau|net|secu)/]
+
+      // 2. PBS disambiguation: check Probabilite BEFORE falling back to stats-ing1
+      const pbsIdx = dirSegments.findIndex(s => s === "pbs");
+      if (pbsIdx !== -1) {
+        const afterPbs = dirSegments.slice(pbsIdx + 1);
+        if (afterPbs.some(s => /^proba/.test(s))) return "proba-ing1";
+        if (afterPbs.some(s => /^stat/.test(s))) return "stats-ing1";
+        return "stats-ing1";
+      }
+
+      const wrapperDirs = new Set([
+        "officiel", "perso", "epita", "documents", "ing1", "ing2", "ing3",
+        "s5", "s6", "s7", "s8", "s9", "s10", "tp", "tps", "td", "tds",
+        "cours", "qcm", "annales", "ref", "prerequis"
+      ]);
+
+      const directMap = [
+        [/^proba(bilite?s?)?$/, "proba-ing1"],
+        [/^stat(istique?s?)?$/, "stats-ing1"],
+        [/^(asm|assembleur|x86)$/, "asm-ing1"],
+        [/^(cpxa|complexite?)$/, "cpxa-ing1"],
+        [/^dct$/, "dct-ing1"],
+        [/^ethique$/, "ethique-ing1"],
+        [/^(folo|logique)$/, "folo-ing1"],
+        [/^(igaf|integration)$/, "igaf-ing1"],
+        [/^(mana|algebre?)$/, "mana-ing1"],
+        [/^(sys|system|systeme|os)$/, "systeme-ing1"],
+        [/^(thl|langages?)$/, "thl-ing1"],
+        [/^(anglais|english|toeic)$/, "anglais-toeic-test2-listening"]
       ];
-      for (const seg of [...dirSegments].reverse()) {
-        for (const [segRe, subjRe] of aliasRules) {
-          if (segRe.test(seg)) {
-            const found = subjects.find(s => subjRe.test((s.id + " " + s.title).toLowerCase()));
-            if (found) return found.id;
-          }
+
+      // 3. Scan directory segments from top subject folder downward (skipping wrapper dirs)
+      for (const seg of dirSegments) {
+        if (wrapperDirs.has(seg) || /^pack[-_]/.test(seg)) continue;
+        for (const [re, targetId] of directMap) {
+          if (re.test(seg)) return targetId;
         }
         const tokenMatch = subjects.find(s => s.id.split("-")[0] === seg);
         if (tokenMatch) return tokenMatch.id;
       }
-      const fname = segments[segments.length - 1] || "";
-      for (const [segRe, subjRe] of aliasRules) {
-        if (segRe.test(fname)) {
-          const found = subjects.find(s => subjRe.test((s.id + " " + s.title).toLowerCase()));
-          if (found) return found.id;
+
+      // 4. Prefix match on directory segments (e.g. "thl_s5", "proba_2026")
+      const prefixMap = [
+        [/^proba/, "proba-ing1"],
+        [/^stat/, "stats-ing1"],
+        [/^(asm|assembleur|x86)/, "asm-ing1"],
+        [/^(cpxa|complex)/, "cpxa-ing1"],
+        [/^dct/, "dct-ing1"],
+        [/^ethique/, "ethique-ing1"],
+        [/^(folo|logique)/, "folo-ing1"],
+        [/^(igaf|integr)/, "igaf-ing1"],
+        [/^(mana|algebr|matric)/, "mana-ing1"],
+        [/^(system|sys[-_])/, "systeme-ing1"],
+        [/^(thl|automat|langage)/, "thl-ing1"],
+        [/^(anglais|english|toeic)/, "anglais-toeic-test2-listening"]
+      ];
+      for (const seg of dirSegments) {
+        if (wrapperDirs.has(seg)) continue;
+        for (const [re, targetId] of prefixMap) {
+          if (re.test(seg)) return targetId;
         }
       }
+
+      // 5. Filename fallback
+      const fname = segments[segments.length - 1] || "";
+      for (const [re, targetId] of prefixMap) {
+        if (re.test(fname)) return targetId;
+      }
       return fallbackId || (subjects[0] && subjects[0].id) || "general";
+    }
+
+    function makeUniqueLocalDocId(subjId, cat, name, relPath, seenIds) {
+      let baseId = `${subjId}::${cat}::${name}`;
+      if (!seenIds.has(baseId)) {
+        seenIds.add(baseId);
+        return baseId;
+      }
+      const dirs = stripAccents(relPath).replace(/\\/g, "/").split("/").filter(Boolean).slice(0, -1);
+      const hint = dirs.slice(-2).join("_").toLowerCase().replace(/[^a-z0-9_-]+/g, "_").replace(/^_+|_+$/g, "") || "dup";
+      let candidate = `${subjId}::${cat}::${hint}::${name}`;
+      let n = 2;
+      while (seenIds.has(candidate)) {
+        candidate = `${subjId}::${cat}::${hint}_${n}::${name}`;
+        n++;
+      }
+      seenIds.add(candidate);
+      return candidate;
     }
 
     async function collectFilesFromDataTransfer(dataTransfer) {
@@ -1418,29 +1710,34 @@
       const fallbackId = forcedSubjectId || document.getElementById("local-subject-select").value;
       const toSave = [];
       const counts = {};
+      const seenIds = new Set();
       for (const { file, relPath } of entries) {
-        const cleanPath = String(relPath || file.name);
-        if (/(^|[\\/])(\.git|\.ipynb_checkpoints|__MACOSX|\.DS_Store)([\\/]|$)/i.test(cleanPath)) continue;
-        const low = file.name.toLowerCase();
-        if (!low.endsWith(".pdf") && !low.endsWith(".ipynb")) continue;
-        const type = low.endsWith(".ipynb") ? "ipynb" : "pdf";
+        const cleanPath = String(relPath || file.name).replace(/\\/g, "/");
+        if (isIgnoredPath(cleanPath)) continue;
+        const type = detectFileType(file.name);
+        if (!type) continue;
         const subjId = forcedSubjectId || routeFileToSubject(cleanPath, subjects, fallbackId);
-        const cat = /(past[-_]?exam|annale|^exam[-_]|^es\d+[-_])/i.test(cleanPath) ? "past-exam" : "prof";
+        const cat = detectCategoryFromPath(cleanPath);
+        const chapter = extractChapterBadge(cleanPath);
+        const recId = makeUniqueLocalDocId(subjId, cat, file.name, cleanPath, seenIds);
+        const mime = mimeForFile(type, file.name);
+        const blob = file.type ? file : new Blob([file], { type: mime });
         toSave.push({
-          id: `${subjId}::${cat}::${file.name}`,
+          id: recId,
           subjectId: subjId,
           category: cat,
+          chapter,
           name: file.name,
-          label: file.name,
+          label: file.name.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ").trim() || file.name,
           relPath: cleanPath,
           type,
           size: file.size,
           updatedAt: Date.now(),
-          blob: file
+          blob
         });
         counts[subjId] = (counts[subjId] || 0) + 1;
       }
-      if (!toSave.length) { toast("Aucun fichier .pdf ou .ipynb trouvé"); return; }
+      if (!toSave.length) { toast("Aucun fichier supporté (.pdf, .ipynb, .html, images) trouvé"); return; }
       try {
         await saveLocalDocRecords(toSave);
         await Promise.all([loadAllLocalDocs(), loadProgressMirrorFromIDB()]);
@@ -1484,11 +1781,15 @@
             <span class="doc-meta">${docs.length} fichier${docs.length > 1 ? "s" : ""}</span>
           </div>
           ${docs.map(rec => {
-            const isExam = rec.category === "past-exam";
-            const tag = `<span class="doc-tag ${isExam ? "exam" : ""}">${rec.type === "ipynb" ? "ipynb" : (isExam ? "annale" : "prof")}</span>`;
+            const cat = normalizeEpitaCategory(rec.category);
+            const catInfo = EPITA_CATEGORY_MAP.get(cat) || EPITA_CATEGORIES[0];
+            const ftype = rec.type || detectFileType(rec.name) || "pdf";
+            const ico = ftype === "ipynb" ? ICON_NB : (ftype === "html" ? ICON_HTML : (ftype === "image" ? ICON_IMG : ICON_DOC));
+            const tag = `<span class="doc-tag ${catInfo.cls}">${escapeHtml(catInfo.tag)}</span>`;
+            const chap = rec.chapter ? `<span class="doc-chapter">${escapeHtml(rec.chapter)}</span>` : "";
             return `
             <div class="local-item">
-              <span class="local-item-name" title="${escapeHtml(rec.relPath || rec.name)}">${rec.type === "ipynb" ? ICON_NB : ICON_DOC}<span>${escapeHtml(rec.label || rec.name)}</span>${tag}</span>
+              <span class="local-item-name" title="${escapeHtml(rec.relPath || rec.name)}">${ico}<span>${escapeHtml(rec.label || rec.name)}</span>${chap}${tag}</span>
               <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
                 <span class="doc-meta">${escapeHtml(formatSize(Math.max(1, Math.round((rec.size || 0) / 1024))))}</span>
                 <button class="local-del" data-delid="${escapeHtml(rec.id)}" title="Retirer">×</button>
@@ -1602,7 +1903,8 @@
         }
 
         const toSave = [];
-        let profCnt = 0, examCnt = 0;
+        const catCounts = {};
+        const seenIds = new Set();
 
         if (manifestKey) {
           const pack = JSON.parse(new TextDecoder("utf-8").decode(files.get(manifestKey)));
@@ -1610,15 +1912,19 @@
           for (const it of items) {
             const bytes = files.get(prefix + it.path) || files.get(it.path) || files.get(prefix + "epita/" + it.path);
             if (!bytes) continue;
-            const mime = it.type === "ipynb" ? "application/json" : "application/pdf";
+            const ftype = it.type || detectFileType(it.name) || "pdf";
+            const mime = mimeForFile(ftype, it.name);
             const blob = new Blob([bytes], { type: mime });
-            const cat = it.category === "past-exam" ? "past-exam" : "prof";
-            if (cat === "past-exam") examCnt++; else profCnt++;
+            const cat = normalizeEpitaCategory(it.category);
+            catCounts[cat] = (catCounts[cat] || 0) + 1;
+            const recId = it.id || makeUniqueLocalDocId(it.subject_id, cat, it.name, it.path || it.name, seenIds);
+            seenIds.add(recId);
             toSave.push({
-              id: it.id || `${it.subject_id}::${cat}::${it.name}`,
+              id: recId,
               subjectId: it.subject_id,
               category: cat,
-              type: it.type || (it.name.toLowerCase().endsWith(".ipynb") ? "ipynb" : "pdf"),
+              chapter: it.chapter || extractChapterBadge(it.path || ""),
+              type: ftype,
               label: it.label || it.name,
               name: it.name,
               relPath: it.path,
@@ -1632,32 +1938,34 @@
           const subjects = buildUnifiedSubjects();
           const fallbackId = document.getElementById("local-subject-select").value;
           for (const [k, bytes] of files.entries()) {
-            if (/(^|\/)(\.git|\.ipynb_checkpoints|__MACOSX|\.DS_Store)(\/|$)/i.test(k)) continue;
-            const low = k.toLowerCase();
-            if (!low.endsWith(".pdf") && !low.endsWith(".ipynb")) continue;
+            if (isIgnoredPath(k)) continue;
             const name = k.split("/").pop();
-            const type = low.endsWith(".ipynb") ? "ipynb" : "pdf";
+            const type = detectFileType(name);
+            if (!type) continue;
             const subjId = routeFileToSubject(k, subjects, fallbackId);
-            const cat = /(past[-_]?exam|annale|^exam[-_]|^es\d+[-_])/i.test(k) ? "past-exam" : "prof";
-            if (cat === "past-exam") examCnt++; else profCnt++;
+            const cat = detectCategoryFromPath(k);
+            const chapter = extractChapterBadge(k);
+            catCounts[cat] = (catCounts[cat] || 0) + 1;
+            const recId = makeUniqueLocalDocId(subjId, cat, name, k, seenIds);
             toSave.push({
-              id: `${subjId}::${cat}::${name}`,
+              id: recId,
               subjectId: subjId,
               category: cat,
+              chapter,
               type,
-              label: name,
+              label: name.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ").trim() || name,
               name,
               relPath: k,
               size: bytes.byteLength,
               sha: "",
               updatedAt: Date.now(),
-              blob: new Blob([bytes], { type: type === "ipynb" ? "application/json" : "application/pdf" })
+              blob: new Blob([bytes], { type: mimeForFile(type, name) })
             });
           }
         }
 
         if (!toSave.length) {
-          statusEl.textContent = "Aucun fichier .pdf ou .ipynb trouvé dans cette archive.";
+          statusEl.textContent = "Aucun fichier supporté (.pdf, .ipynb, .html, images) trouvé dans cette archive.";
           fill.style.width = "0%";
           return;
         }
@@ -1667,8 +1975,12 @@
         renderLocalDocsModal();
         rerenderCurrentView();
         fill.style.width = "100%";
-        statusEl.textContent = `${toSave.length} fichiers importés (${profCnt} cours/notebooks EPITA, ${examCnt} Past-Exams).`;
-        toast(`Pack EPITA importé : ${profCnt} cours · ${examCnt} Past-Exams`);
+        const breakdown = EPITA_CATEGORIES
+          .filter(c => catCounts[c.id])
+          .map(c => `${catCounts[c.id]} ${c.tag.toLowerCase()}`)
+          .join(" · ");
+        statusEl.textContent = `${toSave.length} fichiers importés (${breakdown}).`;
+        toast(`Pack EPITA importé : ${toSave.length} fichiers (${breakdown})`);
       } catch (err) {
         statusEl.textContent = "Erreur ZIP : " + err.message;
         fill.style.width = "0%";
@@ -1732,7 +2044,8 @@
 
         for (let i = 0; i < items.length; i++) {
           const it = items[i];
-          const cat = it.category === "past-exam" ? "past-exam" : "prof";
+          const cat = normalizeEpitaCategory(it.category);
+          const ftype = it.type || detectFileType(it.name) || "pdf";
           const recId = it.id || `${it.subject_id}::${cat}::${it.name}`;
           const prev = existingById.get(recId);
           fill.style.width = `${Math.round(((i + 1) / items.length) * 95)}%`;
@@ -1747,12 +2060,13 @@
           const fResp = await fetch(fUrl, { headers });
           if (!fResp.ok) continue;
           const arrBuf = await fResp.arrayBuffer();
-          const mime = it.type === "ipynb" ? "application/json" : "application/pdf";
+          const mime = mimeForFile(ftype, it.name);
           toSave.push({
             id: recId,
             subjectId: it.subject_id,
             category: cat,
-            type: it.type || (it.name.toLowerCase().endsWith(".ipynb") ? "ipynb" : "pdf"),
+            chapter: it.chapter || extractChapterBadge(it.path || ""),
+            type: ftype,
             label: it.label || it.name,
             name: it.name,
             relPath: it.path,
@@ -1835,8 +2149,11 @@
           e.preventDefault();
           const rec = LOCAL_DOCS_ALL.find(r => r.id === link.dataset.localid);
           if (!rec || !rec.blob) return;
-          if (rec.type === "pdf") {
-            const url = URL.createObjectURL(rec.blob);
+          const ftype = rec.type || detectFileType(rec.name) || "pdf";
+          if (ftype === "pdf" || ftype === "html" || ftype === "image") {
+            const mime = mimeForFile(ftype, rec.name);
+            const blob = rec.blob.type ? rec.blob : new Blob([rec.blob], { type: mime });
+            const url = URL.createObjectURL(blob);
             window.open(url, "_blank", "noopener");
           } else {
             toast("Ajoute un deck QCM sur cette matière pour lire le notebook dans l'app");
@@ -1880,6 +2197,15 @@
         e.target.value = "";
       });
 
+      document.getElementById("local-dir-in").addEventListener("change", async (e) => {
+        const files = Array.from(e.target.files || []);
+        if (files.length) {
+          const entries = files.map(f => ({ file: f, relPath: f.webkitRelativePath || f.name }));
+          await importLocalEntries(entries, null);
+        }
+        e.target.value = "";
+      });
+
       document.getElementById("btn-gh-sync").addEventListener("click", syncPrivateGitHubRepo);
       document.getElementById("btn-gh-forget").addEventListener("click", () => {
         saveGhConfig({ repo: "", branch: "main", token: "" });
@@ -1891,25 +2217,26 @@
 
       document.getElementById("local-files-in").addEventListener("change", async (e) => {
         const subjId = document.getElementById("local-subject-select").value;
-        const cat = document.getElementById("local-cat-select").value || "prof";
+        const cat = normalizeEpitaCategory(document.getElementById("local-cat-select").value || "cours");
         const files = Array.from(e.target.files || []);
         const toSave = [];
         for (const f of files) {
-          const low = f.name.toLowerCase();
-          if (!low.endsWith(".pdf") && !low.endsWith(".ipynb")) continue;
-          const type = low.endsWith(".ipynb") ? "ipynb" : "pdf";
+          const type = detectFileType(f.name);
+          if (!type) continue;
+          const mime = mimeForFile(type, f.name);
           toSave.push({
             id: `${subjId}::${cat}::${f.name}`,
             subjectId: subjId,
             category: cat,
+            chapter: "",
             type,
-            label: f.name,
+            label: f.name.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ").trim() || f.name,
             name: f.name,
             relPath: f.name,
             size: f.size,
             sha: "",
             updatedAt: Date.now(),
-            blob: f
+            blob: f.type ? f : new Blob([f], { type: mime })
           });
         }
         if (toSave.length) {
@@ -1918,6 +2245,8 @@
           renderLocalDocsModal();
           rerenderCurrentView();
           toast(`${toSave.length} fichier(s) ajouté(s)`);
+        } else {
+          toast("Aucun fichier supporté (.pdf, .ipynb, .html, images)");
         }
         e.target.value = "";
       });
