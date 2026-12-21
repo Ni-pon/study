@@ -1819,6 +1819,70 @@ body.moodle-mode .moodle-options-bar.open {
   margin-bottom: 0.95rem;
 }
 
+.m-nav-sections {
+  max-height: calc(100vh - 220px);
+  overflow-y: auto;
+  padding-right: 3px;
+  margin-bottom: 0.85rem;
+}
+
+.m-nav-section {
+  padding-top: 0.55rem;
+  margin-bottom: 0.7rem;
+  border-top: 1px solid var(--m-border);
+}
+
+.m-nav-section:first-child {
+  border-top: none;
+  padding-top: 0;
+}
+
+.m-nav-section:last-child {
+  margin-bottom: 0.15rem;
+}
+
+.m-nav-section .m-qn-buttons {
+  margin-bottom: 0;
+}
+
+.m-nav-section-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  margin: 0 0 0.45rem;
+  padding: 2px 4px 2px 7px;
+  border-left: 3px solid transparent;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--m-info-muted);
+}
+
+.m-nav-section.is-active .m-nav-section-heading {
+  border-left-color: var(--m-primary);
+  color: var(--m-primary);
+  background: rgba(15, 71, 173, 0.08);
+  padding: 3px 6px 3px 7px;
+  border-radius: 0 3px 3px 0;
+}
+
+[data-theme="dark"] .m-nav-section.is-active .m-nav-section-heading {
+  background: rgba(59, 130, 246, 0.15);
+}
+
+.m-nav-section-count {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--m-info-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.m-nav-section.is-active .m-nav-section-count {
+  color: var(--m-primary);
+}
+
 .m-qnbutton {
   position: relative;
   display: flex;
@@ -1975,6 +2039,10 @@ body.moodle-mode .moodle-options-bar.open {
   }
   .moodle-nav-block {
     position: static;
+  }
+  .m-nav-sections {
+    max-height: none;
+    overflow-y: visible;
   }
   .moodle-canvas {
     padding: 16px 14px 36px;
@@ -3747,13 +3815,13 @@ json.dumps(_out)
       </div>`;
   }
 
-  // --- Exact Moodle Right Block "Navigation du test" ---
+  // --- Exact Moodle Right Block "Navigation du test" (grouped by chapter — Option 1) ---
   function buildNavSidebarHtml(opts, ctx) {
-    const { items, flaggedCount, linksHtml, deckId } = opts;
+    const { items, flaggedCount, linksHtml, deckId, chapters } = opts;
     const { escapeHtml } = ctx;
     const visibleItems = navOnlyFlagged ? items.filter(it => it.flagged) : items;
 
-    const tiles = visibleItems.map(it => {
+    const renderTile = (it) => {
       const cls = [
         "m-qnbutton",
         it.statusCls || "",
@@ -3765,7 +3833,51 @@ json.dumps(_out)
           <span class="qn-num">${it.label}</span>
           <span class="qn-bar"></span>
         </button>`;
-    }).join("");
+    };
+
+    const chList = Array.isArray(chapters) ? chapters : [];
+    const chTitleMap = new Map(chList.map(c => [c.id, c.title]));
+    const chOrderMap = new Map(chList.map((c, i) => [c.id, i]));
+    const hasChapters = visibleItems.some(it => it.chapter && chTitleMap.has(it.chapter));
+
+    let bodyHtml = "";
+    if (!visibleItems.length) {
+      bodyHtml = `<div class="m-qn-buttons"><span style="font-size:0.84rem; color:var(--m-info-muted);">Aucune question marquée.</span></div>`;
+    } else if (hasChapters) {
+      const grouped = new Map();
+      visibleItems.forEach(it => {
+        const key = (it.chapter && chTitleMap.has(it.chapter)) ? it.chapter : "__other__";
+        if (!grouped.has(key)) grouped.set(key, []);
+        grouped.get(key).push(it);
+      });
+      const orderedKeys = [...grouped.keys()].sort((a, b) => {
+        const oa = chOrderMap.has(a) ? chOrderMap.get(a) : 9999;
+        const ob = chOrderMap.has(b) ? chOrderMap.get(b) : 9999;
+        return oa - ob;
+      });
+      const hasPartialPage = visibleItems.some(it => !it.isThisPage);
+      const sectionsHtml = orderedKeys.map(key => {
+        const grpItems = grouped.get(key);
+        const title = chTitleMap.get(key) || "Autres questions";
+        const graded = grpItems.filter(it => it.statusCls !== "qn-info");
+        const doneCount = graded.filter(it => it.isDone).length;
+        const isActive = hasPartialPage && grpItems.some(it => it.isThisPage);
+        const countHtml = graded.length > 0
+          ? `<span class="m-nav-section-count">${doneCount}/${graded.length}</span>`
+          : "";
+        return `
+          <div class="m-nav-section${isActive ? " is-active" : ""}">
+            <div class="m-nav-section-heading">
+              <span>${escapeHtml(title)}</span>
+              ${countHtml}
+            </div>
+            <div class="m-qn-buttons">${grpItems.map(renderTile).join("")}</div>
+          </div>`;
+      }).join("");
+      bodyHtml = `<div class="m-nav-sections">${sectionsHtml}</div>`;
+    } else {
+      bodyHtml = `<div class="m-qn-buttons">${visibleItems.map(renderTile).join("")}</div>`;
+    }
 
     const flagFilterLink = flaggedCount > 0
       ? `<button type="button" class="m-btn-link js-nav-filter-flags">${navOnlyFlagged ? "Afficher toutes les questions" : `Questions marquées (${flaggedCount})`}</button>`
@@ -3780,7 +3892,7 @@ json.dumps(_out)
     return `
       <aside class="moodle-nav-block" id="mod_quiz_navblock" aria-label="Navigation du test">
         <h3 class="moodle-nav-title">Navigation du test</h3>
-        <div class="m-qn-buttons">${tiles || `<span style="font-size:0.84rem; color:var(--m-info-muted);">Aucune question marquée.</span>`}</div>
+        ${bodyHtml}
         <div class="moodle-nav-links">
           ${linksHtml || ""}
           ${flagFilterLink}
@@ -4096,6 +4208,8 @@ json.dumps(_out)
           statusCls: "qn-info",
           isThisPage: thisPageSet.has(idx),
           flagged: sessionFlags.has(it.id),
+          chapter: it.chapter || "",
+          isDone: false,
           title: "Information / Description"
         };
       }
@@ -4112,6 +4226,8 @@ json.dumps(_out)
         statusCls,
         isThisPage: thisPageSet.has(idx),
         flagged: sessionFlags.has(it.id),
+        chapter: it.chapter || "",
+        isDone: Boolean(st.answered),
         title: `Question ${lbl.label}`
       };
     });
@@ -4126,7 +4242,8 @@ json.dumps(_out)
       items: navItems,
       flaggedCount: queue.filter(it => sessionFlags.has(it.id)).length,
       linksHtml: navLinks,
-      deckId: DECK.id
+      deckId: DECK.id,
+      chapters: DECK.chapters
     }, ctx);
 
     const hasUncheckedDrafts = pageIndices.some(idx => {
@@ -4646,16 +4763,21 @@ json.dumps(_out)
             statusCls: "qn-info",
             isThisPage: thisPageSet.has(idx),
             flagged: exam.flags.has(idx),
+            chapter: q.chapter || "",
+            isDone: false,
             title: "Information / Description"
           };
         }
+        const answered = isExamQuestionAnswered(exam, idx);
         return {
           index: idx,
           label: lbl.label,
-          statusCls: isExamQuestionAnswered(exam, idx) ? "qn-answered" : "",
+          statusCls: answered ? "qn-answered" : "",
           isThisPage: thisPageSet.has(idx),
           flagged: exam.flags.has(idx),
-          title: `Question ${lbl.label} — ${isExamQuestionAnswered(exam, idx) ? "Réponse enregistrée" : "Pas encore répondu"}`
+          chapter: q.chapter || "",
+          isDone: answered,
+          title: `Question ${lbl.label} — ${answered ? "Réponse enregistrée" : "Pas encore répondu"}`
         };
       });
 
@@ -4663,7 +4785,8 @@ json.dumps(_out)
         items: navItems,
         flaggedCount: exam.flags.size,
         linksHtml: `<button type="button" class="m-btn-link" id="btn-nav-summary">Terminer le test…</button>`,
-        deckId: DECK.id
+        deckId: DECK.id,
+        chapters: DECK.chapters
       }, ctx);
 
       root.innerHTML = `
@@ -4891,6 +5014,7 @@ json.dumps(_out)
     }).join("");
 
     const navItems = evals.map(({ idx, ev, lbl }) => {
+      const qObj = exam.questions[idx] || {};
       if (lbl.isInfo) {
         return {
           index: idx,
@@ -4898,6 +5022,8 @@ json.dumps(_out)
           statusCls: "qn-info",
           isThisPage: true,
           flagged: exam.flags.has(idx),
+          chapter: qObj.chapter || "",
+          isDone: false,
           title: "Information / Description"
         };
       }
@@ -4907,6 +5033,8 @@ json.dumps(_out)
         statusCls: ev.fraction >= 0.999 ? "qn-ok" : (ev.fraction > 0 ? "qn-partial" : "qn-ko"),
         isThisPage: true,
         flagged: exam.flags.has(idx),
+        chapter: qObj.chapter || "",
+        isDone: true,
         title: `Question ${lbl.label} — ${MR.formatGradeFr(ev.earned)}/${MR.formatGradeFr(ev.max)}`
       };
     });
@@ -4915,7 +5043,8 @@ json.dumps(_out)
       items: navItems,
       flaggedCount: exam.flags.size,
       linksHtml: `<button type="button" class="m-btn-link" id="btn-nav-new-exam">Terminer la relecture</button>`,
-      deckId: DECK.id
+      deckId: DECK.id,
+      chapters: DECK.chapters
     }, ctx);
 
     root.innerHTML = `
