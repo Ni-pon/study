@@ -329,12 +329,12 @@
         },
         {
           "id": "fiche-revision-eval1-statistiques",
-          "label": "Fiche de révision express Éval 1 (Ch. 1 à 4, 4 p.)",
+          "label": "Fiche de révision autonome Éval 1 (Ch. 1 à 4, 8 p.)",
           "category": "guide",
           "filename": "Fiche_Revision_Eval1_Statistiques.pdf",
           "path": "cours/stats-ing1/Fiche_Revision_Eval1_Statistiques.pdf",
-          "size_kb": 372,
-          "updated_at": "2026-12-19",
+          "size_kb": 579,
+          "updated_at": "2026-12-21",
           "group": "Évaluation 1 — Chapitres 1 à 4"
         },
         {
