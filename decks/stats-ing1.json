@@ -1,0 +1,2965 @@
+{
+  "schema_version": 1,
+  "id": "stats-ing1",
+  "title": "Statistiques (ING1)",
+  "subtitle": "Évaluation 1 (Ch. 1 à 4) — Cadre & Exploration, Estimateurs, MM/EMV & Tests d'hypothèses (100 % théorie, calculs & pièges)",
+  "language": "fr",
+  "updated_at": "2026-12-21",
+  "chapters": [
+    {
+      "id": "ch1",
+      "title": "1. Cadre statistique, Lois usuelles & Outils graphiques"
+    },
+    {
+      "id": "ch2",
+      "title": "2. Estimateurs, Propriétés & Indicateurs classiques"
+    },
+    {
+      "id": "ch3",
+      "title": "3. Construction d'estimateurs : Moments (MM) & Vraisemblance (EMV)"
+    },
+    {
+      "id": "ch4",
+      "title": "4. Tests d'hypothèses & Choix du bon test"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "fc-ch1-01",
+      "chapter": "ch1",
+      "type": "basic",
+      "difficulty": 1,
+      "tags": [
+        "cadre",
+        "définition"
+      ],
+      "front": "Quelle est la différence fondamentale de sens de lecture entre **Probabilités** et **Statistique** ?",
+      "back": "- **Probabilités** : la loi (et ses paramètres $\\theta$) est **connue** $\\Rightarrow$ on prédit le comportement des données futures.\n- **Statistique** : on observe des **données réelles** $\\Rightarrow$ on remonte vers la loi inconnue et on estime $\\theta$.",
+      "source": "Ch. 1 — Probabilités vs Statistiques"
+    },
+    {
+      "id": "fc-ch1-02",
+      "chapter": "ch1",
+      "type": "cloze",
+      "difficulty": 1,
+      "tags": [
+        "vocabulaire",
+        "tableau"
+      ],
+      "text": "Dans un jeu de données représenté par une matrice de taille $n \\times p$, {{$n$::lignes ou colonnes ?}} désigne le nombre d'{{individus}} (lignes) et {{$p$::lignes ou colonnes ?}} le nombre de {{variables}} (colonnes).",
+      "explanation": "Chaque ligne $x_i \\in \\mathbb{R}^p$ regroupe les $p$ mesures effectuées sur l'individu $i$.",
+      "source": "Ch. 1 — Jeu de données"
+    },
+    {
+      "id": "fc-ch1-03",
+      "chapter": "ch1",
+      "type": "basic",
+      "difficulty": 1,
+      "tags": [
+        "notation",
+        "échantillon"
+      ],
+      "front": "Quelle distinction fait-on entre la majuscule $X_i$ et la minuscule $x_i$ ?",
+      "back": "- **$X_i$ (majuscule)** : **variable aléatoire** (*avant* la mesure), modélisant le tirage aléatoire ; elle a une espérance et une variance.\n- **$x_i$ (minuscule)** : **réalisation observée** (*après* la mesure), un simple nombre réel fixé.",
+      "source": "Ch. 1 — Échantillon statistique"
+    },
+    {
+      "id": "fc-ch1-04",
+      "chapter": "ch1",
+      "type": "cloze",
+      "difficulty": 1,
+      "tags": [
+        "modèle",
+        "iid"
+      ],
+      "text": "Un échantillon $(X_1, \\dots, X_n)$ est dit **i.i.d.** lorsque les variables sont {{indépendantes}} et {{identiquement distribuées}} (de même loi que $X$). Le modèle statistique associé s'écrit {{$(\\mathcal{H}^n,\\; \\{\\mathbb{P}_\\theta^{\\otimes n}\\}_{\\theta\\in\\Theta})$::couple espace + famille de lois}}.",
+      "explanation": "La puissance $\\otimes n$ traduit précisément l'indépendance et l'identité de loi des $n$ observations.",
+      "source": "Ch. 1 — Modèle statistique"
+    },
+    {
+      "id": "fc-ch1-05",
+      "chapter": "ch1",
+      "type": "basic",
+      "difficulty": 1,
+      "tags": [
+        "statistique",
+        "estimateur"
+      ],
+      "front": "Quelle différence existe-t-il entre une **statistique** et un **estimateur** ?",
+      "back": "Une **statistique** est toute fonction mesurable de l'échantillon $(X_1,\\dots,X_n)$ (sans référence à un paramètre inconnu).\n\nUn **estimateur** est une statistique **associée à une cible précise** $\\theta^*$ (ex. $\\hat{m}_n$ est un estimateur de $\\mathbb{E}[X]$).",
+      "source": "Ch. 1 — Statistique vs Estimateur"
+    },
+    {
+      "id": "fc-ch1-06",
+      "chapter": "ch1",
+      "type": "cloze",
+      "difficulty": 1,
+      "tags": [
+        "lois",
+        "formule"
+      ],
+      "text": "Pour une loi de **Bernoulli** $\\mathcal{B}(\\theta)$ sur $\\{0,1\\}$, on a $\\mathbb{E}[X] =$ {{$\\theta$}} et $\\mathrm{Var}(X) =$ {{$\\theta(1-\\theta)$}}. Pour une **Binomiale** $\\mathcal{B}(m, p)$, on a $\\mathbb{E}[X] =$ {{$mp$}} et $\\mathrm{Var}(X) =$ {{$mp(1-p)$}}.",
+      "explanation": "La binomiale $\\mathcal{B}(m,p)$ est la somme de $m$ variables de Bernoulli $\\mathcal{B}(p)$ indépendantes.",
+      "source": "Ch. 1 — Lois usuelles"
+    },
+    {
+      "id": "fc-ch1-07",
+      "chapter": "ch1",
+      "type": "cloze",
+      "difficulty": 1,
+      "tags": [
+        "lois",
+        "poisson"
+      ],
+      "text": "La loi de **Poisson** $\\mathcal{P}(\\lambda)$ sur $\\mathbb{N}$ modélise le {{nombre d'événements}} survenant dans un intervalle fixe. Sa signature clé est $\\mathbb{E}[X] =$ {{$\\lambda$}} et $\\mathrm{Var}(X) =$ {{$\\lambda$}}.",
+      "explanation": "Si dans des données de comptage la variance empirique est très supérieure à la moyenne, la loi de Poisson est suspecte (surdispersion).",
+      "source": "Ch. 1 — Loi de Poisson"
+    },
+    {
+      "id": "fc-ch1-08",
+      "chapter": "ch1",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "lois",
+        "exponentielle"
+      ],
+      "text": "Pour une loi **Exponentielle** $\\mathcal{E}(\\lambda)$ sur $\\mathbb{R}_+$ (modélisant une **durée**), on a $\\mathbb{E}[X] =$ {{$1/\\lambda$}}, $\\mathrm{Var}(X) =$ {{$1/\\lambda^2$}} et sa médiane vaut {{$\\frac{\\ln 2}{\\lambda}$}}.",
+      "explanation": "Attention : $\\lambda$ est un **taux** (événements par unité de temps), tandis que $1/\\lambda$ est la **durée moyenne**. Comme $\\ln 2 \\approx 0{,}693 < 1$, la médiane est strictement inférieure à la moyenne.",
+      "source": "Ch. 1 — Loi Exponentielle"
+    },
+    {
+      "id": "fc-ch1-09",
+      "chapter": "ch1",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "lois",
+        "uniforme"
+      ],
+      "text": "Pour une loi **Uniforme** $\\mathcal{U}([0, \\theta])$ (plateau constant sur $[0, \\theta]$), on a $\\mathbb{E}[X] =$ {{$\\theta / 2$}} et $\\mathrm{Var}(X) =$ {{$\\theta^2 / 12$}}.",
+      "explanation": "C'est le modèle de référence du problème du bus (temps d'attente uniforme entre $0$ et la période $\\theta$).",
+      "source": "Ch. 1 — Loi Uniforme"
+    },
+    {
+      "id": "fc-ch1-10",
+      "chapter": "ch1",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "boxplot",
+        "formule"
+      ],
+      "text": "Dans une boîte à moustaches, l'écart interquartile vaut $\\mathrm{IQR} =$ {{$Q_3 - Q_1$}} et l'intervalle des valeurs non atypiques est {{$[Q_1 - 1{,}5\\,\\mathrm{IQR}\\;;\\; Q_3 + 1{,}5\\,\\mathrm{IQR}]$}}.",
+      "explanation": "Toute observation située strictement en dehors de cet intervalle est tracée individuellement comme valeur atypique (outlier).",
+      "source": "Ch. 1 — Boîte à moustaches"
+    },
+    {
+      "id": "fc-ch1-11",
+      "chapter": "ch1",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "boxplot",
+        "piège"
+      ],
+      "front": "Où s'arrêtent exactement les extrémités des moustaches d'un boxplot ?",
+      "back": "Elles s'arrêtent aux **valeurs réellement observées** les plus extrêmes qui restent à l'intérieur de $[Q_1 - 1{,}5\\,\\mathrm{IQR}\\;;\\; Q_3 + 1{,}5\\,\\mathrm{IQR}]$.\n\nElles ne vont **pas** automatiquement jusqu'aux bornes théoriques $\\pm 1{,}5\\,\\mathrm{IQR}$ : leur longueur est donc **au plus** $1{,}5\\,\\mathrm{IQR}$.",
+      "hint": "Pense à la différence entre borne théorique et donnée observée.",
+      "source": "Ch. 1 — Piège sur les moustaches"
+    },
+    {
+      "id": "fc-ch1-12",
+      "chapter": "ch1",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "asymétrie",
+        "médiane"
+      ],
+      "front": "Comment déduire l'asymétrie d'une distribution en comparant sa **moyenne** et sa **médiane** ?",
+      "back": "- **Moyenne $>$ Médiane** $\\Rightarrow$ distribution **étalée à droite** (quelques grandes valeurs tirent la moyenne vers le haut, ex. salaires).\n- **Moyenne $<$ Médiane** $\\Rightarrow$ distribution **étalée à gauche**.\n- **Moyenne $\\approx$ Médiane** $\\Rightarrow$ distribution approximativement **symétrique**.",
+      "source": "Ch. 1 — Moyenne, médiane et asymétrie"
+    },
+    {
+      "id": "fc-ch1-13",
+      "chapter": "ch1",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "graphiques",
+        "violon"
+      ],
+      "front": "Quel défaut majeur de la boîte à moustaches le **diagramme en violon** corrige-t-il ?",
+      "back": "La boîte à moustaches résume la distribution à 5 nombres et **masque la bimodalité** (deux groupes ou deux pics distincts).\n\nLe diagramme en violon superpose une estimation lissée de la densité de chaque côté, ce qui **révèle immédiatement plusieurs modes**.",
+      "source": "Ch. 1 — Diagramme en violon"
+    },
+    {
+      "id": "fc-ch1-14",
+      "chapter": "ch1",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "graphiques",
+        "catégorielles"
+      ],
+      "front": "Comment interpréter un **diagramme en mosaïque** croisant deux variables catégorielles ?",
+      "back": "- Si les **coupures horizontales sont alignées** d'une colonne à l'autre, les proportions conditionnelles sont identiques $\\Rightarrow$ cela suggère l'**indépendance**.\n- Si les coupures sont **nettement décalées**, on suspecte une **dépendance** entre les deux variables.",
+      "source": "Ch. 1 — Diagramme en mosaïque"
+    },
+    {
+      "id": "fc-ch1-15",
+      "chapter": "ch1",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "simpson",
+        "piège"
+      ],
+      "front": "Qu'est-ce que le **paradoxe de Simpson** (ex. admissions de Berkeley 1973) ?",
+      "back": "C'est le phénomène par lequel une tendance observée sur les données **agrégées** s'**inverse** lorsqu'on découpe les données par sous-groupes pertinents, à cause d'une **variable de confusion** (ex. taux de candidature différent selon la sélectivité des filières).",
+      "source": "Ch. 1 — Paradoxe de Simpson"
+    },
+    {
+      "id": "fc-ch1-16",
+      "chapter": "ch1",
+      "type": "basic",
+      "difficulty": 3,
+      "tags": [
+        "iid",
+        "piège"
+      ],
+      "front": "Dans un tableau $n \\times p$ d'individus mesurés sur $p$ variables, qu'est-ce qui est supposé **i.i.d.** : les lignes ou les colonnes ?",
+      "back": "Ce sont les **lignes** (les $n$ individus $X_1, \\dots, X_n$) qui sont supposées i.i.d.\n\nLes **colonnes** (les $p$ variables d'un même individu, ex. taille et poids) ne sont **ni indépendantes, ni de même loi** !",
+      "source": "Ch. 1 — Indépendance lignes vs colonnes"
+    },
+    {
+      "id": "fc-ch1-17",
+      "chapter": "ch1",
+      "type": "basic",
+      "difficulty": 3,
+      "tags": [
+        "graphiques",
+        "épistémologie"
+      ],
+      "front": "Quelle est la règle d'or épistémologique concernant un **outil graphique** (histogramme, boxplot, nuage de points) ?",
+      "back": "Un graphique ne **prouve jamais** qu'un modèle est vrai : il sert à **explorer** et à **réfuter** des modèles manifestement incompatibles (bimodalité, forte asymétrie, valeurs négatives ou outliers majeurs).",
+      "source": "Ch. 1 — Rôle des outils graphiques"
+    },
+    {
+      "id": "fc-ch1-18",
+      "chapter": "ch1",
+      "type": "basic",
+      "difficulty": 3,
+      "tags": [
+        "lois",
+        "piège"
+      ],
+      "front": "Pourquoi ne doit-on **jamais** modéliser une variable catégorielle non ordonnée (ex. couleur de yeux codée 0, 1, 2, 3) par une loi de **Poisson** ?",
+      "back": "La loi de Poisson modélise un **comptage** sur $\\mathbb{N}$ où les entiers ont un ordre et une distance quantitative ($2$ signifie « deux fois plus d'événements que $1$ »). Des modalités qualitatives non ordonnées relèvent d'une loi **catégorielle / multinomiale**.",
+      "source": "Ch. 1 — Choix du modèle"
+    },
+    {
+      "id": "fc-ch2-01",
+      "chapter": "ch2",
+      "type": "cloze",
+      "difficulty": 1,
+      "tags": [
+        "biais",
+        "formule"
+      ],
+      "text": "Le **biais** d'un estimateur $\\hat{\\theta}_n$ de cible $\\theta^*$ vaut $B(\\hat{\\theta}_n) =$ {{$\\mathbb{E}[\\hat{\\theta}_n] - \\theta^*$}}. Il est dit **sans biais** si et seulement si {{$B(\\hat{\\theta}_n) = 0$}} (c'est-à-dire $\\mathbb{E}[\\hat{\\theta}_n] = \\theta^*$).",
+      "explanation": "Si $B > 0$, l'estimateur surestime en moyenne ; si $B < 0$, il sous-estime en moyenne.",
+      "source": "Ch. 2 — Biais"
+    },
+    {
+      "id": "fc-ch2-02",
+      "chapter": "ch2",
+      "type": "cloze",
+      "difficulty": 1,
+      "tags": [
+        "convergence",
+        "formule"
+      ],
+      "text": "Un estimateur $\\hat{\\theta}_n$ est **convergent** (en probabilité) vers $\\theta^*$ si pour tout $\\varepsilon > 0$ : {{$\\lim_{n\\to\\infty}\\mathbb{P}(|\\hat{\\theta}_n - \\theta^*| > \\varepsilon) = 0$}}.",
+      "explanation": "La convergence garantit que la probabilité de commettre une erreur supérieure à $\\varepsilon$ tend vers $0$ quand la taille d'échantillon $n$ grandit.",
+      "source": "Ch. 2 — Convergence"
+    },
+    {
+      "id": "fc-ch2-03",
+      "chapter": "ch2",
+      "type": "cloze",
+      "difficulty": 1,
+      "tags": [
+        "eqm",
+        "formule"
+      ],
+      "text": "L'**Erreur Quadratique Moyenne (EQM)** de $\\hat{\\theta}_n$ se décompose selon : $$\\mathrm{EQM}(\\hat{\\theta}_n) = \\mathbb{E}[(\\hat{\\theta}_n - \\theta^*)^2] = {{B(\\hat{\\theta}_n)^2}} + {{\\mathrm{Var}[\\hat{\\theta}_n]}}$$",
+      "explanation": "Cette décomposition Biais² + Variance explique pourquoi un estimateur légèrement biaisé mais de faible variance peut battre un estimateur sans biais.",
+      "source": "Ch. 2 — Décomposition de l'EQM"
+    },
+    {
+      "id": "fc-ch2-04",
+      "chapter": "ch2",
+      "type": "basic",
+      "difficulty": 1,
+      "tags": [
+        "moyenne",
+        "propriétés"
+      ],
+      "front": "Quelles sont les propriétés de la moyenne empirique $\\hat{m}_n = \\frac{1}{n}\\sum_{i=1}^n X_i$ (pour $\\mathbb{E}[X]=\\mu$, $\\mathrm{Var}(X)=\\sigma^2$) ?",
+      "back": "- **Sans biais** : $\\mathbb{E}[\\hat{m}_n] = \\mu$.\n- **Variance** : $\\mathrm{Var}(\\hat{m}_n) = \\dfrac{\\sigma^2}{n}$.\n- **Convergente** (loi faible des grands nombres) avec un écart-type qui décroît en $\\dfrac{\\sigma}{\\sqrt{n}}$.\n- **Sensible aux outliers** (non robuste).",
+      "source": "Ch. 2 — Moyenne empirique"
+    },
+    {
+      "id": "fc-ch2-05",
+      "chapter": "ch2",
+      "type": "cloze",
+      "difficulty": 1,
+      "tags": [
+        "vitesse",
+        "moyenne"
+      ],
+      "text": "Comme l'erreur typique de $\\hat{m}_n$ décroît en $\\sigma / \\sqrt{n}$, pour **diviser l'incertitude par 2**, il faut multiplier la taille d'échantillon $n$ par {{$4$}} (et par {{$9$}} pour la diviser par 3).",
+      "explanation": "La précision croît comme $\\sqrt{n}$, donc réduire l'erreur d'un facteur $k$ coûte $k^2$ fois plus d'observations.",
+      "source": "Ch. 2 — Vitesse de convergence"
+    },
+    {
+      "id": "fc-ch2-06",
+      "chapter": "ch2",
+      "type": "cloze",
+      "difficulty": 1,
+      "tags": [
+        "variance",
+        "formule"
+      ],
+      "text": "La variance empirique **naïve** vaut $\\hat{\\sigma}_n^2 =$ {{$\\frac{1}{n}\\sum_{i=1}^n (X_i - \\hat{m}_n)^2$}} (biaisée de {{$-\\sigma^2/n$}}). La variance **corrigée** vaut $s^2 =$ {{$\\frac{1}{n-1}\\sum_{i=1}^n (X_i - \\hat{m}_n)^2$}} (sans biais).",
+      "explanation": "On passe de l'une à l'autre par la relation exacte $s^2 = \\frac{n}{n-1}\\hat{\\sigma}_n^2$.",
+      "source": "Ch. 2 — Les trois variances"
+    },
+    {
+      "id": "fc-ch2-07",
+      "chapter": "ch2",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "variance",
+        "ddl"
+      ],
+      "front": "Pourquoi divise-t-on par $n-1$ dans $s^2$ pour obtenir un estimateur sans biais de $\\sigma^2$ ?",
+      "back": "Parce que la vraie moyenne $\\mu$ est remplacée par la moyenne empirique $\\hat{m}_n$. Or la somme des écarts $\\sum_{i=1}^n (X_i - \\hat{m}_n) = 0$ fixe automatiquement le dernier écart : on perd **1 degré de liberté**, et $\\mathbb{E}[\\hat{\\sigma}_n^2] = \\frac{n-1}{n}\\sigma^2 < \\sigma^2$.",
+      "source": "Ch. 2 — Correction de Bessel"
+    },
+    {
+      "id": "fc-ch2-08",
+      "chapter": "ch2",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "variance",
+        "eqm"
+      ],
+      "front": "Dans un modèle gaussien, laquelle de $\\hat{\\sigma}_n^2$ (biaisée) ou de $s^2$ (sans biais) possède la **plus petite EQM** ?",
+      "back": "C'est la **variance biaisée $\\hat{\\sigma}_n^2$** qui gagne en EQM !\n\nEn effet : $$\\mathrm{EQM}(\\hat{\\sigma}_n^2) = \\frac{(2n-1)\\sigma^4}{n^2} < \\frac{2\\sigma^4}{n-1} = \\mathrm{EQM}(s^2)$$\nSon petit biais au carré est plus que compensé par sa variance plus faible.",
+      "source": "Ch. 2 — Match EQM des variances"
+    },
+    {
+      "id": "fc-ch2-09",
+      "chapter": "ch2",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "écart-type",
+        "jensen",
+        "piège"
+      ],
+      "front": "L'écart-type empirique $\\hat{s} = \\sqrt{s^2}$ est-il sans biais pour $\\sigma$ ? Pourquoi ?",
+      "back": "**Non !** Il est **biaisé vers le bas** ($\\mathbb{E}[\\hat{s}] < \\sigma$).\n\nPar l'inégalité de **Jensen** (concavité stricte de $\\sqrt{\\cdot}$), $\\mathbb{E}[\\sqrt{s^2}] < \\sqrt{\\mathbb{E}[s^2]} = \\sigma$. En général, une transformation **non linéaire** d'un estimateur sans biais crée un biais (mais $\\hat{s}$ reste convergent).",
+      "hint": "Pense à la concavité de la fonction racine carrée.",
+      "source": "Ch. 2 — Écart-type et Jensen"
+    },
+    {
+      "id": "fc-ch2-10",
+      "chapter": "ch2",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "biais",
+        "convergence",
+        "piège"
+      ],
+      "front": "Un estimateur **biaisé** peut-il être **convergent** ? Et un estimateur **sans biais** peut-il être **non convergent** ?",
+      "back": "**Oui aux deux !** Biais et convergence sont indépendants :\n- Biaisé + convergent : $\\hat{\\sigma}_n^2$ (biais $-\\sigma^2/n \\to 0$).\n- Sans biais + non convergent : $T_n = X_1$ pour estimer $\\mu$ ($\\mathbb{E}[X_1]=\\mu$, mais $\\mathrm{Var}(X_1)=\\sigma^2$ ne tend jamais vers $0$).",
+      "source": "Ch. 2 — Biais vs Convergence"
+    },
+    {
+      "id": "fc-ch2-11",
+      "chapter": "ch2",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "biais de sélection",
+        "piège"
+      ],
+      "front": "Quelle est la différence entre un **biais d'estimateur** et un **biais de sélection** ?",
+      "back": "- **Biais d'estimateur** : défaut mathématique de la formule (ex. diviser par $n$ au lieu de $n-1$), corrigeable par le calcul.\n- **Biais de sélection** : échantillon non représentatif ou instrument mal calibré ; **aucun estimateur** (ni même augmenter $n$) ne peut le corriger !",
+      "source": "Ch. 2 — Biais de sélection"
+    },
+    {
+      "id": "fc-ch2-12",
+      "chapter": "ch2",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "covariance",
+        "pearson",
+        "formule"
+      ],
+      "text": "La covariance empirique vaut $s_{XY} =$ {{$\\frac{1}{n-1}\\sum_{i=1}^n (X_i - \\hat{m}_X)(Y_i - \\hat{m}_Y)$}} et le coefficient de corrélation de **Pearson** vaut $r_{XY} =$ {{$\\frac{s_{XY}}{\\hat{s}_X\\,\\hat{s}_Y}$}}, toujours compris dans {{$[-1,\\; 1]$}}.",
+      "explanation": "La covariance dépend des unités (ex. cm vs m), alors que Pearson est sans dimension et invariant aux changements affines positifs.",
+      "source": "Ch. 2 — Covariance et Pearson"
+    },
+    {
+      "id": "fc-ch2-13",
+      "chapter": "ch2",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "corrélation",
+        "spearman"
+      ],
+      "front": "Quelle différence distingue la corrélation de **Pearson** $r_{XY}$ de celle de **Spearman** $\\rho_S$ ?",
+      "back": "- **Pearson $r_{XY}$** mesure uniquement la force d'un lien **linéaire** et est sensible aux outliers.\n- **Spearman $\\rho_S$** est la corrélation de Pearson appliquée aux **rangs** : elle détecte tout lien **monotone** (même courbe, ex. exponentiel) et est **robuste** aux valeurs extrêmes.",
+      "source": "Ch. 2 — Pearson vs Spearman"
+    },
+    {
+      "id": "fc-ch2-14",
+      "chapter": "ch2",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "corrélation",
+        "piège"
+      ],
+      "front": "Une corrélation de Pearson $r_{XY} = 0$ implique-t-elle que $X$ et $Y$ sont indépendantes ?",
+      "back": "**Non !** $r_{XY} = 0$ signifie uniquement l'absence de lien **linéaire**.\n\nContre-exemple classique : $X \\sim \\mathcal{N}(0, 1)$ et $Y = X^2$. La relation est totalement déterministe (en U), mais $\\mathrm{Cov}(X, X^2) = \\mathbb{E}[X^3] = 0 \\implies r_{XY} = 0$.",
+      "source": "Ch. 2 — Corrélation nulle vs Indépendance"
+    },
+    {
+      "id": "fc-ch2-15",
+      "chapter": "ch2",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "médiane",
+        "robustesse"
+      ],
+      "front": "Comment se définit la **médiane empirique** $\\widehat{\\mathrm{med}}$ et quand est-elle sans biais pour la moyenne $\\mu$ ?",
+      "back": "Après tri $X_{(1)} \\le \\dots \\le X_{(n)}$ :\n- Si $n$ est impair : $X_{((n+1)/2)}$.\n- Si $n$ est pair : $\\frac{1}{2}\\big(X_{(n/2)} + X_{(n/2+1)}\\big)$.\n\nElle est **robuste** aux outliers et **sans biais** pour $\\mu$ lorsque la loi est **symétrique** (sinon elle estime la médiane théorique, pas la moyenne).",
+      "source": "Ch. 2 — Médiane empirique"
+    },
+    {
+      "id": "fc-ch2-16",
+      "chapter": "ch2",
+      "type": "cloze",
+      "difficulty": 3,
+      "tags": [
+        "sondage",
+        "randomisé"
+      ],
+      "text": "Dans le sondage à réponse randomisée (dé à $Z+k$ faces, $p = \\frac{k}{k+Z}$ de répondre honnêtement), la probabilité observée de la réponse $i$ vaut $\\lambda_i =$ {{$p\\pi_i + \\frac{1-p}{Z}$}}, d'où l'estimateur sans biais $\\hat{\\pi}_i =$ {{$\\frac{\\hat{\\lambda}_i - (1-p)/Z}{p}$}}.",
+      "explanation": "Ce mécanisme protège l'anonymat individuel tout en permettant d'estimer sans biais la vraie proportion $\\pi_i$ au niveau agrégé.",
+      "source": "Ch. 2 — Sondage randomisé"
+    },
+    {
+      "id": "fc-ch2-17",
+      "chapter": "ch2",
+      "type": "basic",
+      "difficulty": 3,
+      "tags": [
+        "convergence",
+        "piège"
+      ],
+      "front": "Si un estimateur est **convergent**, est-il garanti qu'ajouter une nouvelle observation $x_{n+1}$ rapproche forcément $\\hat{\\theta}_{n+1}$ de $\\theta^*$ ?",
+      "back": "**Non !** La convergence est une propriété **probabiliste asymptotique**, pas monotone observation par observation : une donnée extrême ponctuelle peut temporairement éloigner $\\hat{\\theta}_{n+1}$ de $\\theta^*$.",
+      "source": "Ch. 2 — Piège sur la convergence"
+    },
+    {
+      "id": "fc-ch2-18",
+      "chapter": "ch2",
+      "type": "basic",
+      "difficulty": 3,
+      "tags": [
+        "corrélation",
+        "propriétés"
+      ],
+      "front": "Quelles sont les propriétés de biais et de convergence de la covariance $s_{XY}$ et du coefficient de Pearson $r_{XY}$ ?",
+      "back": "- **$s_{XY}$** (division par $n-1$) : **sans biais** et **convergente**, mais dépend des unités.\n- **$r_{XY}$** : **biaisé** (à cause du quotient et des racines carrées $\\hat{s}_X\\hat{s}_Y$ non linéaires), mais **convergent** et sans unité.",
+      "source": "Ch. 2 — Récapitulatif estimateurs"
+    },
+    {
+      "id": "fc-ch3-01",
+      "chapter": "ch3",
+      "type": "cloze",
+      "difficulty": 1,
+      "tags": [
+        "mm",
+        "formule"
+      ],
+      "text": "Dans la **méthode des moments (MM)** pour $d$ paramètres inconnus, on égale les $d$ premiers moments théoriques $\\mu_k(\\theta) =$ {{$\\mathbb{E}_\\theta[X^k]$}} aux moments empiriques $\\hat{\\mu}_k =$ {{$\\frac{1}{n}\\sum_{i=1}^n X_i^k$}} (pour $k = 1, \\dots, d$).",
+      "explanation": "On résout ensuite le système de $d$ équations à $d$ inconnues pour exprimer $\\hat{\\theta}^{MM}$ en fonction des $\\hat{\\mu}_k$.",
+      "source": "Ch. 3 — Méthode des moments"
+    },
+    {
+      "id": "fc-ch3-02",
+      "chapter": "ch3",
+      "type": "cloze",
+      "difficulty": 1,
+      "tags": [
+        "emv",
+        "formule"
+      ],
+      "text": "Pour des observations i.i.d. $(x_1,\\dots,x_n)$, la **vraisemblance** vaut $\\mathcal{L}_n(\\theta) =$ {{$\\prod_{i=1}^n f(x_i;\\theta)$}}, la **log-vraisemblance** vaut $\\ell_n(\\theta) =$ {{$\\sum_{i=1}^n \\ln f(x_i;\\theta)$}}, et l'EMV est {{$\\arg\\max_{\\theta\\in\\Theta} \\ell_n(\\theta)$}}.",
+      "explanation": "Dans $\\mathcal{L}_n(\\theta)$, les données $x_i$ sont fixées et c'est le paramètre $\\theta$ qui est la variable !",
+      "source": "Ch. 3 — Vraisemblance et EMV"
+    },
+    {
+      "id": "fc-ch3-03",
+      "chapter": "ch3",
+      "type": "basic",
+      "difficulty": 1,
+      "tags": [
+        "emv",
+        "log"
+      ],
+      "front": "Citer les **3 raisons** de toujours maximiser la log-vraisemblance $\\ell_n(\\theta) = \\ln \\mathcal{L}_n(\\theta)$ plutôt que $\\mathcal{L}_n(\\theta)$.",
+      "back": "1. $\\ln$ est **strictement croissante** : le point de maximum ($\\arg\\max$) est exactement le même.\n2. Le produit $\\prod$ devient une **somme $\\sum$**, bien plus simple à dériver.\n3. Évite l'***underflow* numérique** (le produit de $1\\,000$ nombres $< 1$ s'arrondit à $0$ en machine).",
+      "source": "Ch. 3 — Pourquoi passer au log"
+    },
+    {
+      "id": "fc-ch3-04",
+      "chapter": "ch3",
+      "type": "basic",
+      "difficulty": 1,
+      "tags": [
+        "emv",
+        "méthode"
+      ],
+      "front": "Quelles sont les **5 étapes** de la recette de calcul d'un EMV ?",
+      "back": "1. Écrire la vraisemblance $\\mathcal{L}_n(\\theta) = \\prod f(x_i;\\theta)$.\n2. Passer à la log-vraisemblance $\\ell_n(\\theta) = \\sum \\ln f(x_i;\\theta)$.\n3. Calculer la dérivée $\\ell_n'(\\theta)$ (ou les dérivées partielles).\n4. Résoudre $\\ell_n'(\\theta) = 0$.\n5. **Vérifier que c'est bien un maximum** ($\\ell_n''(\\hat{\\theta}) < 0$, ou étudier les bords si non dérivable !).",
+      "source": "Ch. 3 — Recette EMV"
+    },
+    {
+      "id": "fc-ch3-05",
+      "chapter": "ch3",
+      "type": "cloze",
+      "difficulty": 1,
+      "tags": [
+        "emv",
+        "lois"
+      ],
+      "text": "Pour les lois **Bernoulli** $\\mathcal{B}(p)$ et **Poisson** $\\mathcal{P}(\\lambda)$, les méthodes MM et EMV donnent toutes les deux {{$\\hat{m}_n$}}. Pour une loi **Normale** $\\mathcal{N}(\\mu,\\sigma^2)$, MM et EMV donnent {{$(\\hat{m}_n,\\; \\hat{\\sigma}_n^2)$}}.",
+      "explanation": "Attention : pour la loi normale, MM et EMV produisent la variance empirique **biaisée** $\\hat{\\sigma}_n^2$ (division par $n$), pas $s^2$.",
+      "source": "Ch. 3 — Tableau MM vs EMV"
+    },
+    {
+      "id": "fc-ch3-06",
+      "chapter": "ch3",
+      "type": "cloze",
+      "difficulty": 1,
+      "tags": [
+        "emv",
+        "exponentielle"
+      ],
+      "text": "Pour une loi **Exponentielle** $\\mathcal{E}(\\lambda)$, l'EMV (identique à MM) vaut $\\hat{\\lambda}^{MV} =$ {{$1 / \\hat{m}_n$}}. Son espérance vaut $\\mathbb{E}[\\hat{\\lambda}^{MV}] =$ {{$\\frac{n}{n-1}\\lambda$}} : il est donc {{biaisé vers le haut}}.",
+      "explanation": "Bien que biaisé pour $n$ fini (car $1/x$ est convexe), $\\hat{\\lambda}^{MV} = 1/\\hat{m}_n$ est convergent et asymptotiquement sans biais.",
+      "source": "Ch. 3 — EMV Exponentielle"
+    },
+    {
+      "id": "fc-ch3-07",
+      "chapter": "ch3",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "emv",
+        "piège"
+      ],
+      "front": "La fonction de vraisemblance $\\theta \\mapsto \\mathcal{L}_n(\\theta)$ est-elle une **densité de probabilité** en $\\theta$ ?",
+      "back": "**Non !** En général, $\\int_\\Theta \\mathcal{L}_n(\\theta)\\,d\\theta \\neq 1$.\n\nC'est une fonction du paramètre $\\theta$ évaluée sur des données **fixées** $x_1,\\dots,x_n$, qui mesure la compatibilité relative de chaque $\\theta$ avec l'échantillon.",
+      "source": "Ch. 3 — Lecture de la vraisemblance"
+    },
+    {
+      "id": "fc-ch3-08",
+      "chapter": "ch3",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "bus",
+        "uniforme",
+        "formule"
+      ],
+      "text": "Pour le problème du bus $X_i \\sim \\mathcal{U}([0,\\theta])$, la méthode des moments donne $\\hat{\\theta}^{MM} =$ {{$2\\hat{m}_n$}}, tandis que la vraisemblance vaut $\\mathcal{L}_n(\\theta) =$ {{$\\frac{1}{\\theta^n}\\mathbf{1}_{\\{\\theta \\ge \\max_i x_i\\}}$}}, d'où $\\hat{\\theta}^{MV} =$ {{$X_{(n)} = \\max_i X_i$}}.",
+      "explanation": "On ne peut PAS dériver ici car le support dépend de $\\theta$ : $\\theta \\mapsto 1/\\theta^n$ est décroissante sur $[\\max x_i, +\\infty[$, donc le maximum est atteint au bord gauche.",
+      "source": "Ch. 3 — Le problème du bus"
+    },
+    {
+      "id": "fc-ch3-09",
+      "chapter": "ch3",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "bus",
+        "biais",
+        "formule"
+      ],
+      "text": "Pour le bus $\\mathcal{U}([0,\\theta])$, l'EMV $X_{(n)} = \\max_i X_i$ vérifie $\\mathbb{E}[X_{(n)}] =$ {{$\\frac{n}{n+1}\\theta$}} (toujours $\\le \\theta$). L'EMV débiaisé vaut donc {{$\\frac{n+1}{n}X_{(n)}$}} et son EQM décroît en {{$1/n^2$}}.",
+      "explanation": "L'EQM de $X_{(n)}$ est en $O(1/n^2)$, nettement meilleure que celle de $2\\hat{m}_n$ qui décroît seulement en $O(1/n)$ !",
+      "source": "Ch. 3 — Match MM vs EMV sur le bus"
+    },
+    {
+      "id": "fc-ch3-10",
+      "chapter": "ch3",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "mm",
+        "piège"
+      ],
+      "front": "Quel défaut grave peut présenter l'estimateur par méthode des moments $\\hat{\\theta}^{MM} = 2\\hat{m}_n$ sur le modèle uniforme $\\mathcal{U}([0,\\theta])$ ?",
+      "back": "Il peut fournir une estimation **strictement inférieure au maximum observé** $\\max_i x_i$, ce qui est physiquement absurde (ex. pour $\\{1, 1, 2, 12\\}$, $2\\hat{m}_4 = 8 < 12$, alors qu'on a déjà attendu $12$ min !).",
+      "source": "Ch. 3 — Limites de la MM"
+    },
+    {
+      "id": "fc-ch3-11",
+      "chapter": "ch3",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "laplace",
+        "normale"
+      ],
+      "text": "En maximisant la log-vraisemblance d'un paramètre de position $\\mu$, la loi **Normale** minimise $\\sum(x_i-\\mu)^2$ et donne {{$\\hat{\\mu} = \\hat{m}_n$}}, alors que la loi de **Laplace** $\\mathcal{L}(\\mu,b)$ minimise $\\sum|x_i-\\mu|$ et donne {{$\\hat{\\mu} = \\widehat{\\mathrm{med}}$}}.",
+      "explanation": "La loi de Laplace a des queues plus épaisses (en $e^{-|x|}$ au lieu de $e^{-x^2}$) : son EMV est naturellement robuste aux valeurs extrêmes.",
+      "source": "Ch. 3 — Normale vs Laplace"
+    },
+    {
+      "id": "fc-ch3-12",
+      "chapter": "ch3",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "gamma",
+        "mm"
+      ],
+      "text": "Pour une loi **Gamma** $\\Gamma(\\alpha, \\beta)$ ($\\mathbb{E}[X]=\\alpha/\\beta$, $\\mathrm{Var}(X)=\\alpha/\\beta^2$), la méthode des moments donne $\\hat{\\alpha}^{MM} =$ {{$\\frac{\\hat{m}_n^2}{\\hat{\\sigma}_n^2}$}} et $\\hat{\\beta}^{MM} =$ {{$\\frac{\\hat{m}_n}{\\hat{\\sigma}_n^2}$}}.",
+      "explanation": "L'EMV de la loi Gamma n'ayant pas de formule fermée, les estimations MM servent souvent de point de départ à l'optimisation numérique.",
+      "source": "Ch. 3 — Loi Gamma (MM)"
+    },
+    {
+      "id": "fc-ch3-13",
+      "chapter": "ch3",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "invariance",
+        "emv"
+      ],
+      "text": "**Propriété d'invariance de l'EMV :** si $\\hat{\\theta}^{MV}$ est l'EMV de $\\theta$, alors pour toute fonction $g$, l'EMV de $g(\\theta)$ est tout simplement {{$g(\\hat{\\theta}^{MV})$}}.",
+      "explanation": "Exemple : l'EMV de $\\sigma^2$ étant $\\hat{\\sigma}_n^2$, l'EMV de $\\sigma$ est $\\sqrt{\\hat{\\sigma}_n^2}$. Attention : l'invariance concerne l'EMV, pas l'absence de biais !",
+      "source": "Ch. 3 — Invariance de l'EMV"
+    },
+    {
+      "id": "fc-ch3-14",
+      "chapter": "ch3",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "fisher",
+        "asymptotique",
+        "formule"
+      ],
+      "text": "L'**information de Fisher** vaut $I(\\theta) =$ {{$-\\mathbb{E}_\\theta\\big[\\frac{\\partial^2}{\\partial\\theta^2}\\ln f(X;\\theta)\\big]$}}. Dans un modèle régulier, pour $n$ grand : $$\\hat{\\theta}_n^{MV} \\approx \\mathcal{N}\\left(\\theta^*,\\; {{\\frac{1}{n\\,I(\\theta^*)}}}\\right)$$",
+      "explanation": "Plus $I(\\theta)$ est grande, plus le pic de log-vraisemblance est pointu et plus l'estimation par EMV est précise.",
+      "source": "Ch. 3 — Information de Fisher"
+    },
+    {
+      "id": "fc-ch3-15",
+      "chapter": "ch3",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "emv",
+        "asymptotique"
+      ],
+      "front": "Quelles sont les **4 grandes propriétés asymptotiques** de l'EMV dans un modèle régulier ?",
+      "back": "1. **Convergent** vers $\\theta^*$.\n2. **Asymptotiquement sans biais** (biais $\\to 0$).\n3. **Asymptotiquement normal** de variance $\\dfrac{1}{n\\,I(\\theta^*)}$.\n4. **Asymptotiquement efficace** : atteint la plus petite variance asymptotique possible (borne de Cramér–Rao).",
+      "source": "Ch. 3 — Théorème asymptotique EMV"
+    },
+    {
+      "id": "fc-ch3-16",
+      "chapter": "ch3",
+      "type": "basic",
+      "difficulty": 3,
+      "tags": [
+        "fisher",
+        "régularité",
+        "piège"
+      ],
+      "front": "Pourquoi le théorème de normalité asymptotique de l'EMV (en $\\frac{1}{n I(\\theta^*)}$) ne s'applique-t-il **pas** à la loi uniforme $\\mathcal{U}([0,\\theta])$ ?",
+      "back": "Parce que le **support $[0, \\theta]$ dépend du paramètre $\\theta$** : le modèle n'est pas régulier (la log-vraisemblance n'est pas dérivable en $\\theta = \\max x_i$). L'EMV $X_{(n)}$ converge même plus vite (en $1/n$ au lieu de $1/\\sqrt{n}$), vers une loi non normale !",
+      "source": "Ch. 3 — Conditions de régularité"
+    },
+    {
+      "id": "fc-ch3-17",
+      "chapter": "ch3",
+      "type": "basic",
+      "difficulty": 3,
+      "tags": [
+        "comparaison",
+        "log-vraisemblance",
+        "piège"
+      ],
+      "front": "Comment comparer deux modèles via leur log-vraisemblance maximale $\\ell_n(\\hat{\\theta}^{MV})$, et quelle est la **condition d'équité** ?",
+      "back": "- On préfère la log-vraisemblance la **plus grande** (attention aux signes négatifs : $-497{,}3 > -499{,}9$ !).\n- **Condition d'équité :** la comparaison brute n'est valable qu'à **nombre de paramètres égal** (un modèle avec plus de paramètres aura toujours une $\\ell_n$ au moins aussi grande, risque de surapprentissage).",
+      "source": "Ch. 3 — Comparaison de modèles"
+    },
+    {
+      "id": "fc-ch3-18",
+      "chapter": "ch3",
+      "type": "basic",
+      "difficulty": 3,
+      "tags": [
+        "emv",
+        "continu"
+      ],
+      "front": "Dans le cas continu, $\\mathbb{P}(X = x_i) = 0$ pour tout point $x_i$ : pourquoi a-t-on quand même le droit d'écrire $\\mathcal{L}_n(\\theta) = \\prod f(x_i;\\theta)$ ?",
+      "back": "Parce que la probabilité d'observer $X_i$ dans un petit intervalle $[x_i, x_i + \\delta]$ vaut environ $f(x_i;\\theta)\\,\\delta$. Le facteur $\\delta^n$ ne dépend **pas de $\\theta$** et disparaît lors de la maximisation en $\\theta$ !",
+      "source": "Ch. 3 — Cas discret vs continu"
+    },
+    {
+      "id": "fc-ch4-01",
+      "chapter": "ch4",
+      "type": "cloze",
+      "difficulty": 1,
+      "tags": [
+        "hypothèses",
+        "méthode"
+      ],
+      "text": "Pour formuler un test d'hypothèses : l'**égalité** ($\\theta = \\theta_0$) va toujours dans {{$H_0$::H0 ou H1 ?}} (hypothèse nulle), et **ce que l'on cherche à démontrer** va toujours dans {{$H_1$::H0 ou H1 ?}} (hypothèse alternative).",
+      "explanation": "Comme dans un procès, $H_0$ est la présomption d'innocence (statu quo) et $H_1$ ce que l'on veut prouver au-delà du doute raisonnable.",
+      "source": "Ch. 4 — Formuler H0 et H1"
+    },
+    {
+      "id": "fc-ch4-02",
+      "chapter": "ch4",
+      "type": "cloze",
+      "difficulty": 1,
+      "tags": [
+        "risques",
+        "puissance"
+      ],
+      "text": "Le risque de 1re espèce vaut $\\alpha = \\mathbb{P}($ {{rejeter $H_0$}} $\\mid$ {{$H_0$ vraie}} $)$ (faux positif, fixé avant le test). Le risque de 2e espèce vaut $\\beta = \\mathbb{P}($ {{ne pas rejeter $H_0$}} $\\mid H_0\\text{ fausse})$. La **puissance** vaut {{$1 - \\beta$}}.",
+      "explanation": "À taille $n$ fixée, diminuer $\\alpha$ fait augmenter $\\beta$. Seule une augmentation de $n$ permet de réduire les deux risques à la fois.",
+      "source": "Ch. 4 — Risques alpha, beta et puissance"
+    },
+    {
+      "id": "fc-ch4-03",
+      "chapter": "ch4",
+      "type": "cloze",
+      "difficulty": 1,
+      "tags": [
+        "pvalue",
+        "décision"
+      ],
+      "text": "**Règle de décision universelle :** on rejette $H_0$ au niveau $\\alpha$ si et seulement si {{$\\text{p-value} \\le \\alpha$}}. Le seuil $\\alpha$ doit impérativement être fixé {{avant}} d'observer les données.",
+      "explanation": "La p-value est la probabilité, **sous $H_0$**, d'observer une statistique au moins aussi extrême que celle calculée sur notre échantillon.",
+      "source": "Ch. 4 — Règle de décision"
+    },
+    {
+      "id": "fc-ch4-04",
+      "chapter": "ch4",
+      "type": "basic",
+      "difficulty": 1,
+      "tags": [
+        "pvalue",
+        "piège"
+      ],
+      "front": "Quelles sont les **3 erreurs d'interprétation interdites** à propos d'une p-value (ex. $p = 0{,}03$ ou $p = 0{,}25$) ?",
+      "back": "1. **$p = 0{,}03$ N'EST PAS** « $3\\,\\%$ de chances que $H_0$ soit vraie ».\n2. **$p > \\alpha$ NE PROUVE PAS** que $H_0$ est vraie (on dit « on ne rejette pas $H_0$ », jamais « on accepte/prouve $H_0$ »).\n3. Une très petite p-value ne mesure **pas** l'importance pratique de l'effet (distinguer significativité statistique et taille de l'effet).",
+      "source": "Ch. 4 — Ce que la p-value n'est pas"
+    },
+    {
+      "id": "fc-ch4-05",
+      "chapter": "ch4",
+      "type": "cloze",
+      "difficulty": 1,
+      "tags": [
+        "seuils",
+        "normale"
+      ],
+      "text": "Pour une statistique $\\mathcal{N}(0,1)$ : à $\\alpha = 5\\,\\%$, le seuil critique vaut {{$\\pm 1{,}96$}} en bilatéral et {{$\\pm 1{,}645$}} en unilatéral. À $\\alpha = 1\\,\\%$, il vaut {{$\\pm 2{,}58$}} en bilatéral et {{$\\pm 2{,}33$}} en unilatéral.",
+      "explanation": "En bilatéral, on place $\\alpha/2$ dans chaque queue ; en unilatéral, tout le risque $\\alpha$ est concentré dans une seule queue.",
+      "source": "Ch. 4 — Seuils critiques usuels"
+    },
+    {
+      "id": "fc-ch4-06",
+      "chapter": "ch4",
+      "type": "cloze",
+      "difficulty": 1,
+      "tags": [
+        "ztest",
+        "student",
+        "formule"
+      ],
+      "text": "Pour tester une moyenne ($H_0 : \\mu = \\mu_0$), la statistique vaut $T =$ {{$\\frac{\\hat{m}_n - \\mu_0}{S_n / \\sqrt{n}}$}}. Si $n \\ge 30$, elle suit approximativement {{$\\mathcal{N}(0,1)$}} (z-test par le TCL). Si $n < 30$ et données gaussiennes, elle suit {{$\\mathcal{T}(n-1)$}} (Student).",
+      "explanation": "La loi de Student $\\mathcal{T}(n-1)$ a des queues plus épaisses que $\\mathcal{N}(0,1)$ pour tenir compte de l'estimation de $\\sigma$ par $S_n$.",
+      "source": "Ch. 4 — z-test et Student 1 échantillon"
+    },
+    {
+      "id": "fc-ch4-07",
+      "chapter": "ch4",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "apparié",
+        "formule"
+      ],
+      "text": "Pour comparer **les mêmes individus** mesurés avant et après ($X_i$ et $Y_i$), on forme les différences $D_i = Y_i - X_i$ et on utilise le **test de Student apparié** : $T =$ {{$\\frac{\\hat{m}_D}{S_D / \\sqrt{n}}$}} qui suit sous $H_0$ la loi {{$\\mathcal{T}(n-1)$}}.",
+      "explanation": "Apparier supprime la variabilité entre individus et augmente fortement la puissance du test.",
+      "source": "Ch. 4 — Test de Student apparié"
+    },
+    {
+      "id": "fc-ch4-08",
+      "chapter": "ch4",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "welch",
+        "formule"
+      ],
+      "text": "Pour comparer les moyennes de **deux groupes indépendants** (tailles $n_X, n_Y$, variances libres), on utilise par défaut le **test de Welch** : $T =$ {{$\\frac{\\hat{m}_X - \\hat{m}_Y}{\\sqrt{S_X^2/n_X + S_Y^2/n_Y}}$}}, qui suit approximativement $\\mathcal{T}(\\nu)$.",
+      "explanation": "Contrairement au Student classique à deux échantillons, Welch ne suppose PAS l'égalité des variances $\\sigma_X^2 = \\sigma_Y^2$.",
+      "source": "Ch. 4 — Test de Welch"
+    },
+    {
+      "id": "fc-ch4-09",
+      "chapter": "ch4",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "proportion",
+        "formule",
+        "piège"
+      ],
+      "text": "Pour tester une proportion ($H_0 : p = p_0$), la statistique du z-test vaut $Z =$ {{$\\frac{\\hat{p}_n - p_0}{\\sqrt{p_0(1-p_0)/n}}$}}, valide si {{$np_0 \\ge 5$ et $n(1-p_0) \\ge 5$}} (sinon on utilise le **test binomial exact** $\\mathcal{B}(n, p_0)$).",
+      "explanation": "Piège classique : au dénominateur on utilise **$p_0$** (valeur fixée sous $H_0$), pas $\\hat{p}_n$ !",
+      "source": "Ch. 4 — Test sur une proportion"
+    },
+    {
+      "id": "fc-ch4-10",
+      "chapter": "ch4",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "shapiro",
+        "normalité"
+      ],
+      "front": "Quelle est l'hypothèse nulle $H_0$ du **test de Shapiro–Wilk**, et comment l'interpréter avant un test de Student ?",
+      "back": "- **$H_0$** : l'échantillon est issu d'une **loi normale**.\n- Si $p\\text{-value} > 0{,}05$ : on ne rejette pas la normalité $\\Rightarrow$ compatible avec Student.\n- Si $p\\text{-value} \\le 0{,}05$ : on rejette la normalité $\\Rightarrow$ basculer vers un test **non paramétrique** (ex. test du signe).",
+      "source": "Ch. 4 — Test de Shapiro-Wilk"
+    },
+    {
+      "id": "fc-ch4-11",
+      "chapter": "ch4",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "shapiro",
+        "piège"
+      ],
+      "front": "Quelle est la **double limite** pratique du test de Shapiro–Wilk ?",
+      "back": "1. **Petit $n$** : manque de puissance (ne rejette pas $H_0$ même pour des données assez non normales).\n2. **Très grand $n$** : trop sensible (rejette $H_0$ pour un écart minuscule sans impact, alors que le TCL rend la normalité inutile !).\n\nToujours croiser avec un graphique.",
+      "source": "Ch. 4 — Double limite de Shapiro-Wilk"
+    },
+    {
+      "id": "fc-ch4-12",
+      "chapter": "ch4",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "signe",
+        "non-paramétrique",
+        "formule"
+      ],
+      "text": "Le **test du signe** teste la **médiane** ($H_0 : \\mathrm{med} = m_0$) sans hypothèse de normalité. On écarte les valeurs égales à $m_0$, et le nombre $N_+ = \\#\\{x_i > m_0\\}$ suit sous $H_0$ la loi {{$\\mathcal{B}(n_{\\text{eff}},\\; 1/2)$}}.",
+      "explanation": "Test très robuste aux outliers et distributions asymétriques, au prix d'une perte de puissance car il ne garde que le signe de $x_i - m_0$.",
+      "source": "Ch. 4 — Test du signe"
+    },
+    {
+      "id": "fc-ch4-13",
+      "chapter": "ch4",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "tests-multiples",
+        "bonferroni",
+        "formule"
+      ],
+      "text": "Si l'on effectue $k$ tests indépendants au niveau $\\alpha$ sous $H_0$ vraie, la probabilité d'avoir au moins un faux positif vaut {{$1 - (1 - \\alpha)^k$}}. La correction de **Bonferroni** fixe le seuil individuel à {{$\\alpha_{\\text{test}} = \\alpha / k$}}.",
+      "explanation": "Pour $k = 20$ et $\\alpha = 5\\,\\%$, le risque de faux positif explose à $1 - 0{,}95^{20} \\approx 64\\,\\%$ sans correction !",
+      "source": "Ch. 4 — Tests multiples et Bonferroni"
+    },
+    {
+      "id": "fc-ch4-14",
+      "chapter": "ch4",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "paramétrique",
+        "compromis"
+      ],
+      "front": "Quel compromis oppose les **tests paramétriques** (ex. Student) aux **tests non paramétriques** (ex. signe) ?",
+      "back": "- **Paramétriques** : supposent une famille de lois (ex. normale) $\\Rightarrow$ **plus puissants** quand l'hypothèse est vérifiée, mais fragiles si elle est violée.\n- **Non paramétriques** : quasi aucune hypothèse de loi $\\Rightarrow$ **très robustes** (outliers, asymétrie), mais **moins puissants** (détectent moins facilement un petit effet).",
+      "source": "Ch. 4 — Paramétrique vs Non paramétrique"
+    },
+    {
+      "id": "fc-ch4-15",
+      "chapter": "ch4",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "taille-effet",
+        "piège"
+      ],
+      "front": "Pourquoi une différence peut-elle être **statistiquement très significative** ($p < 0{,}001$) tout en étant **inutile en pratique** ?",
+      "back": "Parce qu'avec un très grand échantillon ($n = 100\\,000$), le dénominateur $S_n/\\sqrt{n}$ devient minuscule : un écart réel minuscule (ex. $-0{,}1$ ms de latence ou $+0{,}2\\,\\%$ de clics) produit une p-value infime sans valeur métier.\n\nIl faut toujours regarder la **taille de l'effet** en plus de la p-value.",
+      "source": "Ch. 4 — Significativité vs Taille d'effet"
+    },
+    {
+      "id": "fc-ch4-16",
+      "chapter": "ch4",
+      "type": "basic",
+      "difficulty": 3,
+      "tags": [
+        "unilatéral",
+        "bilatéral",
+        "piège"
+      ],
+      "front": "A-t-on le droit de choisir un test **unilatéral** *après* avoir constaté que la moyenne observée est du bon côté, afin de diviser la p-value par $2$ ?",
+      "back": "**Non !** C'est une forme de *p-hacking* : le caractère unilatéral ou bilatéral ($H_1$) ainsi que le seuil $\\alpha$ doivent être décidés **avant** de regarder les données, à partir de la question métier uniquement.",
+      "source": "Ch. 4 — Règles d'or des tests"
+    },
+    {
+      "id": "fc-ch4-17",
+      "chapter": "ch4",
+      "type": "basic",
+      "difficulty": 3,
+      "tags": [
+        "puissance",
+        "échantillon"
+      ],
+      "front": "Quels sont les **3 facteurs** qui font augmenter la puissance $1 - \\beta$ d'un test ?",
+      "back": "1. Augmenter la **taille de l'échantillon $n$** (seul levier qui réduit $\\alpha$ et $\\beta$ simultanément).\n2. Une **taille d'effet** plus grande ($|\\mu - \\mu_0|$ grand) ou une variance $\\sigma^2$ plus faible.\n3. Augmenter le seuil $\\alpha$ (mais au détriment de plus de faux positifs).",
+      "source": "Ch. 4 — Puissance d'un test"
+    },
+    {
+      "id": "fc-ch4-18",
+      "chapter": "ch4",
+      "type": "basic",
+      "difficulty": 3,
+      "tags": [
+        "décision",
+        "piège"
+      ],
+      "front": "Pourquoi la règle rapide « rejeter dès que $|T| > 2$ » est-elle un **piège dangereux** en QCM ?",
+      "back": "Parce que le seuil critique dépend à la fois de **$\\alpha$** (ex. $2{,}58$ à $1\\,\\%$, pas $2$ !), du caractère **unilatéral ou bilatéral** ($1{,}645$ à $5\\,\\%$ unilatéral), et des **degrés de liberté $n-1$** pour Student (pour $n=5$, le seuil bilatéral à $5\\,\\%$ est $2{,}78$, bien au-dessus de $2$ !).",
+      "source": "Ch. 4 — Pièges sur les seuils critiques"
+    }
+  ],
+  "qcm": [
+    {
+      "id": "qcm-ch1-01",
+      "chapter": "ch1",
+      "difficulty": 1,
+      "tags": [
+        "cadre",
+        "vocabulaire"
+      ],
+      "question": "Parmi les affirmations suivantes, laquelle décrit correctement la démarche **statistique** (par opposition aux probabilités) ?",
+      "choices": [
+        {
+          "text": "Partir d'observations réelles pour inférer la loi de probabilité ou le paramètre caché",
+          "correct": true,
+          "feedback": "Exact ! La statistique remonte des données observées vers le modèle inconnu."
+        },
+        {
+          "text": "Partir d'une loi connue et de ses paramètres pour calculer la probabilité d'un événement futur",
+          "correct": false,
+          "feedback": "C'est précisément la démarche des probabilités, dans le sens inverse de la statistique."
+        },
+        {
+          "text": "Remplacer toute variable aléatoire par sa moyenne exacte afin d'éliminer l'aléa",
+          "correct": false,
+          "feedback": "La statistique ne supprime pas l'aléa : elle le modélise et quantifie l'incertitude."
+        },
+        {
+          "text": "Prouver de manière certaine qu'un jeu de données suit exactement une loi gaussienne",
+          "correct": false,
+          "feedback": "En statistique, on ne prouve jamais avec certitude absolue qu'un modèle est exact."
+        }
+      ],
+      "explanation": "**Méthode :** Distinguer les deux sens de lecture du lien Modèle $\\leftrightarrow$ Données.\n\n- **Probabilités** : Loi connue $\\longrightarrow$ Données attendues.\n- **Statistique** : Données observées $\\longrightarrow$ Estimation/test de la loi cachée.\n\n**Piège à retenir :** Un modèle statistique est une approximation utile qu'on confronte aux données, jamais une vérité démontrée avec certitude.",
+      "source": "Ch. 1 — Probabilités vs Statistiques"
+    },
+    {
+      "id": "qcm-ch1-02",
+      "chapter": "ch1",
+      "difficulty": 1,
+      "tags": [
+        "tableau",
+        "vocabulaire"
+      ],
+      "question": "On mesure la taille, le poids et le groupe sanguin de $120$ patients. Quelle est la dimension $n \\times p$ du tableau de données et que représente une ligne ?",
+      "choices": [
+        {
+          "text": "Dimension $120 \\times 3$ ; une ligne regroupe les $3$ mesures d'un même patient",
+          "correct": true,
+          "feedback": "Exact ! $n = 120$ individus en lignes et $p = 3$ variables en colonnes."
+        },
+        {
+          "text": "Dimension $3 \\times 120$ ; une ligne regroupe les $120$ valeurs d'une même variable",
+          "correct": false,
+          "feedback": "C'est inversé : par convention, les individus sont en lignes ($n$) et les variables en colonnes ($p$)."
+        },
+        {
+          "text": "Dimension $120 \\times 3$ ; chaque colonne correspond à un individu tiré aléatoirement",
+          "correct": false,
+          "feedback": "La dimension est bonne, mais les colonnes représentent les variables, pas les individus."
+        },
+        {
+          "text": "Dimension $360 \\times 1$ ; toutes les mesures sont empilées comme un seul échantillon i.i.d.",
+          "correct": false,
+          "feedback": "Impossible : taille, poids et groupe sanguin n'ont ni les mêmes unités ni la même loi."
+        }
+      ],
+      "explanation": "**Méthode :** Identifier $n$ (nombre d'individus) et $p$ (nombre de variables mesurées sur chacun).\n\n- Ici $n = 120$ patients (lignes) et $p = 3$ variables : taille (quantitative continue), poids (quantitative continue), groupe sanguin (catégorielle nominale).\n- Chaque ligne $x_i$ décrit un individu complet.\n\n**Piège à retenir :** Ne pas confondre $n$ et $p$, ni mélanger des variables hétérogènes dans un même échantillon.",
+      "source": "Ch. 1 — Matrice de données"
+    },
+    {
+      "id": "qcm-ch1-03",
+      "chapter": "ch1",
+      "difficulty": 1,
+      "tags": [
+        "lois",
+        "choix-modèle"
+      ],
+      "question": "Un centre d'appels compte le **nombre d'appels reçus par heure**. Quelle loi usuelle constitue le premier modèle naturel pour cette variable ?",
+      "choices": [
+        {
+          "text": "Une loi de Poisson $\\mathcal{P}(\\lambda)$ sur $\\mathbb{N}$",
+          "correct": true,
+          "feedback": "Exact ! La loi de Poisson modélise un comptage d'événements rares ou indépendants sur un intervalle de temps fixe."
+        },
+        {
+          "text": "Une loi Exponentielle $\\mathcal{E}(\\lambda)$ sur $\\mathbb{R}_+$",
+          "correct": false,
+          "feedback": "Piège classique ! La loi exponentielle modélise la **durée** entre deux appels, pas le **nombre** d'appels."
+        },
+        {
+          "text": "Une loi Uniforme $\\mathcal{U}([0, \\theta])$ continue",
+          "correct": false,
+          "feedback": "Un nombre d'appels est un entier naturel discret, et il n'a pas de borne supérieure fixe uniforme."
+        },
+        {
+          "text": "Une loi de Bernoulli $\\mathcal{B}(p)$ sur $\\{0, 1\\}$",
+          "correct": false,
+          "feedback": "Bernoulli ne prend que deux valeurs ($0$ ou $1$), alors qu'on peut recevoir $0, 1, 2, 15\\dots$ appels."
+        }
+      ],
+      "explanation": "**Méthode :** Identifier le support (valeurs possibles) et la nature physique de la mesure.\n\n- On **compte** des événements dans un intervalle fixe ($1$ heure) $\\implies$ valeurs dans $\\mathbb{N} = \\{0, 1, 2, \\dots\\}$ $\\implies$ loi de **Poisson** $\\mathcal{P}(\\lambda)$.\n- À l'inverse, le temps d'attente entre deux appels est une **durée** continue $\\in \\mathbb{R}_+$ $\\implies$ loi **Exponentielle** $\\mathcal{E}(\\lambda)$.\n\n**Piège à retenir :** Compter = Poisson ; Durée = Exponentielle.",
+      "source": "Ch. 1 — Panorama des lois usuelles"
+    },
+    {
+      "id": "qcm-ch1-04",
+      "chapter": "ch1",
+      "difficulty": 1,
+      "tags": [
+        "asymétrie",
+        "médiane"
+      ],
+      "question": "Dans une entreprise, le salaire **moyen** est de $3\\,800$ € tandis que le salaire **médian** est de $2\\,700$ €. Quelle conclusion est correcte ?",
+      "choices": [
+        {
+          "text": "La distribution est étalée à droite et au moins $50\\,\\%$ des salariés gagnent $2\\,700$ € ou moins",
+          "correct": true,
+          "feedback": "Exact ! Moyenne > Médiane signale une queue à droite (hauts salaires), et la médiane coupe l'effectif en 50 % / 50 %."
+        },
+        {
+          "text": "La distribution est étalée à gauche et exactement $50\\,\\%$ des salariés gagnent moins de $3\\,800$ €",
+          "correct": false,
+          "feedback": "Double erreur : Moyenne > Médiane signifie étalée à **droite**, et le seuil de 50 % est la **médiane**, pas la moyenne."
+        },
+        {
+          "text": "La distribution est symétrique car la moyenne est supérieure à la médiane",
+          "correct": false,
+          "feedback": "Dans une distribution symétrique, la moyenne et la médiane sont égales."
+        },
+        {
+          "text": "La majorité des salariés gagnent entre $2\\,700$ € et $3\\,800$ €",
+          "correct": false,
+          "feedback": "Rien ne garantit cela : $50\\,\\%$ gagnent déjà $\\le 2\\,700$ €, et quelques salaires très élevés tirent la moyenne vers le haut."
+        }
+      ],
+      "explanation": "**Méthode :** Comparer la moyenne (sensible aux extrêmes) et la médiane (seuil des $50\\,\\%$, robuste).\n\n- Ici $3\\,800 > 2\\,700$ : des salaires très élevés à droite tirent la moyenne vers le haut $\\implies$ **asymétrie à droite**.\n- Par définition de la médiane, au moins $50\\,\\%$ des individus sont en dessous de $2\\,700$ €.\n\n**Piège à retenir :** Ne jamais dire « la moitié des gens gagnent moins que la moyenne » : c'est vrai pour la **médiane** !",
+      "source": "Ch. 1 — Moyenne, médiane et asymétrie"
+    },
+    {
+      "id": "qcm-ch1-05",
+      "chapter": "ch1",
+      "difficulty": 1,
+      "tags": [
+        "graphiques",
+        "choix"
+      ],
+      "type": "match",
+      "question": "Associe chaque situation d'exploration de données à l'**outil graphique le plus adapté** :",
+      "pairs": [
+        {
+          "prompt": "Visualiser les effectifs d'une seule variable catégorielle (ex. filière choisie)",
+          "answer": "Diagramme en barres"
+        },
+        {
+          "prompt": "Étudier la relation entre deux variables quantitatives continues (ex. taille et poids)",
+          "answer": "Nuage de points"
+        },
+        {
+          "prompt": "Croiser deux variables catégorielles pour suspecter une dépendance",
+          "answer": "Diagramme en mosaïque"
+        },
+        {
+          "prompt": "Repérer les quartiles, la symétrie et d'éventuels outliers d'une variable continue",
+          "answer": "Boîte à moustaches"
+        }
+      ],
+      "explanation": "**Méthode :** Choisir le graphique selon le nombre et le type des variables.\n\n- 1 catégorielle $\\to$ **Diagramme en barres** (barres séparées).\n- 2 continues $\\to$ **Nuage de points** (on peut même ajouter une 3e variable catégorielle en couleur).\n- 2 catégorielles $\\to$ **Diagramme en mosaïque** (ou barres conditionnelles).\n- 1 continue (résumé 5 nombres + outliers) $\\to$ **Boîte à moustaches**.",
+      "source": "Ch. 1 — Synthèse des outils graphiques"
+    },
+    {
+      "id": "qcm-ch1-06",
+      "chapter": "ch1",
+      "difficulty": 2,
+      "tags": [
+        "boxplot",
+        "calcul",
+        "graphiques"
+      ],
+      "media": {
+        "svg": "<svg viewBox=\"0 0 460 155\" xmlns=\"http://www.w3.org/2000/svg\" style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;max-width:460px;width:100%;font-family:sans-serif;\"><text x=\"230\" y=\"20\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1e3a8a\">Distribution d'un temps de réponse (en ms)</text><line x1=\"35\" y1=\"115\" x2=\"430\" y2=\"115\" stroke=\"#475569\" stroke-width=\"1.5\"/><line x1=\"40\" y1=\"115\" x2=\"40\" y2=\"121\" stroke=\"#475569\"/><text x=\"40\" y=\"135\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\">0</text><line x1=\"102\" y1=\"115\" x2=\"102\" y2=\"121\" stroke=\"#475569\"/><text x=\"102\" y=\"135\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\">10</text><line x1=\"164\" y1=\"115\" x2=\"164\" y2=\"121\" stroke=\"#475569\"/><text x=\"164\" y=\"135\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\">20</text><line x1=\"226\" y1=\"115\" x2=\"226\" y2=\"121\" stroke=\"#475569\"/><text x=\"226\" y=\"135\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\">30</text><line x1=\"288\" y1=\"115\" x2=\"288\" y2=\"121\" stroke=\"#475569\"/><text x=\"288\" y=\"135\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\">40</text><line x1=\"350\" y1=\"115\" x2=\"350\" y2=\"121\" stroke=\"#475569\"/><text x=\"350\" y=\"135\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\">50</text><line x1=\"412\" y1=\"115\" x2=\"412\" y2=\"121\" stroke=\"#475569\"/><text x=\"412\" y=\"135\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\">60</text><line x1=\"90\" y1=\"72\" x2=\"164\" y2=\"72\" stroke=\"#1e3a8a\" stroke-width=\"2\"/><line x1=\"90\" y1=\"58\" x2=\"90\" y2=\"86\" stroke=\"#1e3a8a\" stroke-width=\"2\"/><text x=\"90\" y=\"50\" text-anchor=\"middle\" font-size=\"10\" fill=\"#475569\">8</text><rect x=\"164\" y=\"50\" width=\"74.4\" height=\"44\" fill=\"#dbeafe\" stroke=\"#1e3a8a\" stroke-width=\"2\"/><line x1=\"189\" y1=\"50\" x2=\"189\" y2=\"94\" stroke=\"#b45309\" stroke-width=\"3\"/><text x=\"164\" y=\"44\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#1e3a8a\">Q1=20</text><text x=\"193\" y=\"107\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#b45309\">Méd=24</text><text x=\"238\" y=\"44\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#1e3a8a\">Q3=32</text><line x1=\"238.4\" y1=\"72\" x2=\"325\" y2=\"72\" stroke=\"#1e3a8a\" stroke-width=\"2\"/><line x1=\"325\" y1=\"58\" x2=\"325\" y2=\"86\" stroke=\"#1e3a8a\" stroke-width=\"2\"/><text x=\"325\" y=\"50\" text-anchor=\"middle\" font-size=\"10\" fill=\"#475569\">46</text><line x1=\"350\" y1=\"42\" x2=\"350\" y2=\"104\" stroke=\"#94a3b8\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\"/><circle cx=\"381\" cy=\"72\" r=\"4.5\" fill=\"#dc2626\" stroke=\"#7f1d1d\" stroke-width=\"1.2\"/><text x=\"381\" y=\"59\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#dc2626\">55</text></svg>",
+        "alt": "Boîte à moustaches avec Q1=20, Méd=24, Q3=32, moustaches 8 et 46, outlier 55"
+      },
+      "question": "D'après la boîte à moustaches ci-dessus ($Q_1 = 20$, $\\text{Méd} = 24$, $Q_3 = 32$), quelle est la **borne supérieure théorique** au-delà de laquelle une valeur est déclarée atypique (*outlier*), et pourquoi la moustache droite s'arrête-t-elle à $46$ ?",
+      "choices": [
+        {
+          "text": "Borne à $50$ ; la moustache s'arrête à $46$ car c'est la plus grande valeur observée $\\le 50$",
+          "correct": true,
+          "feedback": "Exact ! IQR = 32 - 20 = 12, borne = 32 + 1,5 × 12 = 50, et la moustache s'arrête à la donnée interne la plus grande (46)."
+        },
+        {
+          "text": "Borne à $46$ ; la moustache s'arrête toujours exactement à la borne $Q_3 + 1{,}5\\,\\mathrm{IQR}$",
+          "correct": false,
+          "feedback": "Faux : $32 + 1{,}5 \\times 12 = 50 \\neq 46$, et la moustache s'arrête à une donnée observée, pas à la borne."
+        },
+        {
+          "text": "Borne à $44$ ; la moustache devrait donc s'arrêter avant $46$ et classer $46$ comme outlier",
+          "correct": false,
+          "feedback": "Erreur de calcul : $Q_3 + \\mathrm{IQR} = 44$, tu as oublié le facteur $1{,}5$ devant l'IQR."
+        },
+        {
+          "text": "Borne à $56$ ; la valeur $55$ a été classée comme outlier par erreur de tracé",
+          "correct": false,
+          "feedback": "Erreur de calcul : $1{,}5 \\times (32 - 20) = 18$, donc $32 + 18 = 50$, et $55 > 50$ est bien un outlier."
+        }
+      ],
+      "explanation": "**Méthode :** Calculer $\\mathrm{IQR} = Q_3 - Q_1$ puis la barrière $Q_3 + 1{,}5\\,\\mathrm{IQR}$.\n\n- $\\mathrm{IQR} = 32 - 20 = 12$.\n- Barrière supérieure : $32 + 1{,}5 \\times 12 = 32 + 18 = 50$.\n- La valeur $55 > 50$ est bien un **outlier**. La plus grande valeur observée restant dans $[2,\\; 50]$ est $46$, donc la moustache s'arrête à **$46$**.\n\n**Piège à retenir :** Une moustache n'a pas une longueur fixe de $1{,}5\\,\\mathrm{IQR}$ ; sa longueur est **au plus** $1{,}5\\,\\mathrm{IQR}$.",
+      "source": "Ch. 1 — Boîte à moustaches"
+    },
+    {
+      "id": "qcm-ch1-07",
+      "chapter": "ch1",
+      "difficulty": 2,
+      "tags": [
+        "lois",
+        "exponentielle",
+        "calcul"
+      ],
+      "type": "numerical",
+      "expected": 0.2,
+      "tolerance": 0.005,
+      "question": "La durée de vie (en heures) d'un capteur est modélisée par une loi exponentielle $\\mathcal{E}(\\lambda)$ de **durée moyenne égale à $5$ heures**. Quelle est la valeur du paramètre $\\lambda$ (en $\\text{h}^{-1}$) ?",
+      "explanation": "**Méthode :** Utiliser la formule de l'espérance de la loi exponentielle $\\mathcal{E}(\\lambda)$.\n\n- Pour $X \\sim \\mathcal{E}(\\lambda)$, on a $\\mathbb{E}[X] = \\dfrac{1}{\\lambda}$.\n- Ici $\\dfrac{1}{\\lambda} = 5 \\implies \\lambda = \\dfrac{1}{5} = 0{,}2\\;\\text{h}^{-1}$.\n\n**Piège à retenir :** Ne pas confondre le **taux** $\\lambda$ ($0{,}2$ panne/heure) avec la **durée moyenne** $1/\\lambda$ ($5$ heures).",
+      "source": "Ch. 1 — Loi Exponentielle"
+    },
+    {
+      "id": "qcm-ch1-08",
+      "chapter": "ch1",
+      "difficulty": 2,
+      "tags": [
+        "graphiques",
+        "violon"
+      ],
+      "media": {
+        "svg": "<svg viewBox=\"0 0 440 165\" xmlns=\"http://www.w3.org/2000/svg\" style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;max-width:440px;width:100%;font-family:sans-serif;\"><text x=\"115\" y=\"20\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e3a8a\">Boîte à moustaches</text><text x=\"325\" y=\"20\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f766e\">Diagramme en violon</text><line x1=\"220\" y1=\"15\" x2=\"220\" y2=\"150\" stroke=\"#e2e8f0\" stroke-width=\"1.5\"/><line x1=\"115\" y1=\"35\" x2=\"115\" y2=\"145\" stroke=\"#1e3a8a\" stroke-width=\"2\"/><line x1=\"95\" y1=\"35\" x2=\"135\" y2=\"35\" stroke=\"#1e3a8a\" stroke-width=\"2\"/><line x1=\"95\" y1=\"145\" x2=\"135\" y2=\"145\" stroke=\"#1e3a8a\" stroke-width=\"2\"/><rect x=\"85\" y=\"55\" width=\"60\" height=\"70\" fill=\"#dbeafe\" stroke=\"#1e3a8a\" stroke-width=\"2\"/><line x1=\"85\" y1=\"90\" x2=\"145\" y2=\"90\" stroke=\"#b45309\" stroke-width=\"3\"/><text x=\"115\" y=\"158\" text-anchor=\"middle\" font-size=\"10\" fill=\"#64748b\">Semble symétrique</text><path d=\"M 325 35 C 350 38, 375 48, 375 62 C 375 76, 338 82, 333 90 C 338 98, 375 104, 375 118 C 375 132, 350 142, 325 145 C 300 142, 275 132, 275 118 C 275 104, 312 98, 317 90 C 312 82, 275 76, 275 62 C 275 48, 300 38, 325 35 Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\"/><line x1=\"325\" y1=\"55\" x2=\"325\" y2=\"125\" stroke=\"#0f766e\" stroke-width=\"3\"/><circle cx=\"325\" cy=\"90\" r=\"3.5\" fill=\"#ffffff\" stroke=\"#0f766e\" stroke-width=\"2\"/><text x=\"325\" y=\"158\" text-anchor=\"middle\" font-size=\"10\" fill=\"#0f766e\" font-weight=\"bold\">Deux pics distincts</text></svg>",
+        "alt": "Comparaison entre une boîte à moustaches symétrique et un diagramme en violon bimodal"
+      },
+      "question": "Ces deux graphiques représentent le **même jeu de données**. Pourquoi le diagramme en violon est-il ici indispensable ?",
+      "choices": [
+        {
+          "text": "Il révèle une distribution bimodale (deux sous-populations) totalement invisible sur la boîte à moustaches",
+          "correct": true,
+          "feedback": "Exact ! La boîte à moustaches paraît symétrique et homogène alors que les données se concentrent sur deux pics distincts."
+        },
+        {
+          "text": "Il permet de lire la valeur exacte de la moyenne arithmétique, absente de la boîte à moustaches",
+          "correct": false,
+          "feedback": "Non, le violon représente une densité lissée (avec souvent la médiane et les quartiles), pas spécifiquement la moyenne exacte."
+        },
+        {
+          "text": "Il prouve formellement que les données ne contiennent aucune valeur atypique",
+          "correct": false,
+          "feedback": "Un graphique ne prouve pas formellement l'absence d'anomalies, et le boxplot montre déjà les outliers individuels."
+        },
+        {
+          "text": "Il remplace le diagramme en mosaïque lorsque la variable est purement catégorielle",
+          "correct": false,
+          "feedback": "Le diagramme en violon s'applique à une variable quantitative continue, pas catégorielle."
+        }
+      ],
+      "explanation": "**Méthode :** Comparer ce que conserve chaque représentation graphique.\n\n- La boîte à moustaches ne retient que $Q_1, Q_2, Q_3$ et les bornes : deux distributions très différentes (une unimodale et une bimodale) peuvent produire exactement la même boîte !\n- Le **violon** trace l'estimation de densité et dévoile immédiatement la **bimodalité** (qui indique souvent un mélange de deux groupes cachés).\n\n**Piège à retenir :** Un boxplot symétrique ne garantit jamais une distribution en cloche (normale).",
+      "source": "Ch. 1 — Diagramme en violon"
+    },
+    {
+      "id": "qcm-ch1-09",
+      "chapter": "ch1",
+      "difficulty": 2,
+      "tags": [
+        "notation",
+        "échantillon"
+      ],
+      "question": "Soit $(X_1, \\dots, X_n)$ un échantillon i.i.d. et $(x_1, \\dots, x_n)$ sa réalisation observée. Laquelle de ces affirmations est **exacte** ?",
+      "choices": [
+        {
+          "text": "$\\hat{m}_n = \\frac{1}{n}\\sum_{i=1}^n X_i$ est une variable aléatoire, tandis que $\\frac{1}{n}\\sum_{i=1}^n x_i$ est un nombre réel fixé",
+          "correct": true,
+          "feedback": "Exact ! Avant mesure, l'estimateur est aléatoire (majuscules) ; après mesure, l'estimation obtenue est un nombre fixé (minuscules)."
+        },
+        {
+          "text": "$X_i$ désigne la valeur numérique mesurée sur l'individu $i$, et $x_i$ désigne son espérance théorique",
+          "correct": false,
+          "feedback": "C'est l'inverse pour $X_i$ et $x_i$, et l'espérance théorique se note $\\mathbb{E}[X]$ (ou $\\mu$)."
+        },
+        {
+          "text": "Une fois les données collectées, $\\frac{1}{n}\\sum_{i=1}^n x_i$ conserve une variance strictement positive égale à $\\sigma^2/n$",
+          "correct": false,
+          "feedback": "Un nombre fixé n'a pas de variance ($0$) : c'est la variable aléatoire $\\hat{m}_n$ qui a pour variance $\\sigma^2/n$."
+        },
+        {
+          "text": "Les réalisations $x_1, \\dots, x_n$ sont nécessairement toutes égales puisque les $X_i$ ont la même loi",
+          "correct": false,
+          "feedback": "Avoir la même loi ne signifie pas prendre la même valeur : deux lancers d'un même dé donnent rarement le même chiffre."
+        }
+      ],
+      "explanation": "**Méthode :** Séparer rigoureusement le monde probabiliste (*avant* mesure) et le monde numérique (*après* mesure).\n\n- **Majuscules** ($X_i$, $\\hat{m}_n$) : variables aléatoires qui fluctuent d'un échantillon à l'autre ; on peut calculer leur espérance et leur variance.\n- **Minuscules** ($x_i$) : nombres concrets observés sur notre unique échantillon.\n\n**Piège à retenir :** On évalue les propriétés d'un estimateur (biais, variance, EQM) sur la variable aléatoire $\\hat{\\theta}_n$, jamais sur un simple nombre observé.",
+      "source": "Ch. 1 — Avant vs Après mesure"
+    },
+    {
+      "id": "qcm-ch1-10",
+      "chapter": "ch1",
+      "difficulty": 2,
+      "tags": [
+        "statistique",
+        "estimateur"
+      ],
+      "question": "Parmi les objets suivants, lesquels sont des **statistiques** (au sens formel du cours) pour un échantillon $(X_1, \\dots, X_n)$ de loi $\\mathcal{N}(\\mu, \\sigma^2)$ où $\\mu$ et $\\sigma^2$ sont **inconnus** ?",
+      "choices": [
+        {
+          "text": "$T_1 = \\frac{1}{n}\\sum_{i=1}^n X_i$ (moyenne empirique)",
+          "correct": true,
+          "feedback": "Oui ! Elle dépend uniquement de l'échantillon $(X_1, \\dots, X_n)$, sans aucun paramètre inconnu."
+        },
+        {
+          "text": "$T_2 = \\max(X_1, \\dots, X_n) - \\min(X_1, \\dots, X_n)$ (étendue)",
+          "correct": true,
+          "feedback": "Oui ! Même si ce n'est pas un estimateur de $\\mu$, c'est bien une fonction calculable uniquement à partir de l'échantillon."
+        },
+        {
+          "text": "$T_3 = \\frac{1}{n}\\sum_{i=1}^n (X_i - \\mu)^2$",
+          "correct": false,
+          "feedback": "Non ! $\\mu$ est inconnu, donc $T_3$ ne peut pas être calculée à partir des données seules : ce n'est pas une statistique."
+        },
+        {
+          "text": "$T_4 = \\frac{\\hat{m}_n - \\mu}{\\sigma / \\sqrt{n}}$",
+          "correct": false,
+          "feedback": "Non ! Elle fait intervenir les paramètres inconnus $\\mu$ et $\\sigma$ (on parle de quantité pivotale, pas de statistique)."
+        }
+      ],
+      "explanation": "**Méthode :** Vérifier si l'expression est **calculable uniquement à partir des observations** $(X_1, \\dots, X_n)$.\n\n- $T_1$ et $T_2$ ne contiennent ni $\\mu$ ni $\\sigma$ : ce sont bien des **statistiques**.\n- $T_3$ et $T_4$ dépendent de $\\mu$ (et $\\sigma$) qui sont **inconnus** : on ne peut pas les calculer sur un vrai jeu de données, donc ce ne sont **pas** des statistiques.\n\n**Piège à retenir :** Une statistique ne doit jamais contenir de paramètre inconnu.",
+      "source": "Ch. 1 — Statistique vs Estimateur"
+    },
+    {
+      "id": "qcm-ch1-11",
+      "chapter": "ch1",
+      "difficulty": 2,
+      "tags": [
+        "lois",
+        "uniforme",
+        "calcul"
+      ],
+      "type": "numerical",
+      "expected": 12,
+      "tolerance": 0.01,
+      "question": "Le temps d'attente d'un bus suit une loi uniforme $\\mathcal{U}([0, \\theta])$ avec $\\theta = 12$ minutes. Quelle est la **variance théorique** $\\mathrm{Var}(X)$ (en $\\text{min}^2$) ?",
+      "explanation": "**Méthode :** Appliquer la formule de la variance d'une loi uniforme sur $[0, \\theta]$.\n\n- $\\mathrm{Var}(X) = \\dfrac{\\theta^2}{12}$.\n- Avec $\\theta = 12$, on obtient $\\mathrm{Var}(X) = \\dfrac{12^2}{12} = \\dfrac{144}{12} = 12\\;\\text{min}^2$.\n\n**Piège à retenir :** Ne pas confondre $\\mathbb{E}[X] = \\theta/2 = 6$ et $\\mathrm{Var}(X) = \\theta^2/12 = 12$.",
+      "source": "Ch. 1 — Loi Uniforme"
+    },
+    {
+      "id": "qcm-ch1-12",
+      "chapter": "ch1",
+      "difficulty": 2,
+      "tags": [
+        "histogramme",
+        "graphiques"
+      ],
+      "question": "Lorsqu'on trace un **histogramme** pour explorer une variable quantitative continue, quelle précaution d'interprétation est essentielle ?",
+      "choices": [
+        {
+          "text": "L'apparence (nombre de pics, lissage) dépend fortement du choix du nombre de classes (bins)",
+          "correct": true,
+          "feedback": "Exact ! Trop peu de classes masquent la structure, trop de classes créent du bruit visuel artificiel."
+        },
+        {
+          "text": "La hauteur d'une barre indique toujours directement une probabilité comprise entre $0$ et $1$",
+          "correct": false,
+          "feedback": "Piège ! En mode densité, c'est l'**aire** de la barre qui vaut la proportion ; la hauteur (densité) peut dépasser $1$ !"
+        },
+        {
+          "text": "Les barres doivent être séparées par des espaces car la variable est toujours discrète",
+          "correct": false,
+          "feedback": "Les barres collées caractérisent l'histogramme (variable continue) ; les barres séparées sont celles du diagramme en barres."
+        },
+        {
+          "text": "Un histogramme en forme de cloche démontre mathématiquement que la loi est gaussienne",
+          "correct": false,
+          "feedback": "Un graphique ne prouve jamais une loi : d'autres lois symétriques (ex. Student, Laplace) ont aussi une forme en cloche."
+        }
+      ],
+      "explanation": "**Méthode :** Connaître les deux sensibilités de l'histogramme : découpage en classes (*bins*) et échelle verticale (effectifs vs densité).\n\n- Changer la largeur des classes peut faire apparaître ou disparaître un second pic.\n- En mode **densité**, l'aire totale vaut $1$, mais la hauteur peut dépasser $1$ si les classes sont étroites.\n\n**Piège à retenir :** Ne jamais confondre densité (hauteur) et probabilité (aire).",
+      "source": "Ch. 1 — Histogramme"
+    },
+    {
+      "id": "qcm-ch1-13",
+      "chapter": "ch1",
+      "difficulty": 3,
+      "tags": [
+        "simpson",
+        "calcul",
+        "piège"
+      ],
+      "question": "Dans une université, le département A admet $80/100$ hommes ($80\\,\\%$) et $18/20$ femmes ($90\\,\\%$). Le département B admet $2/20$ hommes ($10\\,\\%$) et $20/100$ femmes ($20\\,\\%$). Que vaut le taux global d'admission et que montre cet exemple ?",
+      "choices": [
+        {
+          "text": "Hommes $68{,}3\\,\\%$ vs Femmes $31{,}7\\,\\%$ : paradoxe de Simpson dû au choix de département",
+          "correct": true,
+          "feedback": "Exact ! 82/120 = 68,3 % pour les hommes vs 38/120 = 31,7 % pour les femmes, alors que les femmes réussissent mieux dans CHAQUE département !"
+        },
+        {
+          "text": "Hommes $45\\,\\%$ vs Femmes $55\\,\\%$ : il suffit de faire la moyenne des deux pourcentages",
+          "correct": false,
+          "feedback": "Piège ! Les effectifs sont très inégaux ($100$ vs $20$), on ne peut jamais faire la moyenne simple de deux taux."
+        },
+        {
+          "text": "Hommes $68{,}3\\,\\%$ vs Femmes $31{,}7\\,\\%$ : cela prouve une discrimination envers les femmes",
+          "correct": false,
+          "feedback": "Le calcul global est juste, mais la conclusion est fausse : dans chaque département, le taux des femmes est supérieur de 10 points."
+        },
+        {
+          "text": "Hommes $31{,}7\\,\\%$ vs Femmes $68{,}3\\,\\%$ : les taux agrégés suivent toujours l'ordre des sous-groupes",
+          "correct": false,
+          "feedback": "C'est justement l'inverse que montre le paradoxe de Simpson : l'ordre peut s'inverser lors de l'agrégation !"
+        }
+      ],
+      "explanation": "**Méthode :** Calculer les taux agrégés en sommant les numérateurs et dénominateurs, puis comparer aux taux par sous-groupe.\n\n- **Hommes** : $\\dfrac{80 + 2}{100 + 20} = \\dfrac{82}{120} \\approx 68{,}3\\,\\%$.\n- **Femmes** : $\\dfrac{18 + 20}{20 + 100} = \\dfrac{38}{120} \\approx 31{,}7\\,\\%$.\n- Pourtant, les femmes ont un taux supérieur dans A ($90\\,\\% > 80\\,\\%$) **et** dans B ($20\\,\\% > 10\\,\\%$) : c'est le **paradoxe de Simpson**, car les femmes ont massivement candidaté au département B (très sélectif).\n\n**Piège à retenir :** Toujours chercher une variable de confusion avant d'interpréter un taux global.",
+      "source": "Ch. 1 — Paradoxe de Simpson"
+    },
+    {
+      "id": "qcm-ch1-14",
+      "chapter": "ch1",
+      "difficulty": 3,
+      "tags": [
+        "iid",
+        "piège"
+      ],
+      "type": "truefalse",
+      "answer": false,
+      "true_feedback": "Attention ! Dans un jeu de données $n \\times p$, l'hypothèse i.i.d. porte sur les $n$ **individus** (les lignes), jamais sur les $p$ variables (les colonnes) mesurées sur un même individu.",
+      "false_feedback": "Exact ! Les colonnes d'un même individu (ex. âge, taille, revenu) sont généralement corrélées et de lois différentes ; ce sont les lignes (individus) qui sont i.i.d.",
+      "question": "**Vrai ou Faux ?** Dans un modèle statistique portant sur un tableau de $n$ individus et $p$ variables, l'hypothèse d'échantillon i.i.d. signifie que les $p$ variables d'une même ligne sont indépendantes et de même loi.",
+      "explanation": "**Méthode :** Identifier les unités statistiques répétées dans l'échantillon.\n\n- Les $n$ **lignes** $X_1, \\dots, X_n$ (vecteurs dans $\\mathbb{R}^p$) représentent $n$ individus tirés indépendamment dans la même population : ce sont **elles** qui sont i.i.d.\n- Les $p$ **colonnes** mesurent des grandeurs distinctes sur un même individu : elles ne sont ni indépendantes, ni identiquement distribuées.",
+      "source": "Ch. 1 — Indépendance lignes vs colonnes"
+    },
+    {
+      "id": "qcm-ch1-15",
+      "chapter": "ch1",
+      "difficulty": 3,
+      "tags": [
+        "exponentielle",
+        "médiane",
+        "calcul"
+      ],
+      "question": "Pour une durée modélisée par $X \\sim \\mathcal{E}(\\lambda)$ de moyenne $10$ minutes ($\\lambda = 0{,}1$), quelle affirmation sur la **médiane** de $X$ est exacte ?",
+      "choices": [
+        {
+          "text": "Elle vaut $10 \\ln 2 \\approx 6{,}93$ minutes, strictement inférieure à la moyenne",
+          "correct": true,
+          "feedback": "Exact ! La loi exponentielle est fortement étalée à droite, donc médiane = ln(2)/λ ≈ 6,93 < 10."
+        },
+        {
+          "text": "Elle vaut exactement $10$ minutes car la moyenne et la médiane coïncident toujours",
+          "correct": false,
+          "feedback": "Faux : moyenne = médiane uniquement pour les lois symétriques, ce que la loi exponentielle n'est pas."
+        },
+        {
+          "text": "Elle vaut $10 / \\ln 2 \\approx 14{,}43$ minutes, strictement supérieure à la moyenne",
+          "correct": false,
+          "feedback": "La loi exponentielle est étalée à **droite**, donc sa médiane est forcément **inférieure** à sa moyenne."
+        },
+        {
+          "text": "Elle vaut $5$ minutes car la médiane est toujours égale à la moitié de la moyenne",
+          "correct": false,
+          "feedback": "Faux : $\\mathbb{P}(X \\le m) = 1 - e^{-\\lambda m} = 1/2$ donne $m = \\frac{\\ln 2}{\\lambda} \\approx 0{,}693/\\lambda$, pas $0{,}5/\\lambda$."
+        }
+      ],
+      "explanation": "**Méthode :** Résoudre $\\mathbb{P}(X \\le m) = \\frac{1}{2}$ avec la fonction de répartition de $\\mathcal{E}(\\lambda)$.\n\n- $F(m) = 1 - e^{-\\lambda m} = \\frac{1}{2} \\iff e^{-\\lambda m} = \\frac{1}{2} \\iff \\lambda m = \\ln 2 \\iff m = \\dfrac{\\ln 2}{\\lambda}$.\n- Ici $1/\\lambda = 10$, donc $m = 10 \\ln 2 \\approx 6{,}93\\text{ min}$.\n\n**Piège à retenir :** Plus de $63\\,\\%$ des réalisations d'une loi exponentielle sont inférieures à sa moyenne ($1 - e^{-1} \\approx 0{,}632$).",
+      "source": "Ch. 1 — Loi Exponentielle et asymétrie"
+    },
+    {
+      "id": "qcm-ch1-16",
+      "chapter": "ch1",
+      "difficulty": 3,
+      "tags": [
+        "lois",
+        "surdispersion",
+        "piège"
+      ],
+      "question": "On observe le nombre de tickets d'incident par jour sur un serveur pendant $200$ jours. On trouve une moyenne empirique de $4{,}2$ et une variance empirique de $28{,}5$. Que suggère ce constat ?",
+      "choices": [
+        {
+          "text": "Une forte surdispersion qui remet en cause le modèle de Poisson $\\mathcal{P}(\\lambda)$",
+          "correct": true,
+          "feedback": "Exact ! Sous Poisson, moyenne et variance doivent être proches ($\\mathbb{E}=\\mathrm{Var}=\\lambda$) ; ici $28{,}5 \\gg 4{,}2$."
+        },
+        {
+          "text": "Une parfaite adéquation avec une loi de Poisson car la variance est supérieure à la moyenne",
+          "correct": false,
+          "feedback": "Au contraire ! Une loi de Poisson impose $\\mathrm{Var}(X) = \\mathbb{E}[X]$ ; un écart massif invalide ce modèle."
+        },
+        {
+          "text": "Qu'il faut utiliser une loi de Bernoulli $\\mathcal{B}(4{,}2)$ pour modéliser les tickets",
+          "correct": false,
+          "feedback": "Une probabilité $p$ de Bernoulli est forcément dans $[0, 1]$, jamais égale à $4{,}2$."
+        },
+        {
+          "text": "Que la taille d'échantillon $n=200$ est trop petite pour calculer une moyenne empirique",
+          "correct": false,
+          "feedback": "Une moyenne se calcule dès $n=1$, et $n=200$ est largement suffisant pour diagnostiquer une surdispersion."
+        }
+      ],
+      "explanation": "**Méthode :** Confrontation directe des moments empiriques avec la signature théorique du modèle.\n\n- Pour $X \\sim \\mathcal{P}(\\lambda)$, on a nécessairement $\\mathbb{E}[X] = \\mathrm{Var}(X) = \\lambda$.\n- Observer $\\hat{m}_n = 4{,}2$ et $s^2 = 28{,}5$ (près de $7$ fois plus grand !) révèle une **surdispersion** (ex. jours de panne massive ou mélange de régimes semaine/week-end).\n\n**Piège à retenir :** Vérifier $\\hat{m}_n \\approx s^2$ est le premier réflexe face à un modèle de Poisson.",
+      "source": "Ch. 1 & TP — Diagnostic du modèle de Poisson"
+    },
+    {
+      "id": "qcm-ch2-01",
+      "chapter": "ch2",
+      "difficulty": 1,
+      "tags": [
+        "biais",
+        "définition"
+      ],
+      "question": "Que signifie exactement le fait qu'un estimateur $\\hat{\\theta}_n$ soit **sans biais** pour $\\theta^*$ ?",
+      "choices": [
+        {
+          "text": "Son espérance est égale à la vraie valeur : $\\mathbb{E}[\\hat{\\theta}_n] = \\theta^*$",
+          "correct": true,
+          "feedback": "Exact ! En moyenne sur une infinité d'échantillons, l'estimateur tombe exactement sur la cible $\\theta^*$."
+        },
+        {
+          "text": "Sur chaque échantillon observé, il renvoie exactement la valeur $\\theta^*$",
+          "correct": false,
+          "feedback": "Faux : un estimateur sans biais fluctue autour de $\\theta^*$ d'un échantillon à l'autre (sa variance est non nulle)."
+        },
+        {
+          "text": "Sa variance est toujours égale à zéro quelle que soit la taille $n$",
+          "correct": false,
+          "feedback": "Ne pas confondre biais nul et variance nulle : un estimateur sans biais peut avoir une variance énorme."
+        },
+        {
+          "text": "Il est automatiquement meilleur que tout estimateur biaisé pour estimer $\\theta^*$",
+          "correct": false,
+          "feedback": "Piège classique ! Le critère global est l'EQM : un estimateur biaisé peut avoir une plus petite EQM."
+        }
+      ],
+      "explanation": "**Méthode :** Revenir à la définition $B(\\hat{\\theta}_n) = \\mathbb{E}[\\hat{\\theta}_n] - \\theta^*$.\n\n- Sans biais $\\iff B(\\hat{\\theta}_n) = 0 \\iff \\mathbb{E}[\\hat{\\theta}_n] = \\theta^*$.\n- Cela porte sur la **moyenne** des tirages (le centre de gravité des flèches), pas sur un tir isolé ni sur la dispersion.\n\n**Piège à retenir :** Sans biais ne signifie ni exact sur un échantillon, ni optimal en EQM.",
+      "source": "Ch. 2 — Biais d'un estimateur"
+    },
+    {
+      "id": "qcm-ch2-02",
+      "chapter": "ch2",
+      "difficulty": 1,
+      "tags": [
+        "eqm",
+        "calcul"
+      ],
+      "type": "numerical",
+      "expected": 8,
+      "tolerance": 0.01,
+      "question": "Un estimateur $\\hat{\\theta}_n$ possède un biais $B(\\hat{\\theta}_n) = -2$ et une variance $\\mathrm{Var}(\\hat{\\theta}_n) = 4$. Combien vaut son **Erreur Quadratique Moyenne** $\\mathrm{EQM}(\\hat{\\theta}_n)$ ?",
+      "explanation": "**Méthode :** Appliquer la décomposition Biais–Variance de l'EQM.\n\n- $\\mathrm{EQM}(\\hat{\\theta}_n) = B(\\hat{\\theta}_n)^2 + \\mathrm{Var}(\\hat{\\theta}_n)$.\n- Ici : $(-2)^2 + 4 = 4 + 4 = 8$.\n\n**Piège à retenir :** Le biais est toujours **élevé au carré** dans l'EQM (donc un biais négatif contribue positivement).",
+      "source": "Ch. 2 — Décomposition de l'EQM"
+    },
+    {
+      "id": "qcm-ch2-03",
+      "chapter": "ch2",
+      "difficulty": 1,
+      "tags": [
+        "variance",
+        "calcul"
+      ],
+      "type": "numerical",
+      "expected": 20,
+      "tolerance": 0.01,
+      "question": "Sur un échantillon de taille $n = 10$, la variance empirique naïve (divisée par $n$) vaut $\\hat{\\sigma}_{10}^2 = 18$. Quelle est la valeur de la **variance empirique corrigée** $s^2$ ?",
+      "explanation": "**Méthode :** Utiliser la formule de conversion entre $\\hat{\\sigma}_n^2$ et $s^2$.\n\n- $s^2 = \\dfrac{n}{n-1}\\,\\hat{\\sigma}_n^2$.\n- Pour $n = 10$ et $\\hat{\\sigma}_{10}^2 = 18$ : $s^2 = \\dfrac{10}{9} \\times 18 = 20$.\n\n**Piège à retenir :** $s^2$ est **toujours plus grande** que $\\hat{\\sigma}_n^2$ (car on divise par $n-1 < n$).",
+      "source": "Ch. 2 — Conversion entre variances"
+    },
+    {
+      "id": "qcm-ch2-04",
+      "chapter": "ch2",
+      "difficulty": 1,
+      "tags": [
+        "vitesse",
+        "moyenne"
+      ],
+      "question": "On estime une moyenne $\\mu$ par $\\hat{m}_n$ à partir de $n = 25$ mesures indépendantes. Combien d'observations faut-il au total pour **diviser par $3$** l'écart-type de $\\hat{m}_n$ ?",
+      "choices": [
+        {
+          "text": "$225$ observations (il faut multiplier $n$ par $3^2 = 9$)",
+          "correct": true,
+          "feedback": "Exact ! $\\mathrm{sd}(\\hat{m}_n) = \\sigma/\\sqrt{n}$, donc pour diviser par $3$, il faut multiplier $n$ par $9$ : $25 \\times 9 = 225$."
+        },
+        {
+          "text": "$75$ observations (il suffit de multiplier $n$ par $3$)",
+          "correct": false,
+          "feedback": "Piège classique ! Multiplier $n$ par $3$ ne divise l'écart-type que par $\\sqrt{3} \\approx 1{,}73$."
+        },
+        {
+          "text": "$100$ observations (il faut multiplier $n$ par $4$)",
+          "correct": false,
+          "feedback": "Multiplier $n$ par $4$ divise l'écart-type par $\\sqrt{4} = 2$, pas par $3$."
+        },
+        {
+          "text": "$50$ observations (il suffit de doubler l'échantillon)",
+          "correct": false,
+          "feedback": "Doubler $n$ ne divise l'écart-type que par $\\sqrt{2} \\approx 1{,}41$."
+        }
+      ],
+      "explanation": "**Méthode :** Utiliser la loi de décroissance de l'erreur-type $\\mathrm{sd}(\\hat{m}_n) = \\dfrac{\\sigma}{\\sqrt{n}}$.\n\n- On veut $\\dfrac{\\sigma}{\\sqrt{n'}} = \\dfrac{1}{3}\\dfrac{\\sigma}{\\sqrt{25}} \\iff \\sqrt{n'} = 3\\sqrt{25} = 15 \\iff n' = 225$.\n\n**Piège à retenir :** La précision progresse en $\\sqrt{n}$ : diviser l'erreur par $k$ exige $k^2$ fois plus de données.",
+      "source": "Ch. 2 — Vitesse de convergence"
+    },
+    {
+      "id": "qcm-ch2-05",
+      "chapter": "ch2",
+      "difficulty": 1,
+      "tags": [
+        "covariance",
+        "unités"
+      ],
+      "question": "On calcule la covariance entre la taille (en mètres) et le poids (en kg) d'un groupe et on obtient $s_{XY} = 0{,}85$. Si l'on convertit toutes les tailles en **centimètres** ($X' = 100 X$), que deviennent la covariance $s_{X'Y}$ et la corrélation de Pearson $r_{X'Y}$ ?",
+      "choices": [
+        {
+          "text": "$s_{X'Y} = 85$ (multipliée par $100$) et $r_{X'Y}$ reste strictement inchangée",
+          "correct": true,
+          "feedback": "Exact ! La covariance dépend linéairement des unités, alors que Pearson est normalisé et sans dimension."
+        },
+        {
+          "text": "$s_{X'Y}$ et $r_{X'Y}$ sont toutes les deux multipliées par $100$",
+          "correct": false,
+          "feedback": "Impossible : une corrélation de Pearson reste toujours dans $[-1, 1]$ et ne change pas avec les unités."
+        },
+        {
+          "text": "$s_{X'Y}$ reste égale à $0{,}85$ et $r_{X'Y}$ est divisée par $100$",
+          "correct": false,
+          "feedback": "Par bilinéarité, $\\mathrm{Cov}(100X, Y) = 100\\,\\mathrm{Cov}(X, Y)$, tandis que $r_{X'Y} = r_{XY}$."
+        },
+        {
+          "text": "$s_{X'Y} = 8\\,500$ (multipliée par $100^2$) et $r_{X'Y}$ reste inchangée",
+          "correct": false,
+          "feedback": "C'est la **variance** de $X$ qui est multipliée par $100^2$ ; la covariance avec $Y$ (inchangé) n'est multipliée que par $100$."
+        }
+      ],
+      "explanation": "**Méthode :** Utiliser la bilinéarité de la covariance et la normalisation de Pearson.\n\n- $s_{100X, Y} = 100\\,s_{XY} = 85$.\n- $\\hat{s}_{100X} = 100\\,\\hat{s}_X$, donc dans $r_{X'Y} = \\dfrac{100\\,s_{XY}}{100\\,\\hat{s}_X\\,\\hat{s}_Y} = r_{XY}$, le facteur $100$ se simplifie exactement.\n\n**Piège à retenir :** La covariance donne le **signe** du lien, mais seul Pearson mesure sa **force** indépendamment des unités.",
+      "source": "Ch. 2 — Covariance et Pearson"
+    },
+    {
+      "id": "qcm-ch2-06",
+      "chapter": "ch2",
+      "difficulty": 2,
+      "tags": [
+        "eqm",
+        "compromis"
+      ],
+      "media": {
+        "svg": "<svg viewBox=\"0 0 440 165\" xmlns=\"http://www.w3.org/2000/svg\" style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;max-width:440px;width:100%;font-family:sans-serif;\"><text x=\"110\" y=\"20\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e3a8a\">Estimateur A</text><circle cx=\"110\" cy=\"88\" r=\"46\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"110\" cy=\"88\" r=\"28\" fill=\"#eff6ff\" stroke=\"#93c5fd\" stroke-width=\"1.2\"/><circle cx=\"110\" cy=\"88\" r=\"8\" fill=\"#dc2626\"/><circle cx=\"78\" cy=\"65\" r=\"3.5\" fill=\"#1e3a8a\"/><circle cx=\"145\" cy=\"70\" r=\"3.5\" fill=\"#1e3a8a\"/><circle cx=\"85\" cy=\"118\" r=\"3.5\" fill=\"#1e3a8a\"/><circle cx=\"138\" cy=\"112\" r=\"3.5\" fill=\"#1e3a8a\"/><circle cx=\"108\" cy=\"52\" r=\"3.5\" fill=\"#1e3a8a\"/><circle cx=\"115\" cy=\"124\" r=\"3.5\" fill=\"#1e3a8a\"/><text x=\"110\" y=\"152\" text-anchor=\"middle\" font-size=\"10\" fill=\"#475569\">Centré sur θ*, très dispersé</text><text x=\"330\" y=\"20\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f766e\">Estimateur B</text><circle cx=\"330\" cy=\"88\" r=\"46\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"330\" cy=\"88\" r=\"28\" fill=\"#f0fdfa\" stroke=\"#5eead4\" stroke-width=\"1.2\"/><circle cx=\"330\" cy=\"88\" r=\"8\" fill=\"#dc2626\"/><circle cx=\"344\" cy=\"78\" r=\"3.5\" fill=\"#0f766e\"/><circle cx=\"348\" cy=\"83\" r=\"3.5\" fill=\"#0f766e\"/><circle cx=\"341\" cy=\"84\" r=\"3.5\" fill=\"#0f766e\"/><circle cx=\"346\" cy=\"75\" r=\"3.5\" fill=\"#0f766e\"/><circle cx=\"350\" cy=\"79\" r=\"3.5\" fill=\"#0f766e\"/><circle cx=\"343\" cy=\"80\" r=\"3.5\" fill=\"#0f766e\"/><text x=\"330\" y=\"152\" text-anchor=\"middle\" font-size=\"10\" fill=\"#475569\">Légèrement décalé, très groupé</text></svg>",
+        "alt": "Comparaison de deux cibles : Estimateur A sans biais très dispersé vs Estimateur B légèrement biaisé très groupé"
+      },
+      "question": "On compare deux estimateurs de $\\theta^*$ (illustrés ci-dessus) : **A** est sans biais avec $\\mathrm{Var}(A) = 10$, et **B** a un biais de $+2$ avec $\\mathrm{Var}(B) = 4$. Quel estimateur choisir selon le critère du cours ?",
+      "choices": [
+        {
+          "text": "L'estimateur B, car $\\mathrm{EQM}(B) = 8 < 10 = \\mathrm{EQM}(A)$ malgré son biais",
+          "correct": true,
+          "feedback": "Exact ! Le critère de référence est de minimiser l'EQM, même au prix d'un léger biais."
+        },
+        {
+          "text": "L'estimateur A, car un estimateur sans biais est toujours prioritaire face à un estimateur biaisé",
+          "correct": false,
+          "feedback": "Piège majeur du cours ! L'absence de biais seule ne garantit pas des estimations proches de $\\theta^*$."
+        },
+        {
+          "text": "L'estimateur A, car $\\mathrm{EQM}(B) = 2 + 4 = 6$ n'est pas comparable à $\\mathrm{Var}(A)$",
+          "correct": false,
+          "feedback": "Deux erreurs : le biais s'élève au carré ($2^2 + 4 = 8$), et les EQM sont directement comparables."
+        },
+        {
+          "text": "Ils sont équivalents car le biais de B compense exactement l'excès de variance de A",
+          "correct": false,
+          "feedback": "Non : $\\mathrm{EQM}(A) = 0^2 + 10 = 10$ alors que $\\mathrm{EQM}(B) = 2^2 + 4 = 8$."
+        }
+      ],
+      "explanation": "**Méthode :** Calculer $\\mathrm{EQM} = B^2 + \\mathrm{Var}$ pour chaque estimateur et retenir le plus petit.\n\n- $\\mathrm{EQM}(A) = 0^2 + 10 = 10$.\n- $\\mathrm{EQM}(B) = 2^2 + 4 = 8$.\n- Comme $8 < 10$, **B est meilleur que A** en moyenne quadratique (compromis Biais–Variance).\n\n**Piège à retenir :** Un bon estimateur minimise l'EQM, même s'il est biaisé.",
+      "source": "Ch. 2 — Compromis Biais-Variance"
+    },
+    {
+      "id": "qcm-ch2-07",
+      "chapter": "ch2",
+      "difficulty": 2,
+      "tags": [
+        "variance",
+        "calcul"
+      ],
+      "question": "Pour le petit échantillon observé $\\{2, 4, 6, 8\\}$ ($n = 4$), que valent respectivement la variance naïve $\\hat{\\sigma}_4^2$ et la variance corrigée $s^2$ ?",
+      "choices": [
+        {
+          "text": "$\\hat{\\sigma}_4^2 = 5$ et $s^2 = \\frac{20}{3} \\approx 6{,}67$",
+          "correct": true,
+          "feedback": "Exact ! Moyenne = 5, somme des écarts carrés = 9 + 1 + 1 + 9 = 20, d'où 20/4 = 5 et 20/3 ≈ 6,67."
+        },
+        {
+          "text": "$\\hat{\\sigma}_4^2 = \\frac{20}{3} \\approx 6{,}67$ et $s^2 = 5$",
+          "correct": false,
+          "feedback": "C'est inversé : la variance corrigée $s^2$ divise par $n-1 = 3$, donc elle est toujours supérieure à $\\hat{\\sigma}_n^2$."
+        },
+        {
+          "text": "$\\hat{\\sigma}_4^2 = 4$ et $s^2 = \\frac{16}{3} \\approx 5{,}33$",
+          "correct": false,
+          "feedback": "Vérifie la somme des écarts au carré par rapport à $\\hat{m}_4 = 5$ : $(-3)^2+(-1)^2+1^2+3^2 = 20$, pas $16$."
+        },
+        {
+          "text": "$\\hat{\\sigma}_4^2 = \\sqrt{5} \\approx 2{,}24$ et $s^2 = \\sqrt{20/3} \\approx 2{,}58$",
+          "correct": false,
+          "feedback": "Attention : ce sont les **écarts-types**, pas les variances (on ne prend pas la racine carrée pour une variance)."
+        }
+      ],
+      "explanation": "**Méthode :** Calculer $\\hat{m}_n$, puis la somme des carrés des écarts $S = \\sum (x_i - \\hat{m}_n)^2$, puis diviser par $n$ et par $n-1$.\n\n- $\\hat{m}_4 = \\dfrac{2+4+6+8}{4} = 5$.\n- $S = (2-5)^2 + (4-5)^2 + (6-5)^2 + (8-5)^2 = 9 + 1 + 1 + 9 = 20$.\n- $\\hat{\\sigma}_4^2 = \\dfrac{20}{4} = 5$ et $s^2 = \\dfrac{20}{3} \\approx 6{,}67$.\n\n**Piège à retenir :** Toujours vérifier $s^2 > \\hat{\\sigma}_n^2$ et ne pas confondre variance et écart-type.",
+      "source": "Ch. 2 — Calcul des variances"
+    },
+    {
+      "id": "qcm-ch2-08",
+      "chapter": "ch2",
+      "difficulty": 2,
+      "tags": [
+        "écart-type",
+        "jensen",
+        "piège"
+      ],
+      "question": "Sachant que $s^2$ est un estimateur sans biais de $\\sigma^2$, que peut-on affirmer à propos de l'écart-type empirique $\\hat{s} = \\sqrt{s^2}$ ?",
+      "choices": [
+        {
+          "text": "Il est biaisé vers le bas ($\\mathbb{E}[\\hat{s}] < \\sigma$) mais reste convergent vers $\\sigma$",
+          "correct": true,
+          "feedback": "Exact ! La racine carrée est strictement concave (inégalité de Jensen), ce qui crée un biais négatif qui tend vers $0$."
+        },
+        {
+          "text": "Il est strictement sans biais car la racine carrée conserve l'absence de biais",
+          "correct": false,
+          "feedback": "Piège classique ! Seules les transformations **affines** ($aT + b$) conservent l'absence de biais en général."
+        },
+        {
+          "text": "Il est biaisé vers le haut ($\\mathbb{E}[\\hat{s}] > \\sigma$) à cause de la division par $n-1$",
+          "correct": false,
+          "feedback": "C'est l'inverse : la concavité de $\\sqrt{\\cdot}$ entraîne $\\mathbb{E}[\\sqrt{s^2}] < \\sqrt{\\mathbb{E}[s^2]} = \\sigma$."
+        },
+        {
+          "text": "Il n'est pas convergent car un estimateur biaisé ne peut pas converger",
+          "correct": false,
+          "feedback": "Faux : biaisé n'empêche pas la convergence ! $\\hat{s} \\xrightarrow{\\mathbb{P}} \\sigma$ quand $n \\to \\infty$."
+        }
+      ],
+      "explanation": "**Méthode :** Appliquer l'inégalité de Jensen à la fonction strictement concave $g(x) = \\sqrt{x}$.\n\n- Comme $s^2$ n'est pas constante et $\\mathbb{E}[s^2] = \\sigma^2$, Jensen donne :\n$$\\mathbb{E}[\\hat{s}] = \\mathbb{E}[\\sqrt{s^2}] < \\sqrt{\\mathbb{E}[s^2]} = \\sigma$$\n- Le biais disparaît quand $n \\to \\infty$, donc $\\hat{s}$ reste **convergent**.\n\n**Piège à retenir :** Transformer un estimateur sans biais par une fonction non linéaire ($\\sqrt{\\cdot}$, $1/x$, $x^2$) crée un biais.",
+      "source": "Ch. 2 — Écart-type et inégalité de Jensen"
+    },
+    {
+      "id": "qcm-ch2-09",
+      "chapter": "ch2",
+      "difficulty": 2,
+      "tags": [
+        "corrélation",
+        "spearman",
+        "piège"
+      ],
+      "question": "On observe des couples $(X_i, Y_i)$ vérifiant exactement $Y_i = e^{X_i}$ (fonction strictement croissante mais fortement courbée). Que valent les corrélations de **Spearman** $\\rho_S$ et de **Pearson** $r_{XY}$ ?",
+      "choices": [
+        {
+          "text": "Spearman vaut $\\rho_S = 1$, tandis que Pearson vérifie $0 < r_{XY} < 1$",
+          "correct": true,
+          "feedback": "Exact ! La transformation préserve parfaitement l'ordre des rangs ($\\rho_S = 1$), mais n'est pas linéaire ($r_{XY} < 1$)."
+        },
+        {
+          "text": "Pearson et Spearman valent tous les deux exactement $1$ car la relation est déterministe",
+          "correct": false,
+          "feedback": "Piège ! Pearson vaut $1$ uniquement si la relation est **affine croissante** ($Y = aX + b, a > 0$), pas exponentielle."
+        },
+        {
+          "text": "Pearson vaut $r_{XY} = 0$ car la fonction exponentielle n'est pas linéaire",
+          "correct": false,
+          "feedback": "Faux : la courbe monte globalement, donc une droite ajustée a une pente positive ($r_{XY} > 0$, mais $< 1$)."
+        },
+        {
+          "text": "Spearman vaut $\\rho_S = 0$ car elle ne fonctionne que sur des variables catégorielles",
+          "correct": false,
+          "feedback": "Faux : Spearman fonctionne sur toute variable ordonnable en remplaçant les valeurs par leurs rangs."
+        }
+      ],
+      "explanation": "**Méthode :** Distinguer lien **linéaire** (Pearson) et lien **monotone** (Spearman).\n\n- Comme $x \\mapsto e^x$ est strictement croissante, le rang de $Y_i$ est exactement égal au rang de $X_i$ $\\implies$ $\\rho_S = 1$.\n- Comme les points ne sont pas alignés sur une droite, Pearson reste strictement inférieur à $1$ ($0 < r_{XY} < 1$).\n\n**Piège à retenir :** Spearman $= \\pm 1 \\iff$ relation strictement monotone ; Pearson $= \\pm 1 \\iff$ relation strictement affine.",
+      "source": "Ch. 2 — Pearson vs Spearman"
+    },
+    {
+      "id": "qcm-ch2-10",
+      "chapter": "ch2",
+      "difficulty": 2,
+      "tags": [
+        "biais de sélection",
+        "piège"
+      ],
+      "question": "Pour estimer le temps moyen de jeu vidéo des étudiants d'une école, un sondage est distribué **uniquement dans les locaux du club e-sport** à $n = 1\\,500$ volontaires. Si l'on utilise la moyenne empirique $\\hat{m}_n$, quel problème survient ?",
+      "choices": [
+        {
+          "text": "Un biais de sélection : même avec $n = 1\\,500$ et un estimateur sans biais, la moyenne surestime la cible",
+          "correct": true,
+          "feedback": "Exact ! Augmenter $n$ fait converger vers la moyenne du club e-sport, pas vers celle de toute l'école."
+        },
+        {
+          "text": "Aucun problème : comme $\\hat{m}_n$ est sans biais et $n = 1\\,500$ est grand, l'estimation converge vers la vraie moyenne",
+          "correct": false,
+          "feedback": "Erreur classique ! La convergence suppose que l'échantillon est tiré dans la **population cible**, pas dans un sous-groupe filtré."
+        },
+        {
+          "text": "Il suffit de remplacer $\\hat{m}_n$ par la médiane empirique pour éliminer entièrement le biais",
+          "correct": false,
+          "feedback": "La médiane résiste aux outliers, mais ne répare absolument pas un biais de sélection d'échantillonnage."
+        },
+        {
+          "text": "Il suffit de diviser la variance par $n-1$ au lieu de $n$ pour corriger l'échantillonnage",
+          "correct": false,
+          "feedback": "La correction $n-1$ corrige le biais mathématique de la variance, rien à voir avec un biais de sélection."
+        }
+      ],
+      "explanation": "**Méthode :** Vérifier si l'échantillon est bien issu de la loi de la population cible.\n\n- Ici l'échantillon est filtré (membres du club e-sport) : c'est un **biais de sélection**.\n- Aucun estimateur et aucune augmentation de $n$ ne peuvent corriger une collecte biaisée : on estime avec grande précision... la mauvaise cible !\n\n**Piège à retenir :** Toujours distinguer biais mathématique d'estimateur et biais de sélection de données.",
+      "source": "Ch. 2 — Biais de sélection"
+    },
+    {
+      "id": "qcm-ch2-11",
+      "chapter": "ch2",
+      "difficulty": 2,
+      "tags": [
+        "biais",
+        "convergence"
+      ],
+      "question": "On considère l'estimateur trivial $T_n = X_1$ (on ne garde que la toute première observation de l'échantillon i.i.d.) pour estimer la moyenne $\\mu$ (avec $\\sigma^2 > 0$). Quelles propriétés $T_n$ vérifie-t-il ?",
+      "choices": [
+        {
+          "text": "Il est sans biais ($\\mathbb{E}[T_n] = \\mu$), mais il n'est pas convergent",
+          "correct": true,
+          "feedback": "Exact ! $\\mathbb{E}[X_1] = \\mu$ pour tout $n$, mais $\\mathrm{Var}(X_1) = \\sigma^2$ ne diminue jamais quand $n$ augmente."
+        },
+        {
+          "text": "Il est à la fois sans biais et convergent puisque $X_1$ suit la même loi que $X$",
+          "correct": false,
+          "feedback": "Faux : $\\mathbb{P}(|X_1 - \\mu| > \\varepsilon)$ ne dépend pas de $n$ et ne tend jamais vers $0$."
+        },
+        {
+          "text": "Il est biaisé et non convergent car il ignore les $n-1$ autres observations",
+          "correct": false,
+          "feedback": "Ignorer des données détruit la convergence (variance élevée), mais ne crée pas de biais : $\\mathbb{E}[X_1] = \\mu$."
+        },
+        {
+          "text": "Il est biaisé mais convergent lorsque $n$ tend vers l'infini",
+          "correct": false,
+          "feedback": "C'est l'inverse : $T_n = X_1$ est sans biais mais ne converge pas."
+        }
+      ],
+      "explanation": "**Méthode :** Tester séparément biais ($\\mathbb{E}[T_n] - \\mu$) et convergence ($\\mathrm{Var}(T_n) \\to 0$).\n\n- **Biais** : $\\mathbb{E}[X_1] - \\mu = 0$ (sans biais).\n- **Convergence** : $T_n = X_1$ ne dépend pas de $n$, donc $\\mathbb{P}(|X_1 - \\mu| > \\varepsilon)$ reste constante $> 0$ (non convergent).\n\n**Piège à retenir :** Sans biais $\\not\\Rightarrow$ convergent, et inversement biaisé $\\not\\Rightarrow$ non convergent.",
+      "source": "Ch. 2 — Indépendance entre biais et convergence"
+    },
+    {
+      "id": "qcm-ch2-12",
+      "chapter": "ch2",
+      "difficulty": 2,
+      "tags": [
+        "corrélation",
+        "piège"
+      ],
+      "question": "Soit $X$ prenant les valeurs $\\{-2, -1, 0, 1, 2\\}$ et $Y = X^2$. Que vaut le coefficient de corrélation de Pearson $r_{XY}$, et quelle conclusion en tirer ?",
+      "choices": [
+        {
+          "text": "$r_{XY} = 0$, alors que $Y$ dépend totalement (de façon non linéaire) de $X$",
+          "correct": true,
+          "feedback": "Exact ! La symétrie de la parabole annule la covariance, ce qui prouve que $r_{XY} = 0$ n'implique pas l'indépendance."
+        },
+        {
+          "text": "$r_{XY} = 1$, car $Y$ est une fonction déterministe exacte de $X$",
+          "correct": false,
+          "feedback": "Faux : Pearson ne vaut $\\pm 1$ que pour une relation **linéaire**, pas quadratique."
+        },
+        {
+          "text": "$r_{XY} = 0$, ce qui démontre que $X$ et $Y$ sont statistiquement indépendantes",
+          "correct": false,
+          "feedback": "Piège absolu ! $r_{XY} = 0$ signifie absence de corrélation **linéaire**, jamais indépendance."
+        },
+        {
+          "text": "$r_{XY} = 0{,}5$, car la branche croissante compense à moitié la branche décroissante",
+          "correct": false,
+          "feedback": "Non, les deux branches symétriques se compensent **exactement** : $\\sum (x_i - 0)(y_i - 2) = -4 - 1 + 0 + 1 + 4 = 0$."
+        }
+      ],
+      "explanation": "**Méthode :** Calculer explicitement la covariance empirique.\n\n- $\\hat{m}_X = 0$, $\\hat{m}_Y = \\frac{4+1+0+1+4}{5} = 2$.\n- $\\sum_{i=1}^5 (x_i - 0)(y_i - 2) = (-2)(2) + (-1)(-1) + 0(-2) + 1(-1) + 2(2) = -4 + 1 + 0 - 1 + 4 = 0$.\n- Donc $s_{XY} = 0$ et $r_{XY} = 0$, malgré $Y = X^2$ !\n\n**Piège à retenir :** Indépendance $\\implies r_{XY} = 0$, mais la réciproque est **fausse**.",
+      "source": "Ch. 2 — Corrélation nulle vs Indépendance"
+    },
+    {
+      "id": "qcm-ch2-13",
+      "chapter": "ch2",
+      "difficulty": 3,
+      "tags": [
+        "variance",
+        "eqm",
+        "piège"
+      ],
+      "question": "Dans un modèle gaussien $\\mathcal{N}(\\mu, \\sigma^2)$, quelles affirmations sont **vraies** concernant $\\hat{\\sigma}_n^2$ (division par $n$) et $s^2$ (division par $n-1$) ?",
+      "choices": [
+        {
+          "text": "$s^2$ est sans biais et convergente vers $\\sigma^2$",
+          "correct": true,
+          "feedback": "Oui ! C'est tout l'objet de la correction de Bessel ($n-1$)."
+        },
+        {
+          "text": "$\\hat{\\sigma}_n^2$ est biaisée (de $-\\sigma^2/n$) mais convergente et possède une EQM strictement inférieure à celle de $s^2$",
+          "correct": true,
+          "feedback": "Oui ! $\\mathrm{EQM}(\\hat{\\sigma}_n^2) = \\frac{2n-1}{n^2}\\sigma^4 < \\frac{2}{n-1}\\sigma^4 = \\mathrm{EQM}(s^2)$."
+        },
+        {
+          "text": "En divisant par $n+1$, on obtient un estimateur encore plus précis en EQM que $\\hat{\\sigma}_n^2$ dans le cas gaussien",
+          "correct": true,
+          "feedback": "Exact ! Pour un modèle normal, le diviseur qui minimise l'EQM parmi les estimateurs de la forme $c\\sum(X_i-\\hat{m}_n)^2$ est même $n+1$ !"
+        },
+        {
+          "text": "$s^2$ est toujours préférable à $\\hat{\\sigma}_n^2$ selon le critère de l'EQM car son biais est nul",
+          "correct": false,
+          "feedback": "Faux : la variance de $s^2$ est plus grande d'un facteur $\\big(\\frac{n}{n-1}\\big)^2$, ce qui dégrade son EQM par rapport à $\\hat{\\sigma}_n^2$."
+        }
+      ],
+      "explanation": "**Méthode :** Comparer les deux estimateurs sur biais, convergence et EQM.\n\n- $\\mathbb{E}[s^2] = \\sigma^2$ (sans biais), $\\mathbb{E}[\\hat{\\sigma}_n^2] = \\frac{n-1}{n}\\sigma^2$ (biais $-\\sigma^2/n \\to 0$).\n- En modèle normal, $\\mathrm{EQM}(\\hat{\\sigma}_n^2) = \\frac{2n-1}{n^2}\\sigma^4 < \\frac{2}{n-1}\\sigma^4 = \\mathrm{EQM}(s^2)$.\n- Mieux encore, minimiser en $c$ l'EQM de $c\\sum(X_i-\\hat{m}_n)^2$ donne $c = \\frac{1}{n+1}$ (d'EQM $\\frac{2}{n+1}\\sigma^4$).\n\n**Piège à retenir :** On utilise $s^2$ dans les tests de Student pour sa loi exacte, mais $\\hat{\\sigma}_n^2$ gagne en EQM.",
+      "source": "Ch. 2 — Match EQM des variances"
+    },
+    {
+      "id": "qcm-ch2-14",
+      "chapter": "ch2",
+      "difficulty": 3,
+      "tags": [
+        "sondage",
+        "calcul"
+      ],
+      "type": "numerical",
+      "expected": 0.6,
+      "tolerance": 0.005,
+      "question": "Dans un sondage à réponse randomisée sur $Z = 2$ candidats, chaque sondé lance un dé à $Z + k = 4$ faces ($k = 2$ faces honnêtes, donc $p = 0{,}5$). On observe une proportion $\\hat{\\lambda}_1 = 0{,}55$ de réponses pour le candidat 1. Quelle est l'estimation sans biais $\\hat{\\pi}_1$ de sa vraie intention de vote ?",
+      "explanation": "**Méthode :** Inverser la formule $\\lambda_1 = p\\pi_1 + \\dfrac{1-p}{Z}$.\n\n- Ici $Z = 2$ et $p = \\dfrac{k}{k+Z} = \\dfrac{2}{4} = 0{,}5$, donc $\\dfrac{1-p}{Z} = \\dfrac{0{,}5}{2} = 0{,}25$.\n- $\\hat{\\pi}_1 = \\dfrac{\\hat{\\lambda}_1 - (1-p)/Z}{p} = \\dfrac{0{,}55 - 0{,}25}{0{,}5} = \\dfrac{0{,}30}{0{,}5} = 0{,}60$ ($60\\,\\%$).\n\n**Vérification :** Si $60\\,\\%$ soutiennent vraiment le candidat 1, alors $0{,}5 \\times 0{,}60 + 0{,}5 \\times 0{,}50 = 0{,}30 + 0{,}25 = 0{,}55$. Exact !",
+      "source": "Ch. 2 — Sondage randomisé"
+    },
+    {
+      "id": "qcm-ch2-15",
+      "chapter": "ch2",
+      "difficulty": 3,
+      "tags": [
+        "convergence",
+        "piège"
+      ],
+      "type": "truefalse",
+      "answer": false,
+      "true_feedback": "Attention ! La convergence est asymptotique (en probabilité) : ajouter une observation ponctuelle (notamment atypique) peut parfaitement éloigner temporairement l'estimation de la vraie valeur.",
+      "false_feedback": "Exact ! La convergence garantit que la probabilité d'une grande erreur tend vers $0$ quand $n \\to \\infty$, jamais une amélioration monotone à chaque nouvelle donnée.",
+      "question": "**Vrai ou Faux ?** Si un estimateur $\\hat{\\theta}_n$ est convergent vers $\\theta^*$, alors pour tout échantillon, ajouter une $(n+1)$-ième observation garantit $|\\hat{\\theta}_{n+1} - \\theta^*| \\le |\\hat{\\theta}_n - \\theta^*|$.",
+      "explanation": "**Méthode :** Relire la définition de la convergence en probabilité.\n\n- $\\lim_{n\\to\\infty}\\mathbb{P}(|\\hat{\\theta}_n - \\theta^*| > \\varepsilon) = 0$ est une propriété limite, **pas** une décroissance déterministe à chaque étape.\n- Exemple simple : pour $\\mu = 10$, si $x_1 = 10$ ($\\hat{m}_1 = 10$, erreur $0$) et $x_2 = 14$, alors $\\hat{m}_2 = 12$ (erreur $2 > 0$) !",
+      "source": "Ch. 2 — Piège sur la convergence"
+    },
+    {
+      "id": "qcm-ch2-16",
+      "chapter": "ch2",
+      "difficulty": 3,
+      "tags": [
+        "médiane",
+        "eqm",
+        "robustesse"
+      ],
+      "question": "Pour estimer le centre d'une population **normale** $\\mathcal{N}(\\mu, \\sigma^2)$ contaminée par $5\\,\\%$ d'erreurs de saisie géantes (outliers), pourquoi préfère-t-on souvent la **médiane** $\\widehat{\\mathrm{med}}$ à la moyenne $\\hat{m}_n$ ?",
+      "choices": [
+        {
+          "text": "Parce que les outliers font exploser la variance (et l'EQM) de $\\hat{m}_n$, alors que $\\widehat{\\mathrm{med}}$ reste stable",
+          "correct": true,
+          "feedback": "Exact ! Une seule erreur géante déplace arbitrairement $\\hat{m}_n$, alors que la médiane ne dépend que des rangs centraux."
+        },
+        {
+          "text": "Parce que sur des données normales pures sans aucun outlier, la médiane a une variance plus petite que la moyenne",
+          "correct": false,
+          "feedback": "Faux : sur une loi normale pure, $\\hat{m}_n$ est plus efficace que $\\widehat{\\mathrm{med}}$ (variance de $\\widehat{\\mathrm{med}}$ environ $\\frac{\\pi}{2} \\approx 1{,}57$ fois plus grande)."
+        },
+        {
+          "text": "Parce que la moyenne empirique devient non convergente dès que la distribution est symétrique",
+          "correct": false,
+          "feedback": "Au contraire, sur une normale pure $\\hat{m}_n$ est optimale ; le problème vient ici de la contamination par des outliers."
+        },
+        {
+          "text": "Parce que la médiane est toujours sans biais pour la moyenne $\\mu$, même pour des lois asymétriques",
+          "correct": false,
+          "feedback": "Faux : pour une loi asymétrique (ex. exponentielle), la médiane ne converge pas vers la moyenne mais vers la médiane théorique."
+        }
+      ],
+      "explanation": "**Méthode :** Comparer robustesse et efficacité entre $\\hat{m}_n$ et $\\widehat{\\mathrm{med}}$.\n\n- Sur une normale **propre**, $\\hat{m}_n$ minimise la variance.\n- En présence d'**outliers**, $\\hat{m}_n$ est tirée arbitrairement loin (son EQM explose), alors que la médiane (qui n'utilise que l'ordre central) conserve une faible EQM.\n\n**Piège à retenir :** Moyenne = optimale sous loi normale propre ; Médiane = robuste aux valeurs extrêmes et aux queues épaisses.",
+      "source": "Ch. 2 — Moyenne vs Médiane"
+    },
+    {
+      "id": "qcm-ch3-01",
+      "chapter": "ch3",
+      "difficulty": 1,
+      "tags": [
+        "emv",
+        "définition"
+      ],
+      "question": "Quel est le principe fondamental de la méthode du **Maximum de Vraisemblance (EMV)** ?",
+      "choices": [
+        {
+          "text": "Choisir la valeur de $\\theta$ qui rend l'échantillon observé le plus probable (ou dense) possible",
+          "correct": true,
+          "feedback": "Exact ! On fixe les données $x_1,\\dots,x_n$ et on maximise $\\mathcal{L}_n(\\theta)$ par rapport à $\\theta$."
+        },
+        {
+          "text": "Choisir la valeur de $\\theta$ qui annule systématiquement le biais de l'estimateur pour tout $n$",
+          "correct": false,
+          "feedback": "Faux : un EMV peut très bien être biaisé pour $n$ fini (ex. $\\hat{\\sigma}_n^2$, $1/\\hat{m}_n$, $\\max X_i$)."
+        },
+        {
+          "text": "Égaler les moments théoriques $\\mathbb{E}[X^k]$ aux moments empiriques $\\frac{1}{n}\\sum X_i^k$",
+          "correct": false,
+          "feedback": "Ça, c'est la méthode des **moments (MM)**, pas le maximum de vraisemblance."
+        },
+        {
+          "text": "Intégrer la vraisemblance sur tout l'espace $\\Theta$ pour obtenir la loi de probabilité de $\\theta$",
+          "correct": false,
+          "feedback": "Non : $\\mathcal{L}_n(\\theta)$ n'est pas une densité en $\\theta$ et l'EMV cherche un **maximum**, pas une intégrale."
+        }
+      ],
+      "explanation": "**Méthode :** Revenir à la définition $\\hat{\\theta}_n^{MV} = \\arg\\max_{\\theta\\in\\Theta} \\mathcal{L}_n(\\theta)$.\n\n- On fixe les données observées $(x_1,\\dots,x_n)$ et on fait varier $\\theta$ pour maximiser la compatibilité du modèle avec l'échantillon.\n\n**Piège à retenir :** L'EMV n'est pas garanti sans biais à distance finie, mais il possède d'excellentes propriétés asymptotiques.",
+      "source": "Ch. 3 — Principe de l'EMV"
+    },
+    {
+      "id": "qcm-ch3-02",
+      "chapter": "ch3",
+      "difficulty": 1,
+      "tags": [
+        "emv",
+        "log"
+      ],
+      "question": "Pourquoi maximiser la log-vraisemblance $\\ell_n(\\theta) = \\ln \\mathcal{L}_n(\\theta)$ fournit-il le **même estimateur** que maximiser $\\mathcal{L}_n(\\theta)$ ?",
+      "choices": [
+        {
+          "text": "Parce que la fonction logarithme népérien est strictement croissante sur $]0, +\\infty[$",
+          "correct": true,
+          "feedback": "Exact ! Une fonction strictement croissante conserve l'ordre des valeurs et donc la position du maximum ($\\arg\\max$)."
+        },
+        {
+          "text": "Parce que le logarithme rend la fonction de vraisemblance toujours linéaire en $\\theta$",
+          "correct": false,
+          "feedback": "Faux : $\\ell_n(\\theta)$ est rarement linéaire (elle a souvent une forme concave avec un pic unique)."
+        },
+        {
+          "text": "Parce que $\\ln \\mathcal{L}_n(\\theta)$ prend toujours la même valeur numérique maximale que $\\mathcal{L}_n(\\theta)$",
+          "correct": false,
+          "feedback": "Faux : le maximum ($\\max$) change (il devient souvent négatif), seul le point où il est atteint ($\\arg\\max$) reste identique."
+        },
+        {
+          "text": "Parce que passer au logarithme transforme tout estimateur biaisé en estimateur sans biais",
+          "correct": false,
+          "feedback": "Non, puisque l'estimateur trouvé est exactement le même, ses propriétés de biais ne changent pas."
+        }
+      ],
+      "explanation": "**Méthode :** Distinguer la valeur maximale ($\\max$) de l'argument qui la réalise ($\\arg\\max$).\n\n- Comme $\\ln$ est strictement croissante : $\\mathcal{L}_n(\\theta_1) \\le \\mathcal{L}_n(\\theta_2) \\iff \\ell_n(\\theta_1) \\le \\ell_n(\\theta_2)$.\n- De plus, $\\ln\\prod f(x_i;\\theta) = \\sum \\ln f(x_i;\\theta)$, ce qui simplifie la dérivation et évite l'*underflow*.\n\n**Piège à retenir :** $\\ell_n(\\hat{\\theta})$ est souvent négative, et la plus grande (la moins négative) est la meilleure.",
+      "source": "Ch. 3 — Log-vraisemblance"
+    },
+    {
+      "id": "qcm-ch3-03",
+      "chapter": "ch3",
+      "difficulty": 1,
+      "tags": [
+        "emv",
+        "exponentielle",
+        "calcul"
+      ],
+      "type": "numerical",
+      "expected": 0.25,
+      "tolerance": 0.005,
+      "question": "On observe $5$ durées inter-arrivées (en minutes) modélisées par une loi exponentielle $\\mathcal{E}(\\lambda)$ : $\\{2, 3, 4, 5, 6\\}$. Quelle est l'estimation du taux $\\lambda$ par **EMV** (et par MM) ?",
+      "explanation": "**Méthode :** Calculer $\\hat{m}_n$, puis appliquer $\\hat{\\lambda}^{MV} = \\dfrac{1}{\\hat{m}_n}$.\n\n- $\\hat{m}_5 = \\dfrac{2+3+4+5+6}{5} = \\dfrac{20}{5} = 4\\text{ min}$.\n- $\\hat{\\lambda}^{MV} = \\dfrac{1}{4} = 0{,}25\\;\\text{min}^{-1}$.\n\n**Piège à retenir :** Ne pas répondre $4$ ! $4$ est la durée moyenne $1/\\lambda$, alors que le paramètre $\\lambda$ est son inverse ($0{,}25$).",
+      "source": "Ch. 3 — EMV Exponentielle"
+    },
+    {
+      "id": "qcm-ch3-04",
+      "chapter": "ch3",
+      "difficulty": 1,
+      "tags": [
+        "emv",
+        "normale"
+      ],
+      "question": "Pour un échantillon i.i.d. gaussien $\\mathcal{N}(\\mu, \\sigma^2)$, quel couple d'estimateurs obtient-on par la méthode du **Maximum de Vraisemblance** ?",
+      "choices": [
+        {
+          "text": "$\\hat{\\mu}^{MV} = \\hat{m}_n$ et $\\widehat{\\sigma^2}^{MV} = \\hat{\\sigma}_n^2 = \\frac{1}{n}\\sum_{i=1}^n (X_i - \\hat{m}_n)^2$",
+          "correct": true,
+          "feedback": "Exact ! L'EMV (comme la MM) retrouve la variance naïve divisée par $n$, pas la variance corrigée $s^2$."
+        },
+        {
+          "text": "$\\hat{\\mu}^{MV} = \\hat{m}_n$ et $\\widehat{\\sigma^2}^{MV} = s^2 = \\frac{1}{n-1}\\sum_{i=1}^n (X_i - \\hat{m}_n)^2$",
+          "correct": false,
+          "feedback": "Piège très fréquent ! Annuler $\\frac{\\partial \\ell_n}{\\partial \\sigma^2} = 0$ fait apparaître exactement $n$, jamais $n-1$."
+        },
+        {
+          "text": "$\\hat{\\mu}^{MV} = \\widehat{\\mathrm{med}}$ et $\\widehat{\\sigma^2}^{MV} = \\frac{1}{n}\\sum_{i=1}^n |X_i - \\widehat{\\mathrm{med}}|$",
+          "correct": false,
+          "feedback": "Ce sont les EMV de la loi de **Laplace** $\\mathcal{L}(\\mu, b)$, pas de la loi Normale."
+        },
+        {
+          "text": "$\\hat{\\mu}^{MV} = \\max_i X_i$ et $\\widehat{\\sigma^2}^{MV} = \\hat{m}_n$",
+          "correct": false,
+          "feedback": "Faux : $\\max_i X_i$ est l'EMV de la loi Uniforme $\\mathcal{U}([0,\\theta])$."
+        }
+      ],
+      "explanation": "**Méthode :** Écrire $\\ell_n(\\mu, \\sigma^2) = -\\frac{n}{2}\\ln(2\\pi) - \\frac{n}{2}\\ln(\\sigma^2) - \\frac{1}{2\\sigma^2}\\sum(x_i-\\mu)^2$ et annuler les deux dérivées partielles.\n\n- $\\frac{\\partial\\ell_n}{\\partial\\mu} = 0 \\implies \\hat{\\mu}^{MV} = \\hat{m}_n$.\n- $\\frac{\\partial\\ell_n}{\\partial\\sigma^2} = -\\frac{n}{2\\sigma^2} + \\frac{1}{2(\\sigma^2)^2}\\sum(x_i-\\hat{m}_n)^2 = 0 \\implies \\widehat{\\sigma^2}^{MV} = \\frac{1}{n}\\sum(x_i-\\hat{m}_n)^2 = \\hat{\\sigma}_n^2$.\n\n**Piège à retenir :** L'EMV de la variance normale est **biaisé** (division par $n$).",
+      "source": "Ch. 3 — EMV Loi Normale"
+    },
+    {
+      "id": "qcm-ch3-05",
+      "chapter": "ch3",
+      "difficulty": 1,
+      "tags": [
+        "emv",
+        "mm",
+        "match"
+      ],
+      "type": "match",
+      "question": "Associe chaque modèle statistique à son **Estimateur du Maximum de Vraisemblance (EMV)** :",
+      "pairs": [
+        {
+          "prompt": "Uniforme $\\mathcal{U}([0, \\theta])$ (paramètre $\\theta$)",
+          "answer": "Maximum observé $X_{(n)} = \\max_i X_i$"
+        },
+        {
+          "prompt": "Exponentielle $\\mathcal{E}(\\lambda)$ (paramètre $\\lambda$)",
+          "answer": "Inverse de la moyenne $1 / \\hat{m}_n$"
+        },
+        {
+          "prompt": "Laplace $\\mathcal{L}(\\mu, b)$ (paramètre de position $\\mu$)",
+          "answer": "Médiane empirique $\\widehat{\\mathrm{med}}$"
+        },
+        {
+          "prompt": "Poisson $\\mathcal{P}(\\lambda)$ (paramètre $\\lambda$)",
+          "answer": "Moyenne empirique $\\hat{m}_n$"
+        }
+      ],
+      "explanation": "**Méthode :** Connaître par cœur les 4 EMV emblématiques du Chapitre 3.\n\n- $\\mathcal{U}([0,\\theta]) \\to \\max_i X_i$ (hors dérivabilité).\n- $\\mathcal{E}(\\lambda) \\to 1/\\hat{m}_n$.\n- $\\mathcal{L}(\\mu, b) \\to \\widehat{\\mathrm{med}}$ (minimise $\\sum |x_i - \\mu|$).\n- $\\mathcal{P}(\\lambda) \\to \\hat{m}_n$.",
+      "source": "Ch. 3 — Tableau récapitulatif EMV"
+    },
+    {
+      "id": "qcm-ch3-06",
+      "chapter": "ch3",
+      "difficulty": 2,
+      "tags": [
+        "bus",
+        "uniforme",
+        "graphiques"
+      ],
+      "media": {
+        "svg": "<svg viewBox=\"0 0 440 165\" xmlns=\"http://www.w3.org/2000/svg\" style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;max-width:440px;width:100%;font-family:sans-serif;\"><text x=\"220\" y=\"18\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e3a8a\">Vraisemblance L_n(θ) pour U([0, θ]) — données {3, 7, 11, 15}</text><line x1=\"45\" y1=\"130\" x2=\"410\" y2=\"130\" stroke=\"#334155\" stroke-width=\"1.5\"/><line x1=\"45\" y1=\"130\" x2=\"45\" y2=\"28\" stroke=\"#334155\" stroke-width=\"1.5\"/><text x=\"412\" y=\"134\" font-size=\"11\" fill=\"#334155\">θ</text><text x=\"36\" y=\"34\" text-anchor=\"end\" font-size=\"11\" fill=\"#334155\">L(θ)</text><line x1=\"45\" y1=\"130\" x2=\"225\" y2=\"130\" stroke=\"#dc2626\" stroke-width=\"3\"/><text x=\"135\" y=\"120\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#dc2626\">Impossible : L(θ) = 0</text><line x1=\"225\" y1=\"130\" x2=\"225\" y2=\"42\" stroke=\"#1e3a8a\" stroke-width=\"1.5\" stroke-dasharray=\"4,3\"/><circle cx=\"225\" cy=\"130\" r=\"3.5\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"2\"/><circle cx=\"225\" cy=\"42\" r=\"4.5\" fill=\"#0f766e\" stroke=\"#ffffff\" stroke-width=\"1.5\"/><path d=\"M 225 42 Q 255 95, 305 115 T 395 125\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2.5\"/><text x=\"235\" y=\"46\" font-size=\"10\" font-weight=\"bold\" fill=\"#0f766e\">Maximum en θ = max(x_i) = 15</text><text x=\"330\" y=\"96\" font-size=\"10\" fill=\"#0f766e\">1 / θⁿ décroissante</text><line x1=\"225\" y1=\"130\" x2=\"225\" y2=\"136\" stroke=\"#334155\"/><text x=\"225\" y=\"149\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#0f766e\">15 (EMV)</text><line x1=\"265\" y1=\"130\" x2=\"265\" y2=\"136\" stroke=\"#b45309\"/><text x=\"278\" y=\"149\" text-anchor=\"middle\" font-size=\"10\" fill=\"#b45309\">18 (MM = 2m̂)</text></svg>",
+        "alt": "Courbe de vraisemblance de U([0, theta]) nulle avant 15 puis décroissante en 1/theta^n"
+      },
+      "question": "Pour le problème du bus $X_i \\sim \\mathcal{U}([0, \\theta])$ avec les temps d'attente observés $\\{3, 7, 11, 15\\}$ ($n=4$), pourquoi la méthode usuelle « résoudre $\\ell_n'(\\theta) = 0$ » échoue-t-elle ici ?",
+      "choices": [
+        {
+          "text": "Car $\\mathcal{L}_n(\\theta) = \\theta^{-n}\\mathbf{1}_{\\{\\theta \\ge 15\\}}$ est discontinue en $15$ et strictement décroissante après : le max est au bord $15$",
+          "correct": true,
+          "feedback": "Exact ! La dérivée vaut $-n/\\theta^{n+1} < 0$ sur $]15, +\\infty[$ et ne s'annule jamais : le maximum est au bord gauche $\\theta = 15$."
+        },
+        {
+          "text": "Car la densité uniforme vaut $1/\\theta$ et son logarithme n'est défini pour aucun $\\theta > 0$",
+          "correct": false,
+          "feedback": "Faux : $\\ln(1/\\theta) = -\\ln\\theta$ est bien défini pour tout $\\theta > 0$, mais sa dérivée $-1/\\theta$ ne s'annule jamais."
+        },
+        {
+          "text": "Car le maximum de vraisemblance est atteint en $\\theta = 2\\hat{m}_4 = 18$, qui est un point d'inflexion",
+          "correct": false,
+          "feedback": "$18$ est l'estimateur par **méthode des moments**, pas l'EMV ! En $\\theta = 18$, $\\mathcal{L}_4(18) = 18^{-4} < 15^{-4} = \\mathcal{L}_4(15)$."
+        },
+        {
+          "text": "Car une loi uniforme ne possède aucun estimateur du maximum de vraisemblance fini",
+          "correct": false,
+          "feedback": "Faux : l'EMV existe parfaitement et vaut $X_{(n)} = \\max_i X_i = 15$."
+        }
+      ],
+      "explanation": "**Méthode :** Écrire la vraisemblance avec l'**indicatrice** $\\mathbf{1}_{\\{\\theta \\ge \\max_i x_i\\}}$.\n\n- $\\mathcal{L}_n(\\theta) = \\prod_{i=1}^n \\frac{1}{\\theta}\\mathbf{1}_{[0,\\theta]}(x_i) = \\dfrac{1}{\\theta^n}\\mathbf{1}_{\\{\\theta \\ge \\max_i x_i\\}}$.\n- Pour $\\theta < 15$, $\\mathcal{L}_n(\\theta) = 0$. Pour $\\theta \\ge 15$, $\\theta \\mapsto 1/\\theta^n$ est **strictement décroissante**.\n- Le maximum est donc atteint au bord gauche : $\\hat{\\theta}^{MV} = 15$.\n\n**Piège à retenir :** Ne jamais oublier l'indicatrice quand le support dépend de $\\theta$ !",
+      "source": "Ch. 3 — Le problème du bus"
+    },
+    {
+      "id": "qcm-ch3-07",
+      "chapter": "ch3",
+      "difficulty": 2,
+      "tags": [
+        "bus",
+        "mm",
+        "piège"
+      ],
+      "question": "On observe $4$ temps d'attente de bus (modèle $\\mathcal{U}([0,\\theta])$) : $\\{1, 1, 2, 12\\}$. Que donnent respectivement $\\hat{\\theta}^{MM}$, $\\hat{\\theta}^{MV}$ et l'EMV débiaisé $\\tilde{\\theta}^{MV}$ ?",
+      "choices": [
+        {
+          "text": "$\\hat{\\theta}^{MM} = 8$ (absurde car $< 12$), $\\hat{\\theta}^{MV} = 12$ et $\\tilde{\\theta}^{MV} = 15$",
+          "correct": true,
+          "feedback": "Exact ! $\\hat{m}_4 = 4 \\implies 2\\hat{m}_4 = 8 < 12$ (impossible !), $\\max = 12$, et $\\frac{4+1}{4} \\times 12 = 15$."
+        },
+        {
+          "text": "$\\hat{\\theta}^{MM} = 4$, $\\hat{\\theta}^{MV} = 12$ et $\\tilde{\\theta}^{MV} = 16$",
+          "correct": false,
+          "feedback": "Deux erreurs : $\\hat{\\theta}^{MM} = 2\\hat{m}_4 = 8$ (pas $4$), et le facteur de débiaisage est $\\frac{n+1}{n} = \\frac{5}{4}$ (pas $\\frac{4}{3}$)."
+        },
+        {
+          "text": "$\\hat{\\theta}^{MM} = 8$, $\\hat{\\theta}^{MV} = 12$ et $\\tilde{\\theta}^{MV} = 9{,}6$",
+          "correct": false,
+          "feedback": "Tu as multiplié par $\\frac{n}{n+1} = \\frac{4}{5}$ au lieu de $\\frac{n+1}{n} = \\frac{5}{4}$ : $X_{(n)}$ sous-estime $\\theta$, il faut donc l'agrandir !"
+        },
+        {
+          "text": "$\\hat{\\theta}^{MM} = 16$, $\\hat{\\theta}^{MV} = 12$ et $\\tilde{\\theta}^{MV} = 15$",
+          "correct": false,
+          "feedback": "Vérifie la moyenne : $(1+1+2+12)/4 = 16/4 = 4$, donc $2\\hat{m}_4 = 8$, pas $16$."
+        }
+      ],
+      "explanation": "**Méthode :** Calculer $\\hat{m}_4$, $X_{(4)}$ puis $\\frac{n+1}{n}X_{(4)}$.\n\n- $\\hat{m}_4 = \\dfrac{1+1+2+12}{4} = 4 \\implies \\hat{\\theta}^{MM} = 2\\hat{m}_4 = 8$ (absurde puisqu'on a observé $12$ !).\n- $\\hat{\\theta}^{MV} = \\max = 12$.\n- Comme $\\mathbb{E}[X_{(n)}] = \\frac{n}{n+1}\\theta$, on débiaise en multipliant par $\\frac{n+1}{n} = \\frac{5}{4}$ : $\\tilde{\\theta}^{MV} = \\frac{5}{4} \\times 12 = 15$.\n\n**Piège à retenir :** L'EMV $X_{(n)}$ ne dépasse jamais $\\theta$ (il est biaisé vers le bas) ; le facteur de débiaisage est $\\frac{n+1}{n} > 1$.",
+      "source": "Ch. 3 — Match MM vs EMV"
+    },
+    {
+      "id": "qcm-ch3-08",
+      "chapter": "ch3",
+      "difficulty": 2,
+      "tags": [
+        "gamma",
+        "mm",
+        "calcul"
+      ],
+      "type": "numerical",
+      "expected": 12,
+      "tolerance": 0.01,
+      "question": "On ajuste une loi Gamma $\\Gamma(\\alpha, \\beta)$ (où $\\mathbb{E}[X] = \\alpha/\\beta$ et $\\mathrm{Var}(X) = \\alpha/\\beta^2$) sur un échantillon de moyenne $\\hat{m}_n = 6$ et de variance empirique $\\hat{\\sigma}_n^2 = 3$. Quelle est l'estimation **par la méthode des moments** du paramètre de forme $\\hat{\\alpha}^{MM}$ ?",
+      "explanation": "**Méthode :** Exprimer $\\alpha$ et $\\beta$ en fonction de $\\mathbb{E}[X]$ et $\\mathrm{Var}(X)$.\n\n- $\\dfrac{\\mathbb{E}[X]}{\\mathrm{Var}(X)} = \\dfrac{\\alpha/\\beta}{\\alpha/\\beta^2} = \\beta \\implies \\hat{\\beta}^{MM} = \\dfrac{\\hat{m}_n}{\\hat{\\sigma}_n^2} = \\dfrac{6}{3} = 2$.\n- $\\alpha = \\beta\\,\\mathbb{E}[X] \\implies \\hat{\\alpha}^{MM} = \\dfrac{\\hat{m}_n^2}{\\hat{\\sigma}_n^2} = \\dfrac{6^2}{3} = \\dfrac{36}{3} = 12$.\n\n**Vérification :** $\\hat{\\alpha}/\\hat{\\beta} = 12/2 = 6 = \\hat{m}_n$ et $\\hat{\\alpha}/\\hat{\\beta}^2 = 12/4 = 3 = \\hat{\\sigma}_n^2$. Exact !",
+      "source": "Ch. 3 — Loi Gamma par la méthode des moments"
+    },
+    {
+      "id": "qcm-ch3-09",
+      "chapter": "ch3",
+      "difficulty": 2,
+      "tags": [
+        "laplace",
+        "calcul"
+      ],
+      "question": "On modélise les erreurs de mesure $\\{1, 2, 3, 4, 50\\}$ par une loi de **Laplace** $\\mathcal{L}(\\mu, b)$ (de densité $\\frac{1}{2b}e^{-|x-\\mu|/b}$). Que vaut l'EMV $(\\hat{\\mu}^{MV},\\; \\hat{b}^{MV})$ ?",
+      "choices": [
+        {
+          "text": "$\\hat{\\mu}^{MV} = 3$ (médiane) et $\\hat{b}^{MV} = 10{,}2$",
+          "correct": true,
+          "feedback": "Exact ! Médiane = 3, et $\\hat{b} = \\frac{1}{5}(|1-3|+|2-3|+|3-3|+|4-3|+|50-3|) = \\frac{2+1+0+1+47}{5} = 10{,}2$."
+        },
+        {
+          "text": "$\\hat{\\mu}^{MV} = 12$ (moyenne) et $\\hat{b}^{MV} = 15{,}2$",
+          "correct": false,
+          "feedback": "Piège ! La moyenne $\\hat{m}_5 = 12$ est l'estimateur par méthode des moments (ou l'EMV de la loi Normale), pas l'EMV de Laplace."
+        },
+        {
+          "text": "$\\hat{\\mu}^{MV} = 3$ (médiane) et $\\hat{b}^{MV} = 12{,}75$",
+          "correct": false,
+          "feedback": "Tu as divisé par $n-1 = 4$ au lieu de $n = 5$ : l'EMV de $b$ divise par $n$."
+        },
+        {
+          "text": "$\\hat{\\mu}^{MV} = 50$ (maximum) et $\\hat{b}^{MV} = 10{,}2$",
+          "correct": false,
+          "feedback": "Le maximum est l'EMV de la loi Uniforme, pas de la loi de Laplace."
+        }
+      ],
+      "explanation": "**Méthode :** Utiliser les formules d'EMV de la loi de Laplace $\\mathcal{L}(\\mu, b)$.\n\n- $\\hat{\\mu}^{MV} = \\widehat{\\mathrm{med}}(\\{1, 2, 3, 4, 50\\}) = 3$ (totalement insensible à l'outlier $50$ !).\n- $\\hat{b}^{MV} = \\dfrac{1}{n}\\sum_{i=1}^n |x_i - \\hat{\\mu}^{MV}| = \\dfrac{2 + 1 + 0 + 1 + 47}{5} = \\dfrac{51}{5} = 10{,}2$.\n\n**Piège à retenir :** Sous Laplace, l'EMV du centre est la **médiane**, pas la moyenne.",
+      "source": "Ch. 3 — EMV Loi de Laplace"
+    },
+    {
+      "id": "qcm-ch3-10",
+      "chapter": "ch3",
+      "difficulty": 2,
+      "tags": [
+        "invariance",
+        "emv"
+      ],
+      "question": "Sur un échantillon de loi de Poisson $\\mathcal{P}(\\lambda)$, l'EMV de $\\lambda$ est $\\hat{\\lambda}^{MV} = \\hat{m}_n = 2$. Par la **propriété d'invariance de l'EMV**, que vaut l'EMV de la probabilité d'observer zéro événement, $g(\\lambda) = \\mathbb{P}(X = 0) = e^{-\\lambda}$ ?",
+      "choices": [
+        {
+          "text": "$\\widehat{g(\\lambda)}^{MV} = e^{-\\hat{m}_n} = e^{-2} \\approx 0{,}135$",
+          "correct": true,
+          "feedback": "Exact ! Par invariance, l'EMV de $g(\\lambda)$ est simplement $g(\\hat{\\lambda}^{MV}) = e^{-\\hat{m}_n}$."
+        },
+        {
+          "text": "$\\widehat{g(\\lambda)}^{MV} = \\frac{1}{\\hat{m}_n} = 0{,}5$",
+          "correct": false,
+          "feedback": "Faux : on applique la fonction cible $g(\\lambda) = e^{-\\lambda}$ à l'EMV $\\hat{\\lambda}^{MV}$, pas $1/\\lambda$."
+        },
+        {
+          "text": "On ne peut pas le déduire sans recalculer toute la log-vraisemblance en fonction de $g(\\lambda)$",
+          "correct": false,
+          "feedback": "Justement non : le théorème d'invariance évite tout recalcul !"
+        },
+        {
+          "text": "$\\widehat{g(\\lambda)}^{MV} = e^{-2}$, et cet estimateur est automatiquement sans biais",
+          "correct": false,
+          "feedback": "Piège ! L'invariance conserve la propriété d'être un **EMV**, pas l'absence de biais ($e^{-x}$ est convexe)."
+        }
+      ],
+      "explanation": "**Méthode :** Appliquer le théorème d'invariance : si $\\hat{\\theta}^{MV}$ est l'EMV de $\\theta$, alors $g(\\hat{\\theta}^{MV})$ est l'EMV de $g(\\theta)$.\n\n- Ici $g(\\lambda) = e^{-\\lambda}$ et $\\hat{\\lambda}^{MV} = \\hat{m}_n = 2$.\n- Donc l'EMV de $\\mathbb{P}(X=0)$ est directement $e^{-2} \\approx 0{,}135$.\n\n**Piège à retenir :** L'invariance fonctionne pour l'EMV, mais **ne garantit pas** l'absence de biais !",
+      "source": "Ch. 3 — Invariance de l'EMV"
+    },
+    {
+      "id": "qcm-ch3-11",
+      "chapter": "ch3",
+      "difficulty": 2,
+      "tags": [
+        "comparaison",
+        "log-vraisemblance"
+      ],
+      "question": "Sur un même jeu de données, on ajuste deux modèles **à $2$ paramètres chacun** : le modèle Normale obtient $\\ell_n = -499{,}9$ et le modèle Laplace obtient $\\ell_n = -497{,}3$. Quelle interprétation est correcte ?",
+      "choices": [
+        {
+          "text": "Le modèle Laplace est mieux ajusté car $-497{,}3 > -499{,}9$, sans que cela prouve qu'il est le vrai modèle",
+          "correct": true,
+          "feedback": "Exact ! La comparaison est équitable (2 paramètres chacun), $-497{,}3$ est plus grand, et un meilleur ajustement ne prouve jamais la vérité absolue."
+        },
+        {
+          "text": "Le modèle Normale est mieux ajusté car $|-499{,}9| > |-497{,}3|$",
+          "correct": false,
+          "feedback": "Piège de signe ! On veut **maximiser** $\\ell_n$ : $-497{,}3$ est strictement plus grand (moins négatif) que $-499{,}9$."
+        },
+        {
+          "text": "Le résultat est invalide car une log-vraisemblance ne peut jamais être négative",
+          "correct": false,
+          "feedback": "Au contraire, une log-vraisemblance est presque toujours négative (somme de $\\ln$ de probabilités/densités souvent $< 1$)."
+        },
+        {
+          "text": "Le modèle Laplace est mathématiquement démontré comme étant la vraie loi génératrice des données",
+          "correct": false,
+          "feedback": "Faux : comparer deux modèles indique lequel s'ajuste mieux parmi les candidats testés, jamais qu'un modèle est vrai."
+        }
+      ],
+      "explanation": "**Méthode :** Comparer les deux valeurs de $\\ell_n(\\hat{\\theta}^{MV})$ en vérifiant l'égalité du nombre de paramètres.\n\n- Normale : $2$ paramètres ($\\mu, \\sigma^2$) ; Laplace : $2$ paramètres ($\\mu, b$) $\\implies$ comparaison équitable.\n- $-497{,}3 > -499{,}9 \\implies$ le modèle Laplace explique mieux les données observées.\n\n**Piège à retenir :** Attention aux nombres négatifs, et jamais de comparaison brute entre modèles n'ayant pas le même nombre de paramètres.",
+      "source": "Ch. 3 — Comparaison par log-vraisemblance"
+    },
+    {
+      "id": "qcm-ch3-12",
+      "chapter": "ch3",
+      "difficulty": 2,
+      "tags": [
+        "fisher",
+        "calcul"
+      ],
+      "type": "numerical",
+      "expected": 0.0025,
+      "tolerance": 0.0002,
+      "question": "Pour un modèle de Bernoulli $\\mathcal{B}(p)$, l'information de Fisher vaut $I(p) = \\dfrac{1}{p(1-p)}$. Pour $p^* = 0{,}5$ et $n = 100$, quelle est la **variance asymptotique** $\\dfrac{1}{n\\,I(p^*)}$ de l'EMV $\\hat{p}^{MV}$ ?",
+      "explanation": "**Méthode :** Calculer $I(0{,}5)$ puis la variance asymptotique $\\dfrac{1}{n\\,I(p^*)}$.\n\n- $I(0{,}5) = \\dfrac{1}{0{,}5 \\times 0{,}5} = 4$.\n- $\\mathrm{Var}_{\\text{asymp}}(\\hat{p}^{MV}) = \\dfrac{1}{100 \\times 4} = \\dfrac{1}{400} = 0{,}0025$.\n\n**Vérification :** On retrouve exactement la formule directe $\\mathrm{Var}(\\hat{m}_n) = \\dfrac{p(1-p)}{n} = \\dfrac{0{,}25}{100} = 0{,}0025$ !",
+      "source": "Ch. 3 — Information de Fisher"
+    },
+    {
+      "id": "qcm-ch3-13",
+      "chapter": "ch3",
+      "difficulty": 3,
+      "tags": [
+        "emv",
+        "exponentielle",
+        "piège"
+      ],
+      "question": "Pour $X_1, \\dots, X_n$ i.i.d. de loi exponentielle $\\mathcal{E}(\\lambda)$ ($n \\ge 2$), on utilise l'EMV $\\hat{\\lambda}^{MV} = 1/\\hat{m}_n$. Quelles affirmations sont **vraies** ?",
+      "choices": [
+        {
+          "text": "$\\hat{\\lambda}^{MV}$ est biaisé vers le haut : $\\mathbb{E}[\\hat{\\lambda}^{MV}] = \\frac{n}{n-1}\\lambda > \\lambda$",
+          "correct": true,
+          "feedback": "Oui ! Par convexité de $x \\mapsto 1/x$ (Jensen), $\\mathbb{E}[1/\\hat{m}_n] > 1/\\mathbb{E}[\\hat{m}_n] = \\lambda$."
+        },
+        {
+          "text": "$\\hat{\\lambda}^{MV}$ est asymptotiquement sans biais, convergent et asymptotiquement normal",
+          "correct": true,
+          "feedback": "Oui ! Le modèle exponentiel est régulier (support $\\mathbb{R}_+$ indépendant de $\\lambda$), et $\\frac{n}{n-1}\\lambda \\to \\lambda$."
+        },
+        {
+          "text": "$\\tilde{\\lambda} = \\frac{n-1}{n}\\hat{\\lambda}^{MV}$ est un estimateur sans biais de $\\lambda$",
+          "correct": true,
+          "feedback": "Exact ! $\\mathbb{E}\\big[\\frac{n-1}{n}\\hat{\\lambda}^{MV}\\big] = \\frac{n-1}{n} \\cdot \\frac{n}{n-1}\\lambda = \\lambda$."
+        },
+        {
+          "text": "$\\hat{\\lambda}^{MV}$ est sans biais dès $n = 2$ car $\\hat{m}_n$ est sans biais pour $1/\\lambda$",
+          "correct": false,
+          "feedback": "Piège classique ! Passer à l'inverse ($1/\\hat{m}_n$) est non linéaire et introduit un biais positif."
+        }
+      ],
+      "explanation": "**Méthode :** Combiner l'inégalité de Jensen ($x \\mapsto 1/x$ convexe) et le théorème asymptotique de l'EMV.\n\n- $\\hat{m}_n$ est sans biais pour $1/\\lambda$, mais son inverse $\\hat{\\lambda}^{MV} = 1/\\hat{m}_n$ a pour espérance $\\frac{n}{n-1}\\lambda > \\lambda$.\n- Pour $n$ grand, $\\frac{n}{n-1} \\to 1$ et les théorèmes asymptotiques s'appliquent.\n\n**Piège à retenir :** $\\hat{\\lambda}^{MV}$ est biaisé vers le **haut** (contrairement à $\\hat{s}$ qui est biaisé vers le **bas**).",
+      "source": "Ch. 3 — Propriétés de l'EMV Exponentielle"
+    },
+    {
+      "id": "qcm-ch3-14",
+      "chapter": "ch3",
+      "difficulty": 3,
+      "tags": [
+        "fisher",
+        "courbure"
+      ],
+      "question": "Géométriquement, que représente une **grande valeur** de l'information de Fisher $I(\\theta^*)$ sur le graphe de la log-vraisemblance $\\ell_n(\\theta)$ ?",
+      "choices": [
+        {
+          "text": "Un pic très pointu (forte courbure négative), signifiant que $\\theta^*$ est estimé avec une très petite variance",
+          "correct": true,
+          "feedback": "Exact ! $I(\\theta) = -\\mathbb{E}[\\ell_1''(\\theta)]$ mesure la courbure moyenne : plus le pic est aigu, plus la variance $\\frac{1}{n I(\\theta^*)}$ est petite."
+        },
+        {
+          "text": "Un sommet très plat, signifiant que de nombreuses valeurs de $\\theta$ expliquent aussi bien les données",
+          "correct": false,
+          "feedback": "C'est l'exact opposé : un sommet plat correspond à une **faible** information de Fisher et une grande incertitude."
+        },
+        {
+          "text": "Une vraisemblance strictement croissante sans aucun maximum fini",
+          "correct": false,
+          "feedback": "Faux : l'information de Fisher caractérise la courbure autour du maximum dans un modèle régulier."
+        },
+        {
+          "text": "Un biais quadratique très élevé de l'EMV même lorsque $n$ tend vers l'infini",
+          "correct": false,
+          "feedback": "Faux : dans un modèle régulier, l'EMV est asymptotiquement sans biais quelle que soit la valeur de $I(\\theta^*) > 0$."
+        }
+      ],
+      "explanation": "**Méthode :** Interpréter le signe moins et la dérivée seconde dans $I(\\theta) = -\\mathbb{E}_\\theta[\\partial_\\theta^2 \\ln f(X;\\theta)]$.\n\n- Au sommet d'un maximum, la dérivée seconde est négative ; plus elle est négative (pic pointu), plus $I(\\theta)$ est **grande**.\n- Comme $\\mathrm{Var}_{\\text{asymp}}(\\hat{\\theta}^{MV}) = \\dfrac{1}{n\\,I(\\theta^*)}$, une grande information de Fisher implique une **petite variance**.\n\n**Piège à retenir :** Pic pointu $\\iff$ grande $I(\\theta)$ $\\iff$ petite variance.",
+      "source": "Ch. 3 — Interprétation de Fisher"
+    },
+    {
+      "id": "qcm-ch3-15",
+      "chapter": "ch3",
+      "difficulty": 3,
+      "tags": [
+        "comparaison",
+        "surapprentissage",
+        "piège"
+      ],
+      "question": "Un modèle $M_1$ (loi exponentielle, $1$ paramètre) obtient $\\ell_n = -312{,}4$ sur un échantillon, tandis qu'un modèle $M_2$ (loi Gamma, $2$ paramètres, qui généralise l'exponentielle) obtient $\\ell_n = -311{,}9$. Peut-on conclure immédiatement que $M_2$ est meilleur que $M_1$ ?",
+      "choices": [
+        {
+          "text": "Non : $M_2$ a plus de paramètres et contient $M_1$, sa $\\ell_n$ est donc mécaniquement $\\ge$ celle de $M_1$",
+          "correct": true,
+          "feedback": "Exact ! La comparaison brute de $\\ell_n$ favorise toujours le modèle le plus complexe (risque de surapprentissage)."
+        },
+        {
+          "text": "Oui : toute augmentation de la log-vraisemblance, même de $+0{,}5$, prouve la supériorité de $M_2$",
+          "correct": false,
+          "feedback": "Piège classique ! Comme $\\Gamma(1,\\beta) = \\mathcal{E}(\\beta)$, $\\max \\ell_n(M_2) \\ge \\max \\ell_n(M_1)$ **toujours**, même si les données sont vraiment exponentielles !"
+        },
+        {
+          "text": "Non : c'est $M_1$ qui gagne directement car $-312{,}4$ a une plus grande valeur absolue",
+          "correct": false,
+          "feedback": "Attention aux signes : $-311{,}9 > -312{,}4$. Le vrai souci est la différence de nombre de paramètres ($2$ vs $1$)."
+        },
+        {
+          "text": "Oui : la loi Gamma n'a aucun lien avec la loi exponentielle, donc la comparaison est parfaitement équitable",
+          "correct": false,
+          "feedback": "Faux : $\\Gamma(1, \\beta) = \\mathcal{E}(\\beta)$, les modèles sont emboîtés et n'ont pas le même nombre de paramètres."
+        }
+      ],
+      "explanation": "**Méthode :** Vérifier le nombre de paramètres avant toute comparaison de log-vraisemblances.\n\n- Puisque $\\mathcal{E}(\\beta) = \\Gamma(1, \\beta)$ est un cas particulier de $\\Gamma(\\alpha, \\beta)$, maximiser sur $(\\alpha, \\beta)$ donnera **toujours** une $\\ell_n$ au moins aussi grande que sur $\\beta$ seul.\n- Un gain minuscule ($+0{,}5$) peut être dû uniquement au bruit (surapprentissage) : il faut pénaliser la complexité (ou faire un test).\n\n**Piège à retenir :** Comparer brutalement $\\ell_n$ n'est légitime qu'à **nombre de paramètres égal**.",
+      "source": "Ch. 3 — Vigilances en comparaison de modèles"
+    },
+    {
+      "id": "qcm-ch3-16",
+      "chapter": "ch3",
+      "difficulty": 3,
+      "tags": [
+        "emv",
+        "calcul",
+        "dérivée"
+      ],
+      "question": "On dispose d'un échantillon i.i.d. de densité $f(x; \\theta) = \\theta x^{\\theta - 1}$ sur $]0, 1[$ (avec $\\theta > 0$). Quelle est l'expression de l'EMV $\\hat{\\theta}^{MV}$ ?",
+      "choices": [
+        {
+          "text": "$\\hat{\\theta}^{MV} = -\\dfrac{n}{\\sum_{i=1}^n \\ln x_i}$",
+          "correct": true,
+          "feedback": "Exact ! $\\ell_n(\\theta) = n\\ln\\theta + (\\theta-1)\\sum\\ln x_i \\implies \\ell_n'(\\theta) = \\frac{n}{\\theta} + \\sum\\ln x_i = 0$ (et $\\sum\\ln x_i < 0$ car $x_i \\in ]0,1[$)."
+        },
+        {
+          "text": "$\\hat{\\theta}^{MV} = \\dfrac{n}{\\sum_{i=1}^n \\ln x_i}$",
+          "correct": false,
+          "feedback": "Erreur de signe ! Comme $x_i \\in ]0,1[$, $\\ln x_i < 0$ : sans le signe moins, tu obtiendrais un $\\hat{\\theta} < 0$ impossible !"
+        },
+        {
+          "text": "$\\hat{\\theta}^{MV} = -\\dfrac{1}{n}\\sum_{i=1}^n \\ln x_i$",
+          "correct": false,
+          "feedback": "Tu as inversé la fraction : $\\frac{n}{\\theta} = -\\sum\\ln x_i$ donne $\\theta = -\\frac{n}{\\sum\\ln x_i}$."
+        },
+        {
+          "text": "$\\hat{\\theta}^{MV} = \\max_{1 \\le i \\le n} x_i$",
+          "correct": false,
+          "feedback": "Ici le support $]0,1[$ ne dépend pas de $\\theta$ : la log-vraisemblance est parfaitement dérivable."
+        }
+      ],
+      "explanation": "**Méthode :** Appliquer la recette EMV en 5 étapes.\n\n1. $\\mathcal{L}_n(\\theta) = \\prod_{i=1}^n \\theta x_i^{\\theta-1}$.\n2. $\\ell_n(\\theta) = n\\ln\\theta + (\\theta - 1)\\sum_{i=1}^n \\ln x_i$.\n3. $\\ell_n'(\\theta) = \\dfrac{n}{\\theta} + \\sum_{i=1}^n \\ln x_i$.\n4. $\\ell_n'(\\theta) = 0 \\iff \\hat{\\theta}^{MV} = -\\dfrac{n}{\\sum_{i=1}^n \\ln x_i}$ (positif car $0 < x_i < 1 \\implies \\ln x_i < 0$).\n5. $\\ell_n''(\\theta) = -\\dfrac{n}{\\theta^2} < 0$ : c'est bien un maximum global !\n\n**Piège à retenir :** Vérifier toujours le signe du résultat ($\\hat{\\theta} > 0$).",
+      "source": "Ch. 3 — Recette EMV sur loi générale"
+    },
+    {
+      "id": "qcm-ch4-01",
+      "chapter": "ch4",
+      "difficulty": 1,
+      "tags": [
+        "hypothèses",
+        "méthode"
+      ],
+      "question": "Un constructeur affirme que sa batterie tient $10$ heures. Une association de consommateurs veut **démontrer qu'elle tient moins de $10$ heures** en moyenne. Comment formuler $H_0$ et $H_1$ ?",
+      "choices": [
+        {
+          "text": "$H_0 : \\mu = 10$ contre $H_1 : \\mu < 10$ (test unilatéral à gauche)",
+          "correct": true,
+          "feedback": "Exact ! L'égalité va toujours dans $H_0$, et ce qu'on cherche à démontrer ($\\mu < 10$) va dans $H_1$."
+        },
+        {
+          "text": "$H_0 : \\mu < 10$ contre $H_1 : \\mu = 10$",
+          "correct": false,
+          "feedback": "Inversé ! L'hypothèse nulle $H_0$ doit toujours contenir l'égalité pour fixer la loi de la statistique de test."
+        },
+        {
+          "text": "$H_0 : \\mu = 10$ contre $H_1 : \\mu > 10$ (test unilatéral à droite)",
+          "correct": false,
+          "feedback": "Mauvais sens ! L'association cherche à prouver une autonomie **inférieure** à $10$ heures."
+        },
+        {
+          "text": "$H_0 : \\hat{m}_n = 10$ contre $H_1 : \\hat{m}_n < 10$",
+          "correct": false,
+          "feedback": "Piège de notation ! Les hypothèses portent toujours sur le **paramètre théorique** $\\mu$, jamais sur l'estimateur $\\hat{m}_n$."
+        }
+      ],
+      "explanation": "**Méthode :** Appliquer les deux règles d'or de formulation des hypothèses.\n\n- L'**égalité** va toujours dans $H_0$ : $H_0 : \\mu = 10$.\n- **Ce qu'on veut prouver** va dans $H_1$ : $H_1 : \\mu < 10$.\n\n**Piège à retenir :** Les hypothèses concernent toujours le paramètre inconnu ($\\mu, p, \\mathrm{med}$), jamais $\\hat{m}_n$ ou $\\hat{p}_n$.",
+      "source": "Ch. 4 — Formulation H0 / H1"
+    },
+    {
+      "id": "qcm-ch4-02",
+      "chapter": "ch4",
+      "difficulty": 1,
+      "tags": [
+        "pvalue",
+        "décision"
+      ],
+      "question": "On réalise un test au niveau fixé $\\alpha = 1\\,\\%$ et l'on obtient une $\\text{p-value} = 0{,}032$. Quelle est la décision rigoureuse ?",
+      "choices": [
+        {
+          "text": "On ne rejette pas $H_0$ au niveau $1\\,\\%$ (car $0{,}032 > 0{,}01$), sans pour autant prouver que $H_0$ est vraie",
+          "correct": true,
+          "feedback": "Exact ! On compare toujours la p-value au $\\alpha$ fixé ($0{,}01$), pas à $0{,}05$ par réflexe !"
+        },
+        {
+          "text": "On rejette $H_0$ car la p-value est inférieure à $0{,}05$",
+          "correct": false,
+          "feedback": "Piège classique ! Le seuil fixé est $\\alpha = 1\\,\\% = 0{,}01$, pas $5\\,\\%$."
+        },
+        {
+          "text": "On accepte $H_0$ et l'on conclut que $H_0$ a $96{,}8\\,\\%$ de chances d'être vraie",
+          "correct": false,
+          "feedback": "Double erreur : on ne prouve/accepte jamais $H_0$, et $1 - p$ n'est pas la probabilité que $H_0$ soit vraie."
+        },
+        {
+          "text": "On abaisse $\\alpha$ à $5\\,\\%$ après coup pour pouvoir rejeter $H_0$",
+          "correct": false,
+          "feedback": "Strictement interdit (*p-hacking*) : le seuil $\\alpha$ est fixé **avant** le test et ne bouge plus."
+        }
+      ],
+      "explanation": "**Méthode :** Comparer directement $\\text{p-value}$ et $\\alpha$.\n\n- Ici $\\text{p-value} = 0{,}032 > 0{,}01 = \\alpha$.\n- Donc **on ne rejette pas $H_0$** au niveau $1\\,\\%$ (les données n'apportent pas assez de preuves contre $H_0$ à ce niveau d'exigence).\n\n**Piège à retenir :** Toujours lire le $\\alpha$ de l'énoncé ($1\\,\\%$, $5\\,\\%$, $10\\,\\%$) et ne jamais dire « on prouve $H_0$ ».",
+      "source": "Ch. 4 — Décision par la p-value"
+    },
+    {
+      "id": "qcm-ch4-03",
+      "chapter": "ch4",
+      "difficulty": 1,
+      "tags": [
+        "risques",
+        "définition"
+      ],
+      "question": "Dans un test d'hypothèses, qu'appelle-t-on l'**erreur de première espèce** (de probabilité $\\alpha$) ?",
+      "choices": [
+        {
+          "text": "Rejeter $H_0$ alors que $H_0$ est en réalité vraie (faux positif)",
+          "correct": true,
+          "feedback": "Exact ! $\\alpha = \\mathbb{P}(\\text{rejeter } H_0 \\mid H_0\\text{ vraie})$ : condamner un innocent."
+        },
+        {
+          "text": "Ne pas rejeter $H_0$ alors que $H_0$ est en réalité fausse (faux négatif)",
+          "correct": false,
+          "feedback": "Ça, c'est l'erreur de **deuxième espèce** $\\beta$."
+        },
+        {
+          "text": "Rejeter $H_0$ alors que $H_0$ est effectivement fausse (détection correcte)",
+          "correct": false,
+          "feedback": "Ce n'est pas une erreur : c'est la **puissance** du test ($1 - \\beta$)."
+        },
+        {
+          "text": "Choisir un échantillon de taille inférieure à $30$ pour un test sur une moyenne",
+          "correct": false,
+          "feedback": "Faux : avec $n < 30$, on utilise simplement Student (si normal) ou le test du signe, ce n'est pas l'erreur $\\alpha$."
+        }
+      ],
+      "explanation": "**Méthode :** Retenir la matrice de confusion des tests d'hypothèses.\n\n- **Erreur 1re espèce ($\\alpha$)** : rejeter $H_0$ à tort (faux positif).\n- **Erreur 2e espèce ($\\beta$)** : rater un effet réel (faux négatif).\n- **Puissance ($1 - \\beta$)** : détecter un effet réel.\n\n**Piège à retenir :** Seul $\\alpha$ est directement fixé avant le test.",
+      "source": "Ch. 4 — Risques alpha et beta"
+    },
+    {
+      "id": "qcm-ch4-04",
+      "chapter": "ch4",
+      "difficulty": 1,
+      "tags": [
+        "ztest",
+        "calcul"
+      ],
+      "type": "numerical",
+      "expected": 3.0,
+      "tolerance": 0.01,
+      "question": "Sur un grand échantillon de taille $n = 100$, on teste $H_0 : \\mu = 50$ contre $H_1 : \\mu \\neq 50$. On observe $\\hat{m}_{100} = 53$ et $S_{100} = 10$. Quelle est la valeur de la statistique observée $Z_{\\text{obs}}$ ?",
+      "explanation": "**Méthode :** Appliquer la statistique du z-test à un échantillon.\n\n- $Z_{\\text{obs}} = \\dfrac{\\hat{m}_n - \\mu_0}{S_n / \\sqrt{n}} = \\dfrac{53 - 50}{10 / \\sqrt{100}} = \\dfrac{3}{10 / 10} = \\dfrac{3}{1} = 3{,}0$.\n- Comme $|3{,}0| > 1{,}96$ (et même $> 2{,}58$), on rejette $H_0$ aux seuils $5\\,\\%$ et $1\\,\\%$.\n\n**Piège à retenir :** Ne pas oublier le $\\sqrt{n}$ au dénominateur (sans lui on trouverait $0{,}3$ !).",
+      "source": "Ch. 4 — z-test sur une moyenne"
+    },
+    {
+      "id": "qcm-ch4-05",
+      "chapter": "ch4",
+      "difficulty": 1,
+      "tags": [
+        "choix-test",
+        "match"
+      ],
+      "type": "match",
+      "question": "Associe chaque protocole expérimental au **test statistique approprié** :",
+      "pairs": [
+        {
+          "prompt": "Comparer le temps d'exécution avant et après optimisation sur les $15$ mêmes programmes (différences gaussiennes)",
+          "answer": "Test de Student apparié"
+        },
+        {
+          "prompt": "Comparer les notes moyennes de deux promotions indépendantes ($n_1 = 40$, $n_2 = 35$) sans supposer leurs variances égales",
+          "answer": "Test de Welch"
+        },
+        {
+          "prompt": "Vérifier si la distribution d'un petit échantillon ($n = 18$) est compatible avec une loi normale",
+          "answer": "Test de Shapiro-Wilk"
+        },
+        {
+          "prompt": "Tester si la médiane d'un petit échantillon contenant de gros outliers dépasse $10$",
+          "answer": "Test du signe"
+        }
+      ],
+      "explanation": "**Méthode :** Suivre l'arbre de décision du Chapitre 4.\n\n- Mêmes individus avant/après $\\to$ **Student apparié**.\n- 2 groupes indépendants, variances libres $\\to$ **Welch**.\n- Vérifier la normalité $\\to$ **Shapiro–Wilk**.\n- Petit $n$ non normal / outliers $\\to$ **Test du signe**.",
+      "source": "Ch. 4 — Arbre de décision"
+    },
+    {
+      "id": "qcm-ch4-06",
+      "chapter": "ch4",
+      "difficulty": 2,
+      "tags": [
+        "proportion",
+        "calcul",
+        "graphiques"
+      ],
+      "media": {
+        "svg": "<svg viewBox=\"0 0 460 165\" xmlns=\"http://www.w3.org/2000/svg\" style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;max-width:460px;width:100%;font-family:sans-serif;\"><text x=\"230\" y=\"18\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e3a8a\">Loi de Z sous H₀ : N(0, 1) — Test bilatéral au seuil α = 5 %</text><path d=\"M 40 128 L 132 128 L 132 108 Q 105 123, 40 128 Z\" fill=\"#fecaca\"/><path d=\"M 328 128 L 420 128 Q 355 123, 328 108 Z\" fill=\"#fecaca\"/><path d=\"M 40 128 C 95 127, 128 115, 160 80 C 185 52, 208 32, 230 32 C 252 32, 275 52, 300 80 C 332 115, 365 127, 420 128\" fill=\"none\" stroke=\"#1e3a8a\" stroke-width=\"2.2\"/><line x1=\"35\" y1=\"128\" x2=\"425\" y2=\"128\" stroke=\"#334155\" stroke-width=\"1.5\"/><line x1=\"132\" y1=\"45\" x2=\"132\" y2=\"128\" stroke=\"#dc2626\" stroke-width=\"1.5\" stroke-dasharray=\"4,3\"/><line x1=\"328\" y1=\"45\" x2=\"328\" y2=\"128\" stroke=\"#dc2626\" stroke-width=\"1.5\" stroke-dasharray=\"4,3\"/><line x1=\"230\" y1=\"32\" x2=\"230\" y2=\"128\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-dasharray=\"3,3\"/><text x=\"86\" y=\"102\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#dc2626\">α/2 = 2,5 %</text><text x=\"374\" y=\"102\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#dc2626\">α/2 = 2,5 %</text><text x=\"230\" y=\"92\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#0f766e\">Zone de non-rejet (95 %)</text><text x=\"132\" y=\"144\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">-1,96</text><text x=\"230\" y=\"144\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\">0</text><text x=\"328\" y=\"144\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">+1,96</text><circle cx=\"350\" cy=\"128\" r=\"4.5\" fill=\"#b45309\"/><line x1=\"350\" y1=\"128\" x2=\"350\" y2=\"74\" stroke=\"#b45309\" stroke-width=\"1.8\"/><text x=\"350\" y=\"67\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#b45309\">z_obs = 2,40</text></svg>",
+        "alt": "Courbe N(0,1) avec zones de rejet bilatérales à ±1,96 et valeur observée z_obs = 2,40"
+      },
+      "question": "On lance une pièce $n = 100$ fois pour tester $H_0 : p = 0{,}5$ contre $H_1 : p \\neq 0{,}5$ au seuil $\\alpha = 5\\,\\%$, et on obtient $62$ Pile ($\\hat{p} = 0{,}62$). Quelle est la statistique $Z_{\\text{obs}}$ (illustrée ci-dessus) et la conclusion ?",
+      "choices": [
+        {
+          "text": "$Z_{\\text{obs}} = 2{,}40 > 1{,}96$ : on rejette $H_0$ au seuil $5\\,\\%$ (pièce probablement truquée)",
+          "correct": true,
+          "feedback": "Exact ! $Z = (0,62 - 0,50) / \\sqrt{0,25 / 100} = 0,12 / 0,05 = 2,40$, dans la zone de rejet bilatérale à $5\\,\\%$."
+        },
+        {
+          "text": "$Z_{\\text{obs}} = 2{,}40 < 2{,}58$ : on ne rejette donc jamais $H_0$ à $5\\,\\%$",
+          "correct": false,
+          "feedback": "Tu as utilisé le seuil de $1\\,\\%$ ($2{,}58$) au lieu du seuil de $5\\,\\%$ ($1{,}96$) demandé !"
+        },
+        {
+          "text": "$Z_{\\text{obs}} = 2{,}47$ en utilisant $\\sqrt{\\hat{p}(1-\\hat{p})/n}$ au dénominateur",
+          "correct": false,
+          "feedback": "Piège classique ! Dans un test d'hypothèse sur proportion, on utilise **$p_0$** sous $H_0$ au dénominateur, pas $\\hat{p}$."
+        },
+        {
+          "text": "Le z-test est interdit ici car $n p_0 = 50$ ne respecte pas la condition d'application",
+          "correct": false,
+          "feedback": "Au contraire ! La condition est $np_0 \\ge 5$ et $n(1-p_0) \\ge 5$ ; ici $50 \\ge 5$ est largement vérifiée."
+        }
+      ],
+      "explanation": "**Méthode :** Vérifier $np_0 \\ge 5, n(1-p_0) \\ge 5$, puis calculer $Z = \\dfrac{\\hat{p}_n - p_0}{\\sqrt{p_0(1-p_0)/n}}$.\n\n- $np_0 = n(1-p_0) = 50 \\ge 5$ : z-test valide.\n- $Z_{\\text{obs}} = \\dfrac{0{,}62 - 0{,}50}{\\sqrt{0{,}5 \\times 0{,}5 / 100}} = \\dfrac{0{,}12}{0{,}05} = 2{,}40$.\n- En bilatéral à $\\alpha = 5\\,\\%$, le seuil est $1{,}96$ : $|2{,}40| > 1{,}96 \\implies$ **on rejette $H_0$**.\n\n**Piège à retenir :** Toujours mettre $p_0(1-p_0)$ sous la racine, jamais $\\hat{p}(1-\\hat{p})$.",
+      "source": "Ch. 4 — Test sur une proportion"
+    },
+    {
+      "id": "qcm-ch4-07",
+      "chapter": "ch4",
+      "difficulty": 2,
+      "tags": [
+        "pvalue",
+        "piège"
+      ],
+      "question": "Un test fournit une $\\text{p-value} = 0{,}03$. Laquelle des phrases suivantes est la **seule définition rigoureuse** de ce nombre ?",
+      "choices": [
+        {
+          "text": "Si $H_0$ était vraie, la probabilité d'observer un résultat au moins aussi extrême que le nôtre serait de $3\\,\\%$",
+          "correct": true,
+          "feedback": "Exact ! La p-value est une probabilité conditionnelle calculée en supposant $H_0$ vraie."
+        },
+        {
+          "text": "Il y a exactement $3\\,\\%$ de chances que l'hypothèse nulle $H_0$ soit vraie",
+          "correct": false,
+          "feedback": "Piège n°1 des QCM ! $\\mathbb{P}(\\text{données} \\mid H_0) \\neq \\mathbb{P}(H_0 \\mid \\text{données})$."
+        },
+        {
+          "text": "Il y a $97\\,\\%$ de chances que l'effet mesuré soit grand et important en pratique",
+          "correct": false,
+          "feedback": "Double erreur : la p-value n'est ni la probabilité de $H_1$, ni une mesure de la taille de l'effet."
+        },
+        {
+          "text": "Le risque d'erreur de deuxième espèce $\\beta$ du test est exactement égal à $3\\,\\%$",
+          "correct": false,
+          "feedback": "Faux : $\\beta$ dépend de $H_1$ (vraie valeur sous l'alternative), alors que la p-value est calculée sous $H_0$."
+        }
+      ],
+      "explanation": "**Méthode :** Retenir la lecture conditionnelle exacte : $\\text{p-value} = \\mathbb{P}_{H_0}(\\text{statistique au moins aussi extrême})$.\n\n- Elle suppose **$H_0$ vraie** et mesure à quel point nos données seraient surprenantes dans ce monde.\n- Elle ne donne jamais la probabilité que $H_0$ ou $H_1$ soit vraie.\n\n**Piège à retenir :** Confondre $\\mathbb{P}(D \\mid H_0)$ et $\\mathbb{P}(H_0 \\mid D)$ est le piège QCM le plus fréquent du Chapitre 4.",
+      "source": "Ch. 4 — Définition de la p-value"
+    },
+    {
+      "id": "qcm-ch4-08",
+      "chapter": "ch4",
+      "difficulty": 2,
+      "tags": [
+        "shapiro",
+        "student"
+      ],
+      "question": "On dispose d'un petit échantillon de taille $n = 14$ et l'on souhaite tester sa moyenne. On lance d'abord un test de **Shapiro–Wilk**, qui renvoie $\\text{p-value} = 0{,}004$. Que doit-on faire ensuite ?",
+      "choices": [
+        {
+          "text": "Rejeter l'hypothèse de normalité et basculer vers un test non paramétrique (ex. test du signe)",
+          "correct": true,
+          "feedback": "Exact ! Sous Shapiro–Wilk, $H_0$ est la normalité : $p = 0{,}004 \\le 0{,}05$ la rejette, donc Student n'est pas justifié pour $n=14$."
+        },
+        {
+          "text": "Appliquer directement le test de Student car $p = 0{,}004 < 0{,}05$ confirme la normalité",
+          "correct": false,
+          "feedback": "Sens inversé ! Dans Shapiro–Wilk, $H_0$ = « les données sont normales », donc une petite p-value **rejette** la normalité !"
+        },
+        {
+          "text": "Appliquer le z-test car le TCL garantit la normalité de $\\hat{m}_n$ dès $n = 14$",
+          "correct": false,
+          "feedback": "Faux : le seuil pratique du TCL est $n \\ge 30$ (et même davantage si les données sont très asymétriques)."
+        },
+        {
+          "text": "Éliminer les observations gênantes jusqu'à obtenir une p-value de Shapiro–Wilk supérieure à $0{,}05$",
+          "correct": false,
+          "feedback": "Interdit ! Supprimer des données arbitrairement pour forcer un test fausse totalement l'étude."
+        }
+      ],
+      "explanation": "**Méthode :** Se rappeler que pour Shapiro–Wilk, **$H_0$ = normalité**.\n\n- Ici $p = 0{,}004 \\le 0{,}05 \\implies$ on **rejette la normalité**.\n- Comme $n = 14 < 30$, ni le z-test (TCL) ni le test de Student (qui exige la normalité pour petit $n$) ne sont légitimes : on utilise le **test du signe** (non paramétrique).\n\n**Piège à retenir :** Pour valider l'usage de Student, on espère une p-value de Shapiro–Wilk **grande** ($> 0{,}05$).",
+      "source": "Ch. 4 — Shapiro-Wilk et arbre de choix"
+    },
+    {
+      "id": "qcm-ch4-09",
+      "chapter": "ch4",
+      "difficulty": 2,
+      "tags": [
+        "tests-multiples",
+        "bonferroni",
+        "calcul"
+      ],
+      "type": "numerical",
+      "expected": 0.005,
+      "tolerance": 0.0001,
+      "question": "On réalise simultanément $k = 10$ tests d'hypothèses indépendants et l'on souhaite contrôler le risque global de faux positif au niveau $\\alpha = 0{,}05$ ($5\\,\\%$). Quel seuil individuel $\\alpha_{\\text{test}}$ impose la **correction de Bonferroni** (en nombre décimal) ?",
+      "explanation": "**Méthode :** Appliquer la formule de Bonferroni $\\alpha_{\\text{test}} = \\dfrac{\\alpha}{k}$.\n\n- $\\alpha_{\\text{test}} = \\dfrac{0{,}05}{10} = 0{,}005$ (soit $0{,}5\\,\\%$ par test).\n\n**Piège à retenir :** Sans correction, $10$ tests à $5\\,\\%$ donnent un risque de faux positif de $1 - 0{,}95^{10} \\approx 40\\,\\%$ !",
+      "source": "Ch. 4 — Correction de Bonferroni"
+    },
+    {
+      "id": "qcm-ch4-10",
+      "chapter": "ch4",
+      "difficulty": 2,
+      "tags": [
+        "apparié",
+        "welch"
+      ],
+      "question": "On mesure la fréquence cardiaque de $20$ sportifs **au repos** puis **après un sprint** (mêmes $20$ individus). Quel est le nombre de degrés de liberté du test de Student apparié, et pourquoi ne pas utiliser Welch ?",
+      "choices": [
+        {
+          "text": "$19$ degrés de liberté ($n - 1$) ; Welch suppose deux groupes indépendants et ignorerait l'appariement",
+          "correct": true,
+          "feedback": "Exact ! On forme $n = 20$ différences $D_i = Y_i - X_i$ (ddl $= 20 - 1 = 19$) ; Welch perdrait la corrélation intra-individu."
+        },
+        {
+          "text": "$38$ degrés de liberté ($2n - 2$) ; Welch est interdit uniquement quand les tailles sont égales",
+          "correct": false,
+          "feedback": "Erreur ! $2n-2$ correspond à deux groupes **indépendants**, alors qu'ici il n'y a que $20$ paires."
+        },
+        {
+          "text": "$20$ degrés de liberté ($n$) ; Welch donnerait exactement la même statistique et la même p-value",
+          "correct": false,
+          "feedback": "Deux erreurs : ddl $= n - 1 = 19$, et l'appariement réduit fortement la variance en éliminant les différences entre sportifs."
+        },
+        {
+          "text": "$19$ degrés de liberté ; il est obligatoire que les variances avant et après soient identiques",
+          "correct": false,
+          "feedback": "Non ! On travaille uniquement sur la série des différences $D_i = Y_i - X_i$, aucune égalité de variances entre avant et après n'est requise."
+        }
+      ],
+      "explanation": "**Méthode :** Identifier s'il s'agit des mêmes individus (appariés) ou de deux groupes distincts (indépendants).\n\n- Mêmes $20$ sportifs $\\implies$ on pose $D_i = Y_i - X_i$ et l'on fait un **Student à 1 échantillon** sur les $20$ différences : $\\text{ddl} = n - 1 = 19$.\n- Utiliser Welch violerait l'hypothèse d'indépendance des deux groupes et noierait l'effet dans la variabilité entre individus.\n\n**Piège à retenir :** Toujours se demander : « Est-ce les mêmes individus mesurés deux fois ? ».",
+      "source": "Ch. 4 — Student apparié vs Welch"
+    },
+    {
+      "id": "qcm-ch4-11",
+      "chapter": "ch4",
+      "difficulty": 2,
+      "tags": [
+        "puissance",
+        "risques"
+      ],
+      "question": "Comment peut-on réduire **simultanément** le risque de première espèce $\\alpha$ et le risque de deuxième espèce $\\beta$ (donc augmenter la puissance) ?",
+      "choices": [
+        {
+          "text": "En augmentant la taille de l'échantillon $n$",
+          "correct": true,
+          "feedback": "Exact ! Augmenter $n$ resserre la distribution de l'estimateur sous $H_0$ et sous $H_1$, réduisant $\\alpha$ et $\\beta$ ensemble."
+        },
+        {
+          "text": "En abaissant le seuil $\\alpha$ de $5\\,\\%$ à $0{,}1\\,\\%$ à taille $n$ fixée",
+          "correct": false,
+          "feedback": "Piège ! À $n$ fixé, baisser $\\alpha$ rend le rejet plus difficile et fait **augmenter** $\\beta$ (baisse de puissance)."
+        },
+        {
+          "text": "En passant d'un test paramétrique à un test non paramétrique sur données normales",
+          "correct": false,
+          "feedback": "Sur données normales, un test non paramétrique est **moins puissant** (il augmente $\\beta$)."
+        },
+        {
+          "text": "En répétant le même test sur plusieurs sous-ensembles des mêmes données",
+          "correct": false,
+          "feedback": "Cela provoque de l'inflation du risque $\\alpha$ (tests multiples / *p-hacking*)."
+        }
+      ],
+      "explanation": "**Méthode :** Distinguer le compromis $\\alpha$/$\\beta$ à $n$ fixé du levier d'information (augmenter $n$).\n\n- À $n$ constant, $\\alpha \\downarrow \\implies \\beta \\uparrow$.\n- Augmenter $n$ diminue l'erreur-type $\\sigma/\\sqrt{n}$, ce qui permet de baisser $\\alpha$ **et** $\\beta$ en même temps.\n\n**Piège à retenir :** Seule l'augmentation de $n$ (ou une baisse du bruit de mesure) brise le compromis $\\alpha$/$\\beta$.",
+      "source": "Ch. 4 — Risques et puissance"
+    },
+    {
+      "id": "qcm-ch4-12",
+      "chapter": "ch4",
+      "difficulty": 2,
+      "tags": [
+        "proportion",
+        "binomial",
+        "conditions"
+      ],
+      "question": "Un laboratoire teste si le taux de défaut d'une nouvelle puce dépasse $p_0 = 0{,}05$ sur un lot de $n = 30$ puces. Pourquoi **ne doit-on pas** utiliser le z-test sur proportion ici ?",
+      "choices": [
+        {
+          "text": "Car $n p_0 = 30 \\times 0{,}05 = 1{,}5 < 5$ : il faut utiliser le test binomial exact $\\mathcal{B}(30, 0{,}05)$",
+          "correct": true,
+          "feedback": "Exact ! La condition $np_0 \\ge 5$ (et $n(1-p_0) \\ge 5$) échoue ; la loi binomiale est trop asymétrique pour l'approximation normale."
+        },
+        {
+          "text": "Car le z-test sur proportion exige toujours $n \\ge 100$ quel que soit $p_0$",
+          "correct": false,
+          "feedback": "Faux : le critère est $np_0 \\ge 5$ et $n(1-p_0) \\ge 5$ (pour $p_0 = 0{,}5$, $n = 30$ donne $15 \\ge 5$, ce qui suffirait)."
+        },
+        {
+          "text": "Car $n = 30$ impose d'utiliser le test de Student à $29$ degrés de liberté pour une proportion",
+          "correct": false,
+          "feedback": "On n'utilise pas Student pour une proportion binaire ; quand le z-test échoue, on passe à la loi **binomiale exacte**."
+        },
+        {
+          "text": "Car un test unilatéral est incompatible avec le z-test sur une proportion",
+          "correct": false,
+          "feedback": "Faux : le z-test sur proportion fonctionne aussi bien en unilatéral qu'en bilatéral dès que les conditions sont remplies."
+        }
+      ],
+      "explanation": "**Méthode :** Vérifier systématiquement **les deux** conditions $np_0 \\ge 5$ et $n(1-p_0) \\ge 5$.\n\n- Ici $n = 30$ et $p_0 = 0{,}05 \\implies np_0 = 1{,}5 < 5$.\n- L'approximation gaussienne est mauvaise près de $0$ : on calcule la p-value exactement avec la loi $\\mathcal{B}(30, 0{,}05)$.\n\n**Piège à retenir :** $n = 30$ ne suffit pas pour une proportion si $p_0$ est proche de $0$ ou de $1$ !",
+      "source": "Ch. 4 — Test binomial exact"
+    },
+    {
+      "id": "qcm-ch4-13",
+      "chapter": "ch4",
+      "difficulty": 3,
+      "tags": [
+        "signe",
+        "calcul",
+        "non-paramétrique"
+      ],
+      "question": "On réalise un **test du signe** pour $H_0 : \\mathrm{med} = 10$ contre $H_1 : \\mathrm{med} > 10$ au seuil $\\alpha = 5\\,\\%$ sur les données $\\{8, 10, 11, 12, 13, 15, 16\\}$. Que valent $n_{\\text{eff}}$, $N_+$, la p-value exacte et la décision ?",
+      "choices": [
+        {
+          "text": "$n_{\\text{eff}} = 6$, $N_+ = 5$, $\\text{p-value} = \\frac{7}{64} \\approx 0{,}109 > 0{,}05$ : on ne rejette pas $H_0$",
+          "correct": true,
+          "feedback": "Exact ! On écarte $10$ (égalité), il reste $6$ valeurs dont $5$ sont $> 10$, et $\\mathbb{P}(N_+ \\ge 5) = (6+1)/2^6 = 7/64 \\approx 10{,}9\\,\\%$."
+        },
+        {
+          "text": "$n_{\\text{eff}} = 7$, $N_+ = 5$, $\\text{p-value} = \\frac{29}{128} \\approx 0{,}227$ : on ne rejette pas $H_0$",
+          "correct": false,
+          "feedback": "Erreur sur l'ex aequo : dans le test du signe, on doit **écarter** les valeurs exactement égales à $m_0 = 10$, donc $n_{\\text{eff}} = 6$."
+        },
+        {
+          "text": "$n_{\\text{eff}} = 6$, $N_+ = 5$, $\\text{p-value} = \\frac{1}{64} \\approx 0{,}016 \\le 0{,}05$ : on rejette $H_0$",
+          "correct": false,
+          "feedback": "Attention : la p-value est $\\mathbb{P}(N_+ \\ge 5) = \\mathbb{P}(5) + \\mathbb{P}(6) = \\frac{6+1}{64} = \\frac{7}{64}$, pas seulement $\\mathbb{P}(6)$ !"
+        },
+        {
+          "text": "$n_{\\text{eff}} = 6$, $N_+ = 6$, $\\text{p-value} = \\frac{1}{64} \\approx 0{,}016 \\le 0{,}05$ : on rejette $H_0$",
+          "correct": false,
+          "feedback": "Non, la valeur $8$ est strictement inférieure à $10$, donc $N_+ = 5$, pas $6$."
+        }
+      ],
+      "explanation": "**Méthode :** Écarter les $x_i = m_0$, compter $N_+ = \\#\\{x_i > m_0\\}$, puis utiliser $N_+ \\sim \\mathcal{B}(n_{\\text{eff}}, 1/2)$.\n\n- On écarte $10$ $\\implies$ reste $\\{8, 11, 12, 13, 15, 16\\}$, soit $n_{\\text{eff}} = 6$ et $N_+ = 5$.\n- Comme $H_1 : \\mathrm{med} > 10$ (unilatéral à droite) :\n$$\\text{p-value} = \\mathbb{P}(N_+ \\ge 5) = \\frac{\\binom{6}{5} + \\binom{6}{6}}{2^6} = \\frac{6 + 1}{64} = \\frac{7}{64} \\approx 0{,}1094$$\n- Puisque $0{,}1094 > 0{,}05$, **on ne rejette pas $H_0$**.\n\n**Piège à retenir :** Toujours écarter les égalités $x_i = m_0$ et sommer jusqu'au bout de la queue ($N_+ \\ge 5$).",
+      "source": "Ch. 4 — Test du signe résolu"
+    },
+    {
+      "id": "qcm-ch4-14",
+      "chapter": "ch4",
+      "difficulty": 3,
+      "tags": [
+        "tests-multiples",
+        "calcul"
+      ],
+      "question": "Un data scientist teste $k = 20$ variables indépendantes totalement aléatoires (toutes les $H_0$ sont vraies) au seuil $\\alpha = 5\\,\\%$ sans correction. Quelle est la probabilité qu'il obtienne **au moins un résultat « significatif »** ($p \\le 0{,}05$) par pur hasard ?",
+      "choices": [
+        {
+          "text": "$1 - 0{,}95^{20} \\approx 64{,}2\\,\\%$",
+          "correct": true,
+          "feedback": "Exact ! Probabilité d'aucun faux positif = $0,95^{20} \\approx 35,8\\,\\%$, donc au moins un faux positif $\\approx 64,2\\,\\%$."
+        },
+        {
+          "text": "$5\\,\\%$, car chaque test individuel contrôle le risque à $\\alpha = 5\\,\\%$",
+          "correct": false,
+          "feedback": "Piège majeur ! C'est précisément l'illusion qui mène au *p-hacking* : les risques se cumulent sur les $20$ tests."
+        },
+        {
+          "text": "$20 \\times 5\\,\\% = 100\\,\\%$ de certitude d'obtenir un faux positif",
+          "correct": false,
+          "feedback": "On ne somme pas les probabilités d'événements indépendants ($100\\,\\%$ est une borne supérieure de Boole, pas la valeur exacte)."
+        },
+        {
+          "text": "$0{,}05^{20} \\approx 0\\,\\%$, car il est quasi impossible de se tromper sur $20$ tests",
+          "correct": false,
+          "feedback": "$0{,}05^{20}$ est la probabilité que **tous** les $20$ tests soient des faux positifs, pas « au moins un » !"
+        }
+      ],
+      "explanation": "**Méthode :** Passer par l'événement complémentaire « aucun faux positif parmi les $20$ tests ».\n\n- Pour $1$ test sous $H_0$, $\\mathbb{P}(\\text{pas de faux positif}) = 1 - 0{,}05 = 0{,}95$.\n- Par indépendance, $\\mathbb{P}(\\text{aucun faux positif sur } 20) = 0{,}95^{20} \\approx 0{,}3585$.\n- Donc $\\mathbb{P}(\\ge 1\\text{ faux positif}) = 1 - 0{,}95^{20} \\approx 0{,}6415 = 64{,}2\\,\\%$.\n\n**Piège à retenir :** Sur $20$ tests à $5\\,\\%$, on s'attend en moyenne à $1$ faux positif et on a près de $2$ chances sur $3$ d'en trouver au moins un !",
+      "source": "Ch. 4 — Inflation du risque alpha"
+    },
+    {
+      "id": "qcm-ch4-15",
+      "chapter": "ch4",
+      "difficulty": 3,
+      "tags": [
+        "taille-effet",
+        "piège"
+      ],
+      "question": "Un site e-commerce mène un test A/B sur $n = 200\\,000$ visites par variante. La variante B augmente le taux de conversion de $5{,}00\\,\\%$ à $5{,}04\\,\\%$ avec une $\\text{p-value} = 0{,}002$. Quelles conclusions sont **pertinentes** ?",
+      "choices": [
+        {
+          "text": "La différence est statistiquement significative au seuil $1\\,\\%$ ($0{,}002 < 0{,}01$)",
+          "correct": true,
+          "feedback": "Oui ! Le très grand $n$ permet de détecter statistiquement même un écart minuscule."
+        },
+        {
+          "text": "La taille de l'effet ($+0{,}04$ point de pourcentage) est très faible et peut ne pas justifier le coût de déploiement",
+          "correct": true,
+          "feedback": "Exact ! Il faut toujours distinguer significativité statistique (p-value) et importance pratique (taille d'effet)."
+        },
+        {
+          "text": "Une p-value de $0{,}002$ garantit automatiquement un gain commercial majeur pour l'entreprise",
+          "correct": false,
+          "feedback": "Piège classique ! La p-value dépend fortement de $n$ et ne mesure pas l'ampleur métier du gain."
+        },
+        {
+          "text": "Il faut utiliser un test de Shapiro–Wilk sur les $200\\,000$ visites avant de conclure",
+          "correct": false,
+          "feedback": "Double erreur : ce sont des variables binaires (proportion), et Shapiro–Wilk est inutile et hypersensible à $n = 200\\,000$."
+        }
+      ],
+      "explanation": "**Méthode :** Analyser séparément la **p-value** (signal vs bruit) et la **taille de l'effet** (ampleur pratique).\n\n- Avec $n = 200\\,000$, le dénominateur $\\sqrt{p(1-p)/n}$ est minuscule : un écart réel de $+0{,}04\\,\\%$ suffit à produire $p = 0{,}002$.\n- L'effet est statistiquement réel, mais potentiellement **négligeable** sur le plan économique.\n\n**Piège à retenir :** Toujours rapporter l'estimation de l'effet en plus de la p-value.",
+      "source": "Ch. 4 — Significativité vs Taille d'effet"
+    },
+    {
+      "id": "qcm-ch4-16",
+      "chapter": "ch4",
+      "difficulty": 3,
+      "tags": [
+        "unilatéral",
+        "seuils",
+        "piège"
+      ],
+      "question": "Pour un test bilatéral sur une moyenne avec un grand échantillon ($n = 80$), on obtient $Z_{\\text{obs}} = 1{,}82$ (ce qui donne $\\text{p-value}_{\\text{bilat}} = 0{,}069$). Quelles affirmations sont **vraies** au seuil $\\alpha = 5\\,\\%$ ?",
+      "choices": [
+        {
+          "text": "Au test bilatéral prévu, on ne rejette pas $H_0$ car $|1{,}82| < 1{,}96$ (et $0{,}069 > 0{,}05$)",
+          "correct": true,
+          "feedback": "Exact ! La statistique reste dans la zone de non-rejet $[-1{,}96,\\; +1{,}96]$."
+        },
+        {
+          "text": "Si le protocole avait fixé **à l'avance** un test unilatéral à droite ($H_1 : \\mu > \\mu_0$), $H_0$ aurait été rejetée ($1{,}82 > 1{,}645$)",
+          "correct": true,
+          "feedback": "Exact ! En unilatéral à droite, la p-value vaut $0{,}069 / 2 = 0{,}0345 < 0{,}05$ et $1{,}82 > 1{,}645$."
+        },
+        {
+          "text": "On a le droit de transformer le test en unilatéral après avoir vu $Z_{\\text{obs}} = +1{,}82$ pour rejeter $H_0$",
+          "correct": false,
+          "feedback": "Interdit ! Changer $H_1$ après avoir vu le signe de $Z_{\\text{obs}}$ double le vrai risque $\\alpha$ (p-hacking)."
+        },
+        {
+          "text": "On peut rejeter $H_0$ au bilatéral car $1{,}82$ est proche de $1{,}96$ et $n = 80$ est grand",
+          "correct": false,
+          "feedback": "Faux : la règle de décision est stricte ($p \\le \\alpha$ ou $|Z| \\ge 1{,}96$), quelle que soit la proximité."
+        }
+      ],
+      "explanation": "**Méthode :** Comparer $Z_{\\text{obs}} = 1{,}82$ aux deux seuils critiques de $\\mathcal{N}(0,1)$ à $\\alpha = 5\\,\\%$.\n\n- **Bilatéral** : seuil $\\pm 1{,}96$. Comme $1{,}82 < 1{,}96$ ($p = 0{,}069 > 0{,}05$), **on ne rejette pas $H_0$**.\n- **Unilatéral à droite** : seuil $+1{,}645$. Comme $1{,}82 > 1{,}645$ ($p = 0{,}0345 \\le 0{,}05$), on aurait rejeté $H_0$ **uniquement si ce choix avait été décidé avant d'observer les données**.\n\n**Piège à retenir :** Ne jamais passer en unilatéral *a posteriori* pour forcer un rejet.",
+      "source": "Ch. 4 — Bilatéral vs Unilatéral et p-hacking"
+    }
+  ]
+}
