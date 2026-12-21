@@ -1195,7 +1195,7 @@
       "type": "numerical",
       "expected": 0.2,
       "tolerance": 0.005,
-      "question": "La durée de vie (en heures) d'un capteur est modélisée par une loi exponentielle $\\mathcal{E}(\\lambda)$ de **durée moyenne égale à $5$ heures**. Quelle est la valeur du paramètre $\\lambda$ (en $\\text{h}^{-1}$) ?",
+      "question": "La durée de vie (en heures) d'un capteur est modélisée par une loi exponentielle $\\mathcal{E}(\\lambda)$ de **durée moyenne égale à $5$ heures**. Quelle est la valeur du paramètre $\\lambda$ (en $\\text{h}^{-1}$) ? *(Réponse attendue en nombre décimal, sans fraction ni unité.)*",
       "explanation": "**Méthode :** Utiliser la formule de l'espérance de la loi exponentielle $\\mathcal{E}(\\lambda)$.\n\n- Pour $X \\sim \\mathcal{E}(\\lambda)$, on a $\\mathbb{E}[X] = \\dfrac{1}{\\lambda}$.\n- Ici $\\dfrac{1}{\\lambda} = 5 \\implies \\lambda = \\dfrac{1}{5} = 0{,}2\\;\\text{h}^{-1}$.\n\n**Piège à retenir :** Ne pas confondre le **taux** $\\lambda$ ($0{,}2$ panne/heure) avec la **durée moyenne** $1/\\lambda$ ($5$ heures).",
       "source": "Ch. 1 — Loi Exponentielle"
     },
@@ -1317,7 +1317,7 @@
       "type": "numerical",
       "expected": 12,
       "tolerance": 0.01,
-      "question": "Le temps d'attente d'un bus suit une loi uniforme $\\mathcal{U}([0, \\theta])$ avec $\\theta = 12$ minutes. Quelle est la **variance théorique** $\\mathrm{Var}(X)$ (en $\\text{min}^2$) ?",
+      "question": "Le temps d'attente d'un bus suit une loi uniforme $\\mathcal{U}([0, \\theta])$ avec $\\theta = 12$ minutes. Quelle est la **variance théorique** $\\mathrm{Var}(X)$ (en $\\text{min}^2$) ? *(Réponse attendue en nombre entier ou décimal, sans unité.)*",
       "explanation": "**Méthode :** Appliquer la formule de la variance d'une loi uniforme sur $[0, \\theta]$.\n\n- $\\mathrm{Var}(X) = \\dfrac{\\theta^2}{12}$.\n- Avec $\\theta = 12$, on obtient $\\mathrm{Var}(X) = \\dfrac{12^2}{12} = \\dfrac{144}{12} = 12\\;\\text{min}^2$.\n\n**Piège à retenir :** Ne pas confondre $\\mathbb{E}[X] = \\theta/2 = 6$ et $\\mathrm{Var}(X) = \\theta^2/12 = 12$.",
       "source": "Ch. 1 — Loi Uniforme"
     },
@@ -1521,7 +1521,7 @@
       "type": "numerical",
       "expected": 8,
       "tolerance": 0.01,
-      "question": "Un estimateur $\\hat{\\theta}_n$ possède un biais $B(\\hat{\\theta}_n) = -2$ et une variance $\\mathrm{Var}(\\hat{\\theta}_n) = 4$. Combien vaut son **Erreur Quadratique Moyenne** $\\mathrm{EQM}(\\hat{\\theta}_n)$ ?",
+      "question": "Un estimateur $\\hat{\\theta}_n$ possède un biais $B(\\hat{\\theta}_n) = -2$ et une variance $\\mathrm{Var}(\\hat{\\theta}_n) = 4$. Combien vaut son **Erreur Quadratique Moyenne** $\\mathrm{EQM}(\\hat{\\theta}_n)$ ? *(Réponse attendue en nombre entier ou décimal.)*",
       "explanation": "**Méthode :** Appliquer la décomposition Biais–Variance de l'EQM.\n\n- $\\mathrm{EQM}(\\hat{\\theta}_n) = B(\\hat{\\theta}_n)^2 + \\mathrm{Var}(\\hat{\\theta}_n)$.\n- Ici : $(-2)^2 + 4 = 4 + 4 = 8$.\n\n**Piège à retenir :** Le biais est toujours **élevé au carré** dans l'EQM (donc un biais négatif contribue positivement).",
       "source": "Ch. 2 — Décomposition de l'EQM"
     },
@@ -1536,7 +1536,7 @@
       "type": "numerical",
       "expected": 20,
       "tolerance": 0.01,
-      "question": "Sur un échantillon de taille $n = 10$, la variance empirique naïve (divisée par $n$) vaut $\\hat{\\sigma}_{10}^2 = 18$. Quelle est la valeur de la **variance empirique corrigée** $s^2$ ?",
+      "question": "Sur un échantillon de taille $n = 10$, la variance empirique naïve (divisée par $n$) vaut $\\hat{\\sigma}_{10}^2 = 18$. Quelle est la valeur de la **variance empirique corrigée** $s^2$ ? *(Réponse attendue en nombre entier ou décimal, sans fraction.)*",
       "explanation": "**Méthode :** Utiliser la formule de conversion entre $\\hat{\\sigma}_n^2$ et $s^2$.\n\n- $s^2 = \\dfrac{n}{n-1}\\,\\hat{\\sigma}_n^2$.\n- Pour $n = 10$ et $\\hat{\\sigma}_{10}^2 = 18$ : $s^2 = \\dfrac{10}{9} \\times 18 = 20$.\n\n**Piège à retenir :** $s^2$ est **toujours plus grande** que $\\hat{\\sigma}_n^2$ (car on divise par $n-1 < n$).",
       "source": "Ch. 2 — Conversion entre variances"
     },
@@ -1898,7 +1898,7 @@
       "type": "numerical",
       "expected": 0.6,
       "tolerance": 0.005,
-      "question": "Dans un sondage à réponse randomisée sur $Z = 2$ candidats, chaque sondé lance un dé à $Z + k = 4$ faces ($k = 2$ faces honnêtes, donc $p = 0{,}5$). On observe une proportion $\\hat{\\lambda}_1 = 0{,}55$ de réponses pour le candidat 1. Quelle est l'estimation sans biais $\\hat{\\pi}_1$ de sa vraie intention de vote ?",
+      "question": "Dans un sondage à réponse randomisée sur $Z = 2$ candidats, chaque sondé lance un dé à $Z + k = 4$ faces ($k = 2$ faces honnêtes, donc $p = 0{,}5$). On observe une proportion $\\hat{\\lambda}_1 = 0{,}55$ de réponses pour le candidat 1. Quelle est l'estimation sans biais $\\hat{\\pi}_1$ de sa vraie intention de vote ? *(Réponse attendue en proportion décimale entre $0$ et $1$, sans `%` ni fraction.)*",
       "explanation": "**Méthode :** Inverser la formule $\\lambda_1 = p\\pi_1 + \\dfrac{1-p}{Z}$.\n\n- Ici $Z = 2$ et $p = \\dfrac{k}{k+Z} = \\dfrac{2}{4} = 0{,}5$, donc $\\dfrac{1-p}{Z} = \\dfrac{0{,}5}{2} = 0{,}25$.\n- $\\hat{\\pi}_1 = \\dfrac{\\hat{\\lambda}_1 - (1-p)/Z}{p} = \\dfrac{0{,}55 - 0{,}25}{0{,}5} = \\dfrac{0{,}30}{0{,}5} = 0{,}60$ ($60\\,\\%$).\n\n**Vérification :** Si $60\\,\\%$ soutiennent vraiment le candidat 1, alors $0{,}5 \\times 0{,}60 + 0{,}5 \\times 0{,}50 = 0{,}30 + 0{,}25 = 0{,}55$. Exact !",
       "source": "Ch. 2 — Sondage randomisé"
     },
@@ -2033,7 +2033,7 @@
       "type": "numerical",
       "expected": 0.25,
       "tolerance": 0.005,
-      "question": "On observe $5$ durées inter-arrivées (en minutes) modélisées par une loi exponentielle $\\mathcal{E}(\\lambda)$ : $\\{2, 3, 4, 5, 6\\}$. Quelle est l'estimation du taux $\\lambda$ par **EMV** (et par MM) ?",
+      "question": "On observe $5$ durées inter-arrivées (en minutes) modélisées par une loi exponentielle $\\mathcal{E}(\\lambda)$ : $\\{2, 3, 4, 5, 6\\}$. Quelle est l'estimation du taux $\\lambda$ par **EMV** (et par MM) ? *(Réponse attendue en nombre décimal, sans fraction ni unité.)*",
       "explanation": "**Méthode :** Calculer $\\hat{m}_n$, puis appliquer $\\hat{\\lambda}^{MV} = \\dfrac{1}{\\hat{m}_n}$.\n\n- $\\hat{m}_5 = \\dfrac{2+3+4+5+6}{5} = \\dfrac{20}{5} = 4\\text{ min}$.\n- $\\hat{\\lambda}^{MV} = \\dfrac{1}{4} = 0{,}25\\;\\text{min}^{-1}$.\n\n**Piège à retenir :** Ne pas répondre $4$ ! $4$ est la durée moyenne $1/\\lambda$, alors que le paramètre $\\lambda$ est son inverse ($0{,}25$).",
       "source": "Ch. 3 — EMV Exponentielle"
     },
@@ -2189,7 +2189,7 @@
       "type": "numerical",
       "expected": 12,
       "tolerance": 0.01,
-      "question": "On ajuste une loi Gamma $\\Gamma(\\alpha, \\beta)$ (où $\\mathbb{E}[X] = \\alpha/\\beta$ et $\\mathrm{Var}(X) = \\alpha/\\beta^2$) sur un échantillon de moyenne $\\hat{m}_n = 6$ et de variance empirique $\\hat{\\sigma}_n^2 = 3$. Quelle est l'estimation **par la méthode des moments** du paramètre de forme $\\hat{\\alpha}^{MM}$ ?",
+      "question": "On ajuste une loi Gamma $\\Gamma(\\alpha, \\beta)$ (où $\\mathbb{E}[X] = \\alpha/\\beta$ et $\\mathrm{Var}(X) = \\alpha/\\beta^2$) sur un échantillon de moyenne $\\hat{m}_n = 6$ et de variance empirique $\\hat{\\sigma}_n^2 = 3$. Quelle est l'estimation **par la méthode des moments** du paramètre de forme $\\hat{\\alpha}^{MM}$ ? *(Réponse attendue en nombre entier ou décimal, sans fraction.)*",
       "explanation": "**Méthode :** Exprimer $\\alpha$ et $\\beta$ en fonction de $\\mathbb{E}[X]$ et $\\mathrm{Var}(X)$.\n\n- $\\dfrac{\\mathbb{E}[X]}{\\mathrm{Var}(X)} = \\dfrac{\\alpha/\\beta}{\\alpha/\\beta^2} = \\beta \\implies \\hat{\\beta}^{MM} = \\dfrac{\\hat{m}_n}{\\hat{\\sigma}_n^2} = \\dfrac{6}{3} = 2$.\n- $\\alpha = \\beta\\,\\mathbb{E}[X] \\implies \\hat{\\alpha}^{MM} = \\dfrac{\\hat{m}_n^2}{\\hat{\\sigma}_n^2} = \\dfrac{6^2}{3} = \\dfrac{36}{3} = 12$.\n\n**Vérification :** $\\hat{\\alpha}/\\hat{\\beta} = 12/2 = 6 = \\hat{m}_n$ et $\\hat{\\alpha}/\\hat{\\beta}^2 = 12/4 = 3 = \\hat{\\sigma}_n^2$. Exact !",
       "source": "Ch. 3 — Loi Gamma par la méthode des moments"
     },
@@ -2306,7 +2306,7 @@
       "type": "numerical",
       "expected": 0.0025,
       "tolerance": 0.0002,
-      "question": "Pour un modèle de Bernoulli $\\mathcal{B}(p)$, l'information de Fisher vaut $I(p) = \\dfrac{1}{p(1-p)}$. Pour $p^* = 0{,}5$ et $n = 100$, quelle est la **variance asymptotique** $\\dfrac{1}{n\\,I(p^*)}$ de l'EMV $\\hat{p}^{MV}$ ?",
+      "question": "Pour un modèle de Bernoulli $\\mathcal{B}(p)$, l'information de Fisher vaut $I(p) = \\dfrac{1}{p(1-p)}$. Pour $p^* = 0{,}5$ et $n = 100$, quelle est la **variance asymptotique** $\\dfrac{1}{n\\,I(p^*)}$ de l'EMV $\\hat{p}^{MV}$ ? *(Réponse attendue en nombre décimal, sans fraction.)*",
       "explanation": "**Méthode :** Calculer $I(0{,}5)$ puis la variance asymptotique $\\dfrac{1}{n\\,I(p^*)}$.\n\n- $I(0{,}5) = \\dfrac{1}{0{,}5 \\times 0{,}5} = 4$.\n- $\\mathrm{Var}_{\\text{asymp}}(\\hat{p}^{MV}) = \\dfrac{1}{100 \\times 4} = \\dfrac{1}{400} = 0{,}0025$.\n\n**Vérification :** On retrouve exactement la formule directe $\\mathrm{Var}(\\hat{m}_n) = \\dfrac{p(1-p)}{n} = \\dfrac{0{,}25}{100} = 0{,}0025$ !",
       "source": "Ch. 3 — Information de Fisher"
     },
@@ -2562,7 +2562,7 @@
       "type": "numerical",
       "expected": 3.0,
       "tolerance": 0.01,
-      "question": "Sur un grand échantillon de taille $n = 100$, on teste $H_0 : \\mu = 50$ contre $H_1 : \\mu \\neq 50$. On observe $\\hat{m}_{100} = 53$ et $S_{100} = 10$. Quelle est la valeur de la statistique observée $Z_{\\text{obs}}$ ?",
+      "question": "Sur un grand échantillon de taille $n = 100$, on teste $H_0 : \\mu = 50$ contre $H_1 : \\mu \\neq 50$. On observe $\\hat{m}_{100} = 53$ et $S_{100} = 10$. Quelle est la valeur de la statistique observée $Z_{\\text{obs}}$ ? *(Réponse attendue en nombre entier ou décimal.)*",
       "explanation": "**Méthode :** Appliquer la statistique du z-test à un échantillon.\n\n- $Z_{\\text{obs}} = \\dfrac{\\hat{m}_n - \\mu_0}{S_n / \\sqrt{n}} = \\dfrac{53 - 50}{10 / \\sqrt{100}} = \\dfrac{3}{10 / 10} = \\dfrac{3}{1} = 3{,}0$.\n- Comme $|3{,}0| > 1{,}96$ (et même $> 2{,}58$), on rejette $H_0$ aux seuils $5\\,\\%$ et $1\\,\\%$.\n\n**Piège à retenir :** Ne pas oublier le $\\sqrt{n}$ au dénominateur (sans lui on trouverait $0{,}3$ !).",
       "source": "Ch. 4 — z-test sur une moyenne"
     },
@@ -2716,7 +2716,7 @@
       "type": "numerical",
       "expected": 0.005,
       "tolerance": 0.0001,
-      "question": "On réalise simultanément $k = 10$ tests d'hypothèses indépendants et l'on souhaite contrôler le risque global de faux positif au niveau $\\alpha = 0{,}05$ ($5\\,\\%$). Quel seuil individuel $\\alpha_{\\text{test}}$ impose la **correction de Bonferroni** (en nombre décimal) ?",
+      "question": "On réalise simultanément $k = 10$ tests d'hypothèses indépendants et l'on souhaite contrôler le risque global de faux positif au niveau $\\alpha = 0{,}05$ ($5\\,\\%$). Quel seuil individuel $\\alpha_{\\text{test}}$ impose la **correction de Bonferroni** ? *(Réponse attendue en nombre décimal, sans `%` ni fraction.)*",
       "explanation": "**Méthode :** Appliquer la formule de Bonferroni $\\alpha_{\\text{test}} = \\dfrac{\\alpha}{k}$.\n\n- $\\alpha_{\\text{test}} = \\dfrac{0{,}05}{10} = 0{,}005$ (soit $0{,}5\\,\\%$ par test).\n\n**Piège à retenir :** Sans correction, $10$ tests à $5\\,\\%$ donnent un risque de faux positif de $1 - 0{,}95^{10} \\approx 40\\,\\%$ !",
       "source": "Ch. 4 — Correction de Bonferroni"
     },
