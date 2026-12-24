@@ -257,7 +257,7 @@
       "id": "stats-ing1",
       "title": "Statistiques (ING1)",
       "subtitle": "Nouveaux cours détaillés Éval 1 (Ch. 1 à 4), Fiche de révision express, ancien condensé & TPs Python",
-      "updated_at": "2026-12-23",
+      "updated_at": "2026-12-24",
       "docs": [
         {
           "id": "condense-cours-statistiques",
@@ -274,8 +274,8 @@
           "category": "cours",
           "filename": "Cours_Complet_Eval1_Statistiques.pdf",
           "path": "cours/stats-ing1/Cours_Complet_Eval1_Statistiques.pdf",
-          "size_kb": 935,
-          "updated_at": "2026-12-23",
+          "size_kb": 948,
+          "updated_at": "2026-12-24",
           "group": "Évaluation 1 — Chapitres 1 à 4"
         },
         {
@@ -304,8 +304,8 @@
           "category": "cours",
           "filename": "Cours_3_Construction_Estimateurs_MM_EMV.pdf",
           "path": "cours/stats-ing1/Cours_3_Construction_Estimateurs_MM_EMV.pdf",
-          "size_kb": 507,
-          "updated_at": "2026-12-19",
+          "size_kb": 552,
+          "updated_at": "2026-12-24",
           "group": "Évaluation 1 — Chapitres 1 à 4"
         },
         {
@@ -634,5 +634,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-23"
+  "updated_at": "2026-12-24"
 }
