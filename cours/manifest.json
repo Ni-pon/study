@@ -338,6 +338,16 @@
           "group": "Évaluation 1 — Chapitres 1 à 4"
         },
         {
+          "id": "guide-comprendre-ch3-estimateurs-mm-emv",
+          "label": "Guide simple Ch. 3 — Comprendre MM & EMV (10 p.)",
+          "category": "guide",
+          "filename": "Guide_Comprendre_Ch3_Estimateurs_MM_EMV.pdf",
+          "path": "cours/stats-ing1/Guide_Comprendre_Ch3_Estimateurs_MM_EMV.pdf",
+          "size_kb": 504,
+          "updated_at": "2026-12-24",
+          "group": "Évaluation 1 — Chapitres 1 à 4"
+        },
+        {
           "id": "tp1-guide-corrige",
           "label": "TP1",
           "category": "tp",
