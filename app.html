@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Mes Révisions EPITA ING1 — Study Trainer</title>
+  <title>Mes Révisions — Study Trainer</title>
   <script>
     if (location.hostname === "ni-pon.github.io" && !location.search.includes("noredirect=1")) {
       const p = location.pathname.replace(/^\/study(?=\/|$)/, "") || "/";
@@ -1230,33 +1230,55 @@ body.moodle-mode .moodle-options-bar.open {
 
 .m-lightbox-inner {
   background: #ffffff;
-  border-radius: 6px;
-  padding: 18px;
-  max-width: 94vw;
-  max-height: 92vh;
+  border-radius: 8px;
+  padding: 14px 18px 18px;
+  max-width: 95vw;
+  max-height: 93vh;
   overflow: auto;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.m-lightbox-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.m-lightbox-hint {
+  font-size: 0.78rem;
+  color: #64748b;
+}
+
+#m-lightbox-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .m-lightbox-inner img,
 .m-lightbox-inner svg {
   display: block;
-  max-width: 86vw;
+  max-width: 88vw;
   max-height: 80vh;
-  width: auto;
-  height: auto;
 }
 
 .m-lightbox-close {
-  float: right;
   background: #1d2125;
   color: #fff;
   border: none;
   border-radius: 4px;
-  padding: 4px 10px;
+  padding: 5px 12px;
   font-size: 0.82rem;
   cursor: pointer;
-  margin-bottom: 8px;
+  flex-shrink: 0;
+}
+
+.m-lightbox-close:hover {
+  background: #334155;
 }
 
 /* Prompt ("Veuillez choisir une réponse.") */
@@ -3050,6 +3072,39 @@ json.dumps(_out)
     try { sessionStorage.setItem(getScratchpadKey(deckId), val); } catch (e) {}
   }
 
+  // --- Plain-Unicode fallback for native <select><option> labels (cannot render KaTeX HTML) ---
+  function formatOptionPlainMath(raw) {
+    let s = String(raw == null ? "" : raw);
+    if (!s.includes("$") && !s.includes("\\")) return s;
+    const subMap = { "0":"₀","1":"₁","2":"₂","3":"₃","4":"₄","5":"₅","6":"₆","7":"₇","8":"₈","9":"₉","i":"ᵢ","n":"ₙ","k":"ₖ","j":"ⱼ","x":"ₓ","(":"₍",")":"₎","+":"₊","-":"₋" };
+    const supMap = { "0":"⁰","1":"¹","2":"²","3":"³","4":"⁴","5":"⁵","6":"⁶","7":"⁷","8":"⁸","9":"⁹","n":"ⁿ","i":"ⁱ","+":"⁺","-":"⁻" };
+    const toSub = (t) => [...t].map(c => subMap[c] || c).join("");
+    const toSup = (t) => [...t].map(c => supMap[c] || c).join("");
+    return s.replace(/\$([^$]+)\$/g, (_, expr) => {
+      let e = expr;
+      e = e.replace(/\\widehat\{\\mathrm\{med\}\}/g, "méd̂").replace(/\\mathrm\{med\}/g, "méd");
+      e = e.replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g, "$1/$2");
+      e = e.replace(/\\sqrt\{([^{}]+)\}/g, "√($1)");
+      e = e.replace(/\\(?:hat|widehat)\{([^{}]+)\}/g, "$1\u0302");
+      e = e.replace(/\\(?:bar|overline)\{([^{}]+)\}/g, "$1\u0304");
+      e = e.replace(/\\tilde\{([^{}]+)\}/g, "$1\u0303");
+      e = e.replace(/\\(?:mathrm|text|operatorname|mathcal|mathbb|mathbf)\{([^{}]+)\}/g, "$1");
+      const sym = {
+        "\\alpha":"α","\\beta":"β","\\gamma":"γ","\\delta":"δ","\\epsilon":"ε","\\varepsilon":"ε",
+        "\\theta":"θ","\\lambda":"λ","\\mu":"μ","\\nu":"ν","\\pi":"π","\\rho":"ρ","\\sigma":"σ",
+        "\\tau":"τ","\\phi":"φ","\\varphi":"φ","\\chi":"χ","\\psi":"ψ","\\omega":"ω",
+        "\\Delta":"Δ","\\Sigma":"Σ","\\Omega":"Ω","\\Theta":"Θ","\\Gamma":"Γ",
+        "\\max":"max","\\min":"min","\\ln":"ln","\\log":"log","\\exp":"exp",
+        "\\le":"≤","\\leq":"≤","\\ge":"≥","\\geq":"≥","\\neq":"≠","\\approx":"≈",
+        "\\times":"×","\\cdot":"·","\\pm":"±","\\infty":"∞","\\to":"→","\\Rightarrow":"⇒"
+      };
+      e = e.replace(/\\[a-zA-Z]+/g, m => (sym[m] !== undefined ? sym[m] : m.slice(1)));
+      e = e.replace(/_\{([^{}]+)\}/g, (_, g) => toSub(g)).replace(/_([a-zA-Z0-9])/g, (_, g) => toSub(g));
+      e = e.replace(/\^\{([^{}]+)\}/g, (_, g) => toSup(g)).replace(/\^([a-zA-Z0-9])/g, (_, g) => toSup(g));
+      return e.replace(/[{}]/g, "").replace(/\s+/g, " ").trim();
+    });
+  }
+
   // --- Lightbox for Zooming Diagrams/Images ---
   function ensureLightbox() {
     let el = document.getElementById("m-lightbox");
@@ -3057,17 +3112,48 @@ json.dumps(_out)
     el = document.createElement("div");
     el.id = "m-lightbox";
     el.className = "m-lightbox-backdrop";
-    el.innerHTML = `<div class="m-lightbox-inner"><button type="button" class="m-lightbox-close" id="m-lightbox-close">✕ Fermer</button><div id="m-lightbox-content"></div></div>`;
+    el.innerHTML = `<div class="m-lightbox-inner"><div class="m-lightbox-bar"><span class="m-lightbox-hint">Échap ou clic à l'extérieur pour fermer</span><button type="button" class="m-lightbox-close" id="m-lightbox-close">✕ Fermer</button></div><div id="m-lightbox-content"></div></div>`;
     document.body.appendChild(el);
     el.addEventListener("click", (e) => {
       if (e.target === el || e.target.id === "m-lightbox-close") el.classList.remove("open");
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && el.classList.contains("open")) el.classList.remove("open");
     });
     return el;
   }
 
   function openLightbox(innerHtml) {
     const lb = ensureLightbox();
-    document.getElementById("m-lightbox-content").innerHTML = innerHtml;
+    const content = document.getElementById("m-lightbox-content");
+    content.innerHTML = innerHtml;
+    const maxW = Math.min(window.innerWidth * 0.88, 1100);
+    const maxH = window.innerHeight * 0.78;
+    content.querySelectorAll("svg").forEach(svg => {
+      svg.style.maxWidth = "none";
+      svg.style.maxHeight = "none";
+      const vb = svg.viewBox && svg.viewBox.baseVal;
+      if (vb && vb.width > 0 && vb.height > 0) {
+        const scale = Math.min(maxW / vb.width, maxH / vb.height);
+        svg.style.width = Math.round(vb.width * scale) + "px";
+        svg.style.height = Math.round(vb.height * scale) + "px";
+      } else {
+        svg.style.width = Math.round(maxW) + "px";
+        svg.style.height = "auto";
+      }
+    });
+    content.querySelectorAll("img").forEach(img => {
+      const fitImg = () => {
+        if (!img.naturalWidth || !img.naturalHeight) return;
+        const scale = Math.min(2.4, maxW / img.naturalWidth, maxH / img.naturalHeight);
+        img.style.maxWidth = "none";
+        img.style.maxHeight = "none";
+        img.style.width = Math.round(img.naturalWidth * scale) + "px";
+        img.style.height = Math.round(img.naturalHeight * scale) + "px";
+      };
+      if (img.complete) fitImg();
+      else img.addEventListener("load", fitImg, { once: true });
+    });
     lb.classList.add("open");
   }
 
@@ -3489,7 +3575,7 @@ json.dumps(_out)
       // Inline dropdown <select> (exact Moodle Cloze MULTICHOICE like PBS3 Q1!)
       if (Array.isArray(f.options) && f.options.length) {
         const optsHtml = `<option value="">&nbsp;</option>` + f.options.map(o =>
-          `<option value="${escapeHtml(o)}" ${val === String(o) ? "selected" : ""}>${escapeHtml(o)}</option>`
+          `<option value="${escapeHtml(o)}" ${val === String(o) ? "selected" : ""}>${escapeHtml(formatOptionPlainMath(o))}</option>`
         ).join("");
         return `<span class="m-inline-field-wrap"><select class="m-inline-select js-m-field${statusCls}" data-qkey="${escapeHtml(qKey)}" data-fid="${escapeHtml(fid)}" ${locked ? "disabled" : ""}>${optsHtml}</select>${iconHtml}</span>`;
       }
@@ -3676,10 +3762,10 @@ json.dumps(_out)
           iconHtml = d.ok
             ? `<span class="m-status-icon ok">${ICONS.checkCircle}</span>`
             : `<span class="m-status-icon ko">${ICONS.crossCircle}</span>`;
-          if (!d.ok) fbHtml = `<div style="margin-top:4px;"><span class="m-specificfeedback" style="margin-left:0;">Réponse correcte : ${escapeHtml(p.answer)}</span></div>`;
+          if (!d.ok) fbHtml = `<div style="margin-top:4px;"><span class="m-specificfeedback" style="margin-left:0;">Réponse correcte : ${renderMoodleRichText(p.answer, ctx, { inline: true })}</span></div>`;
         }
         const optionsHtml = `<option value="">Choisir…</option>` + opts.map(o =>
-          `<option value="${escapeHtml(o)}" ${curVal === o ? "selected" : ""}>${escapeHtml(o)}</option>`
+          `<option value="${escapeHtml(o)}" ${curVal === o ? "selected" : ""}>${escapeHtml(formatOptionPlainMath(o))}</option>`
         ).join("");
         return `
           <tr>

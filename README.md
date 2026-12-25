@@ -1,4 +1,4 @@
-# Mes Révisions EPITA ING1
+# Mes Révisions
 
 Hub de révision centralisant nos **cours condensés PDF**, **guides de TPs / TDs corrigés** et **QCM / Flashcards adaptatifs**.
 
