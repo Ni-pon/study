@@ -684,8 +684,8 @@
       "path": "app.html?deck=stats-ing1",
       "chapters_count": 4,
       "flashcards_count": 72,
-      "qcm_count": 64,
-      "total_items": 136,
+      "qcm_count": 70,
+      "total_items": 142,
       "item_ids": [
         "fc-ch1-01",
         "fc-ch1-02",
@@ -771,6 +771,8 @@
         "qcm-ch1-10",
         "qcm-ch1-11",
         "qcm-ch1-12",
+        "qcm-ch1-17",
+        "qcm-ch1-18",
         "qcm-ch1-13",
         "qcm-ch1-14",
         "qcm-ch1-15",
@@ -796,6 +798,7 @@
         "qcm-ch3-03",
         "qcm-ch3-04",
         "qcm-ch3-05",
+        "qcm-ch3-17",
         "qcm-ch3-06",
         "qcm-ch3-07",
         "qcm-ch3-08",
@@ -803,6 +806,7 @@
         "qcm-ch3-10",
         "qcm-ch3-11",
         "qcm-ch3-12",
+        "qcm-ch3-18",
         "qcm-ch3-13",
         "qcm-ch3-14",
         "qcm-ch3-15",
@@ -819,6 +823,8 @@
         "qcm-ch4-10",
         "qcm-ch4-11",
         "qcm-ch4-12",
+        "qcm-ch4-17",
+        "qcm-ch4-18",
         "qcm-ch4-13",
         "qcm-ch4-14",
         "qcm-ch4-15",
@@ -1363,5 +1369,5 @@
       "updated_at": "2026-12-11"
     }
   ],
-  "updated_at": "2026-12-25"
+  "updated_at": "2026-12-26"
 }

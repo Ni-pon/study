@@ -1356,6 +1356,81 @@
       "source": "Ch. 1 — Histogramme"
     },
     {
+      "id": "qcm-ch1-17",
+      "chapter": "ch1",
+      "difficulty": 2,
+      "tags": [
+        "lois",
+        "choix-modèle",
+        "exponentielle"
+      ],
+      "question": "On mesure la durée (en secondes) entre deux connexions successives sur une API. Toutes les valeurs sont positives, l'histogramme est décroissant dès $0$, la moyenne vaut $32\\text{ s}$ et l'écart-type vaut $31\\text{ s}$. Quel modèle statistique est le plus plausible ?",
+      "choices": [
+        {
+          "text": "$\\mathcal{H} = \\mathbb{R}_+$ et $X \\sim \\mathcal{E}(\\lambda)$",
+          "correct": true,
+          "feedback": "Exact ! Support continu positif, densité décroissante à partir de 0 et moyenne ≈ écart-type (1/λ = 1/λ) : c'est la signature complète de la loi exponentielle."
+        },
+        {
+          "text": "$\\mathcal{H} = \\mathbb{N}$ et $X \\sim \\mathcal{P}(\\lambda)$",
+          "correct": false,
+          "feedback": "Faux : la loi de Poisson modélise un comptage entier sur $\\mathbb{N}$ (où moyenne ≈ variance), pas une durée continue sur $\\mathbb{R}_+$."
+        },
+        {
+          "text": "$\\mathcal{H} = [0, \\theta]$ et $X \\sim \\mathcal{U}([0, \\theta])$",
+          "correct": false,
+          "feedback": "Faux : une loi uniforme produit un histogramme plat (rectangle), pas décroissant dès $0$ (et son écart-type vaut $\\theta/\\sqrt{12} \\neq \\theta/2$)."
+        },
+        {
+          "text": "$\\mathcal{H} = \\mathbb{R}$ et $X \\sim \\mathcal{N}(\\mu, \\sigma^2)$",
+          "correct": false,
+          "feedback": "Faux : une loi normale est symétrique en cloche sur $\\mathbb{R}$ entier (valeurs négatives possibles), pas décroissante à partir de $0$."
+        }
+      ],
+      "explanation": "**Méthode :** Croiser **3 indices** : le support $\\mathcal{H}$, l'allure de l'histogramme et le lien entre moyenne et écart-type.\n\n- Une durée est continue positive $\\implies \\mathcal{H} = \\mathbb{R}_+$.\n- Un histogramme décroissant dès $0$ élimine la loi Normale (cloche) et la loi Uniforme (plateau).\n- Pour $X \\sim \\mathcal{E}(\\lambda)$, on a $\\mathbb{E}[X] = 1/\\lambda$ et $\\sigma = \\sqrt{1/\\lambda^2} = 1/\\lambda$ : ici moyenne $32\\text{ s} \\approx$ écart-type $31\\text{ s}$.\n\n**Piège à retenir :** Poisson vérifie moyenne $\\approx$ **variance** ; Exponentielle vérifie moyenne $\\approx$ **écart-type** !",
+      "source": "Ch. 1 — Choix du modèle"
+    },
+    {
+      "id": "qcm-ch1-18",
+      "chapter": "ch1",
+      "difficulty": 2,
+      "tags": [
+        "asymétrie",
+        "médiane",
+        "piège"
+      ],
+      "question": "À un examen noté sur $20$, la moyenne de la promotion vaut $10{,}4$ et la médiane vaut $12{,}5$. Quelles affirmations sont **correctes** ? *(Plusieurs réponses possibles.)*",
+      "choices": [
+        {
+          "text": "La distribution des notes est étalée vers les petites valeurs (asymétrie à gauche)",
+          "correct": true,
+          "feedback": "Exact ! Moyenne ($10{,}4$) < Médiane ($12{,}5$) signifie que des notes très basses tirent la moyenne vers la gauche."
+        },
+        {
+          "text": "Au moins la moitié des étudiants a obtenu $12{,}5$ ou plus",
+          "correct": true,
+          "feedback": "Exact ! Par définition de la médiane, au moins $50\\,\\%$ des notes sont $\\le 12{,}5$ et au moins $50\\,\\%$ sont $\\ge 12{,}5$."
+        },
+        {
+          "text": "La moitié des étudiants a obtenu strictement moins de $10{,}4$",
+          "correct": false,
+          "feedback": "Piège classique ! Le seuil qui coupe l'effectif en 50 % / 50 % est la **médiane** ($12{,}5$), pas la moyenne ($10{,}4$)."
+        },
+        {
+          "text": "La distribution des notes est étalée vers les grandes valeurs (asymétrie à droite)",
+          "correct": false,
+          "feedback": "C'est l'inverse : une asymétrie à droite correspond à Moyenne > Médiane."
+        },
+        {
+          "text": "La plupart des étudiants ont obtenu une note proche de $10{,}4$",
+          "correct": false,
+          "feedback": "Rien ne permet de l'affirmer : la moyenne est tirée vers le bas par la queue gauche (notes très faibles), elle ne repère pas le pic."
+        }
+      ],
+      "explanation": "**Méthode :** Comparer moyenne ($10{,}4$) et médiane ($12{,}5$) et revenir à la définition de la médiane.\n\n- Ici $\\text{Moyenne} = 10{,}4 < 12{,}5 = \\text{Médiane}$ $\\implies$ quelques notes très faibles tirent la moyenne vers le bas $\\implies$ **asymétrie à gauche**.\n- La médiane $12{,}5$ garantit qu'au moins $50\\,\\%$ des étudiants ont obtenu $\\ge 12{,}5$ (et au moins $50\\,\\%$ ont obtenu $\\le 12{,}5$).\n\n**Piège à retenir :** Ne jamais attribuer la propriété « $50\\,\\%$ au-dessous / $50\\,\\%$ au-dessus » à la moyenne.",
+      "source": "Ch. 1 — Asymétrie et médiane"
+    },
+    {
       "id": "qcm-ch1-13",
       "chapter": "ch1",
       "difficulty": 3,
@@ -2104,6 +2179,41 @@
       "source": "Ch. 3 — Tableau récapitulatif EMV"
     },
     {
+      "id": "qcm-ch3-17",
+      "chapter": "ch3",
+      "difficulty": 1,
+      "tags": [
+        "emv",
+        "poisson",
+        "interprétation"
+      ],
+      "question": "On modélise le nombre d'erreurs réseau détectées par minute par une loi de Poisson $\\mathcal{P}(\\lambda)$. L'estimation par maximum de vraisemblance donne $\\hat{\\lambda}^{MV} = 4{,}5$. Quelle interprétation est **correcte** ?",
+      "choices": [
+        {
+          "text": "Le système enregistre en moyenne environ $4{,}5$ erreurs par minute",
+          "correct": true,
+          "feedback": "Exact ! Pour une loi de Poisson $\\mathcal{P}(\\lambda)$, l'espérance vaut $\\mathbb{E}[X] = \\lambda$ (nombre moyen d'événements par unité de temps)."
+        },
+        {
+          "text": "Il s'écoule en moyenne $4{,}5$ minutes entre deux erreurs successives",
+          "correct": false,
+          "feedback": "Piège Poisson vs Exponentielle ! Le délai moyen entre deux erreurs vaut $1/\\lambda = 1/4{,}5 \\approx 0{,}22$ minute, pas $4{,}5$ minutes."
+        },
+        {
+          "text": "La variance du nombre d'erreurs par minute est estimée à $4{,}5^2 = 20{,}25$",
+          "correct": false,
+          "feedback": "Faux : pour une loi de Poisson $\\mathcal{P}(\\lambda)$, $\\mathrm{Var}(X) = \\lambda = 4{,}5$ (et non $\\lambda^2$)."
+        },
+        {
+          "text": "Chaque minute comporte obligatoirement exactement $4$ ou $5$ erreurs",
+          "correct": false,
+          "feedback": "Faux : le support de $\\mathcal{P}(\\lambda)$ est tout $\\mathbb{N}$ ($0, 1, 2, 3, 4, 5, 6\\dots$), $4{,}5$ n'est que la moyenne."
+        }
+      ],
+      "explanation": "**Méthode :** Rappeler les caractéristiques exactes de la loi de Poisson $\\mathcal{P}(\\lambda)$.\n\n- $\\mathbb{E}[X] = \\lambda$ et $\\mathrm{Var}(X) = \\lambda$ : $\\hat{\\lambda}^{MV} = \\hat{m}_n = 4{,}5$ estime directement le **nombre moyen d'erreurs par minute** (et la variance vaut aussi $4{,}5$).\n- Le temps moyen entre deux erreurs suit une loi exponentielle de moyenne $1/\\lambda \\approx 0{,}22$ minute.\n\n**Piège à retenir :** Sous Poisson, $\\lambda$ est un **nombre moyen d'événements** (pas une durée) et $\\mathrm{Var}(X) = \\lambda$ (pas $\\lambda^2$).",
+      "source": "Ch. 3 — EMV Poisson"
+    },
+    {
       "id": "qcm-ch3-06",
       "chapter": "ch3",
       "difficulty": 2,
@@ -2309,6 +2419,47 @@
       "question": "Pour un modèle de Bernoulli $\\mathcal{B}(p)$, l'information de Fisher vaut $I(p) = \\dfrac{1}{p(1-p)}$. Pour $p^* = 0{,}5$ et $n = 100$, quelle est la **variance asymptotique** $\\dfrac{1}{n\\,I(p^*)}$ de l'EMV $\\hat{p}^{MV}$ ? *(Réponse attendue en nombre décimal, sans fraction.)*",
       "explanation": "**Méthode :** Calculer $I(0{,}5)$ puis la variance asymptotique $\\dfrac{1}{n\\,I(p^*)}$.\n\n- $I(0{,}5) = \\dfrac{1}{0{,}5 \\times 0{,}5} = 4$.\n- $\\mathrm{Var}_{\\text{asymp}}(\\hat{p}^{MV}) = \\dfrac{1}{100 \\times 4} = \\dfrac{1}{400} = 0{,}0025$.\n\n**Vérification :** On retrouve exactement la formule directe $\\mathrm{Var}(\\hat{m}_n) = \\dfrac{p(1-p)}{n} = \\dfrac{0{,}25}{100} = 0{,}0025$ !",
       "source": "Ch. 3 — Information de Fisher"
+    },
+    {
+      "id": "qcm-ch3-18",
+      "chapter": "ch3",
+      "difficulty": 2,
+      "tags": [
+        "bus",
+        "uniforme",
+        "mm",
+        "emv"
+      ],
+      "question": "Le délai d'attente (en minutes) d'une navette est modélisé par $\\mathcal{U}([0, \\theta])$. On observe $5$ trajets : $\\{0{,}5,\\; 1{,}0,\\; 1{,}5,\\; 2{,}0,\\; 7{,}5\\}$. Quelles affirmations sont **correctes** ? *(Plusieurs réponses possibles.)*",
+      "choices": [
+        {
+          "text": "La méthode des moments donne $\\hat{\\theta}^{MM} = 2\\hat{m}_5 = 5{,}0$",
+          "correct": true,
+          "feedback": "Exact ! La moyenne vaut $(0{,}5+1{,}0+1{,}5+2{,}0+7{,}5)/5 = 12{,}5/5 = 2{,}5$, donc $2\\hat{m}_5 = 5{,}0$."
+        },
+        {
+          "text": "Le maximum de vraisemblance donne $\\hat{\\theta}^{MV} = \\max_i x_i = 7{,}5$",
+          "correct": true,
+          "feedback": "Exact ! Pour $\\mathcal{U}([0,\\theta])$, l'EMV est atteint au bord gauche du support admissible : le maximum observé $7{,}5$."
+        },
+        {
+          "text": "L'estimation $5{,}0$ est incompatible avec les données observées",
+          "correct": true,
+          "feedback": "Exact ! On a observé $7{,}5 > 5{,}0$, donc la vraisemblance en $\\theta = 5{,}0$ est strictement nulle ($\\mathcal{L}_5(5{,}0) = 0$)."
+        },
+        {
+          "text": "Le maximum de vraisemblance donne $\\hat{\\theta}^{MV} = 5{,}0$",
+          "correct": false,
+          "feedback": "Confusion MM / EMV : $5{,}0$ est l'estimateur par la **méthode des moments**, pas l'EMV."
+        },
+        {
+          "text": "Les deux méthodes donnent toujours la même estimation sur $\\mathcal{U}([0, \\theta])$",
+          "correct": false,
+          "feedback": "Faux : $2\\hat{m}_n$ et $\\max_i X_i$ sont deux estimateurs distincts qui diffèrent presque toujours (ici $5{,}0 \\neq 7{,}5$)."
+        }
+      ],
+      "explanation": "**Méthode :** Calculer séparément $\\hat{\\theta}^{MM} = 2\\hat{m}_n$ et $\\hat{\\theta}^{MV} = \\max_i x_i$, puis vérifier la compatibilité avec le support $[0, \\theta]$.\n\n- Somme $= 0{,}5 + 1{,}0 + 1{,}5 + 2{,}0 + 7{,}5 = 12{,}5 \\implies \\hat{m}_5 = 2{,}5 \\implies \\hat{\\theta}^{MM} = 2 \\times 2{,}5 = 5{,}0$.\n- $\\hat{\\theta}^{MV} = \\max_i x_i = 7{,}5$.\n- Comme $5{,}0 < 7{,}5$, l'estimation MM est physiquement impossible au vu de l'échantillon.\n\n**Piège à retenir :** Ne pas confondre MM ($2\\hat{m}_n$) et EMV ($\\max_i X_i$) sur la loi uniforme.",
+      "source": "Ch. 3 — MM vs EMV sur le bus"
     },
     {
       "id": "qcm-ch3-13",
@@ -2822,6 +2973,77 @@
       ],
       "explanation": "**Méthode :** Vérifier systématiquement **les deux** conditions $np_0 \\ge 5$ et $n(1-p_0) \\ge 5$.\n\n- Ici $n = 30$ et $p_0 = 0{,}05 \\implies np_0 = 1{,}5 < 5$.\n- L'approximation gaussienne est mauvaise près de $0$ : on calcule la p-value exactement avec la loi $\\mathcal{B}(30, 0{,}05)$.\n\n**Piège à retenir :** $n = 30$ ne suffit pas pour une proportion si $p_0$ est proche de $0$ ou de $1$ !",
       "source": "Ch. 4 — Test binomial exact"
+    },
+    {
+      "id": "qcm-ch4-17",
+      "chapter": "ch4",
+      "difficulty": 2,
+      "tags": [
+        "welch",
+        "shapiro",
+        "choix-test"
+      ],
+      "question": "On compare le temps d'exécution d'un calcul sur deux architectures indépendantes : $14$ essais sur le serveur A et $18$ essais différents sur le serveur B. Le test de Shapiro–Wilk donne $p = 0{,}42$ pour A et $p = 0{,}61$ pour B. Les écarts-types observés valent $1{,}1\\text{ s}$ et $2{,}8\\text{ s}$. Quel test est le **plus adapté** pour comparer les moyennes ?",
+      "choices": [
+        {
+          "text": "Le test de Welch à deux échantillons indépendants",
+          "correct": true,
+          "feedback": "Exact ! Deux groupes indépendants, normalité non rejetée (Shapiro p > 0,05 pour les deux) et variances nettement différentes → test de Welch."
+        },
+        {
+          "text": "Le test de Student apparié sur les différences",
+          "correct": false,
+          "feedback": "Impossible : les essais sont différents et les tailles sont même inégales ($14 \\neq 18$), les données ne sont pas appariées."
+        },
+        {
+          "text": "Le test du signe (non paramétrique sur la médiane)",
+          "correct": false,
+          "feedback": "Inadapté : le test du signe porte sur 1 échantillon (ou apparié) et la normalité n'est pas rejetée ici (p = 0,42 et 0,61 > 0,05)."
+        },
+        {
+          "text": "Le z-test d'adéquation à une moyenne théorique",
+          "correct": false,
+          "feedback": "Faux : le z-test à 1 échantillon compare une seule moyenne à une valeur cible $\\mu_0$ (et suppose $n \\ge 30$ ou $\\sigma$ connue)."
+        }
+      ],
+      "explanation": "**Méthode :** Suivre l'arbre de décision du Chapitre 4 en 3 vérifications.\n\n1. **Nombre de groupes et lien :** $2$ groupes indépendants ($14$ essais sur A, $18$ autres sur B) $\\implies$ ni 1 échantillon (z-test), ni apparié.\n2. **Normalité ($n < 30$) :** Shapiro–Wilk donne $p = 0{,}42 > 0{,}05$ et $p = 0{,}61 > 0{,}05$ $\\implies$ normalité compatible, on reste en paramétrique.\n3. **Variances :** écarts-types très différents ($1{,}1\\text{ s}$ vs $2{,}8\\text{ s}$) $\\implies$ **test de Welch** (ne suppose pas $\\sigma_A^2 = \\sigma_B^2$).\n\n**Piège à retenir :** Pour Shapiro–Wilk, $p > 0{,}05$ est une **bonne nouvelle** (on ne rejette pas la normalité).",
+      "source": "Ch. 4 — Arbre de choix et test de Welch"
+    },
+    {
+      "id": "qcm-ch4-18",
+      "chapter": "ch4",
+      "difficulty": 2,
+      "tags": [
+        "pvalue",
+        "welch",
+        "piège",
+        "unilatéral"
+      ],
+      "question": "On réalise un test de Welch bilatéral au niveau $\\alpha = 5\\,\\%$ ($H_0 : \\mu_A = \\mu_B$ contre $H_1 : \\mu_A \\neq \\mu_B$). Le résultat donne : statistique $T_{\\text{obs}} = -1{,}88$, degrés de liberté $\\nu = 28{,}4$ et $\\text{p-value} = 0{,}070$. Quelle conclusion est **correcte** ?",
+      "choices": [
+        {
+          "text": "On ne rejette pas $H_0$ : les données ne permettent pas de conclure à une différence au niveau $5\\,\\%$",
+          "correct": true,
+          "feedback": "Exact ! $p = 0{,}070 > \\alpha = 0{,}05$, donc on ne rejette pas $H_0$ (sans pour autant prouver que $\\mu_A = \\mu_B$)."
+        },
+        {
+          "text": "On bascule en unilatéral : la p-value devient $0{,}070 / 2 = 0{,}035 < 0{,}05$, donc on rejette $H_0$",
+          "correct": false,
+          "feedback": "Piège majeur (p-hacking) ! Le caractère unilatéral ou bilatéral de $H_1$ doit être fixé **avant** de regarder les données."
+        },
+        {
+          "text": "On rejette $H_0$ car la statistique observée $T_{\\text{obs}} = -1{,}88$ est négative",
+          "correct": false,
+          "feedback": "Faux : le signe négatif indique simplement que $\\hat{m}_A < \\hat{m}_B$, il ne détermine jamais un rejet à lui seul."
+        },
+        {
+          "text": "On démontre que les deux groupes ont exactement la même moyenne théorique ($\\mu_A = \\mu_B$)",
+          "correct": false,
+          "feedback": "Erreur d'interprétation classique : ne pas rejeter $H_0$ ne **prouve jamais** que $H_0$ est vraie."
+        }
+      ],
+      "explanation": "**Méthode :** Comparer la p-value au seuil $\\alpha$ fixé **avant** le test, et écarter les 3 pièges classiques.\n\n- Ici $\\text{p-value} = 0{,}070 > 0{,}05 = \\alpha$ $\\implies$ **on ne rejette pas $H_0$**.\n- Interdit de diviser la p-value par $2$ après coup en passant en unilatéral (c'est du *p-hacking*).\n- Ne pas rejeter $H_0$ signifie « manque de preuves », jamais « $H_0$ est prouvée vraie ».\n\n**Piège à retenir :** Quand $p$ est juste au-dessus de $0{,}05$ (ex. $0{,}06$–$0{,}07$), résister à la tentation de changer $H_1$ en unilatéral !",
+      "source": "Ch. 4 — Décision, p-value et p-hacking"
     },
     {
       "id": "qcm-ch4-13",
