@@ -2285,6 +2285,21 @@ body.moodle-mode .moodle-options-bar.open {
     return s;
   }
 
+  function parseNumericValue(val) {
+    const s = String(val == null ? "" : val).trim().replace(/,/g, ".").replace(/\s+/g, "");
+    if (!s) return NaN;
+    if (s.includes("/")) {
+      const parts = s.split("/");
+      if (parts.length !== 2 || !parts[0] || !parts[1]) return NaN;
+      const num = Number(parts[0]);
+      const den = Number(parts[1]);
+      if (!Number.isFinite(num) || !Number.isFinite(den) || den === 0) return NaN;
+      return num / den;
+    }
+    const n = Number(s);
+    return Number.isFinite(n) ? n : NaN;
+  }
+
   function checkSingleField(userVal, field) {
     const raw = String(userVal == null ? "" : userVal).trim();
     if (raw === "" && field.expected !== "") return false;
@@ -2293,11 +2308,11 @@ body.moodle-mode .moodle-options-bar.open {
       .filter(v => v !== undefined && v !== null);
 
     if (mode === "number") {
-      const uNum = Number(raw.replace(",", ".").replace(/\s+/g, ""));
+      const uNum = parseNumericValue(raw);
       if (!Number.isFinite(uNum)) return false;
       const tol = Number.isFinite(Number(field.tolerance)) ? Number(field.tolerance) : 1e-6;
       return candidates.some(c => {
-        const eNum = Number(String(c).replace(",", "."));
+        const eNum = parseNumericValue(c);
         return Number.isFinite(eNum) && Math.abs(uNum - eNum) <= tol;
       });
     }
