@@ -256,8 +256,8 @@
     {
       "id": "stats-ing1",
       "title": "Statistiques (ING1)",
-      "subtitle": "Nouveaux cours détaillés Éval 1 (Ch. 1 à 4), Fiche de révision express, ancien condensé & TPs Python",
-      "updated_at": "2026-12-25",
+      "subtitle": "Cours détaillés Éval 1 (Ch. 1 à 4) & Éval 2 (Ch. 5, Ch. 7 + TP7, Fiche, Checklist, Entraînement) & TPs",
+      "updated_at": "2026-12-28",
       "docs": [
         {
           "id": "condense-cours-statistiques",
@@ -269,6 +269,16 @@
           "updated_at": "2026-11-25"
         },
         {
+          "id": "cours-7-analyse-complete-lecture-critique",
+          "label": "Ch. 7 — Analyse complète, Lecture critique & Annexe TP7",
+          "category": "cours",
+          "filename": "Cours_7_Analyse_Complete_Lecture_Critique.pdf",
+          "path": "cours/stats-ing1/Cours_7_Analyse_Complete_Lecture_Critique.pdf",
+          "size_kb": 674,
+          "updated_at": "2026-12-28",
+          "group": "Évaluation 2 — Chapitres 5 & 7 (Lecture critique)"
+        },
+        {
           "id": "cours-complet-eval1-statistiques",
           "label": "Cours complet Éval 1 (Ch. 1 à 4)",
           "category": "cours",
@@ -277,6 +287,16 @@
           "size_kb": 948,
           "updated_at": "2026-12-25",
           "group": "Évaluation 1 — Chapitres 1 à 4"
+        },
+        {
+          "id": "cours-complet-eval2-statistiques",
+          "label": "Cours complet Éval 2 (Ch. 5, note Ch. 6 HP & Ch. 7 + TP7)",
+          "category": "cours",
+          "filename": "Cours_Complet_Eval2_Statistiques.pdf",
+          "path": "cours/stats-ing1/Cours_Complet_Eval2_Statistiques.pdf",
+          "size_kb": 848,
+          "updated_at": "2026-12-28",
+          "group": "Évaluation 2 — Chapitres 5 & 7 (Lecture critique)"
         },
         {
           "id": "cours-1-cadre-et-exploration-statistique",
@@ -319,6 +339,26 @@
           "group": "Évaluation 1 — Chapitres 1 à 4"
         },
         {
+          "id": "cours-5-tests-non-parametriques-choix-test",
+          "label": "Ch. 5 — Tests non paramétriques, QQ-plot & Choix du test",
+          "category": "cours",
+          "filename": "Cours_5_Tests_Non_Parametriques_Choix_Test.pdf",
+          "path": "cours/stats-ing1/Cours_5_Tests_Non_Parametriques_Choix_Test.pdf",
+          "size_kb": 576,
+          "updated_at": "2026-12-28",
+          "group": "Évaluation 2 — Chapitres 5 & 7 (Lecture critique)"
+        },
+        {
+          "id": "cours-6-intervalles-de-confiance-hors-programme",
+          "label": "Ch. 6 — Intervalles de confiance (Hors programme Éval 2)",
+          "category": "cours",
+          "filename": "Cours_6_Intervalles_de_Confiance_Hors_Programme.pdf",
+          "path": "cours/stats-ing1/Cours_6_Intervalles_de_Confiance_Hors_Programme.pdf",
+          "size_kb": 509,
+          "updated_at": "2026-12-28",
+          "group": "Évaluation 2 — Chapitres 5 & 7 (Lecture critique)"
+        },
+        {
           "id": "fiche-complete-de-statistiques-chapitres-1-a-4",
           "label": "Fiche complète (Ch. 1 à 4)",
           "category": "guide",
@@ -326,6 +366,36 @@
           "path": "cours/stats-ing1/Fiche_Complete_de_Statistiques_Chapitres_1_a_4.pdf",
           "size_kb": 419,
           "updated_at": "2026-11-22"
+        },
+        {
+          "id": "checklist-lecture-critique-eval2",
+          "label": "Checklist Lecture Critique Éval 2 (28 réflexes Ch. 1 à 7, 8 p.)",
+          "category": "guide",
+          "filename": "Checklist_Lecture_Critique_Eval2.pdf",
+          "path": "cours/stats-ing1/Checklist_Lecture_Critique_Eval2.pdf",
+          "size_kb": 489,
+          "updated_at": "2026-12-28",
+          "group": "Évaluation 2 — Chapitres 5 & 7 (Lecture critique)"
+        },
+        {
+          "id": "entrainement-eval2-corriges",
+          "label": "Entraînement Éval 2 — Corrigés détaillés (18 erreurs, 11 p.)",
+          "category": "guide",
+          "filename": "Entrainement_Eval2_Corriges.pdf",
+          "path": "cours/stats-ing1/Entrainement_Eval2_Corriges.pdf",
+          "size_kb": 334,
+          "updated_at": "2026-12-28",
+          "group": "Évaluation 2 — Chapitres 5 & 7 (Lecture critique)"
+        },
+        {
+          "id": "entrainement-eval2-sujets",
+          "label": "Entraînement Éval 2 — Sujets (2 études piégées inédites, 9 p.)",
+          "category": "guide",
+          "filename": "Entrainement_Eval2_Sujets.pdf",
+          "path": "cours/stats-ing1/Entrainement_Eval2_Sujets.pdf",
+          "size_kb": 322,
+          "updated_at": "2026-12-28",
+          "group": "Évaluation 2 — Chapitres 5 & 7 (Lecture critique)"
         },
         {
           "id": "fiche-revision-eval1-statistiques",
@@ -336,6 +406,16 @@
           "size_kb": 585,
           "updated_at": "2026-12-25",
           "group": "Évaluation 1 — Chapitres 1 à 4"
+        },
+        {
+          "id": "fiche-revision-eval2-statistiques",
+          "label": "Fiche de révision autonome Éval 2 (Ch. 5, Tests & Ch. 7, 6 p.)",
+          "category": "guide",
+          "filename": "Fiche_Revision_Eval2_Statistiques.pdf",
+          "path": "cours/stats-ing1/Fiche_Revision_Eval2_Statistiques.pdf",
+          "size_kb": 463,
+          "updated_at": "2026-12-28",
+          "group": "Évaluation 2 — Chapitres 5 & 7 (Lecture critique)"
         },
         {
           "id": "guide-comprendre-ch3-estimateurs-mm-emv",
@@ -644,5 +724,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-25"
+  "updated_at": "2026-12-28"
 }
