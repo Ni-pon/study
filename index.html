@@ -15,48 +15,106 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f7f4ee;
-      --surface: #fdfbf7;
-      --raised: #efe9df;
+      --bg: #f4efe6;
+      --surface: #fcfaf5;
+      --raised: #ede6da;
+      --doc-bg: #ffffff;
+      --doc-bg-hover: #faf7f0;
+      --doc-border: rgba(31, 27, 22, 0.14);
+      --doc-border-strong: rgba(31, 27, 22, 0.24);
+      --doc-shadow: 0 1px 3px rgba(31, 27, 22, 0.06), 0 1px 0 rgba(255, 255, 255, 0.9) inset;
       --hairline: rgba(31, 27, 22, 0.09);
       --hairline-strong: rgba(31, 27, 22, 0.17);
-      --text: #1f1b16;
-      --text-2: #5e554a;
-      --muted: #7b7266;
+      --text: #1c1915;
+      --text-2: #574f45;
+      --muted: #786f64;
       --accent: #b45309;
       --accent-soft: rgba(180, 83, 9, 0.11);
       --btn-bg: #1f1b16;
       --btn-fg: #fdfbf7;
-      --green: #16a34a;
-      --green-soft: rgba(22, 163, 74, 0.12);
+      --green: #15803d;
+      --green-soft: rgba(21, 128, 61, 0.11);
       --red: #dc2626;
       --red-soft: rgba(220, 38, 38, 0.11);
       --shadow: 0 2px 10px rgba(31, 27, 22, 0.05);
       --shadow-hover: 0 8px 24px rgba(31, 27, 22, 0.10);
       --radius: 12px;
+      --k-integral: var(--subj-ink, #0e6b4f);
+      --k-integral-bg: var(--subj-soft, rgba(14, 107, 79, 0.10));
+      --k-integral-bd: var(--subj-bd, rgba(14, 107, 79, 0.30));
+      --k-chapter: #1d4ed8;
+      --k-chapter-bg: rgba(29, 78, 216, 0.09);
+      --k-chapter-bd: rgba(29, 78, 216, 0.24);
+      --k-hp: #64748b;
+      --k-hp-bg: rgba(100, 116, 139, 0.10);
+      --k-hp-bd: rgba(100, 116, 139, 0.28);
+      --k-fiche: #b45309;
+      --k-fiche-bg: rgba(180, 83, 9, 0.10);
+      --k-fiche-bd: rgba(180, 83, 9, 0.26);
+      --k-guide: #0f766e;
+      --k-guide-bg: rgba(15, 118, 110, 0.10);
+      --k-guide-bd: rgba(15, 118, 110, 0.26);
+      --k-training: #6d28d9;
+      --k-training-bg: rgba(109, 40, 217, 0.10);
+      --k-training-bd: rgba(109, 40, 217, 0.25);
+      --k-tp: #c2410c;
+      --k-tp-bg: rgba(194, 65, 12, 0.10);
+      --k-tp-bd: rgba(194, 65, 12, 0.25);
+      --k-lab: #047857;
+      --k-lab-bg: rgba(4, 120, 87, 0.11);
+      --k-lab-bd: rgba(4, 120, 87, 0.28);
       --font: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       --serif: "Newsreader", Georgia, "Times New Roman", serif;
       --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     }
     [data-theme="dark"] {
-      --bg: #161513;
-      --surface: #1c1a18;
-      --raised: #262421;
+      --bg: #131210;
+      --surface: #1a1917;
+      --raised: #24221f;
+      --doc-bg: #262421;
+      --doc-bg-hover: #2e2b27;
+      --doc-border: rgba(244, 238, 228, 0.13);
+      --doc-border-strong: rgba(244, 238, 228, 0.24);
+      --doc-shadow: 0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 2px 6px rgba(0, 0, 0, 0.28);
       --hairline: rgba(239, 233, 222, 0.09);
       --hairline-strong: rgba(239, 233, 222, 0.18);
-      --text: #efe9de;
-      --text-2: #aaa398;
-      --muted: #8a847a;
-      --accent: #d97706;
-      --accent-soft: rgba(217, 119, 6, 0.16);
-      --btn-bg: #efe9de;
-      --btn-fg: #161513;
+      --text: #f3eee4;
+      --text-2: #b5aea2;
+      --muted: #8f887d;
+      --accent: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.15);
+      --btn-bg: #f3eee4;
+      --btn-fg: #141311;
       --green: #4cc38a;
       --green-soft: rgba(76, 195, 138, 0.14);
       --red: #e5484d;
       --red-soft: rgba(229, 72, 77, 0.14);
       --shadow: none;
       --shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.35);
+      --k-integral: var(--subj-ink, #34d399);
+      --k-integral-bg: var(--subj-soft, rgba(52, 211, 153, 0.15));
+      --k-integral-bd: var(--subj-bd, rgba(52, 211, 153, 0.38));
+      --k-chapter: #60a5fa;
+      --k-chapter-bg: rgba(96, 165, 250, 0.14);
+      --k-chapter-bd: rgba(96, 165, 250, 0.34);
+      --k-hp: #94a3b8;
+      --k-hp-bg: rgba(148, 163, 184, 0.12);
+      --k-hp-bd: rgba(148, 163, 184, 0.30);
+      --k-fiche: #fbbf24;
+      --k-fiche-bg: rgba(251, 191, 36, 0.14);
+      --k-fiche-bd: rgba(251, 191, 36, 0.34);
+      --k-guide: #2dd4bf;
+      --k-guide-bg: rgba(45, 212, 191, 0.14);
+      --k-guide-bd: rgba(45, 212, 191, 0.34);
+      --k-training: #c084fc;
+      --k-training-bg: rgba(192, 132, 252, 0.14);
+      --k-training-bd: rgba(192, 132, 252, 0.34);
+      --k-tp: #fb923c;
+      --k-tp-bg: rgba(251, 146, 60, 0.14);
+      --k-tp-bd: rgba(251, 146, 60, 0.34);
+      --k-lab: #34d399;
+      --k-lab-bg: rgba(52, 211, 153, 0.16);
+      --k-lab-bd: rgba(52, 211, 153, 0.38);
     }
     * { box-sizing: border-box; }
     body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
@@ -276,7 +334,7 @@
       overflow: hidden;
       box-shadow: var(--shadow);
     }
-    .moodle-section summary {
+    .moodle-section > summary {
       list-style: none;
       cursor: pointer;
       padding: 16px 22px;
@@ -285,14 +343,129 @@
       border-bottom: 1px solid transparent;
       transition: background 0.12s;
     }
-    .moodle-section summary::-webkit-details-marker { display: none; }
-    .moodle-section summary:hover { background: var(--raised); }
-    .moodle-section[open] summary { border-bottom-color: var(--hairline); }
+    .moodle-section > summary::-webkit-details-marker { display: none; }
+    .moodle-section > summary:hover { background: var(--raised); }
+    .moodle-section[open] > summary { border-bottom-color: var(--hairline); }
     .ms-left { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
     .ms-chevron { width: 16px; height: 16px; color: var(--muted); transition: transform 0.16s; flex-shrink: 0; }
-    .moodle-section[open] .ms-chevron { transform: rotate(90deg); }
+    .moodle-section[open] > summary .ms-chevron { transform: rotate(90deg); }
     .ms-title { margin: 0; font-family: var(--serif); font-size: 22px; font-weight: 400; }
-    .ms-body { padding: 16px 20px 20px; }
+    .ms-body { padding: 18px 20px 22px; }
+
+    /* Semantic Document Kind System (Design 10 — Accordéons Haut Contraste+) */
+    .kind-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-family: var(--mono); font-size: 11px; font-weight: 600;
+      padding: 2px 8px; border-radius: 5px; white-space: nowrap;
+      border: 1px solid transparent;
+    }
+    .kind-integral { color: var(--k-integral); background: var(--k-integral-bg); border-color: var(--k-integral-bd); }
+    .kind-chapter  { color: var(--k-chapter);  background: var(--k-chapter-bg);  border-color: var(--k-chapter-bd); }
+    .kind-hp       { color: var(--k-hp);       background: var(--k-hp-bg);       border-color: var(--k-hp-bd); border-style: dashed; }
+    .kind-fiche    { color: var(--k-fiche);    background: var(--k-fiche-bg);    border-color: var(--k-fiche-bd); }
+    .kind-guide    { color: var(--k-guide);    background: var(--k-guide-bg);    border-color: var(--k-guide-bd); }
+    .kind-training { color: var(--k-training); background: var(--k-training-bg); border-color: var(--k-training-bd); }
+    .kind-tp       { color: var(--k-tp);       background: var(--k-tp-bg);       border-color: var(--k-tp-bd); }
+    .kind-lab      { color: var(--k-lab);      background: var(--k-lab-bg);      border-color: var(--k-lab-bd); }
+
+    .kind-color-integral { --kc: var(--k-integral); --kc-bg: var(--k-integral-bg); --kc-bd: var(--k-integral-bd); }
+    .kind-color-chapter  { --kc: var(--k-chapter);  --kc-bg: var(--k-chapter-bg);  --kc-bd: var(--k-chapter-bd); }
+    .kind-color-hp       { --kc: var(--k-hp);       --kc-bg: var(--k-hp-bg);       --kc-bd: var(--k-hp-bd); }
+    .kind-color-fiche    { --kc: var(--k-fiche);    --kc-bg: var(--k-fiche-bg);    --kc-bd: var(--k-fiche-bd); }
+    .kind-color-guide    { --kc: var(--k-guide);    --kc-bg: var(--k-guide-bg);    --kc-bd: var(--k-guide-bd); }
+    .kind-color-training { --kc: var(--k-training); --kc-bg: var(--k-training-bg); --kc-bd: var(--k-training-bd); }
+    .kind-color-tp       { --kc: var(--k-tp);       --kc-bg: var(--k-tp-bg);       --kc-bd: var(--k-tp-bd); }
+    .kind-color-lab      { --kc: var(--k-lab);      --kc-bg: var(--k-lab-bg);      --kc-bd: var(--k-lab-bd); }
+
+    .quickbar {
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+      padding: 12px 14px; border-radius: 11px;
+      background: var(--bg); border: 1px solid var(--doc-border);
+      margin-bottom: 16px;
+    }
+    .quick-lbl { font-family: var(--mono); font-size: 11px; font-weight: 600; color: var(--muted); margin-right: 4px; }
+    .quick-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      height: 30px; padding: 0 11px; border-radius: 8px;
+      background: var(--doc-bg); border: 1px solid var(--kc-bd);
+      color: var(--text); text-decoration: none; font-size: 12.5px; font-weight: 500;
+      box-shadow: var(--doc-shadow);
+      transition: background 0.12s, transform 0.12s;
+    }
+    .quick-chip:hover { background: var(--doc-bg-hover); transform: translateY(-1px); }
+    .quick-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--kc); flex-shrink: 0; }
+
+    .part-acc-stack { display: flex; flex-direction: column; gap: 14px; }
+    .part-acc {
+      border: 1px solid var(--doc-border);
+      border-radius: 12px;
+      background: var(--bg);
+      overflow: hidden;
+    }
+    .part-acc > summary {
+      list-style: none; cursor: pointer; user-select: none;
+      padding: 13px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      border-bottom: 1px solid transparent;
+      transition: background 0.12s;
+    }
+    .part-acc > summary::-webkit-details-marker { display: none; }
+    .part-acc > summary:hover { background: var(--raised); }
+    .part-acc[open] > summary { border-bottom-color: var(--hairline); }
+    .part-acc-l { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .part-acc-chev { width: 15px; height: 15px; color: var(--text-2); transition: transform 0.14s; flex-shrink: 0; }
+    .part-acc[open] > summary .part-acc-chev { transform: rotate(90deg); }
+    .part-acc-title { font-size: 15px; font-weight: 600; color: var(--text); }
+    .part-acc-counts { display: flex; gap: 6px; flex-wrap: wrap; }
+    .part-count-pill {
+      font-family: var(--mono); font-size: 11px; color: var(--text-2);
+      background: var(--surface); border: 1px solid var(--hairline-strong);
+      padding: 2px 8px; border-radius: 999px;
+    }
+    .part-acc-body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 14px; }
+    .track-label {
+      font-family: var(--mono); font-size: 11px; font-weight: 600; color: var(--text-2);
+      margin-bottom: 7px; display: flex; align-items: center; gap: 6px;
+    }
+
+    .doc-card {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 15px; border-radius: 10px;
+      background: var(--doc-bg);
+      border: 1px solid var(--doc-border);
+      border-left: 3.5px solid var(--kc, var(--doc-border-strong));
+      box-shadow: var(--doc-shadow);
+      text-decoration: none; color: var(--text);
+      transition: background 0.12s, border-color 0.12s, transform 0.12s;
+    }
+    .doc-card:hover {
+      background: var(--doc-bg-hover);
+      border-color: var(--doc-border-strong);
+      border-left-color: var(--kc, var(--text-2));
+      transform: translateX(2px);
+    }
+    .doc-card.is-hp { opacity: 0.72; border-style: dashed; border-left-style: solid; }
+    .doc-card.is-hp:hover { opacity: 1; }
+    .doc-card-l { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1; }
+    .doc-card-ico {
+      width: 34px; height: 34px; border-radius: 8px;
+      background: var(--kc-bg, var(--raised)); color: var(--kc, var(--text-2));
+      border: 1px solid var(--kc-bd, var(--doc-border));
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .doc-card-ico svg { width: 16px; height: 16px; }
+    .doc-card-body { min-width: 0; flex: 1; }
+    .doc-card-title { font-size: 14.5px; font-weight: 600; color: var(--text); line-height: 1.32; }
+    .doc-card-sub { display: flex; align-items: center; gap: 8px; margin-top: 4px; flex-wrap: wrap; }
+    .doc-card-r { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .doc-open-pill {
+      font-family: var(--mono); font-size: 11.5px; font-weight: 600;
+      padding: 5px 10px; border-radius: 7px;
+      background: var(--raised); border: 1px solid var(--doc-border);
+      color: var(--text); white-space: nowrap;
+      transition: background 0.12s, color 0.12s, border-color 0.12s;
+    }
+    .doc-card:hover .doc-open-pill { background: var(--btn-bg); color: var(--btn-fg); border-color: transparent; }
 
     .badge-scope {
       display: inline-flex; align-items: center; gap: 5px;
@@ -602,8 +775,26 @@
     const ICON_ARROW = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>`;
     const ICON_BACK = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>`;
     const ICON_LOCK = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`;
+    const ICON_BOOK_STACK = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><line x1="9" y1="7" x2="16" y2="7"/><line x1="9" y1="11" x2="14" y2="11"/></svg>`;
+    const ICON_CHAPTER = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>`;
+    const ICON_HP = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="8" y1="12" x2="16" y2="12"/></svg>`;
+    const ICON_GUIDE = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>`;
+    const ICON_TRAINING = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>`;
+    const ICON_TP = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>`;
     const ICON_CHEVRON = `<svg class="ms-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>`;
     const ICON_CHEVRON_SM = `<svg class="epita-cat-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>`;
+    const ICON_CHEVRON_ACC = `<svg class="part-acc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>`;
+
+    const PERSO_KIND_META = {
+      integral: { label: "Cours complet",   short: "Intégral",     icon: ICON_BOOK_STACK, order: 1 },
+      chapter:  { label: "Chapitre",        short: "Chapitre",     icon: ICON_CHAPTER,    order: 2 },
+      hp:       { label: "Hors programme",  short: "Hors prog.",   icon: ICON_HP,         order: 3 },
+      fiche:    { label: "Fiche / Check",   short: "Fiche",        icon: ICON_EXAM,       order: 4 },
+      guide:    { label: "Guide / Méthode", short: "Guide",        icon: ICON_GUIDE,      order: 5 },
+      training: { label: "Entraînement",    short: "Entraînement", icon: ICON_TRAINING,   order: 6 },
+      tp:       { label: "TP corrigé",      short: "TP corrigé",   icon: ICON_TP,         order: 7 },
+      lab:      { label: "Lab interactif",  short: "Lab",          icon: ICON_LAB,        order: 8 }
+    };
 
     const EPITA_CATEGORIES = [
       { id: "cours",   title: "Cours & Slides",          tag: "Cours",  cls: "" },
@@ -724,10 +915,17 @@
       };
     }
 
+    function hexToRgbTuple(hex) {
+      const h = String(hex || "").replace("#", "");
+      if (h.length !== 6) return "52,211,153";
+      return `${parseInt(h.slice(0, 2), 16)},${parseInt(h.slice(2, 4), 16)},${parseInt(h.slice(4, 6), 16)}`;
+    }
+
     function subjectStyleVars(palette) {
       const dark = document.documentElement.getAttribute("data-theme") === "dark";
       const ink = dark ? palette.inkDark : palette.ink;
-      return `--subj-ink:${ink};--grad-1:${palette.grad1};--grad-2:${palette.grad2};`;
+      const rgb = hexToRgbTuple(ink);
+      return `--subj-ink:${ink};--subj-soft:rgba(${rgb},${dark ? 0.16 : 0.10});--subj-bd:rgba(${rgb},${dark ? 0.42 : 0.32});--grad-1:${palette.grad1};--grad-2:${palette.grad2};`;
     }
 
     function toast(msg) {
@@ -1146,26 +1344,221 @@
       });
     }
 
-    // --- Renderers (Home Grid + V2 Moodle Course Page) ---
-    function renderPersoDocRow(doc) {
-      const lab = isLabDoc(doc);
+    // --- Semantic Classifier & Chronological Group Sorting (Design 10) ---
+    function classifyPersoDoc(doc) {
+      const label = doc.label || doc.filename || "";
+      const fname = doc.filename || "";
+      const path = doc.path || "";
       const cat = doc.category || "cours";
-      const iconCls = lab ? "lab" : "";
-      const ico = lab ? ICON_LAB : ICON_DOC;
-      const tagLabel = lab ? "Lab interactif" : (cat === "guide" ? "Guide" : (cat === "tp" ? "TP corrigé" : "Cours"));
-      const tag = `<span class="doc-tag ${lab ? "lab" : ""}">${tagLabel}</span>`;
-      const meta = [formatSize(doc.size_kb), formatShortDate(doc.updated_at)].filter(Boolean).join(" · ");
+      const hay = (label + " " + fname).toLowerCase();
+
+      const lab = isLabDoc(doc);
+      const isHP = /hors[\s_-]*programme|\bhp\b/i.test(label) && !/cours\s+complet/i.test(label);
+
+      let kind = doc.kind || "";
+      if (!kind) {
+        if (lab) kind = "lab";
+        else if (cat === "tp" || /^tp\s*\d+/i.test(label)) kind = "tp";
+        else if (/cours\s+complet|recueil\s+complet|condens[eé][_\s]cours/i.test(hay)) kind = "integral";
+        else if (/entra[iî]nement|sujets|annale/i.test(hay)) kind = "training";
+        else if (/checklist|fiche/i.test(hay)) kind = "fiche";
+        else if (cat === "guide" || /guide|corrections?\s+td/i.test(hay)) kind = "guide";
+        else if (isHP) kind = "hp";
+        else kind = "chapter";
+      }
+
+      let num = null;
+      let m;
+      if ((m = label.match(/\bch\.?\s*(\d+)\b/i))) num = parseInt(m[1], 10);
+      else if ((m = label.match(/\bfiche\s*(\d+)\b/i))) num = parseInt(m[1], 10);
+      else if ((m = label.match(/\btp\s*(\d+)\b/i))) num = parseInt(m[1], 10);
+      else if ((m = fname.match(/cours_(\d+)_/i))) num = parseInt(m[1], 10);
+
+      let pages = "";
+      if ((m = label.match(/(\d+)\s*p\./i))) pages = `${m[1]} p.`;
+
+      const meta = PERSO_KIND_META[kind] || PERSO_KIND_META.chapter;
+      let badgeText = meta.short;
+      if (kind === "integral" && /recueil/i.test(label)) badgeText = "Recueil complet";
+      else if (kind === "integral") badgeText = "Cours complet";
+      else if (kind === "chapter" && num != null) badgeText = `Ch. ${num}`;
+      else if (kind === "hp") badgeText = num != null ? `Ch. ${num} · HP` : "Hors prog.";
+      else if (kind === "fiche" && /checklist/i.test(label)) badgeText = "Checklist";
+      else if (kind === "fiche" && num != null) badgeText = `Fiche ${num}`;
+      else if (kind === "training") badgeText = /sujet/i.test(label) ? "Sujets" : (/corrig/i.test(label) ? "Corrigés" : "Entraînement");
+      else if (kind === "guide" && /td/i.test(label)) badgeText = "TD corrigé";
+      else if (kind === "tp" && num != null) badgeText = `TP ${num}`;
+      else if (kind === "lab") badgeText = "Lab interactif";
+
+      const subOrder = kind === "training" ? (/sujet/i.test(label) ? 1 : 2) : (num != null ? num : 99);
+      return {
+        ...doc,
+        kind,
+        isHP,
+        isLab: lab,
+        num,
+        pages,
+        badgeText,
+        ext: lab ? "HTML" : "PDF",
+        metaLine: [pages, formatSize(doc.size_kb), formatShortDate(doc.updated_at)].filter(Boolean).join(" · "),
+        sortKey: meta.order * 1000 + subOrder
+      };
+    }
+
+    function groupSortTuple(title) {
+      const t = stripAccents(title).toLowerCase().trim();
+      if (/^(cours complet|cours principal|cours\s*&\s*chapitres)/.test(t)) return [0, 0, t];
+      const m = t.match(/\b(?:evaluation|eval|examen|exam|partiel|partie|part|module|semaine)\s*0*(\d+)\b/);
+      if (m) return [1, parseInt(m[1], 10), t];
+      if (!/^(guides|tps?\s+corrig)/.test(t)) return [2, 0, t];
+      if (/^guides/.test(t)) return [3, 0, t];
+      return [4, 0, t];
+    }
+
+    function compareGroupTitles(a, b) {
+      const ta = groupSortTuple(a), tb = groupSortTuple(b);
+      if (ta[0] !== tb[0]) return ta[0] - tb[0];
+      if (ta[1] !== tb[1]) return ta[1] - tb[1];
+      return ta[2].localeCompare(tb[2], "fr", { numeric: true, sensitivity: "base" });
+    }
+
+    function buildPersoModel(rawDocs) {
+      const docs = (rawDocs || []).map(classifyPersoDoc);
+      const groupsMap = new Map();
+      const add = (name, doc) => {
+        if (!groupsMap.has(name)) groupsMap.set(name, []);
+        groupsMap.get(name).push(doc);
+      };
+
+      const hasExplicitGroups = docs.some(d => d.group);
+      if (hasExplicitGroups) {
+        docs.forEach(d => { if (d.group) add(d.group, d); });
+        docs.filter(d => !d.group && (d.kind === "integral" || d.kind === "chapter" || d.kind === "hp"))
+          .forEach(d => add("Cours principal", d));
+        docs.filter(d => !d.group && (d.kind === "fiche" || d.kind === "guide" || d.kind === "training" || d.kind === "lab"))
+          .forEach(d => add("Guides, fiches & labs interactifs", d));
+        docs.filter(d => !d.group && d.kind === "tp")
+          .forEach(d => add("TPs corrigés", d));
+      } else {
+        docs.filter(d => d.kind === "integral" || d.kind === "chapter" || d.kind === "hp")
+          .forEach(d => add("Cours & Chapitres", d));
+        docs.filter(d => d.kind === "fiche" || d.kind === "guide" || d.kind === "training" || d.kind === "lab")
+          .forEach(d => add("Guides, fiches & labs interactifs", d));
+        docs.filter(d => d.kind === "tp")
+          .forEach(d => add("TPs corrigés", d));
+      }
+
+      const sortedTitles = Array.from(groupsMap.keys()).sort(compareGroupTitles);
+      const groupRank = new Map(sortedTitles.map((t, i) => [t, i]));
+
+      const groups = sortedTitles.map((title, idx) => {
+        const items = groupsMap.get(title).slice().sort((a, b) => {
+          if (a.sortKey !== b.sortKey) return a.sortKey - b.sortKey;
+          return (a.label || "").localeCompare(b.label || "", "fr", { numeric: true });
+        });
+        return {
+          index: idx + 1,
+          title,
+          items,
+          integrals: items.filter(d => d.kind === "integral"),
+          chapters: items.filter(d => d.kind === "chapter" || d.kind === "hp"),
+          tools: items.filter(d => d.kind === "fiche" || d.kind === "guide" || d.kind === "training"),
+          tps: items.filter(d => d.kind === "tp"),
+          labs: items.filter(d => d.kind === "lab")
+        };
+      });
+
+      const allOrdered = groups.flatMap(g => g.items.map(d => ({ ...d, _groupRank: groupRank.get(g.title) })));
+      return { all: allOrdered, groups };
+    }
+
+    function summarizeGroupCounts(g) {
+      const parts = [];
+      if (g.integrals.length) parts.push(`${g.integrals.length} intégral`);
+      if (g.chapters.length) parts.push(`${g.chapters.length} ch.`);
+      if (g.tools.length) parts.push(`${g.tools.length} outil${g.tools.length > 1 ? "s" : ""}`);
+      if (g.tps.length) parts.push(`${g.tps.length} TP`);
+      if (g.labs.length) parts.push(`${g.labs.length} lab`);
+      return parts;
+    }
+
+    // --- Renderers (Home Grid + Course Page Design 10) ---
+    function renderPersoDocRow(d) {
+      const kMeta = PERSO_KIND_META[d.kind] || PERSO_KIND_META.chapter;
       return `
-        <a class="doc-row" href="${safeHref(doc.path)}" target="_blank" rel="noopener">
-          <span class="doc-row-main">
-            <span class="doc-icon ${iconCls}">${ico}</span>
-            <span class="doc-row-text">
-              <span class="doc-row-title">${escapeHtml(doc.label || doc.filename)}</span>
-              <span class="doc-row-sub">${escapeHtml(doc.filename || "")}</span>
-            </span>
-          </span>
-          <span class="doc-row-right">${tag}<span class="doc-meta">${escapeHtml(meta)}</span></span>
+        <a class="doc-card kind-color-${d.kind} ${d.isHP ? "is-hp" : ""}" href="${safeHref(d.path)}" target="_blank" rel="noopener" title="${escapeHtml(d.filename || "")}">
+          <div class="doc-card-l">
+            <span class="doc-card-ico">${kMeta.icon}</span>
+            <div class="doc-card-body">
+              <div class="doc-card-title">${escapeHtml(d.label || d.filename)}</div>
+              <div class="doc-card-sub">
+                <span class="kind-badge kind-${d.kind}">${escapeHtml(d.badgeText)}</span>
+                ${d.metaLine ? `<span class="doc-meta">${escapeHtml(d.metaLine)}</span>` : ""}
+              </div>
+            </div>
+          </div>
+          <div class="doc-card-r">
+            <span class="doc-open-pill">${d.ext} ↗</span>
+          </div>
         </a>`;
+    }
+
+    function renderPersoSectionBody(rawDocs) {
+      if (!rawDocs || !rawDocs.length) {
+        return `<div class="epita-empty"><p>Aucun support Perso publié pour cette matière pour le moment.</p></div>`;
+      }
+      const model = buildPersoModel(rawDocs);
+
+      const quickDocs = model.all
+        .filter(d => d.kind === "integral" || d.kind === "lab" || (d.kind === "fiche" && /r[ée]vision|recueil/i.test(d.label || "")))
+        .sort((a, b) => {
+          const ka = a.kind === "integral" ? 0 : (a.kind === "fiche" ? 1 : 2);
+          const kb = b.kind === "integral" ? 0 : (b.kind === "fiche" ? 1 : 2);
+          if (ka !== kb) return ka - kb;
+          if (a._groupRank !== b._groupRank) return a._groupRank - b._groupRank;
+          return a.sortKey - b.sortKey;
+        });
+
+      const quickbar = quickDocs.length ? `
+        <div class="quickbar">
+          <span class="quick-lbl">ACCÈS DIRECT :</span>
+          ${quickDocs.map(d => `
+            <a class="quick-chip kind-color-${d.kind}" href="${safeHref(d.path)}" target="_blank" rel="noopener" title="${escapeHtml(d.label)}">
+              <span class="quick-dot"></span>
+              <span>${escapeHtml((d.label || d.filename).replace(/\s*\([^)]*\)\s*/g, " ").trim())}</span>
+            </a>`).join("")}
+        </div>` : "";
+
+      const renderTrack = (label, docs) => {
+        if (!docs.length) return "";
+        return `
+          <div>
+            <div class="track-label"><span>${escapeHtml(label)}</span><span class="doc-meta">(${docs.length})</span></div>
+            <div class="doc-list">${docs.map(renderPersoDocRow).join("")}</div>
+          </div>`;
+      };
+
+      const accs = `<div class="part-acc-stack">${model.groups.map(g => `
+        <details class="part-acc" open>
+          <summary>
+            <div class="part-acc-l">
+              ${ICON_CHEVRON_ACC}
+              <span class="part-acc-title">${escapeHtml(g.title)}</span>
+            </div>
+            <div class="part-acc-counts">
+              ${summarizeGroupCounts(g).map(c => `<span class="part-count-pill">${escapeHtml(c)}</span>`).join("")}
+            </div>
+          </summary>
+          <div class="part-acc-body">
+            ${renderTrack("Cours complet", g.integrals)}
+            ${renderTrack("Chapitres unitaires", g.chapters)}
+            ${renderTrack("Fiches, guides & entraînements", g.tools)}
+            ${renderTrack("TPs corrigés", g.tps)}
+            ${renderTrack("Labs interactifs", g.labs)}
+          </div>
+        </details>`).join("")}</div>`;
+
+      return quickbar + accs;
     }
 
     function renderEpitaDocRow(rec, subj) {
@@ -1177,39 +1570,45 @@
       const isImg = ftype === "image";
       const isAnnale = cat === "annales";
 
-      const iconCls = isNb ? "nb" : (isHtml ? "html" : (isImg ? "img" : (isAnnale ? "exam" : "")));
-      const ico = isNb ? ICON_NB : (isHtml ? ICON_HTML : (isImg ? ICON_IMG : (isAnnale ? ICON_EXAM : ICON_DOC)));
+      const kindMap = { cours: "chapter", td: "guide", tp: "tp", qcm: "training", annales: "fiche", ref: "hp" };
+      const kindCls = kindMap[cat] || "chapter";
+      const ico = isNb ? ICON_NB : (isHtml ? ICON_HTML : (isImg ? ICON_IMG : (isAnnale ? ICON_EXAM : (cat === "tp" ? ICON_TP : ICON_DOC))));
       const sz = formatSize(Math.max(1, Math.round((rec.size || 0) / 1024)));
       const tagLabel = isNb ? "Notebook" : (isHtml ? "HTML" : (isImg ? "Image" : catInfo.tag));
-      const tagCls = isAnnale ? "exam" : (cat === "qcm" ? "qcm" : catInfo.cls);
-      const tag = `<span class="doc-tag ${tagCls}">${tagLabel}</span>`;
+      const extLabel = isNb ? "IPYNB" : (isHtml ? "HTML" : (isImg ? "IMG" : "PDF"));
       const disp = rec.label || rec.name;
       const chapHtml = rec.chapter ? `<span class="doc-chapter">${escapeHtml(rec.chapter)}</span>` : "";
 
       let href = "#";
-      let attrs = `class="doc-row local-pdf-open" data-localid="${escapeHtml(rec.id)}"`;
+      let attrs = `class="doc-card kind-color-${kindCls} local-pdf-open" data-localid="${escapeHtml(rec.id)}"`;
       if (rec.isStatic) {
         const staticPath = rec.relPath.startsWith("epita/") ? rec.relPath : ("epita/" + rec.relPath);
         href = safeHref(staticPath);
-        attrs = `class="doc-row" target="_blank" rel="noopener"`;
+        attrs = `class="doc-card kind-color-${kindCls}" target="_blank" rel="noopener"`;
       } else if (isNb && subj && subj.deck) {
         href = `${subj.deck.path}&docs=1&doc=${encodeURIComponent(rec.id)}`;
-        attrs = `class="doc-row"`;
+        attrs = `class="doc-card kind-color-${kindCls}"`;
       } else if (ftype === "pdf" && subj && subj.deck && !isAnnale) {
         href = `${subj.deck.path}&docs=1&doc=${encodeURIComponent(rec.id)}`;
-        attrs = `class="doc-row"`;
+        attrs = `class="doc-card kind-color-${kindCls}"`;
       }
 
       return `
-        <a href="${escapeHtml(href)}" ${attrs}>
-          <span class="doc-row-main">
-            <span class="doc-icon ${iconCls}">${ico}</span>
-            <span class="doc-row-text">
-              <span class="doc-title-line"><span class="doc-row-title">${escapeHtml(disp)}</span>${chapHtml}</span>
-              <span class="doc-row-sub">${escapeHtml(rec.name)}</span>
-            </span>
-          </span>
-          <span class="doc-row-right">${tag}<span class="doc-meta">${escapeHtml(sz)}</span></span>
+        <a href="${escapeHtml(href)}" ${attrs} title="${escapeHtml(rec.name)}">
+          <div class="doc-card-l">
+            <span class="doc-card-ico">${ico}</span>
+            <div class="doc-card-body">
+              <div class="doc-card-title">${escapeHtml(disp)}</div>
+              <div class="doc-card-sub">
+                <span class="kind-badge kind-${kindCls}">${escapeHtml(tagLabel)}</span>
+                ${chapHtml}
+                <span class="doc-meta">${escapeHtml(sz)}</span>
+              </div>
+            </div>
+          </div>
+          <div class="doc-card-r">
+            <span class="doc-open-pill">${extLabel} ↗</span>
+          </div>
         </a>`;
     }
 
@@ -1365,42 +1764,7 @@
         heroBadge = `<span class="banner-meta">MAJ ${escapeHtml(formatShortDate(subj.updated_at))}</span>`;
       }
 
-      let persoBody = "";
-      const groupedDocs = [...cours, ...guides, ...labs].filter(d => d.group);
-      const ungroupedCours = cours.filter(d => !d.group);
-      const ungroupedGuidesAndLabs = [...labs, ...guides].filter(d => !d.group);
-
-      if (groupedDocs.length) {
-        if (ungroupedCours.length) {
-          persoBody += `<div class="sub-heading"><span>Cours synthétiques</span><span>${ungroupedCours.length}</span></div>`;
-          persoBody += `<div class="doc-list">${ungroupedCours.map(renderPersoDocRow).join("")}</div>`;
-        }
-        const groupOrder = [];
-        const byGroup = new Map();
-        groupedDocs.forEach(d => {
-          if (!byGroup.has(d.group)) { byGroup.set(d.group, []); groupOrder.push(d.group); }
-          byGroup.get(d.group).push(d);
-        });
-        groupOrder.forEach(g => {
-          const items = byGroup.get(g);
-          persoBody += `<div class="sub-heading"><span>${escapeHtml(g)}</span><span>${items.length}</span></div>`;
-          persoBody += `<div class="doc-list">${items.map(renderPersoDocRow).join("")}</div>`;
-        });
-      } else if (cours.length) {
-        persoBody += `<div class="sub-heading"><span>Cours synthétiques</span><span>${cours.length}</span></div>`;
-        persoBody += `<div class="doc-list">${cours.map(renderPersoDocRow).join("")}</div>`;
-      }
-      if (ungroupedGuidesAndLabs.length) {
-        persoBody += `<div class="sub-heading"><span>Guides, fiches &amp; labs interactifs</span><span>${ungroupedGuidesAndLabs.length}</span></div>`;
-        persoBody += `<div class="doc-list">${ungroupedGuidesAndLabs.map(renderPersoDocRow).join("")}</div>`;
-      }
-      if (tps.length) {
-        persoBody += `<div class="sub-heading"><span>TPs corrigés</span><span>${tps.length}</span></div>`;
-        persoBody += `<div class="chip-row">${tps.map(d => `<a class="chip-link" href="${safeHref(d.path)}" target="_blank" rel="noopener">${ICON_DOC}<span>${escapeHtml(d.label || d.filename)}</span></a>`).join("")}</div>`;
-      }
-      if (!persoBody) {
-        persoBody = `<div class="epita-empty"><p>Aucun support Perso publié pour cette matière pour le moment.</p></div>`;
-      }
+      const persoBody = renderPersoSectionBody(subj.docs || []);
 
       let epitaBody = "";
       if (epitaDocs.length) {
@@ -1431,7 +1795,7 @@
       }).join("");
 
       document.getElementById("course-view").innerHTML = `
-        <div class="moodle-layout">
+        <div class="moodle-layout" style="${vars}">
           <aside class="moodle-sidebar">
             <button class="back-btn js-back-home">${ICON_BACK}<span>Toutes les matières</span></button>
 

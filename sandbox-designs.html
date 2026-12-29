@@ -1,0 +1,2772 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sandbox — 10 Designs d'affichage des cours (~/study)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet" />
+  <style>
+    /* =====================================================================
+       BASE HUB TOKENS (Faithful to ~/study + Upgraded Document Elevation)
+       ===================================================================== */
+    :root {
+      --bg: #f4efe6;
+      --surface: #fcfaf5;
+      --raised: #ede6da;
+      --doc-bg: #ffffff;
+      --doc-bg-hover: #faf7f0;
+      --doc-border: rgba(31, 27, 22, 0.14);
+      --doc-border-strong: rgba(31, 27, 22, 0.24);
+      --doc-shadow: 0 1px 3px rgba(31, 27, 22, 0.06), 0 1px 0 rgba(255, 255, 255, 0.9) inset;
+      --doc-shadow-hover: 0 6px 18px rgba(31, 27, 22, 0.10);
+      --hairline: rgba(31, 27, 22, 0.09);
+      --hairline-strong: rgba(31, 27, 22, 0.17);
+      --text: #1c1915;
+      --text-2: #574f45;
+      --muted: #786f64;
+      --accent: #b45309;
+      --accent-soft: rgba(180, 83, 9, 0.11);
+      --btn-bg: #1f1b16;
+      --btn-fg: #fdfbf7;
+      --green: #15803d;
+      --green-soft: rgba(21, 128, 61, 0.11);
+      --shadow: 0 2px 10px rgba(31, 27, 22, 0.05);
+
+      /* Semantic document type tokens (Light mode — crisp contrast) */
+      --k-integral: var(--subj-ink, #0e6b4f);
+      --k-integral-bg: var(--subj-soft, rgba(14, 107, 79, 0.10));
+      --k-integral-bd: var(--subj-bd, rgba(14, 107, 79, 0.30));
+
+      --k-chapter: #1d4ed8;
+      --k-chapter-bg: rgba(29, 78, 216, 0.09);
+      --k-chapter-bd: rgba(29, 78, 216, 0.24);
+
+      --k-hp: #64748b;
+      --k-hp-bg: rgba(100, 116, 139, 0.10);
+      --k-hp-bd: rgba(100, 116, 139, 0.28);
+
+      --k-fiche: #b45309;
+      --k-fiche-bg: rgba(180, 83, 9, 0.10);
+      --k-fiche-bd: rgba(180, 83, 9, 0.26);
+
+      --k-guide: #0f766e;
+      --k-guide-bg: rgba(15, 118, 110, 0.10);
+      --k-guide-bd: rgba(15, 118, 110, 0.26);
+
+      --k-training: #6d28d9;
+      --k-training-bg: rgba(109, 40, 217, 0.10);
+      --k-training-bd: rgba(109, 40, 217, 0.25);
+
+      --k-tp: #c2410c;
+      --k-tp-bg: rgba(194, 65, 12, 0.10);
+      --k-tp-bd: rgba(194, 65, 12, 0.25);
+
+      --k-lab: #047857;
+      --k-lab-bg: rgba(4, 120, 87, 0.11);
+      --k-lab-bd: rgba(4, 120, 87, 0.28);
+
+      --font: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --serif: "Newsreader", Georgia, "Times New Roman", serif;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg: #131210;
+      --surface: #1a1917;
+      --raised: #24221f;
+      --doc-bg: #262421;
+      --doc-bg-hover: #2e2b27;
+      --doc-border: rgba(244, 238, 228, 0.13);
+      --doc-border-strong: rgba(244, 238, 228, 0.24);
+      --doc-shadow: 0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 2px 6px rgba(0, 0, 0, 0.28);
+      --doc-shadow-hover: 0 1px 0 rgba(255, 255, 255, 0.08) inset, 0 8px 20px rgba(0, 0, 0, 0.42);
+      --hairline: rgba(239, 233, 222, 0.09);
+      --hairline-strong: rgba(239, 233, 222, 0.18);
+      --text: #f3eee4;
+      --text-2: #b5aea2;
+      --muted: #8f887d;
+      --accent: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.15);
+      --btn-bg: #f3eee4;
+      --btn-fg: #141311;
+      --green: #4cc38a;
+      --green-soft: rgba(76, 195, 138, 0.14);
+      --shadow: none;
+
+      /* Semantic document type tokens (Dark mode — high legibility, calm saturation) */
+      --k-integral: var(--subj-ink, #34d399);
+      --k-integral-bg: var(--subj-soft, rgba(52, 211, 153, 0.15));
+      --k-integral-bd: var(--subj-bd, rgba(52, 211, 153, 0.38));
+
+      --k-chapter: #60a5fa;
+      --k-chapter-bg: rgba(96, 165, 250, 0.14);
+      --k-chapter-bd: rgba(96, 165, 250, 0.34);
+
+      --k-hp: #94a3b8;
+      --k-hp-bg: rgba(148, 163, 184, 0.12);
+      --k-hp-bd: rgba(148, 163, 184, 0.30);
+
+      --k-fiche: #fbbf24;
+      --k-fiche-bg: rgba(251, 191, 36, 0.14);
+      --k-fiche-bd: rgba(251, 191, 36, 0.34);
+
+      --k-guide: #2dd4bf;
+      --k-guide-bg: rgba(45, 212, 191, 0.14);
+      --k-guide-bd: rgba(45, 212, 191, 0.34);
+
+      --k-training: #c084fc;
+      --k-training-bg: rgba(192, 132, 252, 0.14);
+      --k-training-bd: rgba(192, 132, 252, 0.34);
+
+      --k-tp: #fb923c;
+      --k-tp-bg: rgba(251, 146, 60, 0.14);
+      --k-tp-bd: rgba(251, 146, 60, 0.34);
+
+      --k-lab: #34d399;
+      --k-lab-bg: rgba(52, 211, 153, 0.16);
+      --k-lab-bd: rgba(52, 211, 153, 0.38);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 15px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input, select { font-family: inherit; }
+
+    /* =====================================================================
+       SANDBOX CONTROL DOCK (Sticky top bar)
+       ===================================================================== */
+    .sb-dock {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: rgba(20, 19, 17, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--hairline-strong);
+      color: #f3eee4;
+    }
+    [data-theme="light"] .sb-dock {
+      background: rgba(252, 250, 245, 0.94);
+      color: #1c1915;
+    }
+    .sb-dock-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .sb-row-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .sb-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .sb-badge {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      white-space: nowrap;
+    }
+    .sb-current-title {
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .sb-current-desc {
+      font-size: 12.5px;
+      color: var(--text-2);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 480px;
+    }
+    .sb-controls-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .sb-pill-group {
+      display: inline-flex;
+      align-items: center;
+      background: var(--raised);
+      border: 1px solid var(--hairline-strong);
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .sb-pill {
+      border: none;
+      background: transparent;
+      color: var(--text-2);
+      font-size: 12.5px;
+      font-weight: 500;
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.12s, color 0.12s;
+      white-space: nowrap;
+    }
+    .sb-pill:hover { color: var(--text); }
+    .sb-pill.active {
+      background: var(--btn-bg);
+      color: var(--btn-fg);
+    }
+    .sb-select {
+      height: 32px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid var(--hairline-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .sb-btn {
+      height: 32px;
+      padding: 0 11px;
+      border-radius: 8px;
+      border: 1px solid var(--hairline-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.12s, border-color 0.12s;
+    }
+    .sb-btn:hover { background: var(--raised); }
+    .sb-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .sb-designs-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: thin;
+    }
+    .sb-design-btn {
+      flex-shrink: 0;
+      height: 32px;
+      padding: 0 11px;
+      border-radius: 8px;
+      border: 1px solid var(--hairline);
+      background: var(--surface);
+      color: var(--text-2);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.12s, border-color 0.12s, color 0.12s;
+    }
+    .sb-design-btn:hover {
+      background: var(--raised);
+      border-color: var(--hairline-strong);
+      color: var(--text);
+    }
+    .sb-design-btn.active {
+      background: var(--btn-bg);
+      color: var(--btn-fg);
+      border-color: transparent;
+    }
+    .sb-design-btn.v0-btn {
+      border-style: dashed;
+    }
+    .sb-d-num {
+      font-family: var(--mono);
+      font-size: 11px;
+      opacity: 0.72;
+    }
+    .sb-kbd {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: var(--raised);
+      border: 1px solid var(--hairline-strong);
+      color: var(--muted);
+    }
+
+    /* =====================================================================
+       FAITHFUL SITE SHELL (Sidebar + Hero + QCM Banner)
+       ===================================================================== */
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 24px 24px 72px;
+    }
+    .moodle-layout {
+      display: grid;
+      grid-template-columns: 248px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .moodle-sidebar {
+      position: sticky;
+      top: 118px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid var(--hairline-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 500;
+      font-size: 13.5px;
+      cursor: pointer;
+      width: 100%;
+    }
+    .back-btn svg { width: 15px; height: 15px; }
+    .side-box {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .side-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      padding: 2px 8px 8px;
+    }
+    .side-nav-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 7px;
+      color: var(--text-2);
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      width: 100%;
+      text-align: left;
+      transition: background 0.12s, color 0.12s;
+    }
+    .side-nav-item:hover, .side-nav-item.active {
+      background: var(--raised);
+      color: var(--text);
+    }
+    .side-dot { width: 9px; height: 9px; border-radius: 3px; flex-shrink: 0; }
+    .side-subj-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
+    .doc-meta {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .moodle-main {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .course-hero {
+      position: relative;
+      border-radius: 14px;
+      padding: 24px 28px;
+      background: linear-gradient(135deg, var(--grad-1), var(--grad-2));
+      color: #fdfbf7;
+      overflow: hidden;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+    }
+    .banner-pattern {
+      position: absolute;
+      right: 6px;
+      bottom: -14px;
+      width: 220px;
+      height: 145px;
+      opacity: 0.2;
+      pointer-events: none;
+    }
+    .hero-left { position: relative; z-index: 1; max-width: 680px; }
+    .hero-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .banner-code {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-family: var(--mono); font-size: 12px; font-weight: 500;
+      padding: 2px 8px; border-radius: 6px;
+      background: rgba(255, 255, 255, 0.18); backdrop-filter: blur(4px);
+    }
+    .banner-code svg { width: 14px; height: 14px; }
+    .banner-meta {
+      font-family: var(--mono); font-size: 12px; font-variant-numeric: tabular-nums;
+      padding: 2px 8px; border-radius: 6px;
+      background: rgba(18, 16, 14, 0.28); border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #fdfbf7;
+    }
+    .hero-title {
+      margin: 0; font-family: var(--serif); font-size: 32px; font-weight: 400;
+      line-height: 1.15; letter-spacing: -0.015em; color: #ffffff;
+    }
+    .hero-sub {
+      margin: 8px 0 0; font-size: 14.5px; color: rgba(255, 255, 255, 0.86); line-height: 1.45;
+    }
+
+    .quiz-banner {
+      background: var(--surface); border: 1px solid var(--hairline);
+      border-radius: 12px; padding: 16px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+    }
+    .quiz-banner-info { flex: 1; min-width: 220px; }
+    .quiz-banner-title { font-weight: 600; font-size: 15px; margin-bottom: 4px; }
+    .quiz-banner-sub { font-family: var(--mono); font-size: 12.5px; color: var(--muted); margin-bottom: 8px; }
+    .track { height: 5px; background: var(--raised); border-radius: 3px; overflow: hidden; }
+    .fill { height: 100%; background: var(--subj-ink, var(--accent)); border-radius: 3px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      height: 36px; padding: 0 14px; border-radius: 8px;
+      border: 1px solid var(--hairline-strong); background: var(--surface);
+      color: var(--text); font-weight: 500; font-size: 14px;
+      cursor: pointer; text-decoration: none;
+    }
+    .btn-primary { background: var(--btn-bg); color: var(--btn-fg); border-color: transparent; }
+    .btn svg { width: 15px; height: 15px; }
+
+    .moodle-section {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .moodle-section > summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 16px 22px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      user-select: none;
+      border-bottom: 1px solid transparent;
+      transition: background 0.12s;
+    }
+    .moodle-section > summary::-webkit-details-marker { display: none; }
+    .moodle-section > summary:hover { background: var(--raised); }
+    .moodle-section[open] > summary { border-bottom-color: var(--hairline); }
+    .ms-left { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .ms-chevron { width: 16px; height: 16px; color: var(--muted); transition: transform 0.16s; flex-shrink: 0; }
+    .moodle-section[open] > summary .ms-chevron { transform: rotate(90deg); }
+    .ms-title { margin: 0; font-family: var(--serif); font-size: 22px; font-weight: 400; }
+    .ms-body { padding: 20px 22px 24px; }
+    .badge-scope {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-family: var(--mono); font-size: 11px; font-weight: 500;
+      padding: 2px 8px; border-radius: 999px;
+    }
+    .badge-scope.perso { background: var(--green-soft); color: var(--green); }
+    .badge-scope.epita { background: var(--accent-soft); color: var(--accent); }
+    .badge-scope svg { width: 12px; height: 12px; }
+
+    /* Shared semantic helpers across designs */
+    .kind-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 5px;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+    .kind-badge svg { width: 12px; height: 12px; flex-shrink: 0; }
+    .kind-integral { color: var(--k-integral); background: var(--k-integral-bg); border-color: var(--k-integral-bd); }
+    .kind-chapter  { color: var(--k-chapter);  background: var(--k-chapter-bg);  border-color: var(--k-chapter-bd); }
+    .kind-hp       { color: var(--k-hp);       background: var(--k-hp-bg);       border-color: var(--k-hp-bd); border-style: dashed; }
+    .kind-fiche    { color: var(--k-fiche);    background: var(--k-fiche-bg);    border-color: var(--k-fiche-bd); }
+    .kind-guide    { color: var(--k-guide);    background: var(--k-guide-bg);    border-color: var(--k-guide-bd); }
+    .kind-training { color: var(--k-training); background: var(--k-training-bg); border-color: var(--k-training-bd); }
+    .kind-tp       { color: var(--k-tp);       background: var(--k-tp-bg);       border-color: var(--k-tp-bd); }
+    .kind-lab      { color: var(--k-lab);      background: var(--k-lab-bg);      border-color: var(--k-lab-bd); }
+
+    .kind-color-integral { --kc: var(--k-integral); --kc-bg: var(--k-integral-bg); --kc-bd: var(--k-integral-bd); }
+    .kind-color-chapter  { --kc: var(--k-chapter);  --kc-bg: var(--k-chapter-bg);  --kc-bd: var(--k-chapter-bd); }
+    .kind-color-hp       { --kc: var(--k-hp);       --kc-bg: var(--k-hp-bg);       --kc-bd: var(--k-hp-bd); }
+    .kind-color-fiche    { --kc: var(--k-fiche);    --kc-bg: var(--k-fiche-bg);    --kc-bd: var(--k-fiche-bd); }
+    .kind-color-guide    { --kc: var(--k-guide);    --kc-bg: var(--k-guide-bg);    --kc-bd: var(--k-guide-bd); }
+    .kind-color-training { --kc: var(--k-training); --kc-bg: var(--k-training-bg); --kc-bd: var(--k-training-bd); }
+    .kind-color-tp       { --kc: var(--k-tp);       --kc-bg: var(--k-tp-bg);       --kc-bd: var(--k-tp-bd); }
+    .kind-color-lab      { --kc: var(--k-lab);      --kc-bg: var(--k-lab-bg);      --kc-bd: var(--k-lab-bd); }
+
+    .pdf-ext {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: var(--raised);
+      border: 1px solid var(--doc-border);
+      color: var(--text-2);
+    }
+
+    /* =====================================================================
+       V0 — ACTUEL (EXACT CURRENT SITE FOR A/B COMPARISON)
+       ===================================================================== */
+    .v0-sub-heading {
+      font-family: var(--mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.05em;
+      color: var(--muted); margin: 18px 0 8px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .v0-sub-heading:first-child { margin-top: 0; }
+    .v0-doc-list { display: flex; flex-direction: column; gap: 6px; }
+    .v0-doc-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 10px 14px; border-radius: 9px;
+      color: var(--text); text-decoration: none; font-size: 14px;
+      background: var(--bg); border: 1px solid var(--hairline);
+      transition: background 0.12s, border-color 0.12s;
+    }
+    .v0-doc-row:hover { background: var(--raised); border-color: var(--hairline-strong); }
+    .v0-main { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .v0-ico {
+      width: 32px; height: 32px; border-radius: 7px;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+      background: var(--raised); color: var(--text-2);
+    }
+    .v0-ico svg { width: 16px; height: 16px; }
+    .v0-ico.lab { background: var(--green-soft); color: var(--green); }
+    .v0-txt { display: flex; flex-direction: column; min-width: 0; }
+    .v0-title { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .v0-sub { font-family: var(--mono); font-size: 11.5px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .v0-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .v0-tag { font-family: var(--mono); font-size: 11px; padding: 2px 6px; border-radius: 4px; background: var(--raised); color: var(--text-2); }
+    .v0-chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .v0-chip {
+      display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px;
+      border-radius: 8px; background: var(--bg); border: 1px solid var(--hairline-strong);
+      color: var(--text); text-decoration: none; font-family: var(--mono); font-size: 12.5px; font-weight: 500;
+    }
+    .v0-chip svg { width: 14px; height: 14px; color: var(--muted); }
+
+    /* =====================================================================
+       D01 — ÉDITORIAL & COURS COMPLET VEDETTE
+       ===================================================================== */
+    .d01-stack { display: flex; flex-direction: column; gap: 22px; }
+    .d01-part {
+      border: 1px solid var(--doc-border);
+      border-radius: 14px;
+      background: var(--bg);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .d01-part-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .d01-part-title-wrap { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
+    .d01-part-idx {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--subj-ink);
+      background: var(--subj-soft);
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+    .d01-part-title { margin: 0; font-family: var(--serif); font-size: 20px; font-weight: 500; color: var(--text); }
+    .d01-part-counts { display: flex; gap: 6px; flex-wrap: wrap; }
+    .d01-count-pill {
+      font-family: var(--mono); font-size: 11px; color: var(--text-2);
+      background: var(--surface); border: 1px solid var(--hairline-strong);
+      padding: 2px 8px; border-radius: 999px;
+    }
+
+    .d01-hero-doc {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 18px;
+      border-radius: 11px;
+      background: var(--doc-bg);
+      border: 1.5px solid var(--k-integral-bd);
+      box-shadow: var(--doc-shadow);
+      text-decoration: none;
+      color: var(--text);
+      transition: transform 0.14s, background 0.14s, box-shadow 0.14s;
+      position: relative;
+      overflow: hidden;
+    }
+    .d01-hero-doc::before {
+      content: "";
+      position: absolute;
+      left: 0; top: 0; bottom: 0; width: 4px;
+      background: var(--k-integral);
+    }
+    .d01-hero-doc:hover {
+      background: var(--doc-bg-hover);
+      box-shadow: var(--doc-shadow-hover);
+      transform: translateY(-1px);
+    }
+    .d01-hero-left { display: flex; align-items: center; gap: 14px; min-width: 0; }
+    .d01-hero-ico {
+      width: 42px; height: 42px; border-radius: 10px;
+      background: var(--k-integral-bg); color: var(--k-integral);
+      border: 1px solid var(--k-integral-bd);
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .d01-hero-ico svg { width: 20px; height: 20px; }
+    .d01-hero-kicker {
+      display: flex; align-items: center; gap: 8px; margin-bottom: 3px;
+    }
+    .d01-hero-title { font-size: 15.5px; font-weight: 600; color: var(--text); line-height: 1.3; }
+    .d01-hero-meta { font-family: var(--mono); font-size: 12px; color: var(--text-2); margin-top: 2px; }
+    .d01-open-btn {
+      display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0;
+      height: 34px; padding: 0 13px; border-radius: 8px;
+      background: var(--k-integral); color: #ffffff;
+      font-size: 13px; font-weight: 600;
+    }
+    [data-theme="dark"] .d01-open-btn { color: #0e1210; }
+    .d01-open-btn svg { width: 14px; height: 14px; }
+
+    .d01-sublabel {
+      font-family: var(--mono); font-size: 11px; font-weight: 600;
+      color: var(--text-2); letter-spacing: 0.03em;
+      display: flex; align-items: center; gap: 8px; margin-top: 2px;
+    }
+    .d01-sublabel::after {
+      content: ""; flex: 1; height: 1px; background: var(--hairline);
+    }
+
+    .d01-chap-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .d01-chap-card {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 13px 14px;
+      border-radius: 10px;
+      background: var(--doc-bg);
+      border: 1px solid var(--doc-border);
+      box-shadow: var(--doc-shadow);
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color 0.14s, background 0.14s, transform 0.14s;
+    }
+    .d01-chap-card:hover {
+      background: var(--doc-bg-hover);
+      border-color: var(--k-chapter-bd);
+      transform: translateY(-1px);
+    }
+    .d01-chap-card.is-hp {
+      opacity: 0.72;
+      border-style: dashed;
+    }
+    .d01-chap-card.is-hp:hover { opacity: 1; }
+    .d01-chap-num {
+      width: 38px; height: 38px; border-radius: 9px;
+      background: var(--k-chapter-bg); color: var(--k-chapter);
+      border: 1px solid var(--k-chapter-bd);
+      font-family: var(--mono); font-size: 14px; font-weight: 600;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .d01-chap-card.is-hp .d01-chap-num {
+      background: var(--k-hp-bg); color: var(--k-hp); border-color: var(--k-hp-bd);
+    }
+    .d01-chap-body { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 5px; }
+    .d01-chap-title { font-size: 14px; font-weight: 600; line-height: 1.35; color: var(--text); }
+    .d01-chap-foot {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-family: var(--mono); font-size: 11.5px; color: var(--muted);
+    }
+
+    .d01-tools-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .d01-tool-card {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 11px 13px; border-radius: 10px;
+      background: var(--doc-bg); border: 1px solid var(--doc-border);
+      box-shadow: var(--doc-shadow);
+      text-decoration: none; color: var(--text);
+      transition: background 0.14s, border-color 0.14s;
+    }
+    .d01-tool-card:hover { background: var(--doc-bg-hover); border-color: var(--kc-bd); }
+    .d01-tool-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .d01-tool-ico {
+      width: 32px; height: 32px; border-radius: 8px;
+      background: var(--kc-bg); color: var(--kc); border: 1px solid var(--kc-bd);
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .d01-tool-ico svg { width: 15px; height: 15px; }
+    .d01-tool-text { min-width: 0; }
+    .d01-tool-title { font-size: 13.5px; font-weight: 500; line-height: 1.3; color: var(--text); }
+    .d01-tool-meta { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    .d01-tp-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 8px;
+    }
+    .d01-tp-card {
+      display: flex; align-items: center; gap: 10px;
+      padding: 11px 13px; border-radius: 10px;
+      background: var(--doc-bg); border: 1px solid var(--doc-border);
+      box-shadow: var(--doc-shadow);
+      text-decoration: none; color: var(--text);
+      transition: background 0.14s, border-color 0.14s, transform 0.14s;
+    }
+    .d01-tp-card:hover { background: var(--doc-bg-hover); border-color: var(--k-tp-bd); transform: translateY(-1px); }
+
+    /* =====================================================================
+       D02 — CARTES PAPIER À TRANCHE COLORÉE (PAPER-SHEET CARDS)
+       ===================================================================== */
+    .d02-wrap { display: flex; flex-direction: column; gap: 24px; }
+    .d02-legend {
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+      padding: 10px 14px; border-radius: 10px;
+      background: var(--bg); border: 1px solid var(--hairline);
+      font-size: 12px; color: var(--text-2);
+    }
+    .d02-leg-item { display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 11.5px; }
+    .d02-leg-dot { width: 10px; height: 10px; border-radius: 3px; background: var(--kc); }
+
+    .d02-group-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      margin-bottom: 12px;
+    }
+    .d02-group-title { margin: 0; font-size: 16px; font-weight: 600; color: var(--text); display: flex; align-items: center; gap: 8px; }
+    .d02-group-bar { width: 4px; height: 18px; border-radius: 2px; background: var(--subj-ink); }
+    .d02-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .d02-sheet {
+      position: relative;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+      padding: 14px 16px 13px 20px;
+      border-radius: 10px;
+      background: var(--doc-bg);
+      border: 1px solid var(--doc-border);
+      box-shadow: var(--doc-shadow);
+      text-decoration: none;
+      color: var(--text);
+      overflow: hidden;
+      transition: transform 0.14s, border-color 0.14s, box-shadow 0.14s, background 0.14s;
+    }
+    .d02-sheet::before {
+      content: "";
+      position: absolute; left: 0; top: 0; bottom: 0; width: 5px;
+      background: var(--kc);
+    }
+    .d02-sheet:hover {
+      background: var(--doc-bg-hover);
+      border-color: var(--kc-bd);
+      box-shadow: var(--doc-shadow-hover);
+      transform: translateY(-2px);
+    }
+    .d02-sheet.span-2 { grid-column: 1 / -1; }
+    .d02-sheet.is-hp { opacity: 0.72; border-style: dashed; }
+    .d02-sheet.is-hp:hover { opacity: 1; }
+    .d02-sheet-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .d02-sheet-title { font-size: 14.5px; font-weight: 600; line-height: 1.38; color: var(--text); }
+    .d02-sheet.span-2 .d02-sheet-title { font-size: 16px; }
+    .d02-sheet-foot {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding-top: 10px; border-top: 1px solid var(--hairline);
+      font-family: var(--mono); font-size: 11.5px; color: var(--muted);
+    }
+    .d02-open-cue {
+      color: var(--kc); font-weight: 600; display: inline-flex; align-items: center; gap: 4px;
+    }
+    .d02-open-cue svg { width: 13px; height: 13px; }
+
+    /* =====================================================================
+       D03 — ONGLETS D'ÉVALUATION + COLONNES SPLIT (COURS vs RÉVISION)
+       ===================================================================== */
+    .d03-tabs {
+      display: flex; gap: 6px; flex-wrap: wrap;
+      padding: 5px; border-radius: 11px;
+      background: var(--bg); border: 1px solid var(--doc-border);
+      margin-bottom: 18px;
+    }
+    .d03-tab {
+      border: none; background: transparent; color: var(--text-2);
+      height: 34px; padding: 0 13px; border-radius: 8px;
+      font-size: 13px; font-weight: 500; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 7px;
+      transition: background 0.12s, color 0.12s;
+    }
+    .d03-tab:hover { color: var(--text); background: var(--raised); }
+    .d03-tab.active {
+      background: var(--doc-bg); color: var(--text);
+      border: 1px solid var(--doc-border-strong);
+      box-shadow: var(--doc-shadow);
+    }
+    .d03-tab-cnt {
+      font-family: var(--mono); font-size: 11px;
+      padding: 1px 6px; border-radius: 999px;
+      background: var(--raised); color: var(--text-2);
+    }
+    .d03-tab.active .d03-tab-cnt { background: var(--subj-soft); color: var(--subj-ink); }
+
+    .d03-eval-block { margin-bottom: 22px; }
+    .d03-eval-block:last-child { margin-bottom: 0; }
+    .d03-eval-banner {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      margin-bottom: 12px;
+    }
+    .d03-eval-banner h4 { margin: 0; font-family: var(--serif); font-size: 19px; font-weight: 500; }
+
+    .d03-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+    .d03-col {
+      background: var(--bg);
+      border: 1px solid var(--hairline-strong);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .d03-col-head {
+      display: flex; align-items: center; justify-content: space-between;
+      font-family: var(--mono); font-size: 11.5px; font-weight: 600;
+      color: var(--text-2); padding-bottom: 8px; border-bottom: 1px solid var(--hairline);
+    }
+    .d03-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 11px 12px; border-radius: 9px;
+      background: var(--doc-bg); border: 1px solid var(--doc-border);
+      box-shadow: var(--doc-shadow);
+      text-decoration: none; color: var(--text);
+      transition: background 0.12s, border-color 0.12s;
+    }
+    .d03-item:hover { background: var(--doc-bg-hover); border-color: var(--kc-bd); }
+    .d03-item.is-integral {
+      border-color: var(--k-integral-bd);
+      background: linear-gradient(90deg, var(--k-integral-bg), var(--doc-bg) 42%);
+    }
+    .d03-item.is-hp { opacity: 0.7; border-style: dashed; }
+    .d03-item-l { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .d03-num-box {
+      min-width: 34px; height: 32px; padding: 0 6px; border-radius: 7px;
+      background: var(--kc-bg); color: var(--kc); border: 1px solid var(--kc-bd);
+      font-family: var(--mono); font-size: 11.5px; font-weight: 600;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .d03-item-title { font-size: 13.5px; font-weight: 500; line-height: 1.32; }
+    .d03-item-meta { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    /* =====================================================================
+       D04 — CLASSEUR À SOUS-TIROIRS (BINDER & SUB-DRAWERS)
+       ===================================================================== */
+    .d04-stack { display: flex; flex-direction: column; gap: 16px; }
+    .d04-binder {
+      border: 1px solid var(--doc-border-strong);
+      border-radius: 13px;
+      background: var(--bg);
+      overflow: hidden;
+    }
+    .d04-binder > summary {
+      list-style: none; cursor: pointer; user-select: none;
+      padding: 14px 18px;
+      background: var(--raised);
+      border-bottom: 1px solid transparent;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .d04-binder > summary::-webkit-details-marker { display: none; }
+    .d04-binder[open] > summary { border-bottom-color: var(--doc-border); }
+    .d04-binder-l { display: flex; align-items: center; gap: 10px; }
+    .d04-chev { width: 15px; height: 15px; color: var(--text-2); transition: transform 0.14s; }
+    .d04-binder[open] > summary .d04-chev { transform: rotate(90deg); }
+    .d04-b-title { font-size: 15px; font-weight: 600; color: var(--text); }
+    .d04-binder-body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 14px; }
+
+    .d04-drawer {
+      border: 1px solid var(--doc-border);
+      border-radius: 10px;
+      background: var(--surface);
+      overflow: hidden;
+    }
+    .d04-drawer-head {
+      padding: 8px 14px;
+      background: var(--kc-bg);
+      border-bottom: 1px solid var(--kc-bd);
+      display: flex; align-items: center; justify-content: space-between;
+      font-family: var(--mono); font-size: 11.5px; font-weight: 600; color: var(--kc);
+    }
+    .d04-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 11px 14px;
+      background: var(--doc-bg);
+      border-bottom: 1px solid var(--hairline);
+      text-decoration: none; color: var(--text);
+      transition: background 0.12s;
+    }
+    .d04-row:last-child { border-bottom: none; }
+    .d04-row:hover { background: var(--doc-bg-hover); }
+    .d04-row.is-hp { opacity: 0.72; }
+    .d04-row-l { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .d04-row-title { font-size: 14px; font-weight: 500; color: var(--text); }
+    .d04-row-r { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+    .d04-pdf-btn {
+      font-family: var(--mono); font-size: 11.5px; font-weight: 600;
+      padding: 4px 10px; border-radius: 6px;
+      background: var(--raised); border: 1px solid var(--doc-border-strong);
+      color: var(--text);
+    }
+    .d04-row:hover .d04-pdf-btn { background: var(--kc); border-color: transparent; color: #fff; }
+    [data-theme="dark"] .d04-row:hover .d04-pdf-btn { color: #111; }
+
+    /* =====================================================================
+       D05 — SYLLABUS & FIL DE CHAPITRES (TIMELINE + GUIDES RATTACHÉS)
+       ===================================================================== */
+    .d05-stack { display: flex; flex-direction: column; gap: 26px; }
+    .d05-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+      padding: 14px 16px; border-radius: 12px;
+      background: var(--bg); border: 1px solid var(--doc-border);
+      margin-bottom: 14px;
+    }
+    .d05-head h4 { margin: 0; font-family: var(--serif); font-size: 20px; font-weight: 500; }
+    .d05-pinned-integral {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 9px 14px; border-radius: 9px;
+      background: var(--doc-bg); border: 1.5px solid var(--k-integral-bd);
+      box-shadow: var(--doc-shadow);
+      color: var(--text); text-decoration: none; font-size: 13.5px; font-weight: 600;
+      transition: background 0.12s, transform 0.12s;
+    }
+    .d05-pinned-integral:hover { background: var(--doc-bg-hover); transform: translateY(-1px); }
+
+    .d05-timeline {
+      position: relative;
+      padding-left: 34px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .d05-timeline::before {
+      content: "";
+      position: absolute; left: 13px; top: 14px; bottom: 14px; width: 2px;
+      background: var(--doc-border-strong);
+    }
+    .d05-node-wrap { position: relative; display: flex; flex-direction: column; gap: 6px; }
+    .d05-node-dot {
+      position: absolute; left: -34px; top: 12px;
+      width: 28px; height: 28px; border-radius: 8px;
+      background: var(--doc-bg); border: 2px solid var(--kc);
+      color: var(--kc); font-family: var(--mono); font-size: 11px; font-weight: 600;
+      display: inline-flex; align-items: center; justify-content: center;
+      z-index: 1;
+    }
+    .d05-card {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 13px 16px; border-radius: 10px;
+      background: var(--doc-bg); border: 1px solid var(--doc-border);
+      box-shadow: var(--doc-shadow);
+      text-decoration: none; color: var(--text);
+      transition: background 0.12s, border-color 0.12s;
+    }
+    .d05-card:hover { background: var(--doc-bg-hover); border-color: var(--kc-bd); }
+    .d05-card.is-hp { opacity: 0.7; border-style: dashed; }
+    .d05-card-title { font-size: 14.5px; font-weight: 600; }
+    .d05-attached {
+      margin-left: 18px;
+      padding-left: 14px;
+      border-left: 2px dashed var(--k-guide-bd);
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .d05-attached-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 9px 13px; border-radius: 8px;
+      background: var(--surface); border: 1px solid var(--k-guide-bd);
+      text-decoration: none; color: var(--text); font-size: 13.5px;
+    }
+    .d05-attached-item:hover { background: var(--doc-bg-hover); }
+
+    .d05-dock {
+      margin-top: 12px;
+      padding: 12px 14px; border-radius: 11px;
+      background: var(--bg); border: 1px solid var(--hairline-strong);
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .d05-dock-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px;
+    }
+
+    /* =====================================================================
+       D06 — BENTO PAR NATURE + FILTRE ÉVALUATION
+       ===================================================================== */
+    .d06-filter-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .d06-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+    .d06-pill {
+      height: 30px; padding: 0 12px; border-radius: 999px;
+      border: 1px solid var(--doc-border); background: var(--doc-bg);
+      color: var(--text-2); font-size: 12.5px; font-weight: 500; cursor: pointer;
+    }
+    .d06-pill.active {
+      background: var(--subj-ink); color: #ffffff; border-color: transparent;
+    }
+    [data-theme="dark"] .d06-pill.active { color: #0e1210; }
+
+    .d06-bento { display: flex; flex-direction: column; gap: 14px; }
+    .d06-zone {
+      background: var(--bg);
+      border: 1px solid var(--doc-border);
+      border-radius: 13px;
+      padding: 15px 16px;
+    }
+    .d06-zone-head {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .d06-zone-title {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 13.5px; font-weight: 600; color: var(--text);
+    }
+    .d06-zone-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--kc); }
+    .d06-integral-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 10px; }
+    .d06-chap-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .d06-tile {
+      display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+      padding: 13px 14px; border-radius: 10px;
+      background: var(--doc-bg); border: 1px solid var(--doc-border);
+      box-shadow: var(--doc-shadow);
+      text-decoration: none; color: var(--text);
+      transition: transform 0.14s, border-color 0.14s, background 0.14s;
+    }
+    .d06-tile:hover { transform: translateY(-2px); border-color: var(--kc-bd); background: var(--doc-bg-hover); }
+    .d06-tile.is-hp { opacity: 0.7; border-style: dashed; }
+    .d06-tile-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .d06-eval-tag {
+      font-family: var(--mono); font-size: 10.5px; color: var(--text-2);
+      background: var(--raised); padding: 2px 6px; border-radius: 4px;
+    }
+    .d06-tile-title { font-size: 13.5px; font-weight: 600; line-height: 1.35; }
+    .d06-bottom-split { display: grid; grid-template-columns: 1.25fr 1fr; gap: 14px; }
+
+    /* =====================================================================
+       D07 — INDEX TECHNIQUE HAUTE LISIBILITÉ (TABLE + FILTRES)
+       ===================================================================== */
+    .d07-toolbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .d07-search {
+      height: 32px; padding: 0 11px; border-radius: 8px;
+      border: 1px solid var(--doc-border-strong); background: var(--doc-bg);
+      color: var(--text); font-size: 13px; width: 220px;
+    }
+    .d07-table-wrap {
+      border: 1px solid var(--doc-border-strong);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--doc-bg);
+      box-shadow: var(--doc-shadow);
+    }
+    .d07-group-row {
+      padding: 9px 16px;
+      background: var(--raised);
+      border-top: 1px solid var(--doc-border);
+      border-bottom: 1px solid var(--doc-border);
+      font-family: var(--mono); font-size: 11.5px; font-weight: 600; color: var(--text);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .d07-group-row:first-child { border-top: none; }
+    .d07-row {
+      display: grid;
+      grid-template-columns: 116px 58px minmax(0, 1fr) 118px 82px;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 16px;
+      border-bottom: 1px solid var(--hairline);
+      text-decoration: none;
+      color: var(--text);
+      background: var(--doc-bg);
+      transition: background 0.1s;
+    }
+    .d07-row:nth-child(even) { background: rgba(128, 120, 110, 0.04); }
+    .d07-row:last-child { border-bottom: none; }
+    .d07-row:hover { background: var(--doc-bg-hover); }
+    .d07-row.is-integral { background: linear-gradient(90deg, var(--k-integral-bg), transparent 38%); }
+    .d07-row.is-hp { opacity: 0.72; }
+    .d07-code { font-family: var(--mono); font-size: 12px; font-weight: 600; color: var(--kc); }
+    .d07-name { font-size: 14px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .d07-meta { font-family: var(--mono); font-size: 11.5px; color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
+    .d07-act {
+      justify-self: end;
+      font-family: var(--mono); font-size: 11.5px; font-weight: 600;
+      padding: 3px 9px; border-radius: 6px;
+      border: 1px solid var(--doc-border-strong); color: var(--text-2);
+    }
+    .d07-row:hover .d07-act { border-color: var(--kc); color: var(--kc); }
+
+    /* =====================================================================
+       D08 — ÉTAGÈRE À MINIATURES PDF (DOCUMENT THUMBNAIL SHELF)
+       ===================================================================== */
+    .d08-stack { display: flex; flex-direction: column; gap: 24px; }
+    .d08-section-head {
+      display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
+      padding-bottom: 8px; border-bottom: 1px solid var(--hairline-strong);
+      margin-bottom: 14px;
+    }
+    .d08-section-head h4 { margin: 0; font-family: var(--serif); font-size: 20px; font-weight: 500; }
+    .d08-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .d08-card {
+      display: flex; flex-direction: column;
+      border-radius: 12px;
+      background: var(--doc-bg);
+      border: 1px solid var(--doc-border);
+      box-shadow: var(--doc-shadow);
+      overflow: hidden;
+      text-decoration: none;
+      color: var(--text);
+      transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+    }
+    .d08-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--kc-bd);
+      box-shadow: var(--doc-shadow-hover);
+    }
+    .d08-card.is-integral { grid-column: span 2; flex-direction: row; }
+    .d08-card.is-hp { opacity: 0.72; border-style: dashed; }
+
+    /* Mini simulated LaTeX PDF cover */
+    .d08-thumb {
+      height: 92px;
+      padding: 12px 14px;
+      background: linear-gradient(180deg, var(--kc-bg), rgba(0, 0, 0, 0.02));
+      border-bottom: 1px solid var(--doc-border);
+      display: flex; flex-direction: column; justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+    .d08-card.is-integral .d08-thumb {
+      width: 158px; height: auto; flex-shrink: 0;
+      border-bottom: none; border-right: 1px solid var(--doc-border);
+    }
+    .d08-thumb::after {
+      content: "";
+      position: absolute; top: 0; right: 0;
+      width: 22px; height: 22px;
+      background: linear-gradient(225deg, var(--surface) 48%, var(--kc-bd) 50%, var(--doc-bg) 54%);
+    }
+    .d08-thumb-top {
+      font-family: var(--mono); font-size: 10px; font-weight: 600;
+      color: var(--kc); letter-spacing: 0.04em; text-transform: uppercase;
+    }
+    .d08-thumb-big {
+      font-family: var(--serif); font-size: 24px; font-weight: 500; color: var(--text);
+      line-height: 1;
+    }
+    .d08-thumb-lines { display: flex; flex-direction: column; gap: 4px; opacity: 0.32; }
+    .d08-thumb-lines span { display: block; height: 3px; border-radius: 2px; background: var(--text); }
+    .d08-thumb-lines span:nth-child(1) { width: 78%; }
+    .d08-thumb-lines span:nth-child(2) { width: 52%; }
+
+    .d08-body {
+      padding: 12px 14px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 10px; flex: 1;
+    }
+    .d08-title { font-size: 13.5px; font-weight: 600; line-height: 1.38; color: var(--text); }
+    .d08-card.is-integral .d08-title { font-size: 15.5px; }
+    .d08-foot {
+      display: flex; align-items: center; justify-content: space-between;
+      font-family: var(--mono); font-size: 11px; color: var(--muted);
+    }
+
+    /* =====================================================================
+       D09 — PARCOURS 3 ÉTAPES (APPRENDRE → FICHER → PRATIQUER)
+       ===================================================================== */
+    .d09-eval-stack { display: flex; flex-direction: column; gap: 22px; }
+    .d09-eval-card {
+      border: 1px solid var(--doc-border);
+      border-radius: 14px;
+      background: var(--bg);
+      padding: 18px;
+      display: flex; flex-direction: column; gap: 16px;
+    }
+    .d09-eval-title {
+      margin: 0; font-family: var(--serif); font-size: 20px; font-weight: 500;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .d09-stages { display: flex; flex-direction: column; gap: 14px; }
+    .d09-stage {
+      border-left: 3px solid var(--stage-col);
+      padding-left: 14px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .d09-stage-head {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 13px; font-weight: 600; color: var(--text);
+    }
+    .d09-step-num {
+      font-family: var(--mono); font-size: 11px; font-weight: 600;
+      padding: 2px 7px; border-radius: 5px;
+      background: var(--stage-bg); color: var(--stage-col);
+    }
+    .d09-stage-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
+    }
+    .d09-doc {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 11px 13px; border-radius: 9px;
+      background: var(--doc-bg); border: 1px solid var(--doc-border);
+      box-shadow: var(--doc-shadow);
+      text-decoration: none; color: var(--text);
+      transition: background 0.12s, border-color 0.12s;
+    }
+    .d09-doc:hover { background: var(--doc-bg-hover); border-color: var(--kc-bd); }
+    .d09-doc.span-2 { grid-column: 1 / -1; border-color: var(--k-integral-bd); }
+    .d09-doc.is-hp { opacity: 0.7; border-style: dashed; }
+
+    /* =====================================================================
+       D10 — ACCORDÉONS HAUT CONTRASTE + ACCÈS RAPIDE (CLEAN UPGRADE)
+       ===================================================================== */
+    .d10-quickbar {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      padding: 12px 14px; border-radius: 11px;
+      background: var(--bg); border: 1px solid var(--doc-border);
+      margin-bottom: 18px;
+      align-items: center;
+    }
+    .d10-quick-lbl {
+      font-family: var(--mono); font-size: 11px; font-weight: 600; color: var(--muted);
+      margin-right: 4px;
+    }
+    .d10-quick-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      height: 30px; padding: 0 11px; border-radius: 8px;
+      background: var(--doc-bg); border: 1px solid var(--kc-bd);
+      color: var(--text); text-decoration: none; font-size: 12.5px; font-weight: 500;
+      box-shadow: var(--doc-shadow);
+      transition: background 0.12s, transform 0.12s;
+    }
+    .d10-quick-chip:hover { background: var(--doc-bg-hover); transform: translateY(-1px); }
+    .d10-quick-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--kc); }
+
+    .d10-acc-stack { display: flex; flex-direction: column; gap: 14px; }
+    .d10-acc {
+      border: 1px solid var(--doc-border);
+      border-radius: 12px;
+      background: var(--bg);
+      overflow: hidden;
+    }
+    .d10-acc > summary {
+      list-style: none; cursor: pointer; user-select: none;
+      padding: 13px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      border-bottom: 1px solid transparent;
+    }
+    .d10-acc > summary::-webkit-details-marker { display: none; }
+    .d10-acc[open] > summary { border-bottom-color: var(--hairline); }
+    .d10-acc-body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 14px; }
+    .d10-track-label {
+      font-family: var(--mono); font-size: 11px; font-weight: 600; color: var(--text-2);
+      margin-bottom: 6px; display: flex; align-items: center; gap: 6px;
+    }
+    .d10-list { display: flex; flex-direction: column; gap: 7px; }
+    .d10-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 15px; border-radius: 10px;
+      background: var(--doc-bg);
+      border: 1px solid var(--doc-border);
+      border-left: 3.5px solid var(--kc);
+      box-shadow: var(--doc-shadow);
+      text-decoration: none; color: var(--text);
+      transition: background 0.12s, border-color 0.12s, transform 0.12s;
+    }
+    .d10-row:hover {
+      background: var(--doc-bg-hover);
+      border-color: var(--doc-border-strong);
+      border-left-color: var(--kc);
+      transform: translateX(2px);
+    }
+    .d10-row.is-hp { opacity: 0.72; border-style: dashed; border-left-style: solid; }
+    .d10-row-l { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .d10-row-ico {
+      width: 34px; height: 34px; border-radius: 8px;
+      background: var(--kc-bg); color: var(--kc); border: 1px solid var(--kc-bd);
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .d10-row-ico svg { width: 16px; height: 16px; }
+    .d10-row-title { font-size: 14.5px; font-weight: 600; color: var(--text); line-height: 1.3; }
+    .d10-row-sub { display: flex; align-items: center; gap: 8px; margin-top: 3px; flex-wrap: wrap; }
+    .d10-row-r { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .d10-open {
+      font-family: var(--mono); font-size: 11.5px; font-weight: 600;
+      padding: 5px 10px; border-radius: 7px;
+      background: var(--raised); border: 1px solid var(--doc-border);
+      color: var(--text);
+    }
+    .d10-row:hover .d10-open { background: var(--btn-bg); color: var(--btn-fg); border-color: transparent; }
+
+    /* EPITA section upgraded preview */
+    .epita-empty {
+      padding: 22px 18px; border-radius: 10px;
+      border: 1px dashed var(--hairline-strong); background: var(--bg);
+      text-align: center; color: var(--text-2); font-size: 13.5px;
+    }
+    .epita-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .epita-cat-title {
+      font-family: var(--mono); font-size: 11.5px; font-weight: 600; color: var(--text-2);
+      margin: 14px 0 8px; display: flex; justify-content: space-between;
+    }
+    .epita-cat-title:first-child { margin-top: 0; }
+
+    @media (max-width: 900px) {
+      .moodle-layout { grid-template-columns: 1fr; }
+      .moodle-sidebar { position: static; }
+      .side-switcher { display: none; }
+      .d03-split, .d06-bottom-split { grid-template-columns: 1fr; }
+      .d06-chap-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .d07-row { grid-template-columns: 96px 48px minmax(0, 1fr) 70px; }
+      .d07-meta { display: none; }
+    }
+    @media (max-width: 640px) {
+      .d01-chap-grid, .d01-tools-grid, .d02-grid, .d06-chap-grid, .d09-stage-grid, .epita-grid {
+        grid-template-columns: 1fr;
+      }
+      .d08-card.is-integral { grid-column: span 1; flex-direction: column; }
+      .d08-card.is-integral .d08-thumb { width: auto; height: 92px; border-right: none; border-bottom: 1px solid var(--doc-border); }
+      .sb-current-desc { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SANDBOX CONTROL BAR -->
+  <div class="sb-dock">
+    <div class="sb-dock-inner">
+      <div class="sb-row-top">
+        <div class="sb-brand">
+          <span class="sb-badge">SANDBOX UI</span>
+          <span class="sb-current-title" id="sb-design-name">D01 — Éditorial &amp; Intégral Vedette</span>
+          <span class="sb-current-desc" id="sb-design-desc"></span>
+        </div>
+
+        <div class="sb-controls-right">
+          <div class="sb-pill-group" id="sb-quick-subjects" title="Basculer rapidement entre Stats, THL et CPXA">
+            <button class="sb-pill active" data-subj="stats-ing1">STATS</button>
+            <button class="sb-pill" data-subj="thl-ing1">THL</button>
+            <button class="sb-pill" data-subj="cpxa-ing1">CPXA</button>
+            <button class="sb-pill" data-subj="systeme-ing1">SYS</button>
+          </div>
+          <select id="sb-all-subjects" class="sb-select" aria-label="Toutes les matières"></select>
+          <button class="sb-btn" id="sb-epita-toggle" title="Simuler des supports EPITA dans la section 02">
+            <span>Aperçu EPITA</span>
+          </button>
+          <button class="sb-btn" id="sb-theme-toggle" title="Basculer Sombre / Clair (touche T)">
+            <span id="sb-theme-lbl">Clair</span>
+          </button>
+          <span class="sb-kbd" title="Navigation clavier">← →</span>
+        </div>
+      </div>
+
+      <div class="sb-designs-bar" id="sb-designs-bar"></div>
+    </div>
+  </div>
+
+  <!-- COURSE VIEW SHELL -->
+  <div class="container">
+    <div id="course-view"></div>
+  </div>
+
+  <script>
+    const HUB = {"title":"Mes Révisions","decks":[{"id":"anglais-toeic-test2-listening","title":"Anglais TOEIC — Vocabulaire Test 2","subtitle":"Official Test 2 Vocabulary Bank — Listening (Parts 1 à 4, 60 expressions)","path":"app.html?deck=anglais-toeic-test2-listening","chapters_count":4,"flashcards_count":72,"qcm_count":45,"total_items":117,"updated_at":"2026-11-26"},{"id":"asm-ing1","title":"Assembleur x86-64 (ING1)","subtitle":"Architecture AT&T, Lecture GCC/Waldo, ABI System V, Pile, Syscalls & Chasse à la doc","path":"app.html?deck=asm-ing1","chapters_count":6,"flashcards_count":65,"qcm_count":55,"total_items":120,"updated_at":"2026-12-07"},{"id":"cpxa-ing1","title":"CPXA — Complexité des Algorithmes (ING1)","subtitle":"Préparation Examen 1 (14 déc.) — Semaines 1 à 7 (hors preuves par récurrence), 4 TDs & TP1","path":"app.html?deck=cpxa-ing1","chapters_count":8,"flashcards_count":65,"qcm_count":95,"total_items":160,"updated_at":"2026-12-09"},{"id":"dct-ing1","title":"DCT — Compétences Transversales (ING1)","subtitle":"Évaluation 2 (14/12) — Objectifs SMART & Plan d'action, Gestion du Stress (QCM) & Donner un Feedback","path":"app.html?deck=dct-ing1","chapters_count":3,"flashcards_count":51,"qcm_count":48,"total_items":99,"updated_at":"2026-12-13"},{"id":"mana-ing1","title":"MANA — Algèbre Matricielle & Analyse Numérique (ING1)","subtitle":"Révision ES2 : CM1 à CM4, TD1–TD2, TP1–TP4, EF1/EF2 & Annales ES1/ES2 (Ex 1–2)","path":"app.html?deck=mana-ing1","chapters_count":5,"flashcards_count":65,"qcm_count":50,"total_items":115,"updated_at":"2026-12-07"},{"id":"stats-ing1","title":"Statistiques (ING1)","subtitle":"Évaluation 1 (Ch. 1 à 4) — Cadre & Exploration, Estimateurs, MM/EMV & Tests d'hypothèses (100 % théorie, calculs & pièges)","path":"app.html?deck=stats-ing1","chapters_count":7,"flashcards_count":122,"qcm_count":118,"total_items":240,"updated_at":"2026-12-28"},{"id":"systeme-ing1","title":"Système d'Exploitation (ING1)","subtitle":"Introduction, Processus & ELF, Mémoire Virtuelle, Scheduling et Filesystems","path":"app.html?deck=systeme-ing1","chapters_count":5,"flashcards_count":70,"qcm_count":119,"total_items":189,"updated_at":"2026-12-11"},{"id":"thl-eval2","title":"THL — Entraînement Évaluation 2","subtitle":"Session dédiée 100 % Grammaires, Chomsky/PDA, Ambiguïté & LL(1) (Slides corrigés, Mock Exam 2 & Annales)","path":"app.html?deck=thl-eval2","chapters_count":5,"flashcards_count":60,"qcm_count":64,"total_items":124,"updated_at":"2026-12-11"},{"id":"thl-ing1","title":"Théorie des Langages — THL (ING1)","subtitle":"Cours complet (Sections 1 à 6) : Mots, Regex, Automates/Flex, Grammaires/Chomsky/PDA & Analyse LL(1)","path":"app.html?deck=thl-ing1","chapters_count":5,"flashcards_count":90,"qcm_count":94,"total_items":184,"updated_at":"2026-12-11"}]};
+    const COURSES = {"courses":[{"id":"anglais-toeic-test2-listening","title":"Anglais TOEIC — Vocabulaire Test 2","subtitle":"Official Test 2 Vocabulary Bank — Listening (Parts 1 à 4, 60 expressions)","updated_at":"2026-11-26","docs":[{"id":"vocabulaire-toeic-test2-listening","label":"Vocabulaire Officiel Test 2 (Listening)","category":"cours","filename":"Vocabulaire_TOEIC_Test2_Listening.pdf","path":"cours/anglais-toeic-test2-listening/Vocabulaire_TOEIC_Test2_Listening.pdf","size_kb":397,"updated_at":"2026-11-26"}]},{"id":"asm-ing1","title":"Assembleur x86-64 (ING1)","subtitle":"Architecture AT&T, Lecture GCC/Waldo, ABI System V, Pile, Syscalls & Chasse à la doc","updated_at":"2026-12-07","docs":[{"id":"condense-cours-asm","label":"Cours complet expliqué","category":"cours","filename":"Condense_Cours_ASM.pdf","path":"cours/asm-ing1/Condense_Cours_ASM.pdf","size_kb":776,"updated_at":"2026-12-07"}]},{"id":"cpxa-ing1","title":"CPXA — Complexité des Algorithmes (ING1)","subtitle":"Cours guidé Partie 1, 6 Fiches Méthodes Examen 1, Corrections TDs 1, 2, 3, 5 & Lab interactif","updated_at":"2026-12-11","docs":[{"id":"cours-cpxa-partie1","label":"Cours complet guidé (Partie 1)","category":"cours","filename":"Cours_CPXA_Partie1.pdf","path":"cours/cpxa-ing1/Cours_CPXA_Partie1.pdf","size_kb":889,"updated_at":"2026-12-07"},{"id":"fiches-methodes-complet-cpxa","label":"Recueil complet des 6 Fiches Méthodes","category":"guide","filename":"Fiches_Methodes_Complet_CPXA.pdf","path":"cours/cpxa-ing1/Fiches_Methodes_Complet_CPXA.pdf","size_kb":1315,"updated_at":"2026-12-11","group":"Fiches Méthodes — Examen 1"},{"id":"corrections-tds-cpxa-td1-2-3-5","label":"Corrections TDs 1, 2, 3 & 5","category":"guide","filename":"Corrections_TDs_CPXA_TD1_2_3_5.pdf","path":"cours/cpxa-ing1/Corrections_TDs_CPXA_TD1_2_3_5.pdf","size_kb":606,"updated_at":"2026-11-24"},{"id":"fiche-methode-boucles-cpxa","label":"Fiche 2 — Compter les boucles","category":"guide","filename":"Fiche_Methode_Boucles_CPXA.pdf","path":"cours/cpxa-ing1/Fiche_Methode_Boucles_CPXA.pdf","size_kb":633,"updated_at":"2026-12-08","group":"Fiches Méthodes — Examen 1"},{"id":"fiche-methode-maths-arbres-cpxa","label":"Fiche 1 — Outils Maths & Arbres","category":"guide","filename":"Fiche_Methode_Maths_Arbres_CPXA.pdf","path":"cours/cpxa-ing1/Fiche_Methode_Maths_Arbres_CPXA.pdf","size_kb":562,"updated_at":"2026-12-11","group":"Fiches Méthodes — Examen 1"},{"id":"fiche-methode-notations-analyse-cpxa","label":"Fiche 3 — Notations O, Θ, Ω & Analyse de Code","category":"guide","filename":"Fiche_Methode_Notations_Analyse_CPXA.pdf","path":"cours/cpxa-ing1/Fiche_Methode_Notations_Analyse_CPXA.pdf","size_kb":602,"updated_at":"2026-12-11","group":"Fiches Méthodes — Examen 1"},{"id":"fiche-methode-quicksort-selection-borne-cpxa","label":"Fiche 6 — QuickSort, Sélection & Borne inférieure","category":"guide","filename":"Fiche_Methode_QuickSort_Selection_Borne_CPXA.pdf","path":"cours/cpxa-ing1/Fiche_Methode_QuickSort_Selection_Borne_CPXA.pdf","size_kb":622,"updated_at":"2026-12-11","group":"Fiches Méthodes — Examen 1"},{"id":"fiche-methode-recurrences-mastertheorem-cpxa","label":"Fiche 4 — Récurrences & Master Theorem","category":"guide","filename":"Fiche_Methode_Recurrences_MasterTheorem_CPXA.pdf","path":"cours/cpxa-ing1/Fiche_Methode_Recurrences_MasterTheorem_CPXA.pdf","size_kb":508,"updated_at":"2026-12-11","group":"Fiches Méthodes — Examen 1"},{"id":"fiche-methode-tas-heapsort-cpxa","label":"Fiche 5 — Tas (Heaps) & HeapSort","category":"guide","filename":"Fiche_Methode_Tas_HeapSort_CPXA.pdf","path":"cours/cpxa-ing1/Fiche_Methode_Tas_HeapSort_CPXA.pdf","size_kb":574,"updated_at":"2026-12-11","group":"Fiches Méthodes — Examen 1"},{"id":"lab-interactif-cpxa","label":"Lab interactif — Visualiseur d'algorithmes","category":"guide","filename":"Lab_CPXA.html","path":"labs/cpxa-ing1/index.html","size_kb":162,"updated_at":"2026-12-08"}]},{"id":"dct-ing1","title":"DCT — Compétences Transversales (ING1)","subtitle":"Fiches de révision sans superflu (SMART, Stress, Feedback) + QCM & Flashcards Éval 2","updated_at":"2026-12-13","docs":[{"id":"fiche-1-objectifs-smart","label":"Fiche 1 — Objectifs SMART & Plan d'action","category":"guide","filename":"Fiche_1_Objectifs_SMART.pdf","path":"cours/dct-ing1/Fiche_1_Objectifs_SMART.pdf","size_kb":291,"updated_at":"2026-12-13","group":"Évaluation 2 (14/12) — SMART, Stress & Feedback"},{"id":"fiche-2-gestion-du-stress","label":"Fiche 2 — Gestion du Stress (Spécial QCM)","category":"guide","filename":"Fiche_2_Gestion_du_Stress.pdf","path":"cours/dct-ing1/Fiche_2_Gestion_du_Stress.pdf","size_kb":272,"updated_at":"2026-12-13","group":"Évaluation 2 (14/12) — SMART, Stress & Feedback"},{"id":"fiche-3-feedback-reperes-retex","label":"Fiche 3 — Donner un Feedback (& Repères RETEX)","category":"guide","filename":"Fiche_3_Feedback_Reperes_RETEX.pdf","path":"cours/dct-ing1/Fiche_3_Feedback_Reperes_RETEX.pdf","size_kb":299,"updated_at":"2026-12-13","group":"Évaluation 2 (14/12) — SMART, Stress & Feedback"},{"id":"fiches-revision-dct-eval2","label":"Recueil complet des 3 Fiches (Éval 2)","category":"guide","filename":"Fiches_Revision_DCT_Eval2.pdf","path":"cours/dct-ing1/Fiches_Revision_DCT_Eval2.pdf","size_kb":415,"updated_at":"2026-12-13","group":"Évaluation 2 (14/12) — SMART, Stress & Feedback"}],"pole":"Compétences Transversales","code":"DCT","icon":"book","color":"teal"},{"id":"mana-ing1","title":"MANA — Algèbre Matricielle & Analyse Numérique (ING1)","subtitle":"CM1 à CM4, TD1–TD2, Notebooks, Guide ES2 & TPs Python","updated_at":"2026-12-07","docs":[{"id":"condense-cours-mana","label":"Cours complet expliqué","category":"cours","filename":"Condense_Cours_MANA.pdf","path":"cours/mana-ing1/Condense_Cours_MANA.pdf","size_kb":768,"updated_at":"2026-11-25"},{"id":"guide-revision-es2-mana","label":"Guide Révision ES2","category":"guide","filename":"Guide_Revision_ES2_MANA.pdf","path":"cours/mana-ing1/Guide_Revision_ES2_MANA.pdf","size_kb":803,"updated_at":"2026-12-07"},{"id":"tp1-guide-corrige","label":"TP1","category":"tp","filename":"TP1_Guide_Corrige.pdf","path":"cours/mana-ing1/tps/TP1_Guide_Corrige.pdf","size_kb":676,"updated_at":"2026-11-25"},{"id":"tp2-guide-corrige","label":"TP2","category":"tp","filename":"TP2_Guide_Corrige.pdf","path":"cours/mana-ing1/tps/TP2_Guide_Corrige.pdf","size_kb":909,"updated_at":"2026-11-25"},{"id":"tp3-guide-corrige","label":"TP3","category":"tp","filename":"TP3_Guide_Corrige.pdf","path":"cours/mana-ing1/tps/TP3_Guide_Corrige.pdf","size_kb":737,"updated_at":"2026-11-25"},{"id":"tp4-guide-corrige","label":"TP4","category":"tp","filename":"TP4_Guide_Corrige.pdf","path":"cours/mana-ing1/tps/TP4_Guide_Corrige.pdf","size_kb":896,"updated_at":"2026-11-25"}]},{"id":"stats-ing1","title":"Statistiques (ING1)","subtitle":"Cours détaillés Éval 1 (Ch. 1 à 4) & Éval 2 (Ch. 5, Ch. 7 + TP7, Fiche, Checklist, Entraînement) & TPs","updated_at":"2026-12-28","docs":[{"id":"cours-7-analyse-complete-lecture-critique","label":"Ch. 7 — Analyse complète, Lecture critique & Annexe TP7","category":"cours","filename":"Cours_7_Analyse_Complete_Lecture_Critique.pdf","path":"cours/stats-ing1/Cours_7_Analyse_Complete_Lecture_Critique.pdf","size_kb":674,"updated_at":"2026-12-28","group":"Évaluation 2 — Chapitres 5 & 7 (Lecture critique)"},{"id":"cours-complet-eval1-statistiques","label":"Cours complet Éval 1 (Ch. 1 à 4)","category":"cours","filename":"Cours_Complet_Eval1_Statistiques.pdf","path":"cours/stats-ing1/Cours_Complet_Eval1_Statistiques.pdf","size_kb":948,"updated_at":"2026-12-25","group":"Évaluation 1 — Chapitres 1 à 4"},{"id":"cours-complet-eval2-statistiques","label":"Cours complet Éval 2 (Ch. 5, note Ch. 6 HP & Ch. 7 + TP7)","category":"cours","filename":"Cours_Complet_Eval2_Statistiques.pdf","path":"cours/stats-ing1/Cours_Complet_Eval2_Statistiques.pdf","size_kb":848,"updated_at":"2026-12-28","group":"Évaluation 2 — Chapitres 5 & 7 (Lecture critique)"},{"id":"cours-1-cadre-et-exploration-statistique","label":"Ch. 1 — Cadre & Exploration statistique","category":"cours","filename":"Cours_1_Cadre_et_Exploration_Statistique.pdf","path":"cours/stats-ing1/Cours_1_Cadre_et_Exploration_Statistique.pdf","size_kb":569,"updated_at":"2026-12-21","group":"Évaluation 1 — Chapitres 1 à 4"},{"id":"cours-2-estimateurs-et-proprietes","label":"Ch. 2 — Estimateurs & Propriétés","category":"cours","filename":"Cours_2_Estimateurs_et_Proprietes.pdf","path":"cours/stats-ing1/Cours_2_Estimateurs_et_Proprietes.pdf","size_kb":555,"updated_at":"2026-12-23","group":"Évaluation 1 — Chapitres 1 à 4"},{"id":"cours-3-construction-estimateurs-mm-emv","label":"Ch. 3 — Construction d'estimateurs (MM & EMV)","category":"cours","filename":"Cours_3_Construction_Estimateurs_MM_EMV.pdf","path":"cours/stats-ing1/Cours_3_Construction_Estimateurs_MM_EMV.pdf","size_kb":575,"updated_at":"2026-12-25","group":"Évaluation 1 — Chapitres 1 à 4"},{"id":"cours-4-tests-hypotheses","label":"Ch. 4 — Tests d'hypothèses","category":"cours","filename":"Cours_4_Tests_Hypotheses.pdf","path":"cours/stats-ing1/Cours_4_Tests_Hypotheses.pdf","size_kb":553,"updated_at":"2026-12-19","group":"Évaluation 1 — Chapitres 1 à 4"},{"id":"cours-5-tests-non-parametriques-choix-test","label":"Ch. 5 — Tests non paramétriques, QQ-plot & Choix du test","category":"cours","filename":"Cours_5_Tests_Non_Parametriques_Choix_Test.pdf","path":"cours/stats-ing1/Cours_5_Tests_Non_Parametriques_Choix_Test.pdf","size_kb":576,"updated_at":"2026-12-28","group":"Évaluation 2 — Chapitres 5 & 7 (Lecture critique)"},{"id":"cours-6-intervalles-de-confiance-hors-programme","label":"Ch. 6 — Intervalles de confiance (Hors programme Éval 2)","category":"cours","filename":"Cours_6_Intervalles_de_Confiance_Hors_Programme.pdf","path":"cours/stats-ing1/Cours_6_Intervalles_de_Confiance_Hors_Programme.pdf","size_kb":509,"updated_at":"2026-12-28","group":"Évaluation 2 — Chapitres 5 & 7 (Lecture critique)"},{"id":"checklist-lecture-critique-eval2","label":"Checklist Lecture Critique Éval 2 (28 réflexes Ch. 1 à 7, 8 p.)","category":"guide","filename":"Checklist_Lecture_Critique_Eval2.pdf","path":"cours/stats-ing1/Checklist_Lecture_Critique_Eval2.pdf","size_kb":489,"updated_at":"2026-12-28","group":"Évaluation 2 — Chapitres 5 & 7 (Lecture critique)"},{"id":"entrainement-eval2-corriges","label":"Entraînement Éval 2 — Corrigés détaillés (18 erreurs, 11 p.)","category":"guide","filename":"Entrainement_Eval2_Corriges.pdf","path":"cours/stats-ing1/Entrainement_Eval2_Corriges.pdf","size_kb":334,"updated_at":"2026-12-28","group":"Évaluation 2 — Chapitres 5 & 7 (Lecture critique)"},{"id":"entrainement-eval2-sujets","label":"Entraînement Éval 2 — Sujets (2 études piégées inédites, 9 p.)","category":"guide","filename":"Entrainement_Eval2_Sujets.pdf","path":"cours/stats-ing1/Entrainement_Eval2_Sujets.pdf","size_kb":322,"updated_at":"2026-12-28","group":"Évaluation 2 — Chapitres 5 & 7 (Lecture critique)"},{"id":"fiche-revision-eval1-statistiques","label":"Fiche de révision autonome Éval 1 (Ch. 1 à 4, 8 p.)","category":"guide","filename":"Fiche_Revision_Eval1_Statistiques.pdf","path":"cours/stats-ing1/Fiche_Revision_Eval1_Statistiques.pdf","size_kb":585,"updated_at":"2026-12-25","group":"Évaluation 1 — Chapitres 1 à 4"},{"id":"fiche-revision-eval2-statistiques","label":"Fiche de révision autonome Éval 2 (Ch. 5, Tests & Ch. 7, 6 p.)","category":"guide","filename":"Fiche_Revision_Eval2_Statistiques.pdf","path":"cours/stats-ing1/Fiche_Revision_Eval2_Statistiques.pdf","size_kb":463,"updated_at":"2026-12-28","group":"Évaluation 2 — Chapitres 5 & 7 (Lecture critique)"},{"id":"tp1-guide-corrige","label":"TP1","category":"tp","filename":"TP1_Guide_Corrige.pdf","path":"cours/stats-ing1/tps/TP1_Guide_Corrige.pdf","size_kb":659,"updated_at":"2026-11-25"},{"id":"tp2-guide-corrige","label":"TP2","category":"tp","filename":"TP2_Guide_Corrige.pdf","path":"cours/stats-ing1/tps/TP2_Guide_Corrige.pdf","size_kb":814,"updated_at":"2026-11-25"},{"id":"tp3-guide-corrige","label":"TP3","category":"tp","filename":"TP3_Guide_Corrige.pdf","path":"cours/stats-ing1/tps/TP3_Guide_Corrige.pdf","size_kb":697,"updated_at":"2026-11-25"},{"id":"tp4-guide-corrige","label":"TP4","category":"tp","filename":"TP4_Guide_Corrige.pdf","path":"cours/stats-ing1/tps/TP4_Guide_Corrige.pdf","size_kb":628,"updated_at":"2026-11-25"},{"id":"tp5-guide-corrige","label":"TP5","category":"tp","filename":"TP5_Guide_Corrige.pdf","path":"cours/stats-ing1/tps/TP5_Guide_Corrige.pdf","size_kb":1035,"updated_at":"2026-11-25"}]},{"id":"systeme-ing1","title":"Système d'Exploitation (ING1)","subtitle":"Introduction, Processus & ELF, Mémoire Virtuelle, Scheduling, Filesystems & Lab Pagination","updated_at":"2026-12-10","docs":[{"id":"cours-complet-systeme","label":"Cours complet (Ch. 1 à 5)","category":"cours","filename":"Cours_Complet_Systeme.pdf","path":"cours/systeme-ing1/Cours_Complet_Systeme.pdf","size_kb":2943,"updated_at":"2026-12-09"},{"id":"cours-1-introduction","label":"Ch. 1 — Introduction","category":"cours","filename":"Cours_1_Introduction.pdf","path":"cours/systeme-ing1/Cours_1_Introduction.pdf","size_kb":548,"updated_at":"2026-11-24"},{"id":"cours-2-process","label":"Ch. 2 — Processus & ELF","category":"cours","filename":"Cours_2_Process.pdf","path":"cours/systeme-ing1/Cours_2_Process.pdf","size_kb":534,"updated_at":"2026-11-24"},{"id":"cours-3-memory-management","label":"Ch. 3 — Mémoire Virtuelle","category":"cours","filename":"Cours_3_Memory_Management.pdf","path":"cours/systeme-ing1/Cours_3_Memory_Management.pdf","size_kb":704,"updated_at":"2026-12-09"},{"id":"cours-4-scheduling","label":"Ch. 4 — Scheduling","category":"cours","filename":"Cours_4_Scheduling.pdf","path":"cours/systeme-ing1/Cours_4_Scheduling.pdf","size_kb":466,"updated_at":"2026-11-24"},{"id":"cours-5-filesystems","label":"Ch. 5 — Filesystems","category":"cours","filename":"Cours_5_Filesystems.pdf","path":"cours/systeme-ing1/Cours_5_Filesystems.pdf","size_kb":536,"updated_at":"2026-11-24"},{"id":"lab-interactif-systeme-memoire","label":"Lab interactif — Mémoire & Pagination","category":"guide","filename":"Lab_Systeme_Memoire.html","path":"labs/systeme-ing1/index.html","size_kb":113,"updated_at":"2026-12-10"}]},{"id":"thl-eval2","title":"THL — Entraînement Évaluation 2","subtitle":"Cours Ch. 4 & Ch. 5, Guides simples, Guide Code C, Corrigé TP2 + QCM & Flashcards 100 % Éval 2","updated_at":"2026-12-12","docs":[{"id":"cours-4-grammaires-chomsky-pda","label":"Ch. 4 — Grammaires, Chomsky & PDA","category":"cours","filename":"Cours_4_Grammaires_Chomsky_PDA.pdf","path":"cours/thl-ing1/Cours_4_Grammaires_Chomsky_PDA.pdf","size_kb":651,"updated_at":"2026-12-10","group":"Évaluation 2 — Grammaires, Chomsky/PDA & LL(1)"},{"id":"cours-5-arbres-analyse-ll1","label":"Ch. 5 — Arbres & Analyse LL(1)","category":"cours","filename":"Cours_5_Arbres_Analyse_LL1.pdf","path":"cours/thl-ing1/Cours_5_Arbres_Analyse_LL1.pdf","size_kb":751,"updated_at":"2026-12-10","group":"Évaluation 2 — Grammaires, Chomsky/PDA & LL(1)"},{"id":"guide-comprendre-ch4-grammaires-chomsky-pda","label":"Guide simple Ch. 4 — Comprendre Grammaires, Chomsky & PDA","category":"guide","filename":"Guide_Comprendre_Ch4_Grammaires_Chomsky_PDA.pdf","path":"cours/thl-ing1/Guide_Comprendre_Ch4_Grammaires_Chomsky_PDA.pdf","size_kb":498,"updated_at":"2026-12-11"},{"id":"guide-comprendre-ch5-arbres-ll1","label":"Guide simple Ch. 5 — Comprendre Arbres & Analyse LL(1)","category":"guide","filename":"Guide_Comprendre_Ch5_Arbres_LL1.pdf","path":"cours/thl-ing1/Guide_Comprendre_Ch5_Arbres_LL1.pdf","size_kb":549,"updated_at":"2026-12-12"},{"id":"guide-methode-parser-ll1-c","label":"Guide méthode — Implémenter un parseur LL(1) en C","category":"guide","filename":"Guide_Methode_Parser_LL1_C.pdf","path":"cours/thl-ing1/Guide_Methode_Parser_LL1_C.pdf","size_kb":386,"updated_at":"2026-12-11"},{"id":"tp2-guide-corrige-ll1-c","label":"TP2 — Parsing LL(1) en C (Corrigé Q1 à Q11)","category":"tp","filename":"TP2_Guide_Corrige.pdf","path":"cours/thl-ing1/TP2_Guide_Corrige.pdf","size_kb":369,"updated_at":"2026-12-11"}]},{"id":"thl-ing1","title":"Théorie des Langages — THL (ING1)","subtitle":"Cours complet (101 p.) & 6 chapitres aérés regroupés par Éval 1, Éval 2 & Éval 3","updated_at":"2026-12-12","docs":[{"id":"cours-complet-thl","label":"Cours complet (Ch. 1 à 6)","category":"cours","filename":"Cours_Complet_THL.pdf","path":"cours/thl-ing1/Cours_Complet_THL.pdf","size_kb":1381,"updated_at":"2026-12-10","group":"Cours complet (toutes évaluations)"},{"id":"cours-1-mots-langages","label":"Ch. 1 — Mots & Langages","category":"cours","filename":"Cours_1_Mots_Langages.pdf","path":"cours/thl-ing1/Cours_1_Mots_Langages.pdf","size_kb":571,"updated_at":"2026-12-10","group":"Évaluation 1 — Mots, Regex, Automates & Flex"},{"id":"cours-2-expressions-regulieres","label":"Ch. 2 — Expressions Régulières","category":"cours","filename":"Cours_2_Expressions_Regulieres.pdf","path":"cours/thl-ing1/Cours_2_Expressions_Regulieres.pdf","size_kb":554,"updated_at":"2026-12-10","group":"Évaluation 1 — Mots, Regex, Automates & Flex"},{"id":"cours-3-automates-flex","label":"Ch. 3 — Automates Finis & Flex","category":"cours","filename":"Cours_3_Automates_Flex.pdf","path":"cours/thl-ing1/Cours_3_Automates_Flex.pdf","size_kb":669,"updated_at":"2026-12-10","group":"Évaluation 1 — Mots, Regex, Automates & Flex"},{"id":"cours-4-grammaires-chomsky-pda","label":"Ch. 4 — Grammaires, Chomsky & PDA","category":"cours","filename":"Cours_4_Grammaires_Chomsky_PDA.pdf","path":"cours/thl-ing1/Cours_4_Grammaires_Chomsky_PDA.pdf","size_kb":651,"updated_at":"2026-12-10","group":"Évaluation 2 — Grammaires, Chomsky/PDA & LL(1)"},{"id":"cours-5-arbres-analyse-ll1","label":"Ch. 5 — Arbres & Analyse LL(1)","category":"cours","filename":"Cours_5_Arbres_Analyse_LL1.pdf","path":"cours/thl-ing1/Cours_5_Arbres_Analyse_LL1.pdf","size_kb":751,"updated_at":"2026-12-10","group":"Évaluation 2 — Grammaires, Chomsky/PDA & LL(1)"},{"id":"cours-6-analyse-lr-bison","label":"Ch. 6 — Analyse LR & Bison","category":"cours","filename":"Cours_6_Analyse_LR_Bison.pdf","path":"cours/thl-ing1/Cours_6_Analyse_LR_Bison.pdf","size_kb":733,"updated_at":"2026-12-10","group":"Évaluation 3 — Analyse Ascendante LR & Bison"},{"id":"guide-comprendre-ch4-grammaires-chomsky-pda","label":"Guide simple Ch. 4 — Comprendre Grammaires, Chomsky & PDA","category":"guide","filename":"Guide_Comprendre_Ch4_Grammaires_Chomsky_PDA.pdf","path":"cours/thl-ing1/Guide_Comprendre_Ch4_Grammaires_Chomsky_PDA.pdf","size_kb":498,"updated_at":"2026-12-11"},{"id":"guide-comprendre-ch5-arbres-ll1","label":"Guide simple Ch. 5 — Comprendre Arbres & Analyse LL(1)","category":"guide","filename":"Guide_Comprendre_Ch5_Arbres_LL1.pdf","path":"cours/thl-ing1/Guide_Comprendre_Ch5_Arbres_LL1.pdf","size_kb":549,"updated_at":"2026-12-12"},{"id":"guide-methode-parser-ll1-c","label":"Guide méthode — Implémenter un parseur LL(1) en C","category":"guide","filename":"Guide_Methode_Parser_LL1_C.pdf","path":"cours/thl-ing1/Guide_Methode_Parser_LL1_C.pdf","size_kb":386,"updated_at":"2026-12-11"},{"id":"tp2-guide-corrige-ll1-c","label":"TP2 — Parsing LL(1) en C (Corrigé Q1 à Q11)","category":"tp","filename":"TP2_Guide_Corrige.pdf","path":"cours/thl-ing1/TP2_Guide_Corrige.pdf","size_kb":369,"updated_at":"2026-12-11"}]}],"updated_at":"2026-12-29"};
+
+    /* =====================================================================
+       DESIGN CATALOG (10 DISTINCT DESIGNS + V0 CURRENT)
+       ===================================================================== */
+    const DESIGNS = [
+      { id: "v0",  num: "V0", name: "Actuel (site en ligne)", desc: "Comparaison directe avec l'affichage actuel du Hub." },
+      { id: "d01", num: "01", name: "Éditorial & Intégral Vedette", desc: "Cours complet en carte bannière, grille numérotée de chapitres, outils & TPs séparés." },
+      { id: "d02", num: "02", name: "Fiches Papier à Tranche", desc: "Cartes surélevées à tranche colorée par type (Intégral, Chapitre, Fiche, Guide, Entraînement, TP)." },
+      { id: "d03", num: "03", name: "Onglets Éval + Split 2 Colonnes", desc: "Onglets par Évaluation + séparation gauche (Cours) / droite (Boîte à outils Révision)." },
+      { id: "d04", num: "04", name: "Classeur à Sous-Tiroirs", desc: "Accordéons d'évaluation contenant des sous-tiroirs encadrés par nature avec boutons PDF." },
+      { id: "d05", num: "05", name: "Syllabus & Timeline", desc: "Cours complet épinglé + parcours vertical numéroté des chapitres et guides rattachés (top sur THL)." },
+      { id: "d06", num: "06", name: "Bento par Nature + Filtre", desc: "Regroupement par type (Intégraux / Chapitres / Outils / TPs) avec filtre d'évaluation en 1 clic." },
+      { id: "d07", num: "07", name: "Index Technique (Table)", desc: "Table haute lisibilité avec filtres rapides par type, recherche locale et alignement chirurgical." },
+      { id: "d08", num: "08", name: "Étagère à Miniatures PDF", desc: "Mini-couvertures de polycopiés stylisées en CSS — impossible que les PDFs se fondent dans le décor." },
+      { id: "d09", num: "09", name: "Parcours 3 Étapes", desc: "Flux pédagogique guidé : 1. Apprendre → 2. Ficher & Comprendre → 3. S'entraîner & Pratiquer." },
+      { id: "d10", num: "10", name: "Accordéons Haut Contraste+", desc: "Évolution directe du site actuel : barre d'accès rapide, fort contraste et pistes typées claires." }
+    ];
+
+    /* =====================================================================
+       VISUAL METADATA & ICONS (FAITHFUL TO HUB)
+       ===================================================================== */
+    const PALETTES = {
+      orange:  { ink: "#b84214", inkDark: "#fb923c", grad1: "#b84214", grad2: "#df6324", rgb: "251,146,60",  rgbL: "184,66,20" },
+      indigo:  { ink: "#34318e", inkDark: "#818cf8", grad1: "#34318e", grad2: "#504bc0", rgb: "129,140,248", rgbL: "52,49,142" },
+      emerald: { ink: "#0e6b4f", inkDark: "#34d399", grad1: "#0e6b4f", grad2: "#188f6b", rgb: "52,211,153",  rgbL: "14,107,79" },
+      sky:     { ink: "#0a5c8a", inkDark: "#38bdf8", grad1: "#0a5c8a", grad2: "#1480b8", rgb: "56,189,248",  rgbL: "10,92,138" },
+      violet:  { ink: "#5b2896", inkDark: "#a78bfa", grad1: "#5b2896", grad2: "#7a42be", rgb: "167,139,250", rgbL: "91,40,150" },
+      pink:    { ink: "#9e1c57", inkDark: "#f472b6", grad1: "#9e1c57", grad2: "#c63374", rgb: "244,114,182", rgbL: "158,28,87" },
+      amber:   { ink: "#a4550d", inkDark: "#fbbf24", grad1: "#a4550d", grad2: "#cf751c", rgb: "251,191,36",  rgbL: "164,85,13" },
+      teal:    { ink: "#115e59", inkDark: "#2dd4bf", grad1: "#115e59", grad2: "#198079", rgb: "45,212,191",  rgbL: "17,94,89" },
+      rose:    { ink: "#9f1239", inkDark: "#fb7185", grad1: "#9f1239", grad2: "#cc2b55", rgb: "251,113,133", rgbL: "159,18,57" }
+    };
+
+    const KNOWN = {
+      "asm-ing1": { code: "ASM", icon: "cpu", color: "orange" },
+      "cpxa-ing1": { code: "CPXA", icon: "growth", color: "violet" },
+      "dct-ing1": { code: "DCT", icon: "book", color: "teal" },
+      "mana-ing1": { code: "MANA", icon: "matrix", color: "sky" },
+      "stats-ing1": { code: "STATS", icon: "bell", color: "emerald" },
+      "systeme-ing1": { code: "SYS", icon: "layers", color: "indigo" },
+      "thl-ing1": { code: "THL", icon: "automaton", color: "pink" },
+      "thl-eval2": { code: "THL", icon: "automaton", color: "pink" },
+      "anglais-toeic-test2-listening": { code: "TOEIC", icon: "audio", color: "amber" }
+    };
+
+    const SVG = {
+      doc: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>`,
+      bookStack: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><line x1="9" y1="7" x2="16" y2="7"/><line x1="9" y1="11" x2="14" y2="11"/></svg>`,
+      chapter: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>`,
+      hp: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="8" y1="12" x2="16" y2="12"/></svg>`,
+      fiche: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>`,
+      guide: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>`,
+      training: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>`,
+      tp: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>`,
+      lab: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v6.5L4.5 18a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 9.5V3"/></svg>`,
+      ext: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>`,
+      arrow: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>`,
+      back: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>`,
+      lock: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`,
+      chev: `<svg class="ms-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>`,
+      chevSm: `<svg class="d04-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>`
+    };
+
+    const SUBJ_ICONS = {
+      cpu: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v5M15 1v5M9 18v5M15 18v5M1 9h5M1 15h5M18 9h5M18 15h5"/></svg>`,
+      layers: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 12 12 17 22 12"/><polyline points="2 17 12 22 22 17"/></svg>`,
+      bell: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M4 19c3 0 4.5-13 8-13s5 13 8 13"/><line x1="12" y1="6" x2="12" y2="20" stroke-dasharray="2 2"/></svg>`,
+      matrix: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4H4v16h3M17 4h3v16h-3"/><circle cx="9.5" cy="9" r="1.2" fill="currentColor"/><circle cx="14.5" cy="9" r="1.2" fill="currentColor"/><circle cx="9.5" cy="15" r="1.2" fill="currentColor"/><circle cx="14.5" cy="15" r="1.2" fill="currentColor"/></svg>`,
+      growth: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M4 20V4"/><path d="M5 18c4-.5 8-3 14-12"/><path d="M5 18c5-4 10-6 14-7" opacity="0.55"/></svg>`,
+      automaton: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="12" r="3.5"/><circle cx="18" cy="12" r="1.7"/><path d="M9 12h5.5M12.5 9.5L15 12l-2.5 2.5"/></svg>`,
+      audio: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="2" y="13" width="4" height="7" rx="2"/><rect x="18" y="13" width="4" height="7" rx="2"/></svg>`,
+      book: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>`
+    };
+
+    const PATTERNS = {
+      bell: `<svg class="banner-pattern" viewBox="0 0 160 100" fill="none" stroke="white" stroke-width="2.2"><path d="M10 88 H150"/><path d="M16 86 C48 86 58 14 80 14 C102 14 112 86 144 86"/><line x1="80" y1="14" x2="80" y2="88" stroke-dasharray="4 4"/><rect x="48" y="58" width="12" height="30" rx="2"/><rect x="64" y="34" width="12" height="54" rx="2"/><rect x="84" y="34" width="12" height="54" rx="2"/><rect x="100" y="58" width="12" height="30" rx="2"/></svg>`,
+      automaton: `<svg class="banner-pattern" viewBox="0 0 160 100" fill="none" stroke="white" stroke-width="2.2"><circle cx="34" cy="54" r="16"/><circle cx="118" cy="54" r="19"/><circle cx="118" cy="54" r="13"/><path d="M50 54 H96 M88 46 L98 54 L88 62"/><path d="M28 38 C22 12 46 12 40 38"/><text x="27" y="58" fill="white" stroke="none" font-family="monospace" font-size="12" font-weight="700">q0</text><text x="111" y="58" fill="white" stroke="none" font-family="monospace" font-size="12" font-weight="700">q1</text></svg>`,
+      growth: `<svg class="banner-pattern" viewBox="0 0 160 100" fill="none" stroke="white" stroke-width="2.2"><path d="M18 86 H148 M18 86 V12"/><path d="M20 84 Q78 80 140 16"/><path d="M20 84 Q80 56 142 46" stroke-dasharray="5 4"/><text x="90" y="29" fill="white" stroke="none" font-family="monospace" font-size="12" font-weight="700">O(n log n)</text></svg>`,
+      layers: `<svg class="banner-pattern" viewBox="0 0 160 100" fill="none" stroke="white" stroke-width="2"><polygon points="80,8 148,32 80,56 12,32"/><polyline points="12,50 80,74 148,50"/><polyline points="12,68 80,92 148,68"/></svg>`,
+      matrix: `<svg class="banner-pattern" viewBox="0 0 160 100" fill="none" stroke="white" stroke-width="2.4"><path d="M38 14 H24 V86 H38 M122 14 H136 V86 H122"/><text x="48" y="42" fill="white" stroke="none" font-family="monospace" font-size="16" font-weight="700">λ₁  0  a</text><text x="48" y="64" fill="white" stroke="none" font-family="monospace" font-size="16" font-weight="700">0  λ₂  b</text><text x="48" y="82" fill="white" stroke="none" font-family="monospace" font-size="16" font-weight="700">0   0 λ₃</text></svg>`,
+      cpu: `<svg class="banner-pattern" viewBox="0 0 160 100" fill="none" stroke="white" stroke-width="2"><rect x="42" y="18" width="76" height="64" rx="10"/><rect x="58" y="34" width="44" height="32" rx="4"/><path d="M60 4v14M80 4v14M100 4v14M60 82v14M80 82v14M100 82v14M20 35h22M20 50h22M20 65h22M118 35h22M118 50h22M118 65h22"/></svg>`,
+      audio: `<svg class="banner-pattern" viewBox="0 0 160 100" fill="none" stroke="white" stroke-width="3.5" stroke-linecap="round"><line x1="24" y1="42" x2="24" y2="62"/><line x1="40" y1="28" x2="40" y2="76"/><line x1="56" y1="18" x2="56" y2="86"/><line x1="72" y1="34" x2="72" y2="70"/><line x1="88" y1="14" x2="88" y2="90"/><line x1="104" y1="30" x2="104" y2="74"/></svg>`,
+      book: `<svg class="banner-pattern" viewBox="0 0 160 100" fill="none" stroke="white" stroke-width="2"><rect x="28" y="14" width="104" height="72" rx="8"/><line x1="80" y1="14" x2="80" y2="86"/><line x1="42" y1="34" x2="68" y2="34"/><line x1="42" y1="48" x2="68" y2="48"/></svg>`
+    };
+
+    const SAMPLE_EPITA = {
+      "stats-ing1": [
+        { cat: "Cours & Slides", items: [
+          { title: "CM5 — Tests non paramétriques (Slides prof)", chapter: "Ch 5", tag: "Cours", size: "1,4 Mo" },
+          { title: "CM7 — Étude statistique & Lecture critique", chapter: "Ch 7", tag: "Cours", size: "980 Ko" }
+        ]},
+        { cat: "Sujets de TP & Notebooks", items: [
+          { title: "TP5_Tests_Hypotheses.ipynb", chapter: "TP 5", tag: "Notebook", size: "142 Ko" },
+          { title: "TP7_Lecture_Critique_Sujet.pdf", chapter: "TP 7", tag: "TP", size: "412 Ko" }
+        ]},
+        { cat: "Annales & Examens", items: [
+          { title: "Évaluation 2 — 2025 (Sujet officiel)", chapter: "2025", tag: "Annale", size: "620 Ko" }
+        ]}
+      ],
+      "thl-ing1": [
+        { cat: "Cours & Slides", items: [
+          { title: "THL_04_Grammaires_Chomsky.pdf", chapter: "Ch 4", tag: "Cours", size: "1,8 Mo" },
+          { title: "THL_05_LL1_Parsing.pdf", chapter: "Ch 5", tag: "Cours", size: "1,5 Mo" },
+          { title: "THL_06_LR_Bison.pdf", chapter: "Ch 6", tag: "Cours", size: "2,1 Mo" }
+        ]},
+        { cat: "TDs & Exercices", items: [
+          { title: "TD4 — Grammaires & Automates à pile", chapter: "TD 4", tag: "TD", size: "310 Ko" },
+          { title: "TD5 — Premiers, Suivants & Table LL(1)", chapter: "TD 5", tag: "TD", size: "295 Ko" }
+        ]},
+        { cat: "Annales & Examens", items: [
+          { title: "Partiel THL Éval 2 — 2025", chapter: "2025", tag: "Annale", size: "540 Ko" }
+        ]}
+      ]
+    };
+
+    /* =====================================================================
+       SEMANTIC CLASSIFIER & SMART GROUPING
+       ===================================================================== */
+    const KIND_META = {
+      integral: { label: "Cours complet",  short: "Intégral",     icon: SVG.bookStack, order: 1 },
+      chapter:  { label: "Chapitre",       short: "Chapitre",     icon: SVG.chapter,   order: 2 },
+      hp:       { label: "Hors programme", short: "Hors prog.",   icon: SVG.hp,        order: 3 },
+      fiche:    { label: "Fiche / Check",  short: "Fiche",        icon: SVG.fiche,     order: 4 },
+      guide:    { label: "Guide / Méthode",short: "Guide",        icon: SVG.guide,     order: 5 },
+      training: { label: "Entraînement",   short: "Entraînement", icon: SVG.training,  order: 6 },
+      tp:       { label: "TP corrigé",     short: "TP corrigé",   icon: SVG.tp,        order: 7 },
+      lab:      { label: "Lab interactif", short: "Lab",          icon: SVG.lab,       order: 8 }
+    };
+
+    function esc(s) {
+      return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+    function safeHref(path) {
+      return String(path || "").split("/").map(seg => encodeURIComponent(seg)).join("/");
+    }
+    function fmtSize(kb) {
+      if (!kb || kb <= 0) return "";
+      return kb >= 1024 ? (kb / 1024).toFixed(1).replace(".", ",") + " Mo" : Math.round(kb) + " Ko";
+    }
+    function fmtDate(iso) {
+      if (!iso) return "";
+      const p = iso.split("-");
+      return p.length === 3 ? `${p[2]}/${p[1]}` : iso;
+    }
+
+    function classifyDoc(doc) {
+      const label = doc.label || doc.filename || "";
+      const fname = doc.filename || "";
+      const path = doc.path || "";
+      const cat = doc.category || "cours";
+      const hay = (label + " " + fname).toLowerCase();
+
+      const isLab = cat === "lab" || path.includes("labs/") || fname.toLowerCase().endsWith(".html");
+      const isHP = /hors[\s_-]*programme|\bhp\b/i.test(label) && !/cours\s+complet/i.test(label);
+
+      let kind = doc.kind || "";
+      if (!kind) {
+        if (isLab) kind = "lab";
+        else if (cat === "tp" || /^tp\s*\d+/i.test(label)) kind = "tp";
+        else if (/cours\s+complet|recueil\s+complet|condens[eé][_\s]cours/i.test(hay)) kind = "integral";
+        else if (/entra[iî]nement|sujets|annale/i.test(hay)) kind = "training";
+        else if (/checklist|fiche/i.test(hay)) kind = "fiche";
+        else if (cat === "guide" || /guide|corrections?\s+td/i.test(hay)) kind = "guide";
+        else if (isHP) kind = "hp";
+        else kind = "chapter";
+      }
+
+      // Extract chapter / fiche / TP number
+      let num = null;
+      let m;
+      if ((m = label.match(/\bch\.?\s*(\d+)\b/i))) num = parseInt(m[1], 10);
+      else if ((m = label.match(/\bfiche\s*(\d+)\b/i))) num = parseInt(m[1], 10);
+      else if ((m = label.match(/\btp\s*(\d+)\b/i))) num = parseInt(m[1], 10);
+      else if ((m = fname.match(/cours_(\d+)_/i))) num = parseInt(m[1], 10);
+
+      // Extract page count if present in label like ", 8 p.)"
+      let pages = "";
+      if ((m = label.match(/(\d+)\s*p\./i))) pages = `${m[1]} p.`;
+
+      // Extract linked chapter for guides like "Guide simple Ch. 4 — ..."
+      let linkedChapter = null;
+      if ((kind === "guide" || kind === "fiche") && (m = label.match(/\bch\.?\s*(\d+)\b/i))) {
+        linkedChapter = parseInt(m[1], 10);
+      }
+
+      // Short display code (INT, CH 05, TP 1, F1, LAB, SUJ, COR...)
+      let code = "DOC";
+      if (kind === "integral") code = "INTÉGRAL";
+      else if (kind === "chapter" || kind === "hp") code = num != null ? `CH ${String(num).padStart(2, "0")}` : "COURS";
+      else if (kind === "tp") code = num != null ? `TP ${num}` : "TP";
+      else if (kind === "lab") code = "LAB";
+      else if (kind === "training") code = /sujet/i.test(label) ? "SUJETS" : (/corrig/i.test(label) ? "CORRIGÉ" : "EXO");
+      else if (kind === "fiche") code = /checklist/i.test(label) ? "CHECK" : (num != null ? `F${num}` : "FICHE");
+      else if (kind === "guide") code = /td/i.test(label) ? "TD" : (linkedChapter ? `G·CH${linkedChapter}` : "GUIDE");
+
+      // Clean title without redundant "Ch. N — " when a badge shows the number
+      let shortTitle = label
+        .replace(/^Ch\.?\s*\d+\s*[—–-]\s*/i, "")
+        .replace(/^Fiche\s*\d+\s*[—–-]\s*/i, "")
+        .trim();
+      if (!shortTitle) shortTitle = label;
+
+      // Exact badge text
+      let badgeText = KIND_META[kind].short;
+      if (kind === "integral" && /recueil/i.test(label)) badgeText = "Recueil complet";
+      else if (kind === "integral") badgeText = "Cours complet";
+      else if (kind === "chapter" && num != null) badgeText = `Ch. ${num}`;
+      else if (kind === "hp") badgeText = num != null ? `Ch. ${num} · HP` : "Hors prog.";
+      else if (kind === "fiche" && /checklist/i.test(label)) badgeText = "Checklist";
+      else if (kind === "fiche" && num != null) badgeText = `Fiche ${num}`;
+      else if (kind === "training") badgeText = /sujet/i.test(label) ? "Sujets" : (/corrig/i.test(label) ? "Corrigés" : "Entraînement");
+      else if (kind === "guide" && /td/i.test(label)) badgeText = "TD corrigé";
+      else if (kind === "tp" && num != null) badgeText = `TP ${num}`;
+      else if (kind === "lab") badgeText = "Lab interactif";
+
+      // Sort priority inside group
+      const subOrder = kind === "training" ? (/sujet/i.test(label) ? 1 : 2) : (num != null ? num : 99);
+
+      return {
+        ...doc,
+        kind,
+        isHP,
+        isLab,
+        num,
+        linkedChapter,
+        pages,
+        code,
+        badgeText,
+        shortTitle,
+        metaLine: [pages, fmtSize(doc.size_kb), fmtDate(doc.updated_at)].filter(Boolean).join(" · "),
+        ext: isLab ? "HTML" : "PDF",
+        sortKey: KIND_META[kind].order * 1000 + subOrder
+      };
+    }
+
+    function shortGroupLabel(g) {
+      let m;
+      if ((m = g.match(/Évaluation\s*(\d+)/i))) return `Éval ${m[1]}`;
+      if (/cours complet/i.test(g)) return "Intégral";
+      if (/fiches méthodes/i.test(g)) return "Fiches Méthodes";
+      if (/tps corrigés/i.test(g)) return "TPs corrigés";
+      if (/guides|labs/i.test(g)) return "Guides & Labs";
+      return g.length > 22 ? g.slice(0, 21) + "…" : g;
+    }
+
+    function stripAccents(str) {
+      return String(str || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    }
+
+    function groupSortTuple(title) {
+      const t = stripAccents(title).toLowerCase().trim();
+      if (/^(cours complet|cours principal|cours\s*&\s*chapitres)/.test(t)) return [0, 0, t];
+      const m = t.match(/\b(?:evaluation|eval|examen|exam|partiel|partie|part|module|semaine)\s*0*(\d+)\b/);
+      if (m) return [1, parseInt(m[1], 10), t];
+      if (!/^(guides|tps?\s+corrig)/.test(t)) return [2, 0, t];
+      if (/^guides/.test(t)) return [3, 0, t];
+      return [4, 0, t];
+    }
+
+    function compareGroupTitles(a, b) {
+      const ta = groupSortTuple(a), tb = groupSortTuple(b);
+      if (ta[0] !== tb[0]) return ta[0] - tb[0];
+      if (ta[1] !== tb[1]) return ta[1] - tb[1];
+      return ta[2].localeCompare(tb[2], "fr", { numeric: true, sensitivity: "base" });
+    }
+
+    function buildStructuredModel(rawDocs) {
+      const docs = rawDocs.map(classifyDoc);
+      const groupsMap = new Map();
+      const addToGroup = (name, doc) => {
+        if (!groupsMap.has(name)) groupsMap.set(name, []);
+        groupsMap.get(name).push(doc);
+      };
+
+      const hasExplicitGroups = docs.some(d => d.group);
+
+      if (hasExplicitGroups) {
+        docs.forEach(d => { if (d.group) addToGroup(d.group, d); });
+        docs.filter(d => !d.group && (d.kind === "integral" || d.kind === "chapter" || d.kind === "hp"))
+          .forEach(d => addToGroup("Cours principal", d));
+        docs.filter(d => !d.group && (d.kind === "fiche" || d.kind === "guide" || d.kind === "training" || d.kind === "lab"))
+          .forEach(d => addToGroup("Guides, fiches & labs interactifs", d));
+        docs.filter(d => !d.group && d.kind === "tp")
+          .forEach(d => addToGroup("TPs corrigés", d));
+      } else {
+        docs.filter(d => d.kind === "integral" || d.kind === "chapter" || d.kind === "hp")
+          .forEach(d => addToGroup("Cours & Chapitres", d));
+        docs.filter(d => d.kind === "fiche" || d.kind === "guide" || d.kind === "training" || d.kind === "lab")
+          .forEach(d => addToGroup("Guides, fiches & labs interactifs", d));
+        docs.filter(d => d.kind === "tp")
+          .forEach(d => addToGroup("TPs corrigés", d));
+      }
+
+      const groupOrder = Array.from(groupsMap.keys()).sort(compareGroupTitles);
+      const groupRank = new Map(groupOrder.map((t, i) => [t, i]));
+
+      const groups = groupOrder.map((title, idx) => {
+        const items = groupsMap.get(title).slice().sort((a, b) => {
+          if (a.sortKey !== b.sortKey) return a.sortKey - b.sortKey;
+          return (a.label || "").localeCompare(b.label || "", "fr", { numeric: true });
+        });
+        const integrals = items.filter(d => d.kind === "integral");
+        const chapters = items.filter(d => d.kind === "chapter" || d.kind === "hp");
+        const tools = items.filter(d => d.kind === "fiche" || d.kind === "guide" || d.kind === "training");
+        const tps = items.filter(d => d.kind === "tp");
+        const labs = items.filter(d => d.kind === "lab");
+        return {
+          id: "grp-" + idx,
+          index: idx + 1,
+          title,
+          shortLabel: shortGroupLabel(title),
+          items,
+          integrals,
+          chapters,
+          tools,
+          tps,
+          labs
+        };
+      });
+
+      const allOrdered = groups.flatMap(g => g.items.map(d => ({ ...d, _groupRank: groupRank.get(g.title) })));
+      return { all: allOrdered, groups };
+    }
+
+    function summarizeGroupCounts(g) {
+      const parts = [];
+      if (g.integrals.length) parts.push(`${g.integrals.length} intégral`);
+      if (g.chapters.length) parts.push(`${g.chapters.length} ch.`);
+      if (g.tools.length) parts.push(`${g.tools.length} outil${g.tools.length > 1 ? "s" : ""}`);
+      if (g.tps.length) parts.push(`${g.tps.length} TP`);
+      if (g.labs.length) parts.push(`${g.labs.length} lab`);
+      return parts;
+    }
+
+    /* =====================================================================
+       RENDERERS FOR V0 + D01..D10
+       ===================================================================== */
+
+    // --- V0: Exact Current Site ---
+    function renderV0(rawDocs) {
+      const isLab = d => d.category === "lab" || String(d.path || "").includes("labs/") || String(d.filename || "").endsWith(".html");
+      const labs = rawDocs.filter(isLab);
+      const cours = rawDocs.filter(d => !isLab(d) && (d.category || "cours") === "cours");
+      const guides = rawDocs.filter(d => !isLab(d) && d.category === "guide");
+      const tps = rawDocs.filter(d => !isLab(d) && d.category === "tp");
+
+      const row = d => {
+        const lab = isLab(d);
+        const cat = d.category || "cours";
+        const tag = lab ? "Lab interactif" : (cat === "guide" ? "Guide" : (cat === "tp" ? "TP corrigé" : "Cours"));
+        const meta = [fmtSize(d.size_kb), fmtDate(d.updated_at)].filter(Boolean).join(" · ");
+        return `
+          <a class="v0-doc-row" href="${safeHref(d.path)}" target="_blank" rel="noopener">
+            <span class="v0-main">
+              <span class="v0-ico ${lab ? "lab" : ""}">${lab ? SVG.lab : SVG.doc}</span>
+              <span class="v0-txt">
+                <span class="v0-title">${esc(d.label || d.filename)}</span>
+                <span class="v0-sub">${esc(d.filename || "")}</span>
+              </span>
+            </span>
+            <span class="v0-right"><span class="v0-tag">${tag}</span><span class="doc-meta">${esc(meta)}</span></span>
+          </a>`;
+      };
+
+      let html = "";
+      const grouped = [...cours, ...guides, ...labs].filter(d => d.group);
+      const ungroupedC = cours.filter(d => !d.group);
+      const ungroupedGL = [...labs, ...guides].filter(d => !d.group);
+
+      if (grouped.length) {
+        if (ungroupedC.length) {
+          html += `<div class="v0-sub-heading"><span>Cours synthétiques</span><span>${ungroupedC.length}</span></div><div class="v0-doc-list">${ungroupedC.map(row).join("")}</div>`;
+        }
+        const order = [], map = new Map();
+        grouped.forEach(d => { if (!map.has(d.group)) { map.set(d.group, []); order.push(d.group); } map.get(d.group).push(d); });
+        order.forEach(g => {
+          const items = map.get(g);
+          html += `<div class="v0-sub-heading"><span>${esc(g)}</span><span>${items.length}</span></div><div class="v0-doc-list">${items.map(row).join("")}</div>`;
+        });
+      } else if (cours.length) {
+        html += `<div class="v0-sub-heading"><span>Cours synthétiques</span><span>${cours.length}</span></div><div class="v0-doc-list">${cours.map(row).join("")}</div>`;
+      }
+      if (ungroupedGL.length) {
+        html += `<div class="v0-sub-heading"><span>Guides, fiches &amp; labs interactifs</span><span>${ungroupedGL.length}</span></div><div class="v0-doc-list">${ungroupedGL.map(row).join("")}</div>`;
+      }
+      if (tps.length) {
+        html += `<div class="v0-sub-heading"><span>TPs corrigés</span><span>${tps.length}</span></div><div class="v0-chip-row">${tps.map(d => `<a class="v0-chip" href="${safeHref(d.path)}" target="_blank" rel="noopener">${SVG.doc}<span>${esc(d.label)}</span></a>`).join("")}</div>`;
+      }
+      return html;
+    }
+
+    // --- D01: Éditorial & Cours Complet Vedette ---
+    function renderD01(model) {
+      return `<div class="d01-stack">${model.groups.map(g => {
+        const counts = summarizeGroupCounts(g).map(c => `<span class="d01-count-pill">${esc(c)}</span>`).join("");
+        let body = "";
+
+        if (g.integrals.length) {
+          body += g.integrals.map(d => `
+            <a class="d01-hero-doc" href="${safeHref(d.path)}" target="_blank" rel="noopener" title="${esc(d.filename)}">
+              <div class="d01-hero-left">
+                <span class="d01-hero-ico">${SVG.bookStack}</span>
+                <div style="min-width:0;">
+                  <div class="d01-hero-kicker">
+                    <span class="kind-badge kind-integral">${esc(d.badgeText)}</span>
+                    <span class="pdf-ext">${d.ext}</span>
+                  </div>
+                  <div class="d01-hero-title">${esc(d.label)}</div>
+                  <div class="d01-hero-meta">${esc(d.metaLine)}</div>
+                </div>
+              </div>
+              <span class="d01-open-btn">Ouvrir ${SVG.ext}</span>
+            </a>`).join("");
+        }
+
+        if (g.chapters.length) {
+          body += `<div class="d01-sublabel">Chapitres unitaires (${g.chapters.length})</div>`;
+          body += `<div class="d01-chap-grid">${g.chapters.map(d => `
+            <a class="d01-chap-card ${d.isHP ? "is-hp" : ""}" href="${safeHref(d.path)}" target="_blank" rel="noopener" title="${esc(d.filename)}">
+              <span class="d01-chap-num">${d.num != null ? String(d.num).padStart(2, "0") : "CH"}</span>
+              <div class="d01-chap-body">
+                <div class="d01-chap-title">${esc(d.shortTitle)}</div>
+                <div class="d01-chap-foot">
+                  <span>${d.isHP ? `<span class="kind-badge kind-hp">Hors prog.</span>` : esc(d.metaLine)}</span>
+                  <span class="pdf-ext">${d.ext}</span>
+                </div>
+              </div>
+            </a>`).join("")}</div>`;
+        }
+
+        const revTools = [...g.tools, ...g.labs];
+        if (revTools.length) {
+          body += `<div class="d01-sublabel">Fiches, guides &amp; entraînements (${revTools.length})</div>`;
+          body += `<div class="d01-tools-grid">${revTools.map(d => `
+            <a class="d01-tool-card kind-color-${d.kind}" href="${safeHref(d.path)}" target="_blank" rel="noopener" title="${esc(d.filename)}">
+              <div class="d01-tool-left">
+                <span class="d01-tool-ico">${KIND_META[d.kind].icon}</span>
+                <div class="d01-tool-text">
+                  <div class="d01-tool-title">${esc(d.label)}</div>
+                  <div class="d01-tool-meta">${esc(d.badgeText)} · ${esc(d.metaLine)}</div>
+                </div>
+              </div>
+              <span class="pdf-ext">${d.ext}</span>
+            </a>`).join("")}</div>`;
+        }
+
+        if (g.tps.length) {
+          body += `<div class="d01-tp-grid">${g.tps.map(d => `
+            <a class="d01-tp-card kind-color-tp" href="${safeHref(d.path)}" target="_blank" rel="noopener" title="${esc(d.filename)}">
+              <span class="d01-tool-ico">${SVG.tp}</span>
+              <div style="min-width:0;">
+                <div class="d01-tool-title">${esc(d.label)}</div>
+                <div class="d01-tool-meta">${esc(d.metaLine)}</div>
+              </div>
+            </a>`).join("")}</div>`;
+        }
+
+        return `
+          <div class="d01-part">
+            <div class="d01-part-head">
+              <div class="d01-part-title-wrap">
+                <span class="d01-part-idx">0${g.index}</span>
+                <h4 class="d01-part-title">${esc(g.title)}</h4>
+              </div>
+              <div class="d01-part-counts">${counts}</div>
+            </div>
+            ${body}
+          </div>`;
+      }).join("")}</div>`;
+    }
+
+    // --- D02: Cartes Papier à Tranche Colorée ---
+    function renderD02(model) {
+      const presentKinds = Array.from(new Set(model.all.map(d => d.kind)))
+        .sort((a, b) => KIND_META[a].order - KIND_META[b].order);
+      const legend = `
+        <div class="d02-legend">
+          <span style="font-weight:600; color:var(--text);">Code couleur :</span>
+          ${presentKinds.map(k => `<span class="d02-leg-item kind-color-${k}"><span class="d02-leg-dot"></span>${esc(KIND_META[k].label)}</span>`).join("")}
+        </div>`;
+
+      const blocks = model.groups.map(g => {
+        const cards = g.items.map(d => {
+          const span2 = d.kind === "integral" ? "span-2" : "";
+          return `
+            <a class="d02-sheet kind-color-${d.kind} ${span2} ${d.isHP ? "is-hp" : ""}" href="${safeHref(d.path)}" target="_blank" rel="noopener" title="${esc(d.filename)}">
+              <div>
+                <div class="d02-sheet-top">
+                  <span class="kind-badge kind-${d.kind}">${KIND_META[d.kind].icon}${esc(d.badgeText)}</span>
+                  <span class="pdf-ext">${d.ext}</span>
+                </div>
+                <div class="d02-sheet-title" style="margin-top:9px;">${esc(d.label)}</div>
+              </div>
+              <div class="d02-sheet-foot">
+                <span>${esc(d.metaLine)}</span>
+                <span class="d02-open-cue">Ouvrir ${SVG.ext}</span>
+              </div>
+            </a>`;
+        }).join("");
+
+        return `
+          <div>
+            <div class="d02-group-head">
+              <h4 class="d02-group-title"><span class="d02-group-bar"></span>${esc(g.title)}</h4>
+              <span class="doc-meta">${g.items.length} doc${g.items.length > 1 ? "s" : ""}</span>
+            </div>
+            <div class="d02-grid">${cards}</div>
+          </div>`;
+      }).join("");
+
+      return `<div class="d02-wrap">${legend}${blocks}</div>`;
+    }
+
+    // --- D03: Onglets par Évaluation + Split 2 Colonnes ---
+    let D03_TAB = "all";
+    function renderD03(model) {
+      const validIds = ["all", ...model.groups.map(g => g.id)];
+      if (!validIds.includes(D03_TAB)) D03_TAB = "all";
+
+      const tabs = `
+        <div class="d03-tabs">
+          <button class="d03-tab ${D03_TAB === "all" ? "active" : ""}" data-d03-tab="all">
+            <span>Tout voir</span><span class="d03-tab-cnt">${model.all.length}</span>
+          </button>
+          ${model.groups.map(g => `
+            <button class="d03-tab ${D03_TAB === g.id ? "active" : ""}" data-d03-tab="${g.id}">
+              <span>${esc(g.shortLabel)}</span><span class="d03-tab-cnt">${g.items.length}</span>
+            </button>`).join("")}
+        </div>`;
+
+      const visibleGroups = D03_TAB === "all" ? model.groups : model.groups.filter(g => g.id === D03_TAB);
+
+      const renderItem = d => `
+        <a class="d03-item kind-color-${d.kind} ${d.kind === "integral" ? "is-integral" : ""} ${d.isHP ? "is-hp" : ""}" href="${safeHref(d.path)}" target="_blank" rel="noopener" title="${esc(d.filename)}">
+          <div class="d03-item-l">
+            <span class="d03-num-box">${esc(d.code)}</span>
+            <div style="min-width:0;">
+              <div class="d03-item-title">${esc(d.kind === "chapter" || d.kind === "hp" ? d.shortTitle : d.label)}</div>
+              <div class="d03-item-meta">${esc(d.badgeText)} · ${esc(d.metaLine)}</div>
+            </div>
+          </div>
+          <span class="pdf-ext">${d.ext}</span>
+        </a>`;
+
+      const blocks = visibleGroups.map(g => {
+        const leftDocs = [...g.integrals, ...g.chapters];
+        const rightDocs = [...g.tools, ...g.tps, ...g.labs];
+
+        if (leftDocs.length && rightDocs.length) {
+          return `
+            <div class="d03-eval-block">
+              <div class="d03-eval-banner">
+                <h4>${esc(g.title)}</h4>
+                <span class="doc-meta">${g.items.length} ressources</span>
+              </div>
+              <div class="d03-split">
+                <div class="d03-col">
+                  <div class="d03-col-head"><span>COURS &amp; CHAPITRES</span><span>${leftDocs.length}</span></div>
+                  ${leftDocs.map(renderItem).join("")}
+                </div>
+                <div class="d03-col">
+                  <div class="d03-col-head"><span>FICHES, GUIDES &amp; ENTRAÎNEMENT</span><span>${rightDocs.length}</span></div>
+                  ${rightDocs.map(renderItem).join("")}
+                </div>
+              </div>
+            </div>`;
+        }
+        return `
+          <div class="d03-eval-block">
+            <div class="d03-eval-banner">
+              <h4>${esc(g.title)}</h4>
+              <span class="doc-meta">${g.items.length} ressources</span>
+            </div>
+            <div class="d03-col">
+              ${g.items.map(renderItem).join("")}
+            </div>
+          </div>`;
+      }).join("");
+
+      return tabs + blocks;
+    }
+
+    // --- D04: Classeur à Sous-Tiroirs (Binder) ---
+    function renderD04(model) {
+      const renderDrawer = (title, kindCls, docs) => {
+        if (!docs.length) return "";
+        return `
+          <div class="d04-drawer kind-color-${kindCls}">
+            <div class="d04-drawer-head">
+              <span>${esc(title)}</span>
+              <span>${docs.length}</span>
+            </div>
+            ${docs.map(d => `
+              <a class="d04-row kind-color-${d.kind} ${d.isHP ? "is-hp" : ""}" href="${safeHref(d.path)}" target="_blank" rel="noopener" title="${esc(d.filename)}">
+                <div class="d04-row-l">
+                  <span class="kind-badge kind-${d.kind}">${esc(d.badgeText)}</span>
+                  <span class="d04-row-title">${esc(d.kind === "chapter" || d.kind === "hp" ? d.shortTitle : d.label)}</span>
+                </div>
+                <div class="d04-row-r">
+                  <span class="doc-meta">${esc(d.metaLine)}</span>
+                  <span class="d04-pdf-btn">${d.ext} ↗</span>
+                </div>
+              </a>`).join("")}
+          </div>`;
+      };
+
+      return `<div class="d04-stack">${model.groups.map(g => `
+        <details class="d04-binder" open>
+          <summary>
+            <div class="d04-binder-l">
+              ${SVG.chevSm}
+              <span class="d01-part-idx">0${g.index}</span>
+              <span class="d04-b-title">${esc(g.title)}</span>
+            </div>
+            <div class="d01-part-counts">
+              ${summarizeGroupCounts(g).map(c => `<span class="d01-count-pill">${esc(c)}</span>`).join("")}
+            </div>
+          </summary>
+          <div class="d04-binder-body">
+            ${renderDrawer("Cours complet / Recueil intégral", "integral", g.integrals)}
+            ${renderDrawer("Chapitres unitaires", "chapter", g.chapters)}
+            ${renderDrawer("Fiches de révision & Checklists", "fiche", g.tools.filter(d => d.kind === "fiche"))}
+            ${renderDrawer("Guides & Méthodes", "guide", g.tools.filter(d => d.kind === "guide"))}
+            ${renderDrawer("Entraînements (Sujets & Corrigés)", "training", g.tools.filter(d => d.kind === "training"))}
+            ${renderDrawer("TPs corrigés", "tp", g.tps)}
+            ${renderDrawer("Labs interactifs", "lab", g.labs)}
+          </div>
+        </details>`).join("")}</div>`;
+    }
+
+    // --- D05: Syllabus & Timeline (avec Guides rattachés aux chapitres!) ---
+    function renderD05(model) {
+      // Find ungrouped guides that explicitly reference a chapter number (e.g. THL Guide simple Ch. 4 & Ch. 5!)
+      const chapterGuidesMap = new Map();
+      const attachedIds = new Set();
+      const allChapterNums = new Set(model.all.filter(d => d.kind === "chapter" && d.num != null).map(d => d.num));
+      model.all.forEach(d => {
+        if (d.kind === "guide" && !d.group && d.linkedChapter != null && allChapterNums.has(d.linkedChapter)) {
+          if (!chapterGuidesMap.has(d.linkedChapter)) chapterGuidesMap.set(d.linkedChapter, []);
+          chapterGuidesMap.get(d.linkedChapter).push(d);
+          attachedIds.add(d.id);
+        }
+      });
+
+      return `<div class="d05-stack">${model.groups.map(g => {
+        const remainingItems = g.items.filter(d => !attachedIds.has(d.id));
+        if (!remainingItems.length) return "";
+        const integrals = remainingItems.filter(d => d.kind === "integral");
+        const chapters = remainingItems.filter(d => d.kind === "chapter" || d.kind === "hp");
+        const others = remainingItems.filter(d => d.kind !== "integral" && d.kind !== "chapter" && d.kind !== "hp");
+
+        const pinned = integrals.map(d => `
+          <a class="d05-pinned-integral" href="${safeHref(d.path)}" target="_blank" rel="noopener">
+            <span class="kind-badge kind-integral">${esc(d.badgeText)}</span>
+            <span>${esc(d.label)}</span>
+            <span class="doc-meta">${esc(fmtSize(d.size_kb))}</span>
+          </a>`).join("");
+
+        let body = "";
+        if (chapters.length) {
+          body += `<div class="d05-timeline">${chapters.map(d => {
+            const attached = (d.num != null && chapterGuidesMap.get(d.num)) || [];
+            return `
+              <div class="d05-node-wrap kind-color-${d.kind}">
+                <span class="d05-node-dot">${d.num != null ? String(d.num).padStart(2, "0") : "•"}</span>
+                <a class="d05-card ${d.isHP ? "is-hp" : ""}" href="${safeHref(d.path)}" target="_blank" rel="noopener" title="${esc(d.filename)}">
+                  <div style="min-width:0;">
+                    <div class="d05-card-title">${esc(d.shortTitle)}</div>
+                    <div class="d01-tool-meta" style="margin-top:3px;">
+                      <span class="kind-badge kind-${d.kind}">${esc(d.badgeText)}</span>
+                      <span style="margin-left:6px;">${esc(d.metaLine)}</span>
+                    </div>
+                  </div>
+                  <span class="pdf-ext">${d.ext} ↗</span>
+                </a>
+                ${attached.length ? `<div class="d05-attached">${attached.map(gd => `
+                  <a class="d05-attached-item" href="${safeHref(gd.path)}" target="_blank" rel="noopener">
+                    <span style="display:flex;align-items:center;gap:8px;min-width:0;">
+                      <span class="kind-badge kind-guide">Guide rattaché</span>
+                      <span style="font-weight:500;">${esc(gd.label)}</span>
+                    </span>
+                    <span class="doc-meta">${esc(fmtSize(gd.size_kb))}</span>
+                  </a>`).join("")}</div>` : ""}
+              </div>`;
+          }).join("")}</div>`;
+        }
+
+        if (others.length) {
+          body += `
+            <div class="d05-dock">
+              <div class="d01-sublabel" style="margin:0;">Outils &amp; pratique (${others.length})</div>
+              <div class="d05-dock-grid">
+                ${others.map(d => `
+                  <a class="d01-tool-card kind-color-${d.kind}" href="${safeHref(d.path)}" target="_blank" rel="noopener" title="${esc(d.filename)}">
+                    <div class="d01-tool-left">
+                      <span class="d01-tool-ico">${KIND_META[d.kind].icon}</span>
+                      <div class="d01-tool-text">
+                        <div class="d01-tool-title">${esc(d.label)}</div>
+                        <div class="d01-tool-meta">${esc(d.badgeText)} · ${esc(d.metaLine)}</div>
+                      </div>
+                    </div>
+                  </a>`).join("")}
+              </div>
+            </div>`;
+        }
+
+        return `
+          <div>
+            <div class="d05-head">
+              <div>
+                <div class="doc-meta" style="margin-bottom:2px;">PARTIE 0${g.index}</div>
+                <h4>${esc(g.title)}</h4>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">${pinned}</div>
+            </div>
+            ${body}
+          </div>`;
+      }).join("")}</div>`;
+    }
+
+    // --- D06: Bento par Nature + Filtre Évaluation ---
+    let D06_FILTER = "all";
+    function renderD06(model) {
+      const evalGroups = model.groups.filter(g => g.integrals.length || g.chapters.length || g.tools.length);
+      const validIds = ["all", ...evalGroups.map(g => g.id)];
+      if (!validIds.includes(D06_FILTER)) D06_FILTER = "all";
+
+      const filterBar = evalGroups.length > 1 ? `
+        <div class="d06-filter-bar">
+          <div class="d06-pills">
+            <button class="d06-pill ${D06_FILTER === "all" ? "active" : ""}" data-d06-filter="all">Toutes les parties (${model.all.length})</button>
+            ${evalGroups.map(g => `
+              <button class="d06-pill ${D06_FILTER === g.id ? "active" : ""}" data-d06-filter="${g.id}">${esc(g.shortLabel)} (${g.items.length})</button>`).join("")}
+          </div>
+        </div>` : "";
+
+      const docs = D06_FILTER === "all"
+        ? model.all
+        : (model.groups.find(g => g.id === D06_FILTER)?.items || []);
+
+      const integrals = docs.filter(d => d.kind === "integral");
+      const chapters = docs.filter(d => d.kind === "chapter" || d.kind === "hp")
+        .sort((a, b) => (a.num ?? 99) - (b.num ?? 99));
+      const tools = docs.filter(d => d.kind === "fiche" || d.kind === "guide" || d.kind === "training");
+      const practice = docs.filter(d => d.kind === "tp" || d.kind === "lab");
+
+      let bento = `<div class="d06-bento">`;
+
+      if (integrals.length) {
+        bento += `
+          <div class="d06-zone kind-color-integral">
+            <div class="d06-zone-head">
+              <div class="d06-zone-title"><span class="d06-zone-dot"></span>Cours complets &amp; Recueils</div>
+              <span class="doc-meta">${integrals.length}</span>
+            </div>
+            <div class="d06-integral-grid">${integrals.map(d => `
+              <a class="d01-hero-doc" href="${safeHref(d.path)}" target="_blank" rel="noopener">
+                <div class="d01-hero-left">
+                  <span class="d01-hero-ico">${SVG.bookStack}</span>
+                  <div style="min-width:0;">
+                    <div class="d01-hero-kicker">
+                      <span class="kind-badge kind-integral">${esc(d.badgeText)}</span>
+                      ${d.group ? `<span class="d06-eval-tag">${esc(shortGroupLabel(d.group))}</span>` : ""}
+                    </div>
+                    <div class="d01-hero-title" style="font-size:14.5px;">${esc(d.label)}</div>
+                    <div class="d01-hero-meta">${esc(d.metaLine)}</div>
+                  </div>
+                </div>
+              </a>`).join("")}</div>
+          </div>`;
+      }
+
+      if (chapters.length) {
+        bento += `
+          <div class="d06-zone kind-color-chapter">
+            <div class="d06-zone-head">
+              <div class="d06-zone-title"><span class="d06-zone-dot"></span>Chapitres unitaires (ordre numérique)</div>
+              <span class="doc-meta">${chapters.length}</span>
+            </div>
+            <div class="d06-chap-grid">${chapters.map(d => `
+              <a class="d06-tile kind-color-${d.kind} ${d.isHP ? "is-hp" : ""}" href="${safeHref(d.path)}" target="_blank" rel="noopener">
+                <div>
+                  <div class="d06-tile-top">
+                    <span class="kind-badge kind-${d.kind}">${esc(d.badgeText)}</span>
+                    ${d.group ? `<span class="d06-eval-tag">${esc(shortGroupLabel(d.group))}</span>` : ""}
+                  </div>
+                  <div class="d06-tile-title" style="margin-top:8px;">${esc(d.shortTitle)}</div>
+                </div>
+                <div class="d01-chap-foot">
+                  <span>${esc(d.metaLine)}</span>
+                  <span class="pdf-ext">${d.ext}</span>
+                </div>
+              </a>`).join("")}</div>
+          </div>`;
+      }
+
+      if (tools.length || practice.length) {
+        const splitCls = (tools.length && practice.length) ? "d06-bottom-split" : "";
+        bento += `<div class="${splitCls}">`;
+        if (tools.length) {
+          bento += `
+            <div class="d06-zone kind-color-fiche">
+              <div class="d06-zone-head">
+                <div class="d06-zone-title"><span class="d06-zone-dot"></span>Fiches, Guides &amp; Entraînements</div>
+                <span class="doc-meta">${tools.length}</span>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                ${tools.map(d => `
+                  <a class="d01-tool-card kind-color-${d.kind}" href="${safeHref(d.path)}" target="_blank" rel="noopener">
+                    <div class="d01-tool-left">
+                      <span class="d01-tool-ico">${KIND_META[d.kind].icon}</span>
+                      <div class="d01-tool-text">
+                        <div class="d01-tool-title">${esc(d.label)}</div>
+                        <div class="d01-tool-meta">${esc(d.badgeText)}${d.group ? " · " + esc(shortGroupLabel(d.group)) : ""} · ${esc(d.metaLine)}</div>
+                      </div>
+                    </div>
+                  </a>`).join("")}
+              </div>
+            </div>`;
+        }
+        if (practice.length) {
+          bento += `
+            <div class="d06-zone kind-color-tp">
+              <div class="d06-zone-head">
+                <div class="d06-zone-title"><span class="d06-zone-dot"></span>TPs corrigés &amp; Labs</div>
+                <span class="doc-meta">${practice.length}</span>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                ${practice.map(d => `
+                  <a class="d01-tool-card kind-color-${d.kind}" href="${safeHref(d.path)}" target="_blank" rel="noopener">
+                    <div class="d01-tool-left">
+                      <span class="d01-tool-ico">${KIND_META[d.kind].icon}</span>
+                      <div class="d01-tool-text">
+                        <div class="d01-tool-title">${esc(d.label)}</div>
+                        <div class="d01-tool-meta">${esc(d.badgeText)} · ${esc(d.metaLine)}</div>
+                      </div>
+                    </div>
+                    <span class="pdf-ext">${d.ext}</span>
+                  </a>`).join("")}
+              </div>
+            </div>`;
+        }
+        bento += `</div>`;
+      }
+
+      bento += `</div>`;
+      return filterBar + bento;
+    }
+
+    // --- D07: Index Technique Haute Lisibilité (Table + Filtres) ---
+    let D07_KIND = "all";
+    let D07_Q = "";
+    function renderD07(model) {
+      const kinds = Array.from(new Set(model.all.map(d => d.kind)))
+        .sort((a, b) => KIND_META[a].order - KIND_META[b].order);
+      if (D07_KIND !== "all" && !kinds.includes(D07_KIND)) D07_KIND = "all";
+
+      const q = D07_Q.trim().toLowerCase();
+      const toolbar = `
+        <div class="d07-toolbar">
+          <div class="d06-pills">
+            <button class="d06-pill ${D07_KIND === "all" ? "active" : ""}" data-d07-kind="all">Tous (${model.all.length})</button>
+            ${kinds.map(k => {
+              const cnt = model.all.filter(d => d.kind === k).length;
+              return `<button class="d06-pill ${D07_KIND === k ? "active" : ""}" data-d07-kind="${k}">${esc(KIND_META[k].short)} (${cnt})</button>`;
+            }).join("")}
+          </div>
+          <input type="search" class="d07-search" id="d07-search-in" placeholder="Filtrer dans cette matière…" value="${esc(D07_Q)}" />
+        </div>`;
+
+      let rowsHtml = "";
+      let totalShown = 0;
+      model.groups.forEach(g => {
+        const items = g.items.filter(d => {
+          if (D07_KIND !== "all" && d.kind !== D07_KIND) return false;
+          if (q && !(d.label + " " + d.filename + " " + d.badgeText + " " + g.title).toLowerCase().includes(q)) return false;
+          return true;
+        });
+        if (!items.length) return;
+        totalShown += items.length;
+        rowsHtml += `<div class="d07-group-row"><span>${esc(g.title)}</span><span class="doc-meta">${items.length}</span></div>`;
+        rowsHtml += items.map(d => `
+          <a class="d07-row kind-color-${d.kind} ${d.kind === "integral" ? "is-integral" : ""} ${d.isHP ? "is-hp" : ""}" href="${safeHref(d.path)}" target="_blank" rel="noopener" title="${esc(d.filename)}">
+            <span><span class="kind-badge kind-${d.kind}">${esc(d.badgeText)}</span></span>
+            <span class="d07-code">${esc(d.code)}</span>
+            <span class="d07-name">${esc(d.kind === "chapter" || d.kind === "hp" ? d.shortTitle : d.label)}</span>
+            <span class="d07-meta">${esc(fmtSize(d.size_kb))} · ${esc(fmtDate(d.updated_at))}</span>
+            <span class="d07-act">${d.ext} ↗</span>
+          </a>`).join("");
+      });
+
+      const table = totalShown
+        ? `<div class="d07-table-wrap">${rowsHtml}</div>`
+        : `<div class="epita-empty">Aucun document ne correspond à ce filtre.</div>`;
+
+      return toolbar + table;
+    }
+
+    // --- D08: Étagère à Miniatures PDF (Document Shelf) ---
+    function renderD08(model) {
+      return `<div class="d08-stack">${model.groups.map(g => `
+        <div>
+          <div class="d08-section-head">
+            <h4>${esc(g.title)}</h4>
+            <span class="doc-meta">${summarizeGroupCounts(g).join(" · ")}</span>
+          </div>
+          <div class="d08-grid">
+            ${g.items.map(d => `
+              <a class="d08-card kind-color-${d.kind} ${d.kind === "integral" ? "is-integral" : ""} ${d.isHP ? "is-hp" : ""}" href="${safeHref(d.path)}" target="_blank" rel="noopener" title="${esc(d.filename)}">
+                <div class="d08-thumb">
+                  <div class="d08-thumb-top">${esc(KIND_META[d.kind].short)} · ${d.ext}</div>
+                  <div class="d08-thumb-big">${esc(d.code)}</div>
+                  <div class="d08-thumb-lines"><span></span><span></span></div>
+                </div>
+                <div class="d08-body">
+                  <div class="d08-title">${esc(d.kind === "chapter" || d.kind === "hp" ? d.shortTitle : d.label)}</div>
+                  <div class="d08-foot">
+                    <span>${esc(d.metaLine)}</span>
+                    <span style="color:var(--kc);font-weight:600;">Ouvrir ↗</span>
+                  </div>
+                </div>
+              </a>`).join("")}
+          </div>
+        </div>`).join("")}</div>`;
+    }
+
+    // --- D09: Parcours 3 Étapes (Apprendre → Ficher → Pratiquer) ---
+    function renderD09(model) {
+      const renderDoc = d => `
+        <a class="d09-doc kind-color-${d.kind} ${d.kind === "integral" ? "span-2" : ""} ${d.isHP ? "is-hp" : ""}" href="${safeHref(d.path)}" target="_blank" rel="noopener" title="${esc(d.filename)}">
+          <div class="d01-tool-left">
+            <span class="d01-tool-ico">${KIND_META[d.kind].icon}</span>
+            <div class="d01-tool-text">
+              <div class="d01-tool-title" style="font-weight:${d.kind === "integral" ? 600 : 500};">${esc(d.label)}</div>
+              <div class="d01-tool-meta">${esc(d.badgeText)} · ${esc(d.metaLine)}</div>
+            </div>
+          </div>
+          <span class="pdf-ext">${d.ext} ↗</span>
+        </a>`;
+
+      return `<div class="d09-eval-stack">${model.groups.map(g => {
+        const step1 = [...g.integrals, ...g.chapters];
+        const step2 = g.tools.filter(d => d.kind === "fiche" || d.kind === "guide");
+        const step3 = [...g.tools.filter(d => d.kind === "training"), ...g.tps, ...g.labs];
+
+        let stages = "";
+        if (step1.length) {
+          stages += `
+            <div class="d09-stage" style="--stage-col:var(--k-chapter); --stage-bg:var(--k-chapter-bg);">
+              <div class="d09-stage-head"><span class="d09-step-num">ÉTAPE 1</span><span>Apprendre le cours (Intégral &amp; Chapitres)</span></div>
+              <div class="d09-stage-grid">${step1.map(renderDoc).join("")}</div>
+            </div>`;
+        }
+        if (step2.length) {
+          stages += `
+            <div class="d09-stage" style="--stage-col:var(--k-fiche); --stage-bg:var(--k-fiche-bg);">
+              <div class="d09-stage-head"><span class="d09-step-num">ÉTAPE 2</span><span>Ficher, synthétiser &amp; débloquer les notions</span></div>
+              <div class="d09-stage-grid">${step2.map(renderDoc).join("")}</div>
+            </div>`;
+        }
+        if (step3.length) {
+          stages += `
+            <div class="d09-stage" style="--stage-col:var(--k-training); --stage-bg:var(--k-training-bg);">
+              <div class="d09-stage-head"><span class="d09-step-num">ÉTAPE 3</span><span>S'entraîner &amp; pratiquer (Sujets, Corrigés, TPs &amp; Labs)</span></div>
+              <div class="d09-stage-grid">${step3.map(renderDoc).join("")}</div>
+            </div>`;
+        }
+
+        return `
+          <div class="d09-eval-card">
+            <h4 class="d09-eval-title">
+              <span>${esc(g.title)}</span>
+              <span class="doc-meta">${g.items.length} ressources</span>
+            </h4>
+            <div class="d09-stages">${stages}</div>
+          </div>`;
+      }).join("")}</div>`;
+    }
+
+    // --- D10: Accordéons Haut Contraste + Accès Rapide ---
+    function renderD10(model) {
+      const quickDocs = model.all
+        .filter(d => d.kind === "integral" || d.kind === "lab" || (d.kind === "fiche" && /révision|recueil/i.test(d.label)))
+        .sort((a, b) => {
+          const ka = a.kind === "integral" ? 0 : (a.kind === "fiche" ? 1 : 2);
+          const kb = b.kind === "integral" ? 0 : (b.kind === "fiche" ? 1 : 2);
+          if (ka !== kb) return ka - kb;
+          if (a._groupRank !== b._groupRank) return a._groupRank - b._groupRank;
+          return a.sortKey - b.sortKey;
+        });
+      const quickbar = quickDocs.length ? `
+        <div class="d10-quickbar">
+          <span class="d10-quick-lbl">ACCÈS DIRECT :</span>
+          ${quickDocs.map(d => `
+            <a class="d10-quick-chip kind-color-${d.kind}" href="${safeHref(d.path)}" target="_blank" rel="noopener">
+              <span class="d10-quick-dot"></span>
+              <span>${esc(d.label.replace(/\s*\([^)]*\)\s*/g, " ").trim())}</span>
+            </a>`).join("")}
+        </div>` : "";
+
+      const renderTrack = (label, docs) => {
+        if (!docs.length) return "";
+        return `
+          <div>
+            <div class="d10-track-label"><span>${esc(label)}</span><span class="doc-meta">(${docs.length})</span></div>
+            <div class="d10-list">
+              ${docs.map(d => `
+                <a class="d10-row kind-color-${d.kind} ${d.isHP ? "is-hp" : ""}" href="${safeHref(d.path)}" target="_blank" rel="noopener" title="${esc(d.filename)}">
+                  <div class="d10-row-l">
+                    <span class="d10-row-ico">${KIND_META[d.kind].icon}</span>
+                    <div style="min-width:0;">
+                      <div class="d10-row-title">${esc(d.label)}</div>
+                      <div class="d10-row-sub">
+                        <span class="kind-badge kind-${d.kind}">${esc(d.badgeText)}</span>
+                        <span class="doc-meta">${esc(d.metaLine)}</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="d10-row-r">
+                    <span class="d10-open">${d.ext} ↗</span>
+                  </div>
+                </a>`).join("")}
+            </div>
+          </div>`;
+      };
+
+      const accs = `<div class="d10-acc-stack">${model.groups.map(g => `
+        <details class="d10-acc" open>
+          <summary>
+            <div class="d04-binder-l">
+              ${SVG.chevSm}
+              <span class="d04-b-title">${esc(g.title)}</span>
+            </div>
+            <div class="d01-part-counts">
+              ${summarizeGroupCounts(g).map(c => `<span class="d01-count-pill">${esc(c)}</span>`).join("")}
+            </div>
+          </summary>
+          <div class="d10-acc-body">
+            ${renderTrack("Cours complet", g.integrals)}
+            ${renderTrack("Chapitres unitaires", g.chapters)}
+            ${renderTrack("Fiches, guides & entraînements", g.tools)}
+            ${renderTrack("TPs corrigés", g.tps)}
+            ${renderTrack("Labs interactifs", g.labs)}
+          </div>
+        </details>`).join("")}</div>`;
+
+      return quickbar + accs;
+    }
+
+    /* =====================================================================
+       STATE, SUBJECT MERGING & MAIN PAGE RENDERER
+       ===================================================================== */
+    let STATE = {
+      designId: "d10",
+      subjectId: "stats-ing1",
+      theme: "dark",
+      showEpitaSample: false
+    };
+
+    function getAllSubjects() {
+      const map = new Map();
+      (HUB.decks || []).forEach(deck => {
+        map.set(deck.id, { id: deck.id, title: deck.title, subtitle: deck.subtitle, deck, docs: [] });
+      });
+      (COURSES.courses || []).forEach(c => {
+        const ex = map.get(c.id);
+        if (ex) { ex.docs = c.docs || []; if (c.subtitle) ex.subtitle = c.subtitle; }
+        else map.set(c.id, { id: c.id, title: c.title, subtitle: c.subtitle, deck: null, docs: c.docs || [] });
+      });
+      return Array.from(map.values()).sort((a, b) => a.title.localeCompare(b.title, "fr"));
+    }
+
+    function getSubjectMeta(subj) {
+      const k = KNOWN[subj.id] || { code: subj.id.split("-")[0].toUpperCase(), icon: "book", color: "indigo" };
+      const pal = PALETTES[k.color] || PALETTES.indigo;
+      const dark = STATE.theme === "dark";
+      const ink = dark ? pal.inkDark : pal.ink;
+      const rgb = dark ? pal.rgb : pal.rgbL;
+      return {
+        ...k,
+        pal,
+        styleVars: `--subj-ink:${ink};--subj-soft:rgba(${rgb},${dark ? 0.16 : 0.10});--subj-bd:rgba(${rgb},${dark ? 0.42 : 0.32});--grad-1:${pal.grad1};--grad-2:${pal.grad2};`
+      };
+    }
+
+    function renderEpitaSection(subjId) {
+      if (!STATE.showEpitaSample) {
+        return {
+          count: 0,
+          html: `<div class="epita-empty"><strong>Supports officiels EPITA (0)</strong> — Active « Aperçu EPITA » dans la barre du haut pour prévisualiser l'affichage avec des slides, TDs, notebooks et annales.</div>`
+        };
+      }
+      const sample = SAMPLE_EPITA[subjId] || SAMPLE_EPITA["stats-ing1"];
+      const count = sample.reduce((acc, c) => acc + c.items.length, 0);
+      const html = sample.map(cat => `
+        <div class="epita-cat-title"><span>${esc(cat.cat)}</span><span>${cat.items.length}</span></div>
+        <div class="epita-grid">
+          ${cat.items.map(it => {
+            const k = it.tag === "Annale" ? "training" : (it.tag === "Notebook" || it.tag === "TP" ? "tp" : (it.tag === "TD" ? "guide" : "chapter"));
+            return `
+              <a class="d01-tool-card kind-color-${k}" href="#epita-preview" onclick="event.preventDefault()">
+                <div class="d01-tool-left">
+                  <span class="d01-tool-ico">${KIND_META[k].icon}</span>
+                  <div class="d01-tool-text">
+                    <div class="d01-tool-title">${esc(it.title)}</div>
+                    <div class="d01-tool-meta">${esc(it.chapter)} · ${esc(it.tag)} · ${esc(it.size)}</div>
+                  </div>
+                </div>
+              </a>`;
+          }).join("")}
+        </div>`).join("");
+      return { count, html };
+    }
+
+    function renderApp() {
+      const subjects = getAllSubjects();
+      const subj = subjects.find(s => s.id === STATE.subjectId) || subjects[0];
+      const meta = getSubjectMeta(subj);
+      const design = DESIGNS.find(d => d.id === STATE.designId) || DESIGNS[1];
+
+      // Update top dock info
+      document.getElementById("sb-design-name").textContent = `${design.num} — ${design.name}`;
+      document.getElementById("sb-design-desc").textContent = design.desc;
+      document.getElementById("sb-theme-lbl").textContent = STATE.theme === "dark" ? "Passer en Clair" : "Passer en Sombre";
+      document.getElementById("sb-epita-toggle").classList.toggle("active", STATE.showEpitaSample);
+      document.getElementById("sb-all-subjects").value = subj.id;
+      document.querySelectorAll("#sb-quick-subjects .sb-pill").forEach(b => {
+        b.classList.toggle("active", b.dataset.subj === subj.id);
+      });
+      document.querySelectorAll("#sb-designs-bar .sb-design-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.design === design.id);
+      });
+
+      const model = buildStructuredModel(subj.docs || []);
+      let persoBody = "";
+      switch (design.id) {
+        case "v0":  persoBody = renderV0(subj.docs || []); break;
+        case "d01": persoBody = renderD01(model); break;
+        case "d02": persoBody = renderD02(model); break;
+        case "d03": persoBody = renderD03(model); break;
+        case "d04": persoBody = renderD04(model); break;
+        case "d05": persoBody = renderD05(model); break;
+        case "d06": persoBody = renderD06(model); break;
+        case "d07": persoBody = renderD07(model); break;
+        case "d08": persoBody = renderD08(model); break;
+        case "d09": persoBody = renderD09(model); break;
+        case "d10": persoBody = renderD10(model); break;
+      }
+
+      const epita = renderEpitaSection(subj.id);
+
+      const deck = subj.deck;
+      const quizHtml = deck ? `
+        <div class="quiz-banner" style="${meta.styleVars}">
+          <div class="quiz-banner-info">
+            <div class="quiz-banner-title">QCM &amp; Flashcards adaptatives</div>
+            <div class="quiz-banner-sub">QCM : 25/${deck.qcm_count} (21%) · Cartes : 0/${deck.flashcards_count} (0%) · ${deck.chapters_count} chap.</div>
+            <div class="track"><div class="fill" style="width:21%;"></div></div>
+          </div>
+          <a class="btn btn-primary" href="${esc(deck.path)}" target="_blank" rel="noopener"><span>S'entraîner</span>${SVG.arrow}</a>
+        </div>` : "";
+
+      const switcherHtml = subjects.map(other => {
+        const om = getSubjectMeta(other);
+        return `
+          <button class="side-nav-item ${other.id === subj.id ? "active" : ""}" data-switch-subj="${esc(other.id)}">
+            <span class="side-dot" style="background:${om.pal.grad1};"></span>
+            <span class="side-subj-name">${esc(om.code)} · ${esc(other.title.replace(/\s*\(ING1\)/, ""))}</span>
+          </button>`;
+      }).join("");
+
+      document.getElementById("course-view").innerHTML = `
+        <div class="moodle-layout" style="${meta.styleVars}">
+          <aside class="moodle-sidebar">
+            <button class="back-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">${SVG.back}<span>Toutes les matières</span></button>
+            <div class="side-box">
+              <div class="side-label">Sommaire du cours</div>
+              ${deck ? `<button class="side-nav-item"><span>QCM &amp; Cartes</span><span class="doc-meta">${deck.total_items}</span></button>` : ""}
+              <button class="side-nav-item"><span>01 · Perso</span><span class="doc-meta">${(subj.docs || []).length}</span></button>
+              <button class="side-nav-item"><span>02 · EPITA</span><span class="doc-meta">${epita.count}</span></button>
+            </div>
+            <div class="side-box side-switcher">
+              <div class="side-label">Changer de matière</div>
+              ${switcherHtml}
+            </div>
+          </aside>
+
+          <div class="moodle-main">
+            <div class="course-hero" style="${meta.styleVars}">
+              ${PATTERNS[meta.icon] || PATTERNS.book}
+              <div class="hero-left">
+                <div class="hero-top">
+                  <span class="banner-code">${SUBJ_ICONS[meta.icon] || SUBJ_ICONS.book}${esc(meta.code)}</span>
+                  ${deck ? `<span class="banner-meta">${deck.total_items} à réviser</span>` : ""}
+                </div>
+                <h2 class="hero-title">${esc(subj.title)}</h2>
+                <p class="hero-sub">${esc(subj.subtitle)}</p>
+              </div>
+            </div>
+
+            ${quizHtml}
+
+            <details class="moodle-section" open>
+              <summary>
+                <div class="ms-left">
+                  ${SVG.chev}
+                  <h3 class="ms-title">Perso</h3>
+                  <span class="badge-scope perso">Nos cours, guides &amp; TPs</span>
+                </div>
+                <span class="doc-meta">${(subj.docs || []).length} ressource${(subj.docs || []).length > 1 ? "s" : ""}</span>
+              </summary>
+              <div class="ms-body">${persoBody}</div>
+            </details>
+
+            <details class="moodle-section" ${STATE.showEpitaSample ? "open" : ""}>
+              <summary>
+                <div class="ms-left">
+                  ${SVG.chev}
+                  <h3 class="ms-title">EPITA</h3>
+                  <span class="badge-scope epita">${SVG.lock}Supports officiels</span>
+                </div>
+                <span class="doc-meta">${epita.count} ressource${epita.count > 1 ? "s" : ""}</span>
+              </summary>
+              <div class="ms-body">${epita.html}</div>
+            </details>
+          </div>
+        </div>`;
+
+      // Wire interactive widgets inside D03 / D06 / D07
+      const d07In = document.getElementById("d07-search-in");
+      if (d07In) {
+        d07In.addEventListener("input", (e) => {
+          D07_Q = e.target.value;
+          const pos = e.target.selectionStart;
+          renderApp();
+          const next = document.getElementById("d07-search-in");
+          if (next) { next.focus(); next.setSelectionRange(pos, pos); }
+        });
+      }
+    }
+
+    function init() {
+      const subjects = getAllSubjects();
+      const sel = document.getElementById("sb-all-subjects");
+      sel.innerHTML = subjects.map(s => `<option value="${esc(s.id)}">${esc(s.title)} (${(s.docs || []).length})</option>`).join("");
+
+      const bar = document.getElementById("sb-designs-bar");
+      bar.innerHTML = DESIGNS.map(d => `
+        <button class="sb-design-btn ${d.id === "v0" ? "v0-btn" : ""}" data-design="${d.id}" title="${esc(d.desc)}">
+          <span class="sb-d-num">${d.num}</span>
+          <span>${esc(d.name)}</span>
+        </button>`).join("");
+
+      bar.addEventListener("click", (e) => {
+        const b = e.target.closest("[data-design]");
+        if (!b) return;
+        STATE.designId = b.dataset.design;
+        renderApp();
+      });
+
+      document.getElementById("sb-quick-subjects").addEventListener("click", (e) => {
+        const b = e.target.closest("[data-subj]");
+        if (!b) return;
+        STATE.subjectId = b.dataset.subj;
+        D03_TAB = "all"; D06_FILTER = "all"; D07_KIND = "all"; D07_Q = "";
+        renderApp();
+      });
+
+      sel.addEventListener("change", (e) => {
+        STATE.subjectId = e.target.value;
+        D03_TAB = "all"; D06_FILTER = "all"; D07_KIND = "all"; D07_Q = "";
+        renderApp();
+      });
+
+      document.getElementById("sb-theme-toggle").addEventListener("click", () => {
+        STATE.theme = STATE.theme === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", STATE.theme);
+        renderApp();
+      });
+
+      document.getElementById("sb-epita-toggle").addEventListener("click", () => {
+        STATE.showEpitaSample = !STATE.showEpitaSample;
+        renderApp();
+      });
+
+      document.getElementById("course-view").addEventListener("click", (e) => {
+        const sw = e.target.closest("[data-switch-subj]");
+        if (sw) {
+          STATE.subjectId = sw.dataset.switchSubj;
+          D03_TAB = "all"; D06_FILTER = "all"; D07_KIND = "all"; D07_Q = "";
+          renderApp();
+          return;
+        }
+        const t3 = e.target.closest("[data-d03-tab]");
+        if (t3) { D03_TAB = t3.dataset.d03Tab; renderApp(); return; }
+        const f6 = e.target.closest("[data-d06-filter]");
+        if (f6) { D06_FILTER = f6.dataset.d06Filter; renderApp(); return; }
+        const k7 = e.target.closest("[data-d07-kind]");
+        if (k7) { D07_KIND = k7.dataset.d07Kind; renderApp(); return; }
+      });
+
+      window.addEventListener("keydown", (e) => {
+        if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT") return;
+        const idx = DESIGNS.findIndex(d => d.id === STATE.designId);
+        if (e.key === "ArrowRight") {
+          STATE.designId = DESIGNS[(idx + 1) % DESIGNS.length].id;
+          renderApp();
+        } else if (e.key === "ArrowLeft") {
+          STATE.designId = DESIGNS[(idx - 1 + DESIGNS.length) % DESIGNS.length].id;
+          renderApp();
+        } else if (e.key.toLowerCase() === "t") {
+          STATE.theme = STATE.theme === "dark" ? "light" : "dark";
+          document.documentElement.setAttribute("data-theme", STATE.theme);
+          renderApp();
+        } else if (e.key.toLowerCase() === "v") {
+          STATE.designId = STATE.designId === "v0" ? "d01" : "v0";
+          renderApp();
+        }
+      });
+
+      renderApp();
+    }
+
+    window.addEventListener("DOMContentLoaded", init);
+  </script>
+</body>
+</html>
