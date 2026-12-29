@@ -260,15 +260,6 @@
       "updated_at": "2026-12-28",
       "docs": [
         {
-          "id": "condense-cours-statistiques",
-          "label": "Cours complet (Ch. 1 à 5)",
-          "category": "cours",
-          "filename": "Condense_Cours_Statistiques.pdf",
-          "path": "cours/stats-ing1/Condense_Cours_Statistiques.pdf",
-          "size_kb": 863,
-          "updated_at": "2026-11-25"
-        },
-        {
           "id": "cours-7-analyse-complete-lecture-critique",
           "label": "Ch. 7 — Analyse complète, Lecture critique & Annexe TP7",
           "category": "cours",
@@ -359,15 +350,6 @@
           "group": "Évaluation 2 — Chapitres 5 & 7 (Lecture critique)"
         },
         {
-          "id": "fiche-complete-de-statistiques-chapitres-1-a-4",
-          "label": "Fiche complète (Ch. 1 à 4)",
-          "category": "guide",
-          "filename": "Fiche_Complete_de_Statistiques_Chapitres_1_a_4.pdf",
-          "path": "cours/stats-ing1/Fiche_Complete_de_Statistiques_Chapitres_1_a_4.pdf",
-          "size_kb": 419,
-          "updated_at": "2026-11-22"
-        },
-        {
           "id": "checklist-lecture-critique-eval2",
           "label": "Checklist Lecture Critique Éval 2 (28 réflexes Ch. 1 à 7, 8 p.)",
           "category": "guide",
@@ -416,16 +398,6 @@
           "size_kb": 463,
           "updated_at": "2026-12-28",
           "group": "Évaluation 2 — Chapitres 5 & 7 (Lecture critique)"
-        },
-        {
-          "id": "guide-comprendre-ch3-estimateurs-mm-emv",
-          "label": "Guide simple Ch. 3 — Comprendre MM & EMV (10 p.)",
-          "category": "guide",
-          "filename": "Guide_Comprendre_Ch3_Estimateurs_MM_EMV.pdf",
-          "path": "cours/stats-ing1/Guide_Comprendre_Ch3_Estimateurs_MM_EMV.pdf",
-          "size_kb": 504,
-          "updated_at": "2026-12-24",
-          "group": "Évaluation 1 — Chapitres 1 à 4"
         },
         {
           "id": "tp1-guide-corrige",
@@ -724,5 +696,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-28"
+  "updated_at": "2026-12-29"
 }
