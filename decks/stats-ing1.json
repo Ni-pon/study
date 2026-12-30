@@ -2676,9 +2676,9 @@
           "feedback": "Oui ! $\\mathrm{EQM}(\\hat{\\sigma}_n^2) = \\frac{2n-1}{n^2}\\sigma^4 < \\frac{2}{n-1}\\sigma^4 = \\mathrm{EQM}(s^2)$."
         },
         {
-          "text": "En divisant par $n+1$, on obtient un estimateur encore plus précis en EQM que $\\hat{\\sigma}_n^2$ dans le cas gaussien",
+          "text": "On passe exactement de l'une à l'autre par la relation $s^2 = \\frac{n}{n-1}\\hat{\\sigma}_n^2$",
           "correct": true,
-          "feedback": "Exact ! Pour un modèle normal, le diviseur qui minimise l'EQM parmi les estimateurs de la forme $c\\sum(X_i-\\hat{m}_n)^2$ est même $n+1$ !"
+          "feedback": "Exact ! $s^2 = \\frac{1}{n-1}\\sum (X_i - \\hat{m}_n)^2 = \\frac{n}{n-1} \\cdot \\frac{1}{n}\\sum (X_i - \\hat{m}_n)^2 = \\frac{n}{n-1}\\hat{\\sigma}_n^2$."
         },
         {
           "text": "$s^2$ est toujours préférable à $\\hat{\\sigma}_n^2$ selon le critère de l'EQM car son biais est nul",
@@ -2686,7 +2686,7 @@
           "feedback": "Faux : la variance de $s^2$ est plus grande d'un facteur $\\big(\\frac{n}{n-1}\\big)^2$, ce qui dégrade son EQM par rapport à $\\hat{\\sigma}_n^2$."
         }
       ],
-      "explanation": "**Méthode :** Comparer les deux estimateurs sur biais, convergence et EQM.\n\n- $\\mathbb{E}[s^2] = \\sigma^2$ (sans biais), $\\mathbb{E}[\\hat{\\sigma}_n^2] = \\frac{n-1}{n}\\sigma^2$ (biais $-\\sigma^2/n \\to 0$).\n- En modèle normal, $\\mathrm{EQM}(\\hat{\\sigma}_n^2) = \\frac{2n-1}{n^2}\\sigma^4 < \\frac{2}{n-1}\\sigma^4 = \\mathrm{EQM}(s^2)$.\n- Mieux encore, minimiser en $c$ l'EQM de $c\\sum(X_i-\\hat{m}_n)^2$ donne $c = \\frac{1}{n+1}$ (d'EQM $\\frac{2}{n+1}\\sigma^4$).\n\n**Piège à retenir :** On utilise $s^2$ dans les tests de Student pour sa loi exacte, mais $\\hat{\\sigma}_n^2$ gagne en EQM.",
+      "explanation": "**Méthode :** Comparer les deux estimateurs sur biais, convergence, lien algébrique et EQM.\n\n- $\\mathbb{E}[s^2] = \\sigma^2$ (sans biais), $\\mathbb{E}[\\hat{\\sigma}_n^2] = \\frac{n-1}{n}\\sigma^2$ (biais $-\\sigma^2/n \\to 0$).\n- Relation exacte : $s^2 = \\dfrac{n}{n-1}\\hat{\\sigma}_n^2$ (donc $s^2 > \\hat{\\sigma}_n^2$, et leur écart devient négligeable quand $n$ est grand).\n- En modèle normal, $\\mathrm{EQM}(\\hat{\\sigma}_n^2) = \\frac{2n-1}{n^2}\\sigma^4 < \\frac{2}{n-1}\\sigma^4 = \\mathrm{EQM}(s^2)$ : c'est la variance biaisée qui gagne en EQM !\n\n**Piège à retenir :** Un estimateur sans biais ($s^2$) n'est pas forcément meilleur en EQM qu'un estimateur légèrement biaisé ($\\hat{\\sigma}_n^2$).",
       "source": "Ch. 2 — Match EQM des variances"
     },
     {
