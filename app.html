@@ -575,36 +575,31 @@ body.moodle-mode .container {
   position: sticky;
   top: 0;
   z-index: 45;
+  min-height: 60px;
   height: 60px;
   background: var(--m-page-bg);
   border-bottom: 1px solid var(--m-border);
   padding: 0 20px;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
+  justify-content: flex-start;
+  gap: 0;
 }
 
 body.moodle-mode .moodle-navbar {
   display: flex;
 }
 
-.m-nav-left {
-  display: flex;
-  align-items: stretch;
-  height: 100%;
-  gap: 24px;
-  min-width: 0;
-}
-
 .m-navbar-brand {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  margin-right: 24px;
   font-size: 1.15rem;
   font-weight: 700;
   color: var(--m-primary);
   text-decoration: none;
   white-space: nowrap;
+  flex-shrink: 0;
   letter-spacing: -0.01em;
 }
 
@@ -617,6 +612,7 @@ body.moodle-mode .moodle-navbar {
   align-items: stretch;
   height: 100%;
   gap: 4px;
+  min-width: 0;
 }
 
 .m-nav-link {
@@ -635,6 +631,7 @@ body.moodle-mode .moodle-navbar {
   text-decoration: none;
   transition: color 0.12s, background 0.12s;
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .m-nav-link:hover {
@@ -652,6 +649,7 @@ body.moodle-mode .moodle-navbar {
   display: flex;
   align-items: center;
   gap: 6px;
+  margin-left: auto;
   flex-shrink: 0;
 }
 
@@ -667,7 +665,44 @@ body.moodle-mode .moodle-navbar {
   font-size: 0.84rem;
   font-weight: 500;
   cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
+
+/* Clean 2-row navbar whenever split-screen Docs panel narrows the main pane */
+.app-shell.docs-open .moodle-navbar {
+  height: auto;
+  min-height: 0;
+  flex-wrap: wrap;
+  padding: 0;
+}
+.app-shell.docs-open .m-navbar-brand {
+  order: 1;
+  height: 46px;
+  padding: 0 10px 0 16px;
+  margin-right: 0;
+}
+.app-shell.docs-open .m-nav-right {
+  order: 2;
+  height: 46px;
+  padding: 0 12px 0 8px;
+  gap: 4px;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.app-shell.docs-open .m-nav-right::-webkit-scrollbar { display: none; }
+.app-shell.docs-open .m-primary-nav {
+  order: 3;
+  flex: 1 0 100%;
+  height: 42px;
+  padding: 0 12px;
+  border-top: 1px solid var(--m-border);
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.app-shell.docs-open .m-primary-nav::-webkit-scrollbar { display: none; }
 
 .m-nav-util:hover,
 .m-nav-util.active {
@@ -2055,6 +2090,42 @@ body.moodle-mode .moodle-options-bar.open {
 }
 
 /* Responsive */
+@media (max-width: 1080px) {
+  .moodle-navbar {
+    height: auto;
+    min-height: 0;
+    flex-wrap: wrap;
+    padding: 0;
+  }
+  .m-navbar-brand {
+    order: 1;
+    height: 48px;
+    padding: 0 12px 0 16px;
+    margin-right: 0;
+  }
+  .m-nav-right {
+    order: 2;
+    height: 48px;
+    padding: 0 12px 0 8px;
+    gap: 4px;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .m-nav-right::-webkit-scrollbar { display: none; }
+  .m-primary-nav {
+    order: 3;
+    flex: 1 0 100%;
+    height: 44px;
+    padding: 0 12px;
+    border-top: 1px solid var(--m-border);
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .m-primary-nav::-webkit-scrollbar { display: none; }
+}
+
 @media (max-width: 980px) {
   .moodle-page-grid {
     grid-template-columns: minmax(0, 1fr);
@@ -2072,16 +2143,30 @@ body.moodle-mode .moodle-options-bar.open {
 }
 
 @media (max-width: 680px) {
-  .moodle-navbar {
-    padding: 0 10px;
-    gap: 8px;
-  }
   .m-navbar-brand {
-    font-size: 0.98rem;
+    font-size: 0.96rem;
+    padding: 0 8px 0 12px;
+    height: 44px;
+  }
+  .m-nav-right {
+    padding: 0 8px 0 4px;
+    gap: 2px;
+    height: 44px;
+  }
+  .m-nav-util {
+    padding: 4px 7px;
+    font-size: 0.78rem;
+  }
+  .m-primary-nav {
+    padding: 0 8px;
+    height: 42px;
   }
   .m-nav-link {
-    padding: 0 7px;
-    font-size: 0.84rem;
+    padding: 0 9px;
+    font-size: 0.85rem;
+  }
+  .moodle-options-bar {
+    padding: 10px 14px;
   }
   .que {
     flex-direction: column;
@@ -3331,14 +3416,12 @@ json.dumps(_out)
       : "";
 
     nav.innerHTML = `
-      <div class="m-nav-left">
-        ${brandHtml}
-        <div class="m-primary-nav">
-          ${homeLinkHtml}
-          <button type="button" class="m-nav-link ${activeTab === "qcm" ? "active" : ""}" data-m-tab="qcm">QCM${qcmBadge ? ` (${escapeHtml(qcmBadge)})` : ""}</button>
-          <button type="button" class="m-nav-link ${activeTab === "flashcards" ? "active" : ""}" data-m-tab="flashcards">Flashcards${fcBadge ? ` (${escapeHtml(fcBadge)})` : ""}</button>
-          <button type="button" class="m-nav-link ${activeTab === "exam" ? "active" : ""}" data-m-tab="exam">Examen blanc</button>
-        </div>
+      ${brandHtml}
+      <div class="m-primary-nav">
+        ${homeLinkHtml}
+        <button type="button" class="m-nav-link ${activeTab === "qcm" ? "active" : ""}" data-m-tab="qcm">QCM${qcmBadge ? ` (${escapeHtml(qcmBadge)})` : ""}</button>
+        <button type="button" class="m-nav-link ${activeTab === "flashcards" ? "active" : ""}" data-m-tab="flashcards">Flashcards${fcBadge ? ` (${escapeHtml(fcBadge)})` : ""}</button>
+        <button type="button" class="m-nav-link ${activeTab === "exam" ? "active" : ""}" data-m-tab="exam">Examen blanc</button>
       </div>
       <div class="m-nav-right">
         ${activeTab === "qcm" ? `<button type="button" class="m-nav-util ${optionsBarOpen ? "active" : ""}" id="m-btn-opts">⚙ Options</button>` : ""}
