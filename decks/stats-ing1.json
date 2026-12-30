@@ -2700,7 +2700,7 @@
       "type": "numerical",
       "expected": 0.6,
       "tolerance": 0.005,
-      "question": "Dans un sondage à réponse randomisée sur $Z = 2$ candidats, chaque sondé lance un dé à $Z + k = 4$ faces ($k = 2$ faces honnêtes, donc $p = 0{,}5$). On observe une proportion $\\hat{\\lambda}_1 = 0{,}55$ de réponses pour le candidat 1. Quelle est l'estimation sans biais $\\hat{\\pi}_1$ de sa vraie intention de vote ? *(Réponse attendue en proportion décimale entre $0$ et $1$, sans `%` ni fraction.)*",
+      "question": "Dans un sondage à réponse randomisée sur $Z = 2$ candidats, chaque sondé lance en secret un dé équilibré à $4$ faces : sur $2$ faces ($p = 0{,}5$), il répond **honnêtement** ; sur les $2$ autres faces ($1 - p = 0{,}5$), il répond **au hasard** ($1$ face par candidat, soit $1/Z = 0{,}5$ pour chaque candidat). Au final, on observe une proportion $\\hat{\\lambda}_1 = 0{,}55$ de réponses « candidat 1 ». Quelle est l'estimation sans biais $\\hat{\\pi}_1$ de sa vraie intention de vote ? *(Réponse attendue en proportion décimale entre $0$ et $1$, sans `%` ni fraction.)*",
       "explanation": "**Méthode :** Inverser la formule $\\lambda_1 = p\\pi_1 + \\dfrac{1-p}{Z}$.\n\n- Ici $Z = 2$ et $p = \\dfrac{k}{k+Z} = \\dfrac{2}{4} = 0{,}5$, donc $\\dfrac{1-p}{Z} = \\dfrac{0{,}5}{2} = 0{,}25$.\n- $\\hat{\\pi}_1 = \\dfrac{\\hat{\\lambda}_1 - (1-p)/Z}{p} = \\dfrac{0{,}55 - 0{,}25}{0{,}5} = \\dfrac{0{,}30}{0{,}5} = 0{,}60$ ($60\\,\\%$).\n\n**Vérification :** Si $60\\,\\%$ soutiennent vraiment le candidat 1, alors $0{,}5 \\times 0{,}60 + 0{,}5 \\times 0{,}50 = 0{,}30 + 0{,}25 = 0{,}55$. Exact !",
       "source": "Ch. 2 — Sondage randomisé"
     },
