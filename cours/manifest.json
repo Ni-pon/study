@@ -257,7 +257,7 @@
       "id": "stats-ing1",
       "title": "Statistiques (ING1)",
       "subtitle": "Cours détaillés Éval 1 (Ch. 1 à 4) & Éval 2 (Ch. 5, Ch. 7 + TP7, Fiche, Checklist, Entraînement) & TPs",
-      "updated_at": "2026-12-28",
+      "updated_at": "2027-01-02",
       "docs": [
         {
           "id": "cours-7-analyse-complete-lecture-critique",
@@ -275,8 +275,8 @@
           "category": "cours",
           "filename": "Cours_Complet_Eval1_Statistiques.pdf",
           "path": "cours/stats-ing1/Cours_Complet_Eval1_Statistiques.pdf",
-          "size_kb": 948,
-          "updated_at": "2026-12-25",
+          "size_kb": 1071,
+          "updated_at": "2027-01-02",
           "group": "Évaluation 1 — Chapitres 1 à 4"
         },
         {
@@ -285,8 +285,8 @@
           "category": "cours",
           "filename": "Cours_Complet_Eval2_Statistiques.pdf",
           "path": "cours/stats-ing1/Cours_Complet_Eval2_Statistiques.pdf",
-          "size_kb": 848,
-          "updated_at": "2026-12-28",
+          "size_kb": 851,
+          "updated_at": "2027-01-02",
           "group": "Évaluation 2 — Chapitres 5 & 7 (Lecture critique)"
         },
         {
@@ -325,8 +325,8 @@
           "category": "cours",
           "filename": "Cours_4_Tests_Hypotheses.pdf",
           "path": "cours/stats-ing1/Cours_4_Tests_Hypotheses.pdf",
-          "size_kb": 553,
-          "updated_at": "2026-12-19",
+          "size_kb": 682,
+          "updated_at": "2027-01-02",
           "group": "Évaluation 1 — Chapitres 1 à 4"
         },
         {
@@ -335,8 +335,8 @@
           "category": "cours",
           "filename": "Cours_5_Tests_Non_Parametriques_Choix_Test.pdf",
           "path": "cours/stats-ing1/Cours_5_Tests_Non_Parametriques_Choix_Test.pdf",
-          "size_kb": 576,
-          "updated_at": "2026-12-28",
+          "size_kb": 578,
+          "updated_at": "2027-01-02",
           "group": "Évaluation 2 — Chapitres 5 & 7 (Lecture critique)"
         },
         {
@@ -696,5 +696,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-29"
+  "updated_at": "2027-01-02"
 }
