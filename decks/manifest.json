@@ -683,9 +683,9 @@
       "subtitle": "Évaluation 1 (Ch. 1 à 4) — Cadre & Exploration, Estimateurs, MM/EMV & Tests d'hypothèses (100 % théorie, calculs & pièges)",
       "path": "app.html?deck=stats-ing1",
       "chapters_count": 7,
-      "flashcards_count": 122,
-      "qcm_count": 118,
-      "total_items": 240,
+      "flashcards_count": 126,
+      "qcm_count": 132,
+      "total_items": 258,
       "item_ids": [
         "fc-ch1-01",
         "fc-ch1-02",
@@ -809,6 +809,10 @@
         "fc-crit-14",
         "fc-crit-15",
         "fc-crit-16",
+        "fc-ch4-19",
+        "fc-ch4-20",
+        "fc-ch7-17",
+        "fc-crit-17",
         "qcm-ch1-01",
         "qcm-ch1-02",
         "qcm-ch1-03",
@@ -926,9 +930,23 @@
         "qcm-crit-13",
         "qcm-crit-14",
         "qcm-crit-15",
-        "qcm-crit-16"
+        "qcm-crit-16",
+        "qcm-ch4-19",
+        "qcm-ch4-20",
+        "qcm-ch4-21",
+        "qcm-ch4-22",
+        "qcm-ch5-17",
+        "qcm-ch5-18",
+        "qcm-ch5-19",
+        "qcm-ch7-17",
+        "qcm-ch7-18",
+        "qcm-ch7-19",
+        "qcm-ch7-20",
+        "qcm-crit-17",
+        "qcm-crit-18",
+        "qcm-crit-19"
       ],
-      "updated_at": "2026-12-28"
+      "updated_at": "2027-01-02"
     },
     {
       "id": "systeme-ing1",
@@ -1467,5 +1485,5 @@
       "updated_at": "2026-12-11"
     }
   ],
-  "updated_at": "2026-12-28"
+  "updated_at": "2027-01-02"
 }

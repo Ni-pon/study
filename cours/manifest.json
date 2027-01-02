@@ -265,8 +265,8 @@
           "category": "cours",
           "filename": "Cours_7_Analyse_Complete_Lecture_Critique.pdf",
           "path": "cours/stats-ing1/Cours_7_Analyse_Complete_Lecture_Critique.pdf",
-          "size_kb": 674,
-          "updated_at": "2026-12-28",
+          "size_kb": 678,
+          "updated_at": "2027-01-02",
           "group": "Évaluation 2 — Chapitres 5 & 7 (Lecture critique)"
         },
         {
@@ -285,7 +285,7 @@
           "category": "cours",
           "filename": "Cours_Complet_Eval2_Statistiques.pdf",
           "path": "cours/stats-ing1/Cours_Complet_Eval2_Statistiques.pdf",
-          "size_kb": 851,
+          "size_kb": 855,
           "updated_at": "2027-01-02",
           "group": "Évaluation 2 — Chapitres 5 & 7 (Lecture critique)"
         },
@@ -351,12 +351,12 @@
         },
         {
           "id": "checklist-lecture-critique-eval2",
-          "label": "Checklist Lecture Critique Éval 2 (28 réflexes Ch. 1 à 7, 8 p.)",
+          "label": "Checklist Lecture Critique Éval 2 (28 réflexes Ch. 1 à 7, 9 p.)",
           "category": "guide",
           "filename": "Checklist_Lecture_Critique_Eval2.pdf",
           "path": "cours/stats-ing1/Checklist_Lecture_Critique_Eval2.pdf",
-          "size_kb": 489,
-          "updated_at": "2026-12-28",
+          "size_kb": 511,
+          "updated_at": "2027-01-02",
           "group": "Évaluation 2 — Chapitres 5 & 7 (Lecture critique)"
         },
         {

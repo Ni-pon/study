@@ -4,7 +4,7 @@
   "title": "Statistiques (ING1)",
   "subtitle": "Évaluation 1 (Ch. 1 à 4) — Cadre & Exploration, Estimateurs, MM/EMV & Tests d'hypothèses (100 % théorie, calculs & pièges)",
   "language": "fr",
-  "updated_at": "2026-12-28",
+  "updated_at": "2027-01-02",
   "chapters": [
     {
       "id": "ch1",
@@ -1701,6 +1701,66 @@
       "back": "- **(a) Biais d'attrition :** réintégrer tous les inclus (intention de traiter) et calculer les **bornes extrêmes** — borne basse (tous les exclus = échecs) et borne haute (tous = succès) — pour voir si la conclusion résiste au pire scénario.\n- **(b) Autocorrélation temporelle :** des mois successifs ne sont pas indépendants (tendance + saisonnalité gonflent $t$) ; **apparier les mêmes mois** d'une année sur l'autre.\n- **(c) Régression vers la moyenne :** un pic extrême comporte du hasard défavorable et revient naturellement vers la moyenne ; vérifier l'historique pluriannuel ou un témoin sélectionné sur le même critère.",
       "hint": "Pense aux 3 grands pièges dynamiques du Ch. 7 : bornes d'attrition, séries temporelles et sélection sur extrêmes.",
       "source": "Checklist Critique — Axe 3 (Réflexes 3.2, 3.4 & 3.6)"
+    },
+    {
+      "id": "fc-ch4-19",
+      "chapter": "ch4",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "pvalue",
+        "test-du-signe",
+        "calcul"
+      ],
+      "text": "Pour un **test du signe** sur $n$ différences non nulles (sous $H_0$, $N \\sim \\mathcal{B}(n,\\, 0{,}5)$), la probabilité exacte d'observer $k$ succès vaut {{$\\mathbb{P}(N = k) = \\binom{n}{k} / 2^n$::formule binomiale}}. La $p$-value bilatérale s'obtient en {{additionnant les probabilités des cas au moins aussi extrêmes puis en multipliant par $2$::règle bilatérale}} (sans dépasser $1$). Pour une loi continue ($\\mathcal{N}(0,1)$, Student, $\\chi^2$), il n'existe pas de formule fermée simple à la main : on conclut par {{comparaison aux seuils critiques ou via une table / un logiciel::cas continu}}.",
+      "explanation": "Exemple : sur $n = 9$ paires non nulles avec $k = 8$ succès, la queue droite vaut $\\mathbb{P}(N \\ge 8) = (\\binom{9}{8}+\\binom{9}{9})/2^9 = 10/512$, donc $p_{\\text{bilat}} = 20/512 \\approx 0{,}039$. Pour une loi continue, la $p$-value est une intégrale de densité sans primitive élémentaire.",
+      "hint": "Pense à la loi binomiale symétrique $\\mathcal{B}(n, 1/2)$ par opposition aux aires sous une densité continue.",
+      "source": "Ch. 4 — Calcul à la main d'une p-value discrète vs lois continues"
+    },
+    {
+      "id": "fc-ch4-20",
+      "chapter": "ch4",
+      "type": "basic",
+      "difficulty": 2,
+      "tags": [
+        "erreur-standard",
+        "écart-type",
+        "notation"
+      ],
+      "front": "Quelle est la distinction fondamentale entre l'**écart-type** $s$ et l'**erreur standard** $\\widehat{\\mathrm{ES}} = s/\\sqrt{n}$, et quelle obligation impose-t-elle pour la notation « $\\bar{x} \\pm \\dots$ » ?",
+      "back": "- **Écart-type $s$** : mesure la **dispersion des observations individuelles** autour de la moyenne $\\bar{x}$. Il ne tend pas vers $0$ quand $n$ augmente (il estime l'écart-type $\\sigma$ de la population).\n- **Erreur standard $\\widehat{\\mathrm{ES}} = s/\\sqrt{n}$** : mesure la **précision (variabilité d'échantillonnage) de la moyenne empirique $\\bar{x}$**. Elle décroît en $1/\\sqrt{n}$ lorsque $n$ augmente.\n\n**Obligation de légende :** Écrire « $\\bar{x} \\pm \\dots$ » sans préciser la grandeur est **ambigu et insuffisant**. Il faut toujours indiquer explicitement s'il s'agit de l'écart-type ($s$) ou de l'erreur standard ($s/\\sqrt{n}$).",
+      "hint": "Compare dispersion des individus vs précision de la moyenne, puis pense à la lecture d'un tableau de résultats.",
+      "source": "Ch. 4 — Écart-type vs erreur standard et légende"
+    },
+    {
+      "id": "fc-ch7-17",
+      "chapter": "ch7",
+      "type": "cloze",
+      "difficulty": 2,
+      "tags": [
+        "bayes",
+        "vpp",
+        "sensibilité"
+      ],
+      "text": "Dans un système de détection, la **sensibilité** mesure {{$\\mathbb{P}(\\text{Alerte} \\mid \\text{Défaut})$::conditionnement technique}}, tandis que la **valeur prédictive positive (VPP)** mesure la probabilité inverse : {{$\\mathbb{P}(\\text{Défaut} \\mid \\text{Alerte})$::probabilité utile à la décision}}. À sensibilité et taux de fausses alertes constants, lorsque la prévalence (fréquence de base du défaut) baisse, la VPP {{diminue::sens de variation}}.",
+      "explanation": "Confondre sensibilité et VPP constitue l'erreur d'inversion du conditionnement. Par la formule de Bayes, plus un défaut est rare (prévalence faible), plus les fausses alertes sur les cas sains dominent les vrais positifs, ce qui fait chuter la VPP.",
+      "hint": "Distingue l'événement connu (après la barre verticale) et l'effet de la rareté du défaut.",
+      "source": "Ch. 7 — Probabilités conditionnelles, VPP et prévalence"
+    },
+    {
+      "id": "fc-crit-17",
+      "chapter": "critique",
+      "type": "basic",
+      "difficulty": 3,
+      "tags": [
+        "faux-pièges",
+        "lecture-critique",
+        "méthodologie"
+      ],
+      "front": "Quels sont les **4 faux pièges de « sur-critique »** à éviter absolument lors d'une lecture critique statistique ?",
+      "back": "1. **$O_{ij} < 5$ au test du $\\chi^2$** : la règle de validité porte sur les **effectifs attendus $E_{ij} \\ge 5$**, pas sur les effectifs observés $O_{ij}$.\n2. **Deux bornes $p < 0{,}001$ et $p < 0{,}0001$** : elles sont **logiquement compatibles** ($p < 0{,}0001 \\Rightarrow p < 0{,}001$) ; une vraie contradiction n'apparaît que si le recalcul contredit l'une des bornes.\n3. **Bonferroni sous dépendance** : le seuil $\\alpha / m$ repose sur l'inégalité de Boole et **reste valide même lorsque les tests sont dépendants** (contrairement à la formule $1 - (1 - \\alpha)^m$).\n4. **Suivi un jour sur deux à date fixe** : ce rythme biaise l'estimation d'un *délai exact*, mais **ne biaise pas en soi** une proportion comparée à une *date fixe commune* si les groupes sont suivis à l'identique.",
+      "hint": "Vérifie chaque condition sur la bonne grandeur : $E_{ij}$ vs $O_{ij}$, inclusion logique, Boole vs indépendance, délai vs date fixe.",
+      "source": "Ch. 8 — Les 4 faux pièges de sur-critique"
     }
   ],
   "qcm": [
@@ -5571,6 +5631,497 @@
       ],
       "explanation": "**Méthode :** Repérer le mot-clé « finalement » (choix *a posteriori* de $H_1$) et compter le nombre $m$ de sous-groupes testés pour calculer $1 - (1 - \\alpha)^m$ et le seuil de Bonferroni $\\alpha/m$.\n\n**Calcul & Analyse :**\n- **(1) Unilatéral *a posteriori* :** le sens de $H_1$ se fixe **avant** l'analyse. Passer en unilatéral après avoir vu que l'écart va dans le bon sens divise $p$ par $2$ et double le risque réel d'erreur de première espèce ($10\\,\\%$ au lieu de $5\\,\\%$). De plus, un tutorat peut nuire (surcharge, perte de temps). Il faut garder le test bilatéral ($p = 0{,}063 > 0{,}05$, non significatif).\n- **(2) Pêche aux sous-groupes ($m = 8$) :** sous $H_0$ vraie partout, la probabilité d'au moins un faux positif vaut $1 - 0{,}95^8 \\approx 33{,}7\\,\\%$. Avec la correction de **Bonferroni**, le seuil corrigé vaut $0{,}05 / 8 = 0{,}00625$ : comme $0{,}024 > 0{,}00625$, aucun sous-groupe n'est significatif.\n\n**Justification type Moodle :** « Le passage au test unilatéral *a posteriori* double le risque $\\alpha$ réel ($10\\,\\%$) ; le résultat global reste non significatif ($p = 0{,}063$). Sur $8$ sous-groupes, le risque d'au moins un faux positif atteint $1 - 0{,}95^8 \\approx 34\\,\\%$ et le seuil de Bonferroni vaut $0{,}00625$, rendant $p = 0{,}024$ non significatif. »",
       "source": "Checklist Critique — Axe 5 (Réflexes 5.4 & 5.5)"
+    },
+    {
+      "id": "qcm-ch4-19",
+      "chapter": "ch4",
+      "difficulty": 2,
+      "tags": [
+        "test-du-signe",
+        "pvalue",
+        "calcul"
+      ],
+      "question": "On mesure la latence de $11$ microservices avant et après mise en place d'un cache mémoire : $8$ latences diminuent, $1$ augmente et $2$ restent strictement identiques. On applique un **test du signe bilatéral** au seuil $\\alpha = 5\\,\\%$. Quelle est la $p$-value exacte et la décision ?",
+      "choices": [
+        {
+          "text": "On écarte les $2$ zéros ($n = 9$), on somme $k = 8$ et $k = 9$ puis on double : $p = 20/512 \\approx 0{,}0391$, rejet de $H_0$",
+          "correct": true,
+          "feedback": "Exact. Avec $n = 9$ paires non nulles, $p = 2 \\times (\\binom{9}{8} + \\binom{9}{9}) / 2^9 = 20/512 \\approx 0{,}0391 \\le 0{,}05$, donc on rejette $H_0$."
+        },
+        {
+          "text": "On écarte les $2$ zéros ($n = 9$) et l'on calcule la queue droite $k \\ge 8$ : $p = 10/512 \\approx 0{,}0195$, rejet de $H_0$",
+          "correct": false,
+          "feedback": "Erreur classique : $10/512$ est la $p$-value unilatérale. Pour un test bilatéral, il faut multiplier par $2$ afin d'inclure la queue symétrique ($k \\le 1$)."
+        },
+        {
+          "text": "On écarte les $2$ zéros ($n = 9$) et l'on double la probabilité ponctuelle $k = 8$ : $p = 18/512 \\approx 0{,}0352$, rejet de $H_0$",
+          "correct": false,
+          "feedback": "Faux : une $p$-value cumule tous les résultats au moins aussi extrêmes que l'observation. Il faut additionner $k = 8$ et le cas plus extrême $k = 9$."
+        },
+        {
+          "text": "On conserve les $11$ paires ($n = 11$) et l'on double la queue $k \\ge 8$ : $p = 464/2048 \\approx 0{,}2266$, non-rejet de $H_0$",
+          "correct": false,
+          "feedback": "Faux : dans le test du signe, les différences exactement nulles (ex æquo) ne portent pas de signe et sont retirées de l'effectif effectif ($n = 9$, pas $11$)."
+        }
+      ],
+      "explanation": "**Méthode :** Dans un test du signe bilatéral, on exclut d'abord les différences nulles, puis sous $H_0$ le nombre $N$ de variations d'un signe suit $\\mathcal{B}(n,\\, 0{,}5)$.\n\n**Résolution étape par étape :**\n- Effectif effectif : $n = 11 - 2 = 9$ paires non nulles, avec $2^9 = 512$.\n- Cas au moins aussi extrêmes du côté observé ($k = 8$) : $k = 8$ et $k = 9$, soit $\\mathbb{P}(N \\ge 8) = \\frac{\\binom{9}{8} + \\binom{9}{9}}{512} = \\frac{9 + 1}{512} = \\frac{10}{512}$.\n- Passage au bilatéral (symétrie avec $k \\in \\{0, 1\\}$) : $p = 2 \\times \\frac{10}{512} = \\frac{20}{512} \\approx 0{,}0391 \\le 0{,}05$ $\\Rightarrow$ **rejet de $H_0$**.\n\n**Piège à retenir :** Trois oublis fréquents faussent ce calcul : conserver les zéros dans $n$, oublier d'additionner le cas $k = n$, ou oublier le facteur $2$ en bilatéral.",
+      "source": "Ch. 4 — Calcul à la main de la p-value du test du signe"
+    },
+    {
+      "id": "qcm-ch4-20",
+      "chapter": "ch4",
+      "difficulty": 2,
+      "tags": [
+        "student",
+        "apparié",
+        "erreur-standard",
+        "calcul"
+      ],
+      "question": "On mesure le temps de compilation chez $n = 25$ développeurs avant et après activation d'un compilateur incrémental (différences compatibles avec une loi normale). Le gain moyen vaut $\\bar{d} = 4{,}0\\text{ s}$ avec un écart-type empirique $s_d = 7{,}5\\text{ s}$. Sachant que le seuil critique bilatéral de Student vaut $t_{24,\\, 0{,}975} = 2{,}064$ à $\\alpha = 5\\,\\%$, que valent l'erreur standard $\\widehat{\\mathrm{ES}}$, la statistique $t_{\\text{obs}}$ et la conclusion ?",
+      "choices": [
+        {
+          "text": "$\\widehat{\\mathrm{ES}} = 1{,}5\\text{ s}$ et $t_{\\text{obs}} \\approx 2{,}67 > 2{,}064$ : on rejette $H_0$ au seuil $5\\,\\%$",
+          "correct": true,
+          "feedback": "Exact. L'erreur standard vaut $s_d/\\sqrt{n} = 7{,}5/5 = 1{,}5\\text{ s}$, d'où $t_{\\text{obs}} = 4{,}0/1{,}5 \\approx 2{,}67 > 2{,}064$ et rejet de $H_0$."
+        },
+        {
+          "text": "$\\widehat{\\mathrm{ES}} = 7{,}5\\text{ s}$ et $t_{\\text{obs}} \\approx 0{,}53 < 2{,}064$ : on ne rejette pas $H_0$ au seuil $5\\,\\%$",
+          "correct": false,
+          "feedback": "Faux : $7{,}5\\text{ s}$ est l'écart-type des individus $s_d$, pas l'erreur standard de la moyenne $\\bar{d}$. Il faut diviser par $\\sqrt{n} = 5$."
+        },
+        {
+          "text": "$\\widehat{\\mathrm{ES}} = 0{,}30\\text{ s}$ et $t_{\\text{obs}} \\approx 13{,}33 > 2{,}064$ : on rejette $H_0$ au seuil $5\\,\\%$",
+          "correct": false,
+          "feedback": "Faux : diviser par $n = 25$ au lieu de $\\sqrt{n} = 5$ sous-estime fortement l'erreur standard et gonfle artificiellement la statistique $t$."
+        },
+        {
+          "text": "$\\widehat{\\mathrm{ES}} = 1{,}5\\text{ s}$ et $t_{\\text{obs}} \\approx 2{,}67$, mais on ne rejette pas $H_0$ car $\\bar{d} < s_d$",
+          "correct": false,
+          "feedback": "Faux : le test compare le gain moyen $\\bar{d}$ à son erreur standard ($1{,}5\\text{ s}$), et non à la dispersion individuelle $s_d$ ($7{,}5\\text{ s}$)."
+        }
+      ],
+      "explanation": "**Méthode :** Pour un test de Student apparié sur $H_0 : \\mu_d = 0$, la statistique vaut $t_{\\text{obs}} = \\frac{\\bar{d}}{\\widehat{\\mathrm{ES}}}$ avec $\\widehat{\\mathrm{ES}} = \\frac{s_d}{\\sqrt{n}}$ (à $n - 1$ degrés de liberté).\n\n**Résolution étape par étape :**\n- Erreur standard de la moyenne des gains : $\\widehat{\\mathrm{ES}} = \\frac{7{,}5}{\\sqrt{25}} = \\frac{7{,}5}{5} = 1{,}5\\text{ s}$.\n- Statistique de test : $t_{\\text{obs}} = \\frac{4{,}0}{1{,}5} = \\frac{8}{3} \\approx 2{,}67$.\n- Décision bilatérale à $5\\,\\%$ ($24$ ddl) : $|t_{\\text{obs}}| \\approx 2{,}67 > 2{,}064$ $\\Rightarrow$ **rejet de $H_0$**.\n\n**Piège à retenir :** Un gain moyen plus petit que l'écart-type individuel ($4{,}0 < 7{,}5$) peut être très significatif dès que $n$ rend l'erreur standard $s_d/\\sqrt{n}$ suffisamment petite.",
+      "source": "Ch. 4 — Test de Student apparié et erreur standard"
+    },
+    {
+      "id": "qcm-ch4-21",
+      "chapter": "ch4",
+      "difficulty": 3,
+      "tags": [
+        "pvalue",
+        "reproductibilité",
+        "faux-piège"
+      ],
+      "question": "Dans un rapport technique comparant deux moteurs d'indexation, le résumé indique « amélioration significative ($p < 0{,}001$) » tandis que le tableau détaillé affiche « $p < 0{,}0001$ » pour le même test. En recalculant exactement le test à partir des données publiées, un auditeur obtient $p = 0{,}00048$. Quelle analyse critique est exacte ?",
+      "choices": [
+        {
+          "text": "Les deux bornes sont compatibles en logique, mais le recalcul ($p = 0{,}00048$) prouve que le tableau ($p < 0{,}0001$) est faux",
+          "correct": true,
+          "feedback": "Exact. En logique pure, $p < 0{,}0001$ implique $p < 0{,}001$ (aucune contradiction a priori). En revanche, $0{,}00048 > 0{,}0001$ révèle une erreur de calcul ou de report dans le tableau."
+        },
+        {
+          "text": "Les deux bornes ($p < 0{,}001$ et $p < 0{,}0001$) sont logiquement incompatibles entre elles, indépendamment de tout recalcul",
+          "correct": false,
+          "feedback": "Faux piège de sur-critique : tout nombre inférieur à $0{,}0001$ est automatiquement inférieur à $0{,}001$. Les deux inégalités sont donc compatibles logiquement."
+        },
+        {
+          "text": "Le recalcul ($p = 0{,}00048$) invalide la borne du résumé ($p < 0{,}001$) tout en confirmant la borne du tableau ($p < 0{,}0001$)",
+          "correct": false,
+          "feedback": "Erreur d'ordre de grandeur : $0{,}00048 = 4{,}8 \\times 10^{-4}$ vérifie bien $0{,}00048 < 0{,}001$, mais ne vérifie pas $0{,}00048 < 0{,}0001$."
+        },
+        {
+          "text": "L'écart entre $0{,}00048$ et $0{,}0001$ ne constitue aucun défaut critique puisque les deux valeurs conduisent au rejet à $5\\,\\%$",
+          "correct": false,
+          "feedback": "Faux : afficher une borne numérique fausse ($p < 0{,}0001$ pour $0{,}00048$) est un problème réel de non-reproductibilité et de fiabilité du rapport."
+        }
+      ],
+      "explanation": "**Méthode :** Distinguer d'abord la cohérence logique entre deux inégalités, puis confronter chaque borne à la valeur exacte recalculée.\n\n**Résolution étape par étape :**\n- **Logique :** Comme $0{,}0001 < 0{,}001$, toute valeur vérifiant $p < 0{,}0001$ vérifie automatiquement $p < 0{,}001$. Sans recalcul, accuser ces deux bornes de contradiction est une sur-critique.\n- **Recalcul :** La valeur exacte vaut $p = 0{,}00048 = 4{,}8 \\times 10^{-4}$. On a bien $0{,}00048 < 0{,}001$ (résumé exact), mais $0{,}00048 > 0{,}0001$ (tableau faux).\n- **Diagnostic :** Le vrai défaut est un problème de reproductibilité numérique dans le tableau, qui surestime la force de la preuve.\n\n**Piège à retenir :** Ne pas crier à la contradiction sur deux bornes imbriquées ; vérifier toujours la valeur recalculée et préférer publier la $p$-value exacte.",
+      "source": "Ch. 4 — Cohérence logique des bornes de p-value et reproductibilité"
+    },
+    {
+      "id": "qcm-ch4-22",
+      "chapter": "ch4",
+      "difficulty": 3,
+      "tags": [
+        "puissance",
+        "effectif",
+        "piège"
+      ],
+      "question": "Un protocole d'étude prévoit d'inclure $60$ volontaires afin d'atteindre une **puissance statistique** de $80\\,\\%$ au seuil $\\alpha = 5\\,\\%$ pour une taille d'effet fixée *a priori*. À la fin de l'expérience, seuls $45$ volontaires ont été analysés. Quelle affirmation sur la puissance réelle de l'étude est rigoureuse ?",
+      "choices": [
+        {
+          "text": "Elle passe sous $80\\,\\%$ (risque $\\beta$ accru), mais ne vaut ni $75\\,\\%$ ni $60\\,\\%$ car la puissance dépend non linéairement de $n$",
+          "correct": true,
+          "feedback": "Exact. Réduire $n$ diminue la puissance, mais le ratio d'effectifs ($45/60 = 75\\,\\%$) ne donne ni la nouvelle puissance ni un facteur multiplicatif direct."
+        },
+        {
+          "text": "Elle vaut exactement $75\\,\\%$, car analyser $45$ volontaires sur les $60$ prévus représente trois quarts de l'effectif cible",
+          "correct": false,
+          "feedback": "Faux : $45/60 = 75\\,\\%$ est le taux de réalisation de l'effectif, pas la puissance statistique $1 - \\beta$."
+        },
+        {
+          "text": "Elle vaut exactement $60\\,\\%$, car obtenir $75\\,\\%$ de l'effectif prévu conserve $75\\,\\%$ de la puissance initiale de $80\\,\\%$",
+          "correct": false,
+          "feedback": "Faux : appliquer une règle de trois ($0{,}75 \\times 80\\,\\% = 60\\,\\%$) est illégitime, car la puissance est une fonction non linéaire de $\\sqrt{n}$."
+        },
+        {
+          "text": "Elle demeure égale à $80\\,\\%$, car la puissance ne dépend que du seuil $\\alpha = 5\\,\\%$ et de la taille d'effet fixée au protocole",
+          "correct": false,
+          "feedback": "Faux : à $\\alpha$, taille d'effet et variance fixés, la puissance augmente avec $n$ et diminue dès que l'effectif analysé est inférieur au prévu."
+        }
+      ],
+      "explanation": "**Méthode :** Identifier les déterminants de la puissance statistique $1 - \\beta = \\mathbb{P}(\\text{rejeter } H_0 \\mid H_1 \\text{ vraie})$.\n\n**Résolution étape par étape :**\n- La puissance dépend de quatre facteurs : le seuil $\\alpha$, la taille d'effet, la variabilité $\\sigma$ et la taille d'échantillon $n$ (via $\\sqrt{n}$ dans une fonction de répartition non linéaire).\n- Passer de $n = 60$ à $n = 45$ réduit donc **qualitativement** la puissance sous $80\\,\\%$ et augmente le risque de faux négatif $\\beta$.\n- En revanche, ni le ratio brut $45/60 = 75\\,\\%$ ni la règle de trois $0{,}75 \\times 80\\,\\% = 60\\,\\%$ ne donnent la puissance réelle : elle doit être recalculée à partir du modèle du test.\n\n**Piège à retenir :** Ne jamais confondre le pourcentage de l'effectif atteint avec la puissance statistique de l'étude.",
+      "source": "Ch. 4 — Puissance statistique et effectif analysé"
+    },
+    {
+      "id": "qcm-ch5-17",
+      "chapter": "ch5",
+      "difficulty": 2,
+      "tags": [
+        "chi2",
+        "calcul",
+        "décision"
+      ],
+      "question": "Un éditeur SaaS réalise un test A/B randomisé sur $200$ nouveaux comptes : $100$ suivent le parcours A ($36$ activations, $64$ non-activations) et $100$ suivent le parcours B ($24$ activations, $76$ non-activations). Pour un test du $\\chi^2$ d'indépendance de Pearson ($1$ ddl, seuil critique $3{,}841$ à $\\alpha = 5\\,\\%$), quelle est la statistique $\\chi^2_{\\text{obs}}$ et la conclusion ?",
+      "choices": [
+        {
+          "text": "$\\chi^2_{\\text{obs}} \\approx 3{,}43 < 3{,}841$ : on ne rejette pas $H_0$ au seuil $5\\,\\%$, sans prouver l'égalité des deux parcours",
+          "correct": true,
+          "feedback": "Exact. Avec $E_{11}=E_{21}=30$ et $E_{12}=E_{22}=70$, on obtient $\\chi^2_{\\text{obs}} = 2\\times 36\\times(1/30 + 1/70) \\approx 3{,}43 < 3{,}841$, soit un non-rejet."
+        },
+        {
+          "text": "$\\chi^2_{\\text{obs}} = 2{,}40 < 3{,}841$ (en sommant les deux cellules d'activation) : on ne rejette pas $H_0$ au seuil $5\\,\\%$",
+          "correct": false,
+          "feedback": "Calcul incomplet : la somme du $\\chi^2$ doit porter sur les $4$ cellules du tableau $2\\times 2$, y compris les deux cellules de non-activation ($+1{,}03$)."
+        },
+        {
+          "text": "$\\chi^2_{\\text{obs}} \\approx 3{,}43 > 1{,}96$ : on rejette $H_0$ au seuil $5\\,\\%$ et l'on conclut à la supériorité du parcours A",
+          "correct": false,
+          "feedback": "Erreur de seuil critique : $1{,}96$ est le seuil bilatéral de $\\mathcal{N}(0,1)$, alors que le seuil d'un $\\chi^2$ à $1$ ddl vaut $1{,}96^2 = 3{,}841$."
+        },
+        {
+          "text": "$\\chi^2_{\\text{obs}} \\approx 3{,}43 < 3{,}841$ : on accepte $H_0$ et l'on démontre que les deux parcours ont exactement le même taux",
+          "correct": false,
+          "feedback": "Faux : le calcul de $\\chi^2_{\\text{obs}}$ est bon, mais ne pas rejeter $H_0$ ne prouve jamais que les deux taux théoriques sont égaux."
+        }
+      ],
+      "explanation": "**Méthode :** Calculer les $4$ effectifs attendus $E_{ij} = \\frac{\\text{total ligne} \\times \\text{total colonne}}{N}$, vérifier $E_{ij} \\ge 5$, puis sommer $\\frac{(O_{ij} - E_{ij})^2}{E_{ij}}$ sur toutes les cellules.\n\n**Résolution étape par étape :**\n- Totaux marginaux : $100$ en A, $100$ en B ; $60$ activations, $140$ non-activations ($N = 200$).\n- Effectifs attendus sous $H_0$ : $E_{11} = E_{21} = \\frac{100 \\times 60}{200} = 30$ et $E_{12} = E_{22} = \\frac{100 \\times 140}{200} = 70$ (tous $\\ge 5$).\n- Écart au carré dans chaque cellule : $(36 - 30)^2 = 36$, donc $\\chi^2_{\\text{obs}} = 2 \\times \\frac{36}{30} + 2 \\times \\frac{36}{70} = 2{,}40 + 1{,}029 \\approx 3{,}43$.\n- Décision à $5\\,\\%$ ($1$ ddl) : $3{,}43 < 3{,}841$ $\\Rightarrow$ **non-rejet de $H_0$**, sans démontrer l'égalité.\n\n**Piège à retenir :** Toujours sommer sur les $4$ cellules du tableau $2\\times 2$ et comparer à $3{,}841$ (pas à $1{,}96$).",
+      "source": "Ch. 5 — Calcul à la main du chi-deux de Pearson 2x2"
+    },
+    {
+      "id": "qcm-ch5-18",
+      "chapter": "ch5",
+      "difficulty": 3,
+      "tags": [
+        "chi2",
+        "conditions",
+        "faux-piège"
+      ],
+      "question": "On compare le nombre de pannes sur deux serveurs S1 et S2 lors de $20$ requêtes indépendantes chacun ($40$ requêtes au total) : S1 enregistre $2$ pannes ($18$ succès) et S2 enregistre $10$ pannes ($10$ succès). Un relecteur affirme que le test du $\\chi^2$ de Pearson est invalide car la cellule observée $O_{11} = 2$ est inférieure à $5$. Que répondre ?",
+      "choices": [
+        {
+          "text": "Le relecteur confond observés et attendus : ici $E_{11} = E_{21} = 6 \\ge 5$ et $E_{12} = E_{22} = 14 \\ge 5$, donc le $\\chi^2$ est valide",
+          "correct": true,
+          "feedback": "Exact. La condition usuelle porte sur les effectifs attendus sous $H_0$ ($E_{ij} \\ge 5$), et non sur les effectifs observés $O_{ij}$."
+        },
+        {
+          "text": "Le relecteur a raison : dès qu'une cellule observée $O_{ij}$ est strictement inférieure à $5$, seul le test de Fisher est valide",
+          "correct": false,
+          "feedback": "Faux piège classique : une cellule observée $O_{ij} < 5$ n'invalide pas le $\\chi^2$ tant que tous les effectifs attendus $E_{ij}$ valent au moins $5$."
+        },
+        {
+          "text": "Le test du $\\chi^2$ est valide uniquement parce que l'effectif total $N = 40$ dépasse $30$, indépendamment des effectifs attendus",
+          "correct": false,
+          "feedback": "Faux : un total $N > 30$ ne suffit pas si un événement rare rend un effectif attendu $E_{ij}$ inférieur à $5$."
+        },
+        {
+          "text": "Le relecteur a tort car le total de la colonne pannes ($12$) dépasse $5$, même si les effectifs attendus valaient moins de $5$",
+          "correct": false,
+          "feedback": "Faux : la condition porte bien sur chaque effectif attendu individuel $E_{ij} \\ge 5$, et non sur les seuls totaux marginaux."
+        }
+      ],
+      "explanation": "**Méthode :** Vérifier la condition de validité asymptotique du $\\chi^2$ de Pearson (règle de Cochran) sur les **effectifs attendus $E_{ij}$** sous $H_0$, jamais sur les effectifs observés $O_{ij}$.\n\n**Résolution étape par étape :**\n- Totaux marginaux : $20$ requêtes par serveur ; $2 + 10 = 12$ pannes et $18 + 10 = 28$ succès ($N = 40$).\n- Effectifs attendus sous $H_0$ : $E_{11} = E_{21} = \\frac{20 \\times 12}{40} = 6$ et $E_{12} = E_{22} = \\frac{20 \\times 28}{40} = 14$.\n- Tous les $E_{ij}$ sont $\\ge 5$ (minimum égal à $6$) : le $\\chi^2$ de Pearson est valide malgré $O_{11} = 2$ (et donne ici $\\chi^2_{\\text{obs}} = 160/21 \\approx 7{,}62 > 3{,}841$).\n\n**Piège à retenir :** Ne pas rejeter un $\\chi^2$ au premier coup d'œil sur un petit $O_{ij}$ ; toujours calculer le plus petit $E_{ij}$ avant de conclure.",
+      "source": "Ch. 5 — Condition E_ij >= 5 vs faux piège O_ij < 5"
+    },
+    {
+      "id": "qcm-ch5-19",
+      "chapter": "ch5",
+      "difficulty": 3,
+      "tags": [
+        "fisher",
+        "hypergéométrique",
+        "calcul"
+      ],
+      "question": "Un audit contrôle $12$ modules logiciels indépendants : $6$ de l'équipe A et $6$ de l'équipe B. On détecte $4$ modules défectueux, tous situés chez A ($4/6$ contre $0/6$). Un analyste compte les $5$ tableaux possibles à marges fixes ($0, 1, 2, 3$ ou $4$ défauts chez A) et affirme que la $p$-value bilatérale de Fisher vaut $2/5 = 0{,}40$. Quelle est la valeur exacte ?",
+      "choices": [
+        {
+          "text": "Les $5$ tableaux ne sont pas équiprobables (loi hypergéométrique) : $p = 2\\binom{6}{4}\\binom{6}{0}/\\binom{12}{4} = 30/495 \\approx 0{,}0606$",
+          "correct": true,
+          "feedback": "Exact. Sous $H_0$, le tirage sans remise suit une loi hypergéométrique : le cas équilibré ($2/2$) pèse $225/495$, contre $15/495$ pour chaque extrême ($4/0$ et $0/4$)."
+        },
+        {
+          "text": "L'analyste a raison : sous $H_0$ à marges fixes, les $5$ tableaux possibles sont équiprobables, d'où une $p$-value bilatérale de $2/5 = 0{,}40$",
+          "correct": false,
+          "feedback": "Faux : ce sont les $\\binom{12}{4} = 495$ affectations des $4$ défauts aux $12$ modules qui sont équiprobables, pas les $5$ tableaux agrégés."
+        },
+        {
+          "text": "Les tableaux suivent une loi hypergéométrique, ce qui donne une $p$-value bilatérale égale à $\\binom{6}{4}\\binom{6}{0}/\\binom{12}{4} = 15/495 \\approx 0{,}0303$",
+          "correct": false,
+          "feedback": "Erreur sur le bilatéral : $15/495 \\approx 0{,}0303$ correspond uniquement au tableau $(4, 0)$. En bilatéral, il faut ajouter le tableau symétrique $(0, 4)$, soit $30/495$."
+        },
+        {
+          "text": "Chaque défaut tombe dans A ou B avec probabilité $1/2$, ce qui donne une $p$-value bilatérale égale à $2 \\times (1/2)^4 = 2/16 = 0{,}125$",
+          "correct": false,
+          "feedback": "Faux : le modèle binomial $(1/2)^4$ suppose un tirage avec remise, alors que les marges fixes ($6$ et $6$ modules) imposent un tirage sans remise (hypergéométrique)."
+        }
+      ],
+      "explanation": "**Méthode :** Dans le test exact de Fisher à marges fixes, ce sont les $\\binom{N}{k}$ répartitions individuelles qui sont équiprobables sous $H_0$, ce qui induit une loi **hypergéométrique** sur le nombre $X$ de défauts dans A.\n\n**Résolution étape par étape :**\n- Nombre total de façons de placer $4$ défauts parmi $12$ modules : $\\binom{12}{4} = 495$.\n- Probabilité du tableau observé ($4$ chez A, $0$ chez B) : $\\mathbb{P}(X = 4) = \\frac{\\binom{6}{4}\\binom{6}{0}}{\\binom{12}{4}} = \\frac{15 \\times 1}{495} = \\frac{15}{495} \\approx 0{,}0303$.\n- Probabilité bilatérale (tableaux de probabilité $\\le 15/495$, soit $X = 4$ et $X = 0$) : $p = \\frac{15 + 15}{495} = \\frac{30}{495} = \\frac{2}{33} \\approx 0{,}0606$.\n\n**Vérification :** Le tableau équilibré ($2/2$) compte $\\binom{6}{2}\\binom{6}{2} = 225$ configurations ($45{,}5\\,\\%$), soit $15$ fois plus que ($4/0$). Les $5$ tableaux sont donc très loin d'être équiprobables.",
+      "source": "Ch. 5 — Test exact de Fisher et loi hypergéométrique"
+    },
+    {
+      "id": "qcm-ch7-17",
+      "chapter": "ch7",
+      "difficulty": 2,
+      "tags": [
+        "bayes",
+        "vpp",
+        "calcul"
+      ],
+      "question": "Un moteur antivirus analyse $10\\,000$ fichiers dont $4\\,\\%$ sont réellement infectés. Sa sensibilité vaut $90\\,\\%$ ($\\mathbb{P}(\\text{Alerte} \\mid \\text{Infecté}) = 0{,}90$) et son taux de fausses alertes vaut $10\\,\\%$ ($\\mathbb{P}(\\text{Alerte} \\mid \\text{Sain}) = 0{,}10$). Un fichier déclenche une alerte : quelle est la probabilité qu'il soit réellement infecté (VPP) ?",
+      "choices": [
+        {
+          "text": "Environ $27{,}3\\,\\%$ ($360 / 1\\,320$), car les $960$ fausses alertes sur les fichiers sains s'ajoutent aux $360$ vrais positifs",
+          "correct": true,
+          "feedback": "Exact. Sur $10\\,000$ fichiers, on compte $360$ vrais positifs et $960$ faux positifs, soit $\\text{VPP} = 360 / (360 + 960) = 360 / 1\\,320 \\approx 27{,}3\\,\\%$."
+        },
+        {
+          "text": "Exactement $90{,}0\\,\\%$, car la sensibilité du moteur indique directement la probabilité qu'un fichier signalé soit infecté",
+          "correct": false,
+          "feedback": "Erreur d'inversion du conditionnement : $90\\,\\%$ est $\\mathbb{P}(\\text{Alerte} \\mid \\text{Infecté})$, et non $\\mathbb{P}(\\text{Infecté} \\mid \\text{Alerte})$."
+        },
+        {
+          "text": "Exactement $3{,}6\\,\\%$, obtenue en multipliant la prévalence de $4\\,\\%$ par la sensibilité de $90\\,\\%$ sur l'ensemble des fichiers",
+          "correct": false,
+          "feedback": "Faux : $0{,}04 \\times 0{,}90 = 3{,}6\\,\\%$ est la probabilité jointe $\\mathbb{P}(\\text{Infecté} \\cap \\text{Alerte})$ ; il faut encore diviser par $\\mathbb{P}(\\text{Alerte}) = 13{,}2\\,\\%$."
+        },
+        {
+          "text": "Exactement $37{,}5\\,\\%$ ($360 / 960$), obtenue en rapportant les $360$ vrais positifs aux $960$ fausses alertes déclenchées",
+          "correct": false,
+          "feedback": "Faux : $360/960$ est le rapport de cotes VP/FP, alors que la VPP divise les VP par le total des alertes ($\\text{VP} + \\text{FP} = 1\\,320$)."
+        }
+      ],
+      "explanation": "**Méthode :** Utiliser un tableau d'effectifs sur $10\\,000$ fichiers (ou la formule de Bayes) pour calculer $\\text{VPP} = \\mathbb{P}(\\text{Infecté} \\mid \\text{Alerte}) = \\frac{\\text{VP}}{\\text{VP} + \\text{FP}}$.\n\n**Résolution étape par étape :**\n- Fichiers infectés : $4\\,\\% \\times 10\\,000 = 400$ $\\Rightarrow$ vrais positifs $\\text{VP} = 0{,}90 \\times 400 = 360$.\n- Fichiers sains : $96\\,\\% \\times 10\\,000 = 9\\,600$ $\\Rightarrow$ faux positifs $\\text{FP} = 0{,}10 \\times 9\\,600 = 960$.\n- Total d'alertes : $360 + 960 = 1\\,320$, d'où $\\text{VPP} = \\frac{360}{1\\,320} = \\frac{3}{11} \\approx 27{,}3\\,\\%$.\n\n**Piège à retenir :** Ne jamais confondre la sensibilité ($90\\,\\%$) avec la VPP ($27{,}3\\,\\%$) : quand le défaut est rare, les faux positifs issus de la masse des cas sains dominent.",
+      "source": "Ch. 7 — Formule de Bayes et valeur prédictive positive"
+    },
+    {
+      "id": "qcm-ch7-18",
+      "chapter": "ch7",
+      "difficulty": 3,
+      "tags": [
+        "bayes",
+        "prévalence",
+        "vpp"
+      ],
+      "question": "On conserve exactement le même antivirus (sensibilité $90\\,\\%$, fausses alertes $10\\,\\%$), mais un filtre réseau en amont divise par $2$ la prévalence des fichiers infectés (de $4\\,\\%$ à $2\\,\\%$). Comment évolue la valeur prédictive positive $\\mathbb{P}(\\text{Infecté} \\mid \\text{Alerte})$ (qui valait $27{,}3\\,\\%$ à $4\\,\\%$) ?",
+      "choices": [
+        {
+          "text": "Elle chute vers $15{,}5\\,\\%$ ($180 / 1\\,160$), sans être exactement divisée par $2$ car le total d'alertes baisse aussi légèrement",
+          "correct": true,
+          "feedback": "Exact. Avec $2\\,\\%$ d'infectés sur $10\\,000$ fichiers, on a $180$ VP et $980$ FP, soit $180/1\\,160 \\approx 15{,}5\\,\\%$ (et non $27{,}3/2 = 13{,}6\\,\\%$)."
+        },
+        {
+          "text": "Elle reste constante à $27{,}3\\,\\%$, puisque la sensibilité ($90\\,\\%$) et le taux de fausses alertes ($10\\,\\%$) du moteur sont inchangés",
+          "correct": false,
+          "feedback": "Faux : la sensibilité et les fausses alertes sont des propriétés techniques fixes, mais la VPP dépend fortement de la fréquence de base (prévalence)."
+        },
+        {
+          "text": "Elle est exactement divisée par $2$ (environ $13{,}6\\,\\%$), car la VPP est strictement proportionnelle à la prévalence du défaut",
+          "correct": false,
+          "feedback": "Faux : le numérateur (VP) est bien divisé par $2$, mais le dénominateur ($\\text{VP} + \\text{FP}$) varie aussi légèrement (de $1\\,320$ à $1\\,160$), donc le rapport n'est pas linéaire."
+        },
+        {
+          "text": "Elle augmente autour de $45{,}0\\,\\%$, car réduire de moitié le nombre de fichiers infectés rend mécaniquement chaque alerte plus fiable",
+          "correct": false,
+          "feedback": "Sens inverse : moins il y a de fichiers infectés, moins il y a de vrais positifs face à une masse presque inchangée de fausses alertes, donc la VPP baisse."
+        }
+      ],
+      "explanation": "**Méthode :** Recalculer la VPP sur $10\\,000$ fichiers avec la nouvelle prévalence $\\pi = 2\\,\\%$ pour quantifier l'effet de la fréquence de base.\n\n**Résolution étape par étape :**\n- Fichiers infectés : $2\\,\\% \\times 10\\,000 = 200$ $\\Rightarrow$ $\\text{VP} = 0{,}90 \\times 200 = 180$ (divisés par $2$).\n- Fichiers sains : $98\\,\\% \\times 10\\,000 = 9\\,800$ $\\Rightarrow$ $\\text{FP} = 0{,}10 \\times 9\\,800 = 980$ (en légère hausse).\n- Nouvelle VPP : $\\frac{180}{180 + 980} = \\frac{180}{1\\,160} = \\frac{9}{58} \\approx 15{,}5\\,\\%$ (contre $27{,}3\\,\\%$ auparavant, et $13{,}6\\,\\%$ si elle avait été exactement divisée par $2$).\n\n**Piège à retenir :** Une baisse de la prévalence fait toujours baisser la VPP (à performances constantes), mais selon une loi rationnelle non linéaire, pas par simple division par $2$.",
+      "source": "Ch. 7 — Effet de la fréquence de base sur la VPP"
+    },
+    {
+      "id": "qcm-ch7-19",
+      "chapter": "ch7",
+      "difficulty": 2,
+      "tags": [
+        "simpson",
+        "standardisation",
+        "confusion"
+      ],
+      "question": "Sans tirage au sort, des apprenants choisissent entre deux formations Alpha et Beta. Chez Alpha : $20$ débutants ($40\\,\\%$ de réussite) et $80$ avancés ($80\\,\\%$). Chez Beta : $80$ débutants ($50\\,\\%$ de réussite) et $20$ avancés ($90\\,\\%$). Quelle analyse combine correctement taux globaux bruts, standardisation directe ($50/50$) et portée causale ?",
+      "choices": [
+        {
+          "text": "Alpha mène en brut ($72\\,\\%$ vs $58\\,\\%$), Beta mène en standardisé $50/50$ ($70\\,\\%$ vs $60\\,\\%$), sans prouver la causalité",
+          "correct": true,
+          "feedback": "Exact. Le niveau initial crée un paradoxe de Simpson ; la standardisation $50/50$ rétablit l'avantage de Beta, mais des facteurs non mesurés (motivation) restent possibles."
+        },
+        {
+          "text": "Alpha mène en brut ($72\\,\\%$ vs $58\\,\\%$) comme en standardisé $50/50$ ($70\\,\\%$ vs $60\\,\\%$), car elle forme plus d'avancés",
+          "correct": false,
+          "feedback": "Inversion : la standardisation $50/50$ donne $0{,}5\\times 40 + 0{,}5\\times 80 = 60\\,\\%$ pour Alpha et $0{,}5\\times 50 + 0{,}5\\times 90 = 70\\,\\%$ pour Beta."
+        },
+        {
+          "text": "Beta mène en standardisé $50/50$ ($70\\,\\%$ vs $60\\,\\%$), ce qui élimine tout biais et prouve de façon causale que Beta est meilleure",
+          "correct": false,
+          "feedback": "Sur-interprétation causale : la standardisation neutralise uniquement le niveau initial, pas la confusion résiduelle liée au choix libre (motivation, temps investi)."
+        },
+        {
+          "text": "Beta mène en brut ($72\\,\\%$ vs $58\\,\\%$) comme dans chaque niveau, ce qui exclut toute présence d'un paradoxe de Simpson ici",
+          "correct": false,
+          "feedback": "Erreur de calcul sur les taux globaux : Alpha réussit à $(8 + 64)/100 = 72\\,\\%$ contre $(40 + 18)/100 = 58\\,\\%$ pour Beta ; l'ordre s'inverse donc bien."
+        }
+      ],
+      "explanation": "**Méthode :** Calculer d'abord les taux globaux bruts, puis appliquer les mêmes poids de référence ($50\\,\\%$ débutants / $50\\,\\%$ avancés) aux deux formations, et enfin évaluer la confusion résiduelle.\n\n**Résolution étape par étape :**\n- **Taux bruts :** Alpha $= \\frac{0{,}40\\times 20 + 0{,}80\\times 80}{100} = 72\\,\\%$ ; Beta $= \\frac{0{,}50\\times 80 + 0{,}90\\times 20}{100} = 58\\,\\%$. Alpha semble devant en brut alors que Beta domine dans chaque strate ($50 > 40$ et $90 > 80$).\n- **Standardisation $50/50$ :** Alpha $= 0{,}5\\times 40 + 0{,}5\\times 80 = 60\\,\\%$ ; Beta $= 0{,}5\\times 50 + 0{,}5\\times 90 = 70\\,\\%$.\n- **Causalité :** En l'absence de randomisation, des variables non mesurées (motivation, disponibilité) peuvent encore expliquer une partie de l'écart.\n\n**Piège à retenir :** Contrôler un facteur de confusion évident (par standardisation) corrige le paradoxe de Simpson mais ne transforme jamais une étude observationnelle en preuve causale.",
+      "source": "Ch. 7 — Paradoxe de Simpson, standardisation directe et confusion résiduelle"
+    },
+    {
+      "id": "qcm-ch7-20",
+      "chapter": "ch7",
+      "difficulty": 2,
+      "tags": [
+        "protocole",
+        "randomisation",
+        "validité"
+      ],
+      "question": "Pour comparer deux interfaces V1 et V2, une équipe recrute $40$ volontaires sur un unique campus universitaire : chaque participant doit tester V1 puis V2 le même jour. Le chef de projet ajoute qu'une randomisation sur ce campus suffirait à généraliser les résultats à tous les utilisateurs. Quelle double correction méthodologique est exacte ?",
+      "choices": [
+        {
+          "text": "Tirer au sort et équilibrer l'ordre (V1/V2 vs V2/V1), et rappeler que la randomisation assure la validité interne mais pas externe",
+          "correct": true,
+          "feedback": "Exact. L'ordre croisé randomisé neutralise l'apprentissage/la fatigue, et la randomisation rend les groupes comparables en interne sans généraliser au-delà du campus."
+        },
+        {
+          "text": "Garder l'ordre fixe V1 puis V2 pour uniformiser l'apprentissage, et rappeler que la randomisation assure la validité interne",
+          "correct": false,
+          "feedback": "Faux sur l'ordre : si tous commencent par V1, l'effet d'apprentissage ou de fatigue est totalement confondu avec la différence entre V1 et V2."
+        },
+        {
+          "text": "Tirer au sort et équilibrer l'ordre (V1/V2 vs V2/V1), car la randomisation sur un campus garantit la généralisation externe",
+          "correct": false,
+          "feedback": "Faux sur la validité : randomiser des volontaires d'un seul campus n'assure pas la représentativité envers d'autres âges ou profils professionnels (validité externe)."
+        },
+        {
+          "text": "Conserver l'ordre V1 puis V2 car l'appariement supprime tout biais, et noter que la randomisation vise surtout la validité externe",
+          "correct": false,
+          "feedback": "Double erreur : l'appariement réduit la variabilité inter-individuelle mais pas l'effet d'ordre, et la randomisation protège la validité interne, pas externe."
+        }
+      ],
+      "explanation": "**Méthode :** Identifier les biais propres aux plans croisés (mesures répétées) et distinguer **validité interne** et **validité externe**.\n\n**Résolution étape par étape :**\n- **Effet d'ordre :** Lorsque tous les sujets testent V1 puis V2, l'apprentissage de la tâche (ou la fatigue) s'ajoute systématiquement à V2. Il faut **randomiser et équilibrer l'ordre** (moitié V1 puis V2, moitié V2 puis V1).\n- **Validité interne :** La randomisation équilibre en moyenne les facteurs connus et inconnus entre groupes au sein de l'étude.\n- **Validité externe :** Recruter des volontaires sur un seul campus limite la généralisation à d'autres publics ; la randomisation ne corrige pas un échantillon de convenance.\n\n**Piège à retenir :** Appariement sans ordre équilibré crée un biais d'ordre, et randomisation interne ne vaut pas représentativité externe.",
+      "source": "Ch. 7 — Effet d'ordre en apparié et validité interne vs externe"
+    },
+    {
+      "id": "qcm-crit-17",
+      "chapter": "critique",
+      "difficulty": 3,
+      "tags": [
+        "protocole",
+        "synergie",
+        "groupes-témoins"
+      ],
+      "question": "Un essai randomisé compare trois groupes égaux de serveurs pour tester deux optimisations A (indexation) et B (compression) : Aucun ($10\\,\\%$ de serveurs accélérés), A seul ($50\\,\\%$) et A+B ($90\\,\\%$). Le rapport conclut : « Passer de $50\\,\\%$ avec A seul à $90\\,\\%$ avec A+B démontre une forte synergie entre A et B. » Quelle est la faille majeure de ce raisonnement ?",
+      "choices": [
+        {
+          "text": "Sans un quatrième groupe « B seul », impossible de prouver une synergie : B seul pourrait déjà donner $50\\,\\%$ ou même $90\\,\\%$",
+          "correct": true,
+          "feedback": "Exact. Pour conclure à une synergie (effet combiné supérieur à la somme des effets), il faut connaître l'effet propre de B seul dans un plan à $4$ bras."
+        },
+        {
+          "text": "L'erreur tient au fait qu'un gain de $+40$ points entre A seul et A+B est numériquement insuffisant pour qualifier une synergie",
+          "correct": false,
+          "feedback": "Faux : le problème n'est pas la taille de l'écart ($+40$ points est important), mais l'impossibilité de savoir ce que produit B seul."
+        },
+        {
+          "text": "Il aurait fallu remplacer le groupe témoin « Aucun » par un protocole avant/après sur les mêmes serveurs soumis à A+B",
+          "correct": false,
+          "feedback": "Faux : supprimer le groupe « Aucun » ferait perdre la référence de base sans résoudre l'absence du bras « B seul »."
+        },
+        {
+          "text": "Le dispositif à trois bras suffit à prouver un effet additif exact de B, mais interdit seulement d'estimer la variance des scores",
+          "correct": false,
+          "feedback": "Faux : même l'additivité ne peut pas être établie sans mesurer B seul (par exemple, B seul pourrait valoir $90\\,\\%$, rendant A redondant)."
+        }
+      ],
+      "explanation": "**Méthode :** Évaluer une allégation de **synergie** entre deux facteurs A et B exige un plan factoriel complet à $4$ bras (Aucun, A seul, B seul, A+B).\n\n**Résolution étape par étape :**\n- Effet observé de A seul par rapport à Aucun : $50\\,\\% - 10\\,\\% = +40$ points.\n- Effet observé de A+B par rapport à Aucun : $90\\,\\% - 10\\,\\% = +80$ points.\n- Sans le bras **B seul**, trois scénarios opposés restent compatibles : B seul $= 20\\,\\%$ (synergie), B seul $= 50\\,\\%$ (simple additivité $+40 + 40$), ou B seul $= 90\\,\\%$ (B explique tout à lui seul).\n\n**Piège à retenir :** Comparer A+B à A seul mesure l'effet marginal de B *en présence de A*, jamais une synergie tant que le bras B seul est absent.",
+      "source": "Ch. 8 — Synergie impossible sans le 4e bras B seul"
+    },
+    {
+      "id": "qcm-crit-18",
+      "chapter": "critique",
+      "difficulty": 3,
+      "tags": [
+        "tests-multiples",
+        "bonferroni",
+        "dépendance"
+      ],
+      "question": "On compare deux algorithmes de routage sur les mêmes $30$ serveurs en testant la latence chaque jour durant $m = 6$ jours consécutifs au seuil $\\alpha = 5\\,\\%$ (tests dépendants). L'auteur affirme : « Le risque global de faux positif vaut exactement $1 - (1 - 0{,}05)^6 \\approx 26{,}5\\,\\%$, et Bonferroni ($\\alpha/6$) est inapplicable faute d'indépendance. » Quelle critique est exacte ?",
+      "choices": [
+        {
+          "text": "L'auteur inverse les conditions : $1 - (1 - \\alpha)^m$ exige l'indépendance, alors que Bonferroni reste valide même sous dépendance",
+          "correct": true,
+          "feedback": "Exact. L'égalité $1 - (1 - \\alpha)^m$ repose sur l'indépendance des tests, tandis que Bonferroni découle de l'inégalité de Boole, valide sous toute dépendance."
+        },
+        {
+          "text": "L'auteur a raison sur les deux points : $1 - (1 - \\alpha)^m$ vaut toujours, mais Bonferroni exige des tests strictement indépendants",
+          "correct": false,
+          "feedback": "Double erreur : c'est exactement l'inverse sur les hypothèses d'indépendance requises par les deux formules."
+        },
+        {
+          "text": "La formule $1 - (1 - \\alpha)^m$ exige bien l'indépendance, et Bonferroni est également invalide dès que les mesures sont répétées",
+          "correct": false,
+          "feedback": "Faux sur Bonferroni : l'inégalité $\\mathbb{P}(\\bigcup A_j) \\le \\sum \\mathbb{P}(A_j)$ ne requiert aucune indépendance (Bonferroni devient juste plus conservateur)."
+        },
+        {
+          "text": "Sous dépendance, le risque global vaut exactement $m\\alpha = 30\\,\\%$, tandis que $1 - (1 - \\alpha)^m$ suppose des tests corrélés",
+          "correct": false,
+          "feedback": "Faux : $m\\alpha$ est une borne supérieure (inégalité de Boole), pas une valeur exacte sous dépendance, et $1 - (1 - \\alpha)^m$ suppose l'indépendance."
+        }
+      ],
+      "explanation": "**Méthode :** Confronter les hypothèses mathématiques exactes de la formule multiplicative et de la correction de Bonferroni.\n\n**Résolution étape par étape :**\n- **Formule $1 - (1 - \\alpha)^m$ :** Elle découle de $\\mathbb{P}(\\text{aucun faux positif}) = (1 - \\alpha)^m$, ce qui **exige l'indépendance** des $m$ tests sous $H_0$. Sur des mesures répétées dépendantes, elle n'est donc pas exacte.\n- **Correction de Bonferroni ($\\alpha_{\\text{test}} = \\alpha / m$) :** Par l'inégalité de Boole, $\\mathbb{P}(\\bigcup_{j=1}^m A_j) \\le \\sum_{j=1}^m \\mathbb{P}(A_j) = m \\cdot (\\alpha/m) = \\alpha$, **sans aucune hypothèse d'indépendance**.\n- **Conséquence :** Sous forte corrélation, Bonferroni reste parfaitement valide, tout en étant plus conservateur.\n\n**Piège à retenir :** Ne jamais rejeter Bonferroni au motif que les tests sont corrélés ; c'est précisément un faux piège de sur-critique.",
+      "source": "Ch. 8 — Tests multiples dépendants : Boole vs indépendance"
+    },
+    {
+      "id": "qcm-crit-19",
+      "chapter": "critique",
+      "difficulty": 3,
+      "tags": [
+        "audit-données",
+        "faux-piège",
+        "indicateurs"
+      ],
+      "question": "Dans un essai comparant deux correctifs sur des capteurs contrôlés **un jour sur deux** (J+2, J+4, J+6) à l'identique dans les deux groupes, le rapport compare la **proportion de capteurs rétablis à J+6**. On découvre que des capteurs déconnectés avant J+6 ont été codés `0` au lieu de `NA`. Un relecteur ajoute que le rythme 1j/2 invalide J+6 et qu'un taux plus élevé à J+6 prouve une durée moyenne plus courte. Quelle synthèse critique est exacte ?",
+      "choices": [
+        {
+          "text": "Coder `NA` en `0` est un biais majeur ; mais le rythme 1j/2 n'invalide pas J+6 en soi, et le taux à J+6 ne prouve pas une durée moindre",
+          "correct": true,
+          "feedback": "Exact. Remplacer des données manquantes par `0` fausse gravement les calculs, mais un suivi 1j/2 symétrique ne biaise pas une date fixe J+6, et taux à J+6 ne vaut pas durée moyenne."
+        },
+        {
+          "text": "Le rythme 1j/2 invalide totalement la proportion à J+6, alors que coder `NA` en `0` reste sans effet si les groupes sont égaux",
+          "correct": false,
+          "feedback": "Double erreur : le rythme 1j/2 symétrique ne biaise pas une mesure à date fixe J+6, alors que coder `NA` en `0` fausse les dénominateurs et proportions."
+        },
+        {
+          "text": "Coder `NA` en `0` fausse l'analyse et le rythme 1j/2 n'invalide pas J+6, mais un meilleur taux à J+6 implique une durée moyenne moindre",
+          "correct": false,
+          "feedback": "Faux sur l'indicateur : un groupe peut avoir une proportion plus élevée à J+6 tout en ayant des cas très longs après J+6 qui allongent la durée moyenne."
+        },
+        {
+          "text": "Coder `NA` en `0` et contrôler les capteurs un jour sur deux sont deux biais graves rendant invalide toute comparaison à J+6",
+          "correct": false,
+          "feedback": "Sur-critique sur le rythme : contrôler 1j/2 biaise l'estimation d'un délai exact en jours, mais pas la comparaison d'un statut observé à une date fixe commune (J+6)."
+        }
+      ],
+      "explanation": "**Méthode :** Trier les critiques en distinguant un **vrai défaut d'audit de données**, un **faux piège de protocole** et une **erreur d'indicateur**.\n\n**Résolution étape par étape :**\n- **`0` vs `NA` (vrai biais majeur) :** Un capteur déconnecté est une donnée manquante (`NA`), pas un échec mesuré (`0`). Cette confusion altère silencieusement effectifs, proportions et analyses d'attrition.\n- **Suivi 1j/2 à date fixe commune (faux piège) :** Ce pas de mesure discrétise un *délai* de rétablissement, mais puisque J+6 est mesuré identiquement dans les deux groupes, il ne biaise pas en soi la comparaison à J+6.\n- **Proportion à date fixe $\\neq$ durée moyenne :** Un meilleur taux à J+6 ne garantit pas une durée moyenne plus courte (elle dépend de toute la distribution, notamment des rétablissements précoces et des queues longues après J+6).\n\n**Piège à retenir :** En audit critique, hiérarchiser les vrais biais de données (`NA` codés en `0`) sans tomber dans les critiques infondées sur une date fixe commune.",
+      "source": "Ch. 8 — Audit 0 vs NA, suivi 1j/2 à date fixe et indicateurs"
     }
   ]
 }
